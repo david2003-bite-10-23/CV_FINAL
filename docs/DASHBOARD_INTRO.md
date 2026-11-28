@@ -2,7 +2,7 @@
 
 研究以空拍與地面影像進行行人重辨識。主模型 **M06 Full** 使用 PersonViT E240，在 ViSA 上改進 **Expert 路由（E7）**與 **Patch 選取（E6）**。正式比較涵蓋 CARGO 與 LAGPeR，主結果使用 E120 的 Plain Rank-1 和 mAP。
 
-[模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [論文資料包](report/REPORT_DATA.md)
+[模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
 <!-- progress -->
 
@@ -66,3 +66,34 @@ python scripts/workspace.py reproduce --id C-F-FULL --dataset-root <CARGO> --out
 ```
 
 重現輸出為 Plain、αQE、RR 每協議 Rank-1、mAP、樣本數與成本。Published 的口徑差異見 [來源](docs/SOURCES.md)。引用請使用 [文獻資料](report/references.bib)。
+
+## 可直接複製的 Prompt
+
+第一段適合貼給 ChatGPT。後兩段適合貼給已開啟本機專案的 Codex。模型 ID 可換成實驗表中的任一組。
+
+### 讓 ChatGPT 解讀架構和數據
+
+```text
+請閱讀 https://github.com/david2003-bite-10-23/CV_FINAL 的 README、模型圖和 report/REPORT_DATA.md。
+用繁體中文解釋 PersonViT、4 Experts、E6、E7 到 Retrieval 的資料流。
+用表格整理 CARGO E20 Pilot 的 Plain Rank-1／mAP，另列正式 E120 可用結果。
+與 ViSA 原論文對照時，請先核對資料集、協議與評估方法。每項分數附來源檔案，缺值標記待驗收。
+```
+
+### 檢查能否重現已有的模型結果
+
+```text
+我想重現 C-F-FULL（CARGO M06 Full）的 E120 評估。
+請先檢查 weights/manifest.json 是否有已驗證的權重與固定 revision，並確認本機資料和環境是否齊全。
+給我可直接貼到 PowerShell 的下載和評估指令，以及預期輸出的協議和指標。
+如果缺權重或資料，列出缺項。LAGPeR 由我從 Moodle 手動下載。
+```
+
+### 讓組員接手正式實驗
+
+```text
+請讀 AGENTS.md、EXPERIMENT_PROTOCOL.md 和 docs/OPERATIONS.md，再查遠端 registry-state。
+我要接手 C-F-FULL。先列出目前持有人、訓練階段及可用的 checkpoint／E120 成果。
+根據查到的狀態，給我一套適用於續訓、補驗證或正式認領的前景指令。
+先做唯讀檢查，我會自己啟動。沿用鎖定的研究設定及資料切分。
+```
