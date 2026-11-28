@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from uuid import uuid4
 
 from .registry import Registry, initial, now, process, stale, target
 from .settings import Blocked, inputs, local_settings
@@ -288,7 +289,14 @@ def main(argv=None):
             reproduce(args)
         elif command == "preflight" and args.local:
             from .train import execute
-            execute(SPECS[args.id], local, ROOT/".local/preflight"/args.id, smoke=True)
+            revision = process(ROOT, "rev-parse", "HEAD").stdout.strip()
+            folder = ROOT/".local/preflight"/args.id/f"{revision[:12]}-{uuid4().hex[:8]}"
+            print(f"Local preflight evidence: {folder}", flush=True)
+            try:
+                execute(SPECS[args.id], local, folder, smoke=True)
+            except (Blocked, RuntimeError, OSError, ValueError) as exc:
+                put(folder/"failure.json", dict(status="blocked", timestamp=now(), error=str(exc)))
+                raise
         elif command == "claim":
             if bool(args.id) == args.auto:
                 ap.error("claim requires a single --id or --auto")
