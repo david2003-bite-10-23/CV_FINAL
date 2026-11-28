@@ -1,5 +1,9 @@
 # Preserve the original byte-level specification and keep generated deliverables portable.
-/docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md -text
+/docs/** text=auto eol=lf
+/docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md -text -eol
+/visa_workspace/** text eol=lf
+/scripts/** text eol=lf
+/tests/** text eol=lf
 /README.md text eol=lf
 /report/** text=auto eol=lf
 /results/*.csv text eol=lf

@@ -4,4 +4,4 @@
 
 物理 batch 短測證據放在本機 `.local/preflight/<ID>/preflight.json`。每組隔離建模和 optimizer，吃真實 train；AMP warmup 後至少五次有限更新才通過。LAGPeR 未取得本機正式資料。正式 E120、匿名 HF 固定 revision、共同 GPU、七協議圖及乾淨 clone 的驗收由各自證據決定。
 
-測試未取得 GitHub 寫入與 HF 發布權。這兩項維持待確認，保護已存在成果的訓練與重現條件見 [初始稽核](INITIAL_AUDIT.md)。
+本機實測通過 Hugging Face 公開測試檔的固定 revision 匿名下載與 SHA256。GitHub 寫入和正式 ViSA 權重發布仍待目標與授權；實際判定也見 [初始稽核](INITIAL_AUDIT.md)。

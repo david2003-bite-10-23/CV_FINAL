@@ -1,5 +1,5 @@
 """Remote registry transactions using ordinary non-force Git updates."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
 import subprocess
@@ -13,6 +13,12 @@ BRANCH = "refs/heads/registry-state"
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def stale(row, observed_at):
+    heartbeat = row.get("heartbeat_at")
+    if row.get("status") != "RUNNING" or not heartbeat:
+        return False
+    return datetime.fromisoformat(observed_at) - datetime.fromisoformat(heartbeat) >= timedelta(hours=24)
 
 def initial(spec):
     return dict(id=spec["id"], model_id=spec["model_id"], status="TODO", phase="archive_pending",
@@ -121,5 +127,14 @@ class Registry:
         def change(old):
             if old["status"] != "RUNNING" or old["owner"] != actor or old["lease_id"] != token:
                 raise Blocked("Lease changed; state update rejected")
+            status = fields.get("status", "RUNNING")
+            if status not in ("RUNNING", "TODO", "COMPLETED"):
+                raise Blocked("Invalid registry state transition")
+            if status == "COMPLETED":
+                checks = fields.get("completion_checks", {})
+                if set(checks) != set(SPECS[key]["required_checks"]) or not all(v is True for v in checks.values()):
+                    raise Blocked("Cannot complete an experiment with missing evidence")
+            if old.get("final_allowlist") and "final_allowlist" in fields and fields["final_allowlist"] != old["final_allowlist"]:
+                raise Blocked("The committed E120 evaluation allowlist is immutable")
             return dict(old, heartbeat_at=now(), **fields)
         return self.update(key, change, lambda a, b: all(a.get(k) == b.get(k) for k in ("owner", "lease_id", "status", "phase")))

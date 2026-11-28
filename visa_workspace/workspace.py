@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from .registry import Registry, initial, now, process, target
+from .registry import Registry, initial, now, process, stale, target
 from .settings import Blocked, inputs, local_settings
 from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
 
@@ -275,7 +275,9 @@ def main(argv=None):
             collect()
         elif command == "snapshot":
             head, rows = Registry(target(local)[0]).snapshot()
-            put(ROOT/"registry/snapshot.json", dict(commit=head, captured_at=now(), states=rows))
+            timestamp = now()
+            put(ROOT/"registry/snapshot.json", dict(commit=head, captured_at=timestamp,
+                states={key:dict(row, stale=stale(row,timestamp)) for key,row in rows.items()}))
         elif command == "init-registry":
             Registry(target(local)[0]).initialize()
         elif command == "download":
@@ -321,6 +323,8 @@ def main(argv=None):
             elif command == "heartbeat":
                 session.pulse(force=True)
             elif command == "release-claim":
+                if (ROOT/".local/gpu_writer.lock").exists():
+                    raise Blocked("Wait until the local GPU writer exits before releasing a lease")
                 session.update(status="TODO", phase="retry_pending", owner=None, lease_id=None)
             else:
                 run_stage(session, command)

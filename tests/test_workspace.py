@@ -81,10 +81,18 @@ class ContractTests(unittest.TestCase):
             winner=winners[0]
             self.assertEqual(store.lease("C-F-E6",winner["owner"],winner["lease_id"]),winner)
             self.assertRaises(Blocked,store.owned_update,"C-F-E6","third",winner["lease_id"],status="COMPLETED")
+            self.assertRaises(Blocked,store.owned_update,"C-F-E6",winner["owner"],winner["lease_id"],status="COMPLETED")
             released=store.owned_update("C-F-E6",winner["owner"],winner["lease_id"],status="TODO",owner=None,
                                         lease_id=None,phase="retry_pending")
             self.assertEqual(released["run_id"],winner["run_id"])
             self.assertEqual(released["status"],"TODO")
+
+    def test_stale_is_metadata_not_a_fourth_state(self):
+        from visa_workspace.registry import stale
+        row=dict(status="RUNNING",heartbeat_at="2026-11-28T00:00:00+00:00")
+        self.assertFalse(stale(row,"2026-11-28T23:59:59+00:00"))
+        self.assertTrue(stale(row,"2026-11-29T00:00:00+00:00"))
+        self.assertEqual(row["status"],"RUNNING")
 
 class ModelTests(unittest.TestCase):
     def test_effective_configs_and_allowed_differences(self):

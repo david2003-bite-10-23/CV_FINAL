@@ -47,7 +47,9 @@ def render(metrics, efficiency, training, weights, history):
             rows.append([spec["model_id"],spec["label"],stage.get("owner") or "—",
                          stage.get("current_epoch") or "—",
                          *["✓" if checks.get(m) else "—" for m in (*METHODS,"efficiency_canonical","hf_weights")],
-                         stage.get("status","TODO"), stage.get("blocked_reason") or candidates.get(key,{}).get("blocker","—")])
+                         stage.get("status","TODO"),
+                         "stale · "+ (stage.get("blocked_reason") or "等待原持有人確認") if stage.get("stale")
+                         else stage.get("blocked_reason") or candidates.get(key,{}).get("blocker","—")])
         status.append(section(dataset+" 進度", table(
             ["模型","方法","負責人","Epoch /120","Plain","QE","RR","效率","HF","狀態","缺口"],rows)))
         ref_rows = [r for r in refs if r["dataset"] == dataset]
