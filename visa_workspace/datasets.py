@@ -1,6 +1,7 @@
 """Provenance locks and train/test path isolation around pinned data parsers."""
 from collections import defaultdict
 from pathlib import Path
+import stat
 
 from .settings import Blocked
 from .spec import PROTOCOLS, digest
@@ -21,9 +22,21 @@ def train_rows(dataset, root):
 def freeze_rows(rows, root, allowed=None):
     frozen = []
     paths = set()
+    parents = {}
     for filename, pid, cam, view in rows:
-        path = Path(filename).resolve()
-        if not path.is_file() or not path.is_relative_to(root) or (allowed is not None and not path.is_relative_to(allowed)):
+        source = Path(filename)
+        parent = source.parent
+        if parent not in parents:
+            parents[parent] = parent.resolve()
+        path = parents[parent] / source.name
+        try:
+            mode = path.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                path = path.resolve()
+                mode = path.stat().st_mode
+        except OSError as exc:
+            raise Blocked("Data parser returned an absent image") from exc
+        if not stat.S_ISREG(mode) or not path.is_relative_to(root) or (allowed is not None and not path.is_relative_to(allowed)):
             raise Blocked("Data parser returned an absent image or escaped the allowed dataset split")
         relative = path.relative_to(root).as_posix()
         if relative in paths:
