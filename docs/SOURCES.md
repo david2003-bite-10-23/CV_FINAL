@@ -5,4 +5,4 @@
 - Quan Zhang 等人，CVPR 2026 pp. 4383–4392。CARGO 取論文表 1，LAGPeR 取補充表 4。CARGO 論文 A↔G 標示與程式 AG 單向協議分列說明。 [CVPR 頁面](https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_View-Aware_Semantic_Alignment_for_Aerial-Ground_Person_Re-Identification_CVPR_2026_paper.html) · [表格原文](https://arxiv.org/html/2605.18192v1)
 - PersonViT Teacher E240 使用原發布權重，LUPerson 自監督預訓練。資料重疊及散布許可待來源證據，避免推論未經檢查的結論。 [PersonViT 權重來源](https://huggingface.co/lakeAGI/PersonViT)
 
-兩個 GitHub repo 的 license API 均回傳 404。截至 2026-11-28 記為待核查，公開前需取得實際條款。來源檔原有作者及版權標記保留。JX 預訓練與資料集衍生權重的散布權仍需獨立查證。
+兩個 GitHub repo 的 license API 均回傳 404。使用者已確認取得 ViSA 官方與同學原始碼的公開散布權，授權推送至 `david2003-bite-10-23/CV_FINAL`。來源檔原有作者及版權標記保留。JX 預訓練與資料集衍生權重的散布權仍需獨立查證。
