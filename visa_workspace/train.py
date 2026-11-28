@@ -1,0 +1,267 @@
+"""Isolated train-only worker using the pinned FastReID solver and sampler."""
+from contextlib import contextmanager
+from itertools import islice
+from pathlib import Path
+import gc
+import os
+import time
+
+import numpy as np
+import torch
+from torch.utils.data import DataLoader
+
+from fastreid.data import build as data_build
+from fastreid.data.common import CommDataset
+from fastreid.data.samplers import NaiveIdentitySampler
+from fastreid.data.transforms import build_transforms
+from fastreid.engine import DefaultTrainer, hooks
+from fastreid.engine.train_loop import TrainerBase
+from fastreid.utils.env import seed_all_rng
+from fastreid.utils.events import EventStorage
+
+from .datasets import train_manifest
+from .model import build, frozen_names, hash_parameters, resolved, routers
+from .registry import now, process
+from .settings import Blocked, inputs
+from .spec import ROOT, digest, put, read, sha
+
+class ReplaySampler(NaiveIdentitySampler):
+    consumed = 0
+
+    def __iter__(self):
+        sampler = super().__iter__()
+        # Replay the same index stream while keeping the saved augmentation RNG.
+        numpy = np.random.get_state()
+        try:
+            for _ in islice(sampler, self.consumed):
+                pass
+        finally:
+            if self.consumed:
+                np.random.set_state(numpy)
+        yield from sampler
+
+class SyncLoader(DataLoader):
+    def __init__(self, local_rank, **kwargs):
+        kwargs.update(num_workers=0, pin_memory=False, generator=torch.Generator().manual_seed(0))
+        super().__init__(**kwargs)
+
+    def shutdown(self):
+        pass
+
+@contextmanager
+def device_writer():
+    path = ROOT / ".local" / "gpu_writer.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError as exc:
+        raise Blocked("Local workspace GPU writer lock is occupied") from exc
+    try:
+        os.write(fd, str(os.getpid()).encode())
+        yield
+    finally:
+        os.close(fd)
+        path.unlink()
+
+def add_log(path, row):
+    import json
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(row, allow_nan=False) + "\n")
+
+class Trainer(DefaultTrainer):
+    def __init__(self, cfg, spec, data, root, folder, identity, heartbeat=None):
+        self.spec, self.data, self.root = spec, data, root
+        self.folder, self.identity, self.heartbeat = folder, identity, heartbeat
+        super().__init__(cfg)
+        if self.iters_per_epoch != data["steps_per_epoch"]:
+            raise Blocked("Trainer steps differ from locked manifest")
+        self.pinned = frozen_names(self.model) if spec["frozen"] else []
+        self.pinned_hash = hash_parameters(self.model, self.pinned)
+        optimizer_ids = {id(p) for g in self.optimizer.param_groups for p in g["params"]}
+        if any(id(p) in optimizer_ids for name, p in self.model.named_parameters() if name in self.pinned):
+            raise Blocked("Frozen parameter appeared in the optimizer")
+        self.frozen_evidence = dict(sha256=self.pinned_hash, parameters={
+            name: list(p.shape) for name, p in self.model.named_parameters() if name in self.pinned},
+            excluded_from_optimizer=True)
+
+    def build_model(self, cfg):
+        return build(self.spec, cfg)
+
+    def build_train_loader(self, cfg):
+        if cfg.DATASETS.TESTS or cfg.DATASETS.COMBINEALL:
+            raise Blocked("Training config enables official test data")
+        tensors = [(str(self.root / file), pid, cam, view) for file, pid, cam, view in self.data["rows"]]
+        data = CommDataset(tensors, build_transforms(cfg, is_train=True), relabel=True)
+        self.sampler = ReplaySampler(data.img_items, self.spec["batch"], self.spec["instances"], seed=self.spec["seed"])
+        return data_build.build_reid_train_loader(data, sampler=self.sampler, total_batch_size=self.spec["batch"],
+                                                 num_workers=cfg.DATALOADER.NUM_WORKERS)
+
+    def build_hooks(self):
+        return [hook for hook in super().build_hooks()
+                if not isinstance(hook, (hooks.EvalHook, hooks.PeriodicCheckpointer, hooks.PeriodicWriter))]
+
+    def check_frozen(self):
+        if self.pinned and (self.pinned_hash != hash_parameters(self.model, self.pinned)
+                            or any(p.grad is not None for name, p in self.model.named_parameters() if name in self.pinned)):
+            raise Blocked("Frozen encoder changed or received gradients")
+
+    def restore(self, path):
+        state = torch.load(path, map_location="cpu", weights_only=True)
+        epoch = state.get("epoch", -1)
+        if (state.get("identity") != self.identity or epoch < 1 or epoch > self.spec["epochs"]
+                or epoch % self.spec["checkpoint_period"] or state["step"] != epoch * self.iters_per_epoch):
+            raise Blocked("Checkpoint training identity or epoch boundary differs")
+        self.model.load_state_dict(state["model"], strict=True)
+        for key, obj in self.checkpointer.checkpointables.items():
+            obj.load_state_dict(state[key])
+        self.start_epoch = epoch
+        self.sampler._seed = state["sampler_seed"]
+        self.sampler.consumed = state["step"] * self.spec["batch"]
+        self._trainer._data_loader_iter = iter(self.data_loader)
+        self.check_frozen()
+
+    def before_epoch(self):
+        super().before_epoch()
+        self.losses = []
+        self.route_sums = {}
+        self.selector_counts = None
+        self.start_clock = time.monotonic()
+        torch.cuda.reset_peak_memory_stats()
+
+    def after_step(self):
+        super().after_step()
+        self.losses.append(float(self.storage.latest()["total_loss"][0]))
+        if self.spec["e7"]:
+            for name, router in routers(self.model.backbone).items():
+                data = getattr(router, "workspace_load", None)
+                if data is not None:
+                    tensors = [item if torch.is_tensor(item) else data[0].new_tensor(item) for item in data]
+                    past = self.route_sums.get(name, [0] * len(tensors))
+                    self.route_sums[name] = [a+b for a,b in zip(past, tensors)]
+                router.workspace_load = None
+        if self.spec["e6"]:
+            why = self.model.backbone.workspace_fallback
+            totals = (why.unsqueeze(-1) == why.new_tensor([1, 2, 3])).sum(0)
+            self.selector_counts = totals if self.selector_counts is None else self.selector_counts + totals
+        if self.heartbeat and time.monotonic() - self.heartbeat_clock >= 900:
+            self.heartbeat(self.epoch, phase="training")
+            self.heartbeat_clock = time.monotonic()
+
+    def after_epoch(self):
+        super().after_epoch()
+        epoch = self.epoch + 1
+        elapsed = time.monotonic() - self.start_clock
+        row = dict(epoch=epoch, step=self.iter, timestamp=now(), loss=sum(self.losses)/len(self.losses),
+                   lr=sorted({g["lr"] for g in self.optimizer.param_groups}), seconds=elapsed,
+                   allocated_gib=torch.cuda.max_memory_allocated()/2**30,
+                   reserved_gib=torch.cuda.max_memory_reserved()/2**30)
+        if self.selector_counts is not None:
+            row["srcps_fallback_counts"] = self.selector_counts.tolist()
+        if self.route_sums:
+            row["routing"] = {key: [value.tolist() for value in values] for key, values in self.route_sums.items()}
+        add_log(self.folder / "train.jsonl", row)
+        print(f"[{row['timestamp']}] {self.spec['id']} E{epoch:03d}/120 loss {row['loss']:.4f} time {elapsed:.1f}s", flush=True)
+        if epoch % self.spec["checkpoint_period"] == 0:
+            self.check_frozen()
+            name = f"E{epoch:03d}"
+            path = self.folder / f"{name}.pth"
+            if path.exists():
+                raise Blocked("Refusing to replace an existing checkpoint")
+            self.checkpointer.save(name, epoch=epoch, step=self.iter, identity=self.identity,
+                                   sampler_seed=self.sampler._seed, frozen=self.frozen_evidence)
+            put(self.folder / f"{name}.manifest.json", dict(sha256=sha(path), epoch=epoch, step=self.iter,
+                                                          frozen=self.frozen_evidence, identity=self.identity))
+            if self.heartbeat:
+                self.heartbeat(epoch, phase="training")
+                self.heartbeat_clock = time.monotonic()
+
+def require_cuda():
+    if not torch.cuda.is_available():
+        raise Blocked("CUDA is required for a physical-batch preflight or train")
+    data_build.DataLoaderX = SyncLoader
+
+def training_identity(spec, dataset, weight, cfg, code):
+    return dict(id=spec["id"], manifest_sha=dataset["sha256"], init_weight_sha=sha(weight),
+                spec_sha=digest(spec), resolved_config_sha=digest(cfg.dump()), code_sha=code,
+                num_classes=dataset["identities"])
+
+def trial(trainer, folder):
+    records = []
+    torch.cuda.reset_peak_memory_stats()
+    with EventStorage(0) as storage:
+        for i in range(12):
+            trainer.iter = storage.iter = i
+            scale = trainer.grad_scaler.get_scale()
+            start = time.monotonic()
+            trainer.run_step()
+            torch.cuda.synchronize()
+            updated = trainer.grad_scaler.get_scale() >= scale
+            loss = float(storage.latest()["total_loss"][0])
+            records.append(dict(step=i+1, loss=loss, optimizer_updated=updated, seconds=time.monotonic()-start))
+            print(f"Preflight {trainer.spec['id']} step {i+1}, finite update {updated}", flush=True)
+            if sum(r["optimizer_updated"] for r in records[2:]) >= 5:
+                break
+    if sum(r["optimizer_updated"] for r in records[2:]) < 5:
+        raise Blocked("Unable to complete five finite post-warmup updates at the locked batch")
+    trainer.check_frozen()
+    record = dict(status="passed", timestamp=now(), identity=trainer.identity, batch=trainer.spec["batch"],
+                  gpu=torch.cuda.get_device_name(), torch=str(torch.__version__), cuda=torch.version.cuda,
+                  allocated_gib=torch.cuda.max_memory_allocated()/2**30,
+                  reserved_gib=torch.cuda.max_memory_reserved()/2**30, frozen=trainer.frozen_evidence, steps=records)
+    put(folder / "preflight.json", record)
+    return record
+
+def execute(spec, local, folder, smoke=False, heartbeat=None):
+    require_cuda()
+    root, weight, steps = inputs(spec, local)
+    if int(local.get("workers", 0)) != 0:
+        raise Blocked("Verified resumable worker profile uses synchronous image loading")
+    manifest = train_manifest(spec, root, steps)
+    portable = resolved(spec, classes=manifest["identities"])
+    portable.defrost()
+    portable.MODEL.BACKBONE.PRETRAIN = True
+    portable.MODEL.BACKBONE.PRETRAIN_PATH = f"@initialization/{spec['initialization']}"
+    portable.freeze()
+    head = process(ROOT, "rev-parse", "HEAD").stdout.strip()
+    if process(ROOT, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
+        raise Blocked("Commit the exact code and resolved spec before running the train worker")
+    identity = training_identity(spec, manifest, weight, portable, head)
+    folder.mkdir(parents=True, exist_ok=True)
+    saved = read(folder / "identity.json")
+    if saved is not None and saved != identity:
+        raise Blocked("Run folder belongs to a different training identity")
+    put(folder / "identity.json", identity)
+    put(folder / "train_manifest.json", manifest)
+    (folder / "resolved.yaml").write_text(portable.dump(), encoding="utf-8")
+    from .evaluation import device_info
+    put(folder / "provenance.json", dict(identity=identity, hardware=device_info(),
+                                        data_image_count=manifest["images"], data_id_count=manifest["identities"],
+                                        steps_per_epoch=steps, total_steps=120*steps, timestamp=now()))
+    (folder / "commands.md").write_text(
+        f"# {spec['id']}\n\n`python scripts/workspace.py run --id {spec['id']}`\n", encoding="utf-8")
+    with device_writer():
+        proof = read(folder / "preflight.json", {})
+        checkpoints = sorted(folder.glob("E[0-9][0-9][0-9].pth"))
+        if smoke or proof.get("identity") != identity or proof.get("status") != "passed":
+            seed_all_rng(spec["seed"])
+            cfg = resolved(spec, weight, classes=manifest["identities"], output=folder)
+            trainer = Trainer(cfg, spec, manifest, root, folder, identity)
+            trial(trainer, folder)
+            del trainer
+            gc.collect()
+            torch.cuda.empty_cache()
+        if smoke:
+            return
+        if checkpoints and checkpoints[-1].name == "E120.pth":
+            raise Blocked("Existing E120 requires repair or evaluation, never retraining")
+        seed_all_rng(spec["seed"])
+        cfg = resolved(spec, weight, classes=manifest["identities"], output=folder)
+        trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat)
+        if checkpoints:
+            last = checkpoints[-1]
+            committed = read(last.with_suffix(".manifest.json"), {})
+            if sha(last) != committed.get("sha256"):
+                raise Blocked("Latest checkpoint checksum differs; inspect the preserved checkpoint")
+            trainer.restore(last)
+        trainer.heartbeat_clock = time.monotonic()
+        TrainerBase.train(trainer, trainer.start_epoch, spec["epochs"], steps)

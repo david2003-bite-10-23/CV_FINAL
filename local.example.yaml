@@ -1,0 +1,23 @@
+owner: ""
+# Exact new GitHub URL and login are required before enabling publication.
+github_target: ""
+publication_approved: false
+artifact_workspace: .local/runs
+workers: 0
+datasets:
+  CARGO:
+    root: ""
+    baseline_evidence: {path: "", sha256: "", batch: 256, instances: 4, steps_per_epoch: 200}
+  LAGPeR:
+    root: ""
+    baseline_evidence: {path: "", sha256: "", batch: 128, instances: 8, steps_per_epoch: null}
+initialization:
+  JX: {path: "", sha256: ""}
+  E240:
+    original: {path: "", sha256: ""}
+    CARGO: {path: "", sha256: ""}
+    LAGPeR: {path: "", sha256: ""}
+hf:
+  repo_id: ""
+  source_license: ""
+  redistribution_approved: false

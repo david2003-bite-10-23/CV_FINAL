@@ -1,0 +1,308 @@
+{
+  "C-F-E6": {
+    "blocker": "Verify both owners' inventory before starting a duplicate training run",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-E6",
+    "owner": null
+  },
+  "C-F-E7": {
+    "blocker": "Verify both owners' inventory before starting a duplicate training run",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-E7",
+    "owner": null
+  },
+  "C-F-FULL": {
+    "blocker": "Verify both owners' inventory before starting a duplicate training run",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-FULL",
+    "owner": null
+  },
+  "C-F-PV4": {
+    "blocker": "Peer E120 checkpoint and last training hook need verification",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": "history/peer/results/runs/final_personvit_experts4_120ep/config.yaml",
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "raw": "history/peer/results/runs/final_personvit_experts4_120ep/metrics.json",
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-PV4",
+    "owner": null
+  },
+  "C-F-PV8": {
+    "blocker": "Verify both owners' inventory before starting a duplicate training run",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-PV8",
+    "owner": null
+  },
+  "C-R0": {
+    "blocker": "Peer E120 checkpoint and last training hook need verification",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": "history/peer/results/runs/baseline_120ep/config.yaml",
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "raw": "history/peer/results/runs/baseline_120ep/evaluation_results.json",
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-R0",
+    "owner": null
+  },
+  "C-Z-FULL": {
+    "blocker": "Verify both owners' inventory before starting a duplicate training run",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-Z-FULL",
+    "owner": null
+  },
+  "C-Z-PV8": {
+    "blocker": "Verify both owners' inventory before starting a duplicate training run",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-Z-PV8",
+    "owner": null
+  },
+  "L-F-E6": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-E6",
+    "owner": null
+  },
+  "L-F-E7": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-E7",
+    "owner": null
+  },
+  "L-F-FULL": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-FULL",
+    "owner": null
+  },
+  "L-F-PV4": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-PV4",
+    "owner": null
+  },
+  "L-F-PV8": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-PV8",
+    "owner": null
+  },
+  "L-R0": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-R0",
+    "owner": null
+  },
+  "L-Z-FULL": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-Z-FULL",
+    "owner": null
+  },
+  "L-Z-PV8": {
+    "blocker": "Local dataset and approved effective baseline evidence are absent",
+    "disposition": "archive_pending",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-Z-PV8",
+    "owner": null
+  }
+}

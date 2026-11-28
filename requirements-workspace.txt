@@ -1,0 +1,4 @@
+PyYAML>=6,<7
+numpy>=1.26,<2
+huggingface_hub>=0.26,<2
+safetensors>=0.4,<1

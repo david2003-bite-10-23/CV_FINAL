@@ -1,0 +1,125 @@
+"""Remote registry transactions using ordinary non-force Git updates."""
+from datetime import datetime, timezone
+from pathlib import Path
+import re
+import subprocess
+from tempfile import TemporaryDirectory
+from uuid import uuid4
+
+from .settings import Blocked
+from .spec import ROOT, SPECS, put, read
+
+BRANCH = "refs/heads/registry-state"
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def initial(spec):
+    return dict(id=spec["id"], model_id=spec["model_id"], status="TODO", phase="archive_pending",
+                priority=spec["priority"], owner=None, lease_id=None, run_id=None, heartbeat_at=None,
+                current_epoch=None, target_epoch=120, blocked_reason=None,
+                config_sha256=None, split_sha256=None, code_commit=None,
+                completion_checks={key: None if key == "diagnostics_applicable" else False
+                                   for key in spec["required_checks"]})
+
+def process(directory, *args, check=True):
+    result = subprocess.run(["git", *args], cwd=directory, capture_output=True, text=True, encoding="utf-8",
+                            errors="replace")
+    if check and result.returncode:
+        raise Blocked(f"Git {args[0]} failed: {result.stderr.strip()}")
+    return result
+
+def target(local):
+    url = local.get("github_target", "")
+    owner = local.get("owner", "")
+    if not re.fullmatch(r"https://github\.com/ben1050355/[A-Za-z0-9_.-]+(?:\.git)?", url, flags=re.I):
+        raise Blocked("Configure the verified new GitHub URL under ben1050355")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", owner):
+        raise Blocked("Configure your verified GitHub login")
+    origin = process(ROOT, "remote", "get-url", "origin", check=False).stdout.strip()
+    if origin.removesuffix(".git").lower() != url.removesuffix(".git").lower():
+        raise Blocked("The workspace origin differs from the confirmed GitHub target")
+    return url, owner
+
+class Registry:
+    def __init__(self, url, branch=BRANCH):
+        self.url = url
+        self.branch = branch
+
+    def fetch(self, directory):
+        process(directory, "fetch", "-q", "--depth=1", self.url, self.branch)
+        process(directory, "checkout", "-q", "--detach", "FETCH_HEAD")
+
+    def state(self, directory, key):
+        return Path(directory) / "states" / f"{key}.json"
+
+    def initialize(self):
+        with TemporaryDirectory() as directory:
+            process(directory, "init", "-q")
+            if process(directory, "ls-remote", self.url, self.branch).stdout.strip():
+                raise Blocked("Registry branch already exists")
+            for key, spec in SPECS.items():
+                put(self.state(directory, key), initial(spec))
+            self.commit(directory, "Initialize v1.5 registry")
+            process(directory, "push", self.url, f"HEAD:{self.branch}")
+
+    def commit(self, directory, message):
+        process(directory, "add", "--", "states")
+        process(directory, "-c", "user.name=ViSA registry", "-c", "user.email=visa-registry@users.noreply.github.com",
+                "commit", "-qm", message)
+
+    def snapshot(self):
+        with TemporaryDirectory() as directory:
+            process(directory, "init", "-q")
+            self.fetch(directory)
+            head = process(directory, "rev-parse", "HEAD").stdout.strip()
+            records = {key: read(self.state(directory, key)) for key in SPECS}
+            if any(value is None for value in records.values()):
+                raise Blocked("Incomplete canonical registry")
+            return head, records
+
+    def update(self, key, change, confirmed):
+        # Cherry picking or retrying the old mutation would bypass the CAS predicate.
+        for _ in range(4):
+            with TemporaryDirectory() as directory:
+                process(directory, "init", "-q")
+                self.fetch(directory)
+                path = self.state(directory, key)
+                old = read(path)
+                if old is None:
+                    raise Blocked(f"Unknown canonical task: {key}")
+                updated = change(old)
+                put(path, updated)
+                self.commit(directory, f"Registry {key} {updated['status']}/{updated['phase']}")
+                result = process(directory, "push", self.url, f"HEAD:{self.branch}", check=False)
+                if result.returncode:
+                    if any(word in result.stderr.lower() for word in ("non-fast-forward", "fetch first", "cannot lock ref")):
+                        continue
+                    raise Blocked(f"Registry push failed: {result.stderr.strip()}")
+                self.fetch(directory)
+                actual = read(path)
+                if not confirmed(actual, updated):
+                    raise Blocked("Remote state changed before confirmation")
+                return actual
+        raise Blocked("Registry contention persisted; refresh and retry")
+
+    def claim(self, key, owner):
+        def change(old):
+            if old["status"] != "TODO":
+                raise Blocked(f"{key} is already {old['status']}")
+            return dict(old, status="RUNNING", phase="preflight", owner=owner, lease_id=uuid4().hex,
+                        run_id=old["run_id"] or uuid4().hex, heartbeat_at=now(), blocked_reason=None)
+        return self.update(key, change, lambda a, b: a["lease_id"] == b["lease_id"] and a["owner"] == owner)
+
+    def lease(self, key, owner, lease_id):
+        row = self.snapshot()[1][key]
+        if row["status"] != "RUNNING" or row["owner"] != owner or row["lease_id"] != lease_id:
+            raise Blocked("Remote lease no longer belongs to this operator")
+        return row
+
+    def owned_update(self, key, actor, token, **fields):
+        def change(old):
+            if old["status"] != "RUNNING" or old["owner"] != actor or old["lease_id"] != token:
+                raise Blocked("Lease changed; state update rejected")
+            return dict(old, heartbeat_at=now(), **fields)
+        return self.update(key, change, lambda a, b: all(a.get(k) == b.get(k) for k in ("owner", "lease_id", "status", "phase")))

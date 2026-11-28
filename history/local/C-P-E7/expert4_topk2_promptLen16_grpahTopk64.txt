@@ -1,0 +1,881 @@
+[11/28 12:47:35] fastreid INFO: Rank of current process: 0. World size: 1
+[11/28 12:47:35] fastreid INFO: Environment info:
+----------------------  -------------------------------------------------------------------------------------------------------------------------
+sys.platform            win32
+Python                  3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]
+numpy                   1.26.4
+fastreid                1.3 @<private-path>
+FASTREID_ENV_MODULE     <not set>
+PyTorch                 2.11.0+cu126 @<private-path>
+PyTorch debug build     False
+GPU available           True
+GPU 0                   NVIDIA GeForce RTX 3080 Ti Laptop GPU
+CUDA_HOME               None
+Pillow                  13.0.0
+torchvision             0.26.0+cu126 @<private-path>
+torchvision arch flags  <private-path>
+fvcore                  0.1.5.post20221221
+cv2                     4.11.0
+----------------------  -------------------------------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 194234444
+  - Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.6
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 91.0.2  (built against CUDA 12.9)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.6, CUDNN_VERSION=9.10.2, CXX_COMPILER=<private-path>
+
+[11/28 12:47:35] fastreid INFO: Command line arguments: Namespace(eval_only=False)
+[11/28 12:47:35] fastreid INFO: Running with full config:
+CUDNN_BENCHMARK: True
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 0
+  SAMPLER_TRAIN: NaiveIdentitySampler
+  SET_WEIGHT: []
+DATASETS:
+  COMBINEALL: False
+  NAMES: ('CARGO_VAL',)
+  TESTS: ('CARGO_VAL', 'CARGO_VAL_AG', 'CARGO_VAL_AA', 'CARGO_VAL_GG')
+INPUT:
+  AFFINE:
+    ENABLED: False
+  AUGMIX:
+    ENABLED: False
+    PROB: 0.0
+  AUTOAUG:
+    ENABLED: False
+    PROB: 0.0
+  AUTOGAMMA:
+    ENABLED: False
+    MIN_GAMMA: 0.4
+    TARGET: 0.45
+  CAMERA: 0
+  CJ:
+    BRIGHTNESS: 0.15
+    CONTRAST: 0.15
+    ENABLED: False
+    HUE: 0.1
+    PROB: 0.5
+    SATURATION: 0.1
+  CROP:
+    ENABLED: False
+    RATIO: [0.75, 1.3333333333333333]
+    SCALE: [0.16, 1]
+    SIZE: [224, 224]
+  FLIP:
+    ENABLED: True
+    PROB: 0.5
+  LOWLIGHT:
+    BRIGHT_GAMMA: [0.4, 0.75]
+    BRIGHT_THRESH: 0.38
+    CONTRAST: [0.3, 0.7]
+    DARK_GAMMA: [2.0, 4.0]
+    DARK_THRESH: 0.3
+    ENABLED: False
+    NOISE: 0.02
+    PROB: 0.5
+    SATURATION: [0.3, 0.8]
+  PADDING:
+    ENABLED: True
+    MODE: constant
+    SIZE: 10
+  REA:
+    ENABLED: True
+    PROB: 0.5
+    VALUE: [123.675, 116.28, 103.53]
+  ROTATION:
+    DEGREES: 30
+    ENABLED: False
+  RPT:
+    ENABLED: False
+    PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+KD:
+  EMA:
+    ENABLED: False
+    MOMENTUM: 0.999
+  MODEL_CONFIG: []
+  MODEL_WEIGHTS: []
+MODEL:
+  BACKBONE:
+    ACTIVATION_CHECKPOINTING: True
+    ATT_DROP_RATE: 0.0
+    DEPTH: base
+    DROP_PATH_RATIO: 0.1
+    DROP_RATIO: 0.0
+    EXPERTS: 4
+    EXPERT_KV: global
+    EXPERT_PROMPT_STD: 0.02
+    EXPERT_QK_NORM: False
+    EXPERT_QK_SCALE_INIT: 10.0
+    FEAT_DIM: 768
+    GRAPH_PER_QUERY: False
+    GRAPH_TOP_K: 64
+    INNER_SUB: True
+    LAST_STRIDE: 1
+    MOE_BALANCE_LAMBDA: 0.0001
+    MOE_BALANCE_LOSS: official
+    NAME: build_multiview_vit_backbone_ViSA
+    NORM: BN
+    PILOT_VARIANT: E7
+    PRETRAIN: True
+    PRETRAIN_PATH: <private-path>
+    PROMPT_DEPTH: 2
+    PROMPT_LEN: 16
+    PROMPT_NAIVE_PROMPT: False
+    PROMPT_SCALE: 20.0
+    PROMPT_SHIFT: 5.0
+    ROUTER_INPUT: view
+    ROUTER_NOISE_STD: 0.0
+    SEPARATE_VIEW_GCN: False
+    SIE_COE: 3.0
+    STRIDE_SIZE: (12, 12)
+    TOP_K: 2
+    USE_PRM: True
+    USE_PROMPT: False
+    WITH_IBN: False
+    WITH_NL: False
+    WITH_SE: False
+  DEVICE: cuda
+  FREEZE_LAYERS: []
+  HEADS:
+    CLS_LAYER: Linear
+    EMBEDDING_DIM: 0
+    MARGIN: 0.0
+    NAME: EmbeddingHead
+    NECK_FEAT: before
+    NORM: BN
+    NUM_CLASSES: 0
+    POOL_LAYER: Identity
+    SCALE: 1
+    WITH_BNNECK: True
+  LOSSES:
+    CE:
+      ALPHA: 0.2
+      EPSILON: 0.0
+      SCALE: 1.0
+      VIEW_ID: True
+      VIEW_LAMBDA: 1.0
+      VIEW_OREG: True
+    CIRCLE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    COSFACE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    FL:
+      ALPHA: 0.25
+      GAMMA: 2
+      SCALE: 1.0
+    ILLUM:
+      ENABLED: False
+      NUM: 64
+      WEIGHT: 1.0
+    NAME: ('CrossEntropyLoss', 'TripletLoss')
+    PCL:
+      CROSS_WEIGHT: 0.5
+      ENABLED: False
+      MOMENTUM: 0.2
+      TEMP: 0.05
+      WEIGHT: 0.5
+    TRI:
+      HARD_MINING: True
+      MARGIN: 0.0
+      NORM_FEAT: False
+      SCALE: 1.0
+  META_ARCHITECTURE: Baseline_multiview_ViSA
+  PIXEL_MEAN: [127.5, 127.5, 127.5]
+  PIXEL_STD: [127.5, 127.5, 127.5]
+  QUEUE_SIZE: 8192
+  USE_VISA: True
+  WEIGHTS: 
+OUTPUT_DIR: <private-path>
+SEED: 0
+SOLVER:
+  AMP:
+    ENABLED: True
+  BASE_LR: 0.008
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 5
+  CLIP_GRADIENTS:
+    CLIP_TYPE: norm
+    CLIP_VALUE: 5.0
+    ENABLED: True
+    NORM_TYPE: 2.0
+  DELAY_EPOCHS: 0
+  ETA_MIN_LR: 1.6e-06
+  FREEZE_ITERS: 0
+  GAMMA: 0.1
+  HEADS_LR_FACTOR: 1.0
+  IMS_PER_BATCH: 256
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NESTEROV: False
+  OPT: SGD
+  PRETRAINED_LR_FACTOR: 0.2
+  PRETRAINED_PREFIXES: ['backbone.base.', 'backbone.b1.']
+  SCHED: CosineAnnealingLR
+  STEPS: [30, 55]
+  WARMUP_FACTOR: 0.01
+  WARMUP_ITERS: 300
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0005
+  WEIGHT_DECAY_NORM: 0.0005
+TEST:
+  AQE:
+    ALPHA: 3.0
+    ENABLED: False
+    QE_K: 5
+    QE_TIME: 1
+  EVAL_PERIOD: 20
+  FLIP:
+    ENABLED: False
+  IMS_PER_BATCH: 128
+  METRIC: cosine
+  NUM_WORKERS: 0
+  PRECISE_BN:
+    DATASET: Market1501
+    ENABLED: False
+    NUM_ITER: 300
+  RERANK:
+    ENABLED: False
+    K1: 20
+    K2: 6
+    LAMBDA: 0.3
+  ROC:
+    ENABLED: False
+[11/28 12:47:35] fastreid INFO: Full config saved to <private-path>
+[11/28 12:47:36] fastreid.engine.defaults INFO: Auto-scaling the num_classes=2250
+[11/28 12:47:37] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Loading pretrained model from <private-path>
+[11/28 12:47:37] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+[11/28 12:47:38] fastreid.engine.defaults INFO: Model:
+Baseline_multiview_ViSA(
+  (backbone): Vision_Transformer_ViSA(
+    (base): VisionTransformer_multiview(
+      (patch_embed): PatchEmbed_overlap(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(12, 12))
+      )
+      (pos_drop): Dropout(p=0.0, inplace=False)
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1-11): 11 x Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): DropPath()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+      (norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (b1): Sequential(
+      (0): Block(
+        (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (attn): Attention(
+          (qkv): Linear(in_features=768, out_features=2304, bias=True)
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): Linear(in_features=768, out_features=768, bias=True)
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (drop_path): DropPath()
+        (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (mlp): Mlp(
+          (fc1): Linear(in_features=768, out_features=3072, bias=True)
+          (act): GELU(approximate='none')
+          (fc2): Linear(in_features=3072, out_features=768, bias=True)
+          (drop): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (share_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (sky_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ground_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (share_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (sky_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (ground_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (share_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (view_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (norm_share): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (norm_view): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (final_attn_token_to_image): OutAttenBlock(
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+  (view_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2, scale=1, margin=0.0)
+  )
+  (local_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+)
+[11/28 12:47:38] fastreid.engine.train_loop INFO: Starting training from epoch 0
+[11/28 12:48:45] fastreid.utils.events INFO:  eta: 3:20:22  epoch/iter: 0/19  total_loss: 59.45  loss_cls_id: 7.755  loss_cls_local: 7.757  loss_cls_view: 0.7668  loss_triplet_id: 31.09  loss_triplet_local: 11.36  loss_oreg: 0.8659  load_balance_loss: 0.0002483  time: 3.3630  data_time: 0.5402  lr: 5.02e-04  max_mem: 10470M
+[11/28 12:49:56] fastreid.utils.events INFO:  eta: 3:24:12  epoch/iter: 0/39  total_loss: 54.72  loss_cls_id: 7.757  loss_cls_local: 7.759  loss_cls_view: 0.6817  loss_triplet_id: 29.46  loss_triplet_local: 8.344  loss_oreg: 0.8661  load_balance_loss: 0.0002731  time: 3.4287  data_time: 0.5462  lr: 1.03e-03  max_mem: 10472M
+[11/28 12:51:04] fastreid.utils.events INFO:  eta: 3:22:12  epoch/iter: 0/59  total_loss: 49.63  loss_cls_id: 7.753  loss_cls_local: 7.756  loss_cls_view: 0.5133  loss_triplet_id: 27.58  loss_triplet_local: 5.34  loss_oreg: 0.8671  load_balance_loss: 0.0003075  time: 3.4152  data_time: 0.5495  lr: 1.56e-03  max_mem: 10473M
+[11/28 12:52:11] fastreid.utils.events INFO:  eta: 3:20:00  epoch/iter: 0/79  total_loss: 42.73  loss_cls_id: 7.752  loss_cls_local: 7.755  loss_cls_view: 0.3515  loss_triplet_id: 23.36  loss_triplet_local: 2.637  loss_oreg: 0.8719  load_balance_loss: 0.0003212  time: 3.3949  data_time: 0.5469  lr: 2.09e-03  max_mem: 10473M
+[11/28 12:53:20] fastreid.utils.events INFO:  eta: 3:19:04  epoch/iter: 0/99  total_loss: 36.18  loss_cls_id: 7.75  loss_cls_local: 7.754  loss_cls_view: 0.2929  loss_triplet_id: 18.1  loss_triplet_local: 1.439  loss_oreg: 0.8844  load_balance_loss: 0.0003248  time: 3.4012  data_time: 0.5574  lr: 2.61e-03  max_mem: 10473M
+[11/28 12:54:28] fastreid.utils.events INFO:  eta: 3:17:42  epoch/iter: 0/119  total_loss: 32.1  loss_cls_id: 7.748  loss_cls_local: 7.75  loss_cls_view: 0.2796  loss_triplet_id: 14.34  loss_triplet_local: 1.088  loss_oreg: 0.8945  load_balance_loss: 0.0003334  time: 3.3936  data_time: 0.5525  lr: 3.14e-03  max_mem: 10473M
+[11/28 12:55:37] fastreid.utils.events INFO:  eta: 3:16:28  epoch/iter: 0/139  total_loss: 29.53  loss_cls_id: 7.746  loss_cls_local: 7.746  loss_cls_view: 0.2597  loss_triplet_id: 11.93  loss_triplet_local: 1.091  loss_oreg: 0.9048  load_balance_loss: 0.000339  time: 3.3979  data_time: 0.5440  lr: 3.67e-03  max_mem: 10473M
+[11/28 12:56:45] fastreid.utils.events INFO:  eta: 3:15:00  epoch/iter: 0/159  total_loss: 27.83  loss_cls_id: 7.742  loss_cls_local: 7.742  loss_cls_view: 0.2464  loss_triplet_id: 10.16  loss_triplet_local: 1.104  loss_oreg: 0.9158  load_balance_loss: 0.000338  time: 3.3917  data_time: 0.5229  lr: 4.20e-03  max_mem: 10473M
+[11/28 12:57:53] fastreid.utils.events INFO:  eta: 3:13:34  epoch/iter: 0/179  total_loss: 26.29  loss_cls_id: 7.739  loss_cls_local: 7.739  loss_cls_view: 0.2328  loss_triplet_id: 8.68  loss_triplet_local: 1.14  loss_oreg: 0.9296  load_balance_loss: 0.000337  time: 3.3887  data_time: 0.5333  lr: 4.73e-03  max_mem: 10473M
+[11/28 12:57:56] fastreid.utils.events INFO:  eta: 3:13:24  epoch/iter: 0/180  total_loss: 26.28  loss_cls_id: 7.739  loss_cls_local: 7.739  loss_cls_view: 0.2325  loss_triplet_id: 8.666  loss_triplet_local: 1.141  loss_oreg: 0.9307  load_balance_loss: 0.000337  time: 3.3883  data_time: 0.5310  lr: 4.75e-03  max_mem: 10473M
+[11/28 12:59:00] fastreid.utils.events INFO:  eta: 3:12:17  epoch/iter: 1/199  total_loss: 24.92  loss_cls_id: 7.738  loss_cls_local: 7.737  loss_cls_view: 0.2103  loss_triplet_id: 7.335  loss_triplet_local: 1.163  loss_oreg: 0.9411  load_balance_loss: 0.0003357  time: 3.3847  data_time: 0.5620  lr: 5.25e-03  max_mem: 10412M
+[11/28 13:00:08] fastreid.utils.events INFO:  eta: 3:11:07  epoch/iter: 1/219  total_loss: 23.41  loss_cls_id: 7.732  loss_cls_local: 7.729  loss_cls_view: 0.1697  loss_triplet_id: 5.722  loss_triplet_local: 1.131  loss_oreg: 0.9568  load_balance_loss: 0.0003357  time: 3.3817  data_time: 0.5440  lr: 5.78e-03  max_mem: 10416M
+[11/28 13:01:18] fastreid.utils.events INFO:  eta: 3:10:07  epoch/iter: 1/239  total_loss: 22  loss_cls_id: 7.728  loss_cls_local: 7.718  loss_cls_view: 0.1403  loss_triplet_id: 4.261  loss_triplet_local: 1.088  loss_oreg: 0.9653  load_balance_loss: 0.0003357  time: 3.3904  data_time: 0.5557  lr: 6.31e-03  max_mem: 10418M
+[11/28 13:02:25] fastreid.utils.events INFO:  eta: 3:08:54  epoch/iter: 1/259  total_loss: 21.15  loss_cls_id: 7.715  loss_cls_local: 7.707  loss_cls_view: 0.1188  loss_triplet_id: 3.475  loss_triplet_local: 1.056  loss_oreg: 0.9683  load_balance_loss: 0.0003357  time: 3.3866  data_time: 0.5501  lr: 6.84e-03  max_mem: 10418M
+[11/28 13:03:34] fastreid.utils.events INFO:  eta: 3:07:58  epoch/iter: 1/279  total_loss: 20.65  loss_cls_id: 7.699  loss_cls_local: 7.689  loss_cls_view: 0.09281  loss_triplet_id: 2.972  loss_triplet_local: 1.056  loss_oreg: 0.9691  load_balance_loss: 0.0003345  time: 3.3895  data_time: 0.5850  lr: 7.37e-03  max_mem: 10418M
+[11/28 13:04:42] fastreid.utils.events INFO:  eta: 3:06:38  epoch/iter: 1/299  total_loss: 20.1  loss_cls_id: 7.684  loss_cls_local: 7.668  loss_cls_view: 0.07105  loss_triplet_id: 2.548  loss_triplet_local: 1.056  loss_oreg: 0.9691  load_balance_loss: 0.0003304  time: 3.3853  data_time: 0.5418  lr: 7.89e-03  max_mem: 10427M
+[11/28 13:05:50] fastreid.utils.events INFO:  eta: 3:05:31  epoch/iter: 1/319  total_loss: 19.66  loss_cls_id: 7.669  loss_cls_local: 7.63  loss_cls_view: 0.05534  loss_triplet_id: 2.329  loss_triplet_local: 1.05  loss_oreg: 0.9691  load_balance_loss: 0.0003268  time: 3.3858  data_time: 0.5535  lr: 7.92e-03  max_mem: 10427M
+[11/28 13:07:00] fastreid.utils.events INFO:  eta: 3:04:25  epoch/iter: 1/339  total_loss: 19.38  loss_cls_id: 7.649  loss_cls_local: 7.579  loss_cls_view: 0.03934  loss_triplet_id: 2.127  loss_triplet_local: 1.02  loss_oreg: 0.9691  load_balance_loss: 0.0003258  time: 3.3921  data_time: 0.5497  lr: 7.92e-03  max_mem: 10427M
+[11/28 13:08:08] fastreid.utils.events INFO:  eta: 3:03:15  epoch/iter: 1/359  total_loss: 19.14  loss_cls_id: 7.621  loss_cls_local: 7.5  loss_cls_view: 0.03022  loss_triplet_id: 2.051  loss_triplet_local: 1.004  loss_oreg: 0.9691  load_balance_loss: 0.0003238  time: 3.3892  data_time: 0.5598  lr: 7.92e-03  max_mem: 10427M
+[11/28 13:08:14] fastreid.utils.events INFO:  eta: 3:03:07  epoch/iter: 1/361  total_loss: 19.11  loss_cls_id: 7.619  loss_cls_local: 7.492  loss_cls_view: 0.02908  loss_triplet_id: 2.047  loss_triplet_local: 1.001  loss_oreg: 0.9691  load_balance_loss: 0.0003236  time: 3.3883  data_time: 0.5561  lr: 7.92e-03  max_mem: 10427M
+[11/28 13:09:17] fastreid.utils.events INFO:  eta: 3:02:10  epoch/iter: 2/379  total_loss: 18.94  loss_cls_id: 7.596  loss_cls_local: 7.414  loss_cls_view: 0.0257  loss_triplet_id: 1.972  loss_triplet_local: 0.9884  loss_oreg: 0.9686  load_balance_loss: 0.0003231  time: 3.3908  data_time: 0.5606  lr: 7.86e-03  max_mem: 10415M
+[11/28 13:10:24] fastreid.utils.events INFO:  eta: 3:00:59  epoch/iter: 2/399  total_loss: 18.61  loss_cls_id: 7.517  loss_cls_local: 7.215  loss_cls_view: 0.02232  loss_triplet_id: 1.915  loss_triplet_local: 0.9738  loss_oreg: 0.9679  load_balance_loss: 0.000323  time: 3.3874  data_time: 0.5506  lr: 7.86e-03  max_mem: 10415M
+[11/28 13:11:32] fastreid.utils.events INFO:  eta: 2:59:50  epoch/iter: 2/419  total_loss: 18.12  loss_cls_id: 7.366  loss_cls_local: 6.977  loss_cls_view: 0.01936  loss_triplet_id: 1.873  loss_triplet_local: 0.9633  loss_oreg: 0.9671  load_balance_loss: 0.0003226  time: 3.3863  data_time: 0.5629  lr: 7.86e-03  max_mem: 10415M
+[11/28 13:12:40] fastreid.utils.events INFO:  eta: 2:58:35  epoch/iter: 2/439  total_loss: 17.91  loss_cls_id: 7.279  loss_cls_local: 6.823  loss_cls_view: 0.01715  loss_triplet_id: 1.813  loss_triplet_local: 0.9554  loss_oreg: 0.9659  load_balance_loss: 0.0003223  time: 3.3860  data_time: 0.5495  lr: 7.86e-03  max_mem: 10415M
+[11/28 13:13:49] fastreid.utils.events INFO:  eta: 2:57:27  epoch/iter: 2/459  total_loss: 17.57  loss_cls_id: 7.19  loss_cls_local: 6.716  loss_cls_view: 0.01468  loss_triplet_id: 1.764  loss_triplet_local: 0.9479  loss_oreg: 0.965  load_balance_loss: 0.0003218  time: 3.3865  data_time: 0.5572  lr: 7.86e-03  max_mem: 10417M
+[11/28 13:14:56] fastreid.utils.events INFO:  eta: 2:56:18  epoch/iter: 2/479  total_loss: 17.34  loss_cls_id: 7.117  loss_cls_local: 6.585  loss_cls_view: 0.01371  loss_triplet_id: 1.708  loss_triplet_local: 0.9385  loss_oreg: 0.9642  load_balance_loss: 0.0003212  time: 3.3859  data_time: 0.5544  lr: 7.86e-03  max_mem: 10417M
+[11/28 13:16:03] fastreid.utils.events INFO:  eta: 2:54:56  epoch/iter: 2/499  total_loss: 16.97  loss_cls_id: 7.008  loss_cls_local: 6.436  loss_cls_view: 0.01282  loss_triplet_id: 1.631  loss_triplet_local: 0.9304  loss_oreg: 0.9631  load_balance_loss: 0.0003209  time: 3.3830  data_time: 0.5392  lr: 7.86e-03  max_mem: 10417M
+[11/28 13:17:12] fastreid.utils.events INFO:  eta: 2:53:58  epoch/iter: 2/519  total_loss: 16.61  loss_cls_id: 6.883  loss_cls_local: 6.304  loss_cls_view: 0.01168  loss_triplet_id: 1.515  loss_triplet_local: 0.9232  loss_oreg: 0.962  load_balance_loss: 0.0003207  time: 3.3837  data_time: 0.5625  lr: 7.86e-03  max_mem: 10417M
+[11/28 13:18:20] fastreid.utils.events INFO:  eta: 2:52:50  epoch/iter: 2/539  total_loss: 16.25  loss_cls_id: 6.794  loss_cls_local: 6.176  loss_cls_view: 0.01017  loss_triplet_id: 1.452  loss_triplet_local: 0.9111  loss_oreg: 0.9611  load_balance_loss: 0.0003202  time: 3.3827  data_time: 0.5369  lr: 7.86e-03  max_mem: 10417M
+[11/28 13:18:30] fastreid.utils.events INFO:  eta: 2:52:42  epoch/iter: 2/542  total_loss: 16.16  loss_cls_id: 6.755  loss_cls_local: 6.163  loss_cls_view: 0.01009  loss_triplet_id: 1.442  loss_triplet_local: 0.9089  loss_oreg: 0.9611  load_balance_loss: 0.0003201  time: 3.3829  data_time: 0.5356  lr: 7.86e-03  max_mem: 10417M
+[11/28 13:19:29] fastreid.utils.events INFO:  eta: 2:51:44  epoch/iter: 3/559  total_loss: 15.82  loss_cls_id: 6.594  loss_cls_local: 5.949  loss_cls_view: 0.009755  loss_triplet_id: 1.395  loss_triplet_local: 0.9037  loss_oreg: 0.9605  load_balance_loss: 0.0003198  time: 3.3847  data_time: 0.5440  lr: 7.68e-03  max_mem: 10416M
+[11/28 13:20:36] fastreid.utils.events INFO:  eta: 2:50:31  epoch/iter: 3/579  total_loss: 15.29  loss_cls_id: 6.333  loss_cls_local: 5.746  loss_cls_view: 0.009451  loss_triplet_id: 1.368  loss_triplet_local: 0.896  loss_oreg: 0.9598  load_balance_loss: 0.0003193  time: 3.3827  data_time: 0.5216  lr: 7.68e-03  max_mem: 10417M
+[11/28 13:21:44] fastreid.utils.events INFO:  eta: 2:49:19  epoch/iter: 3/599  total_loss: 14.95  loss_cls_id: 6.176  loss_cls_local: 5.592  loss_cls_view: 0.009048  loss_triplet_id: 1.349  loss_triplet_local: 0.8891  loss_oreg: 0.959  load_balance_loss: 0.0003184  time: 3.3829  data_time: 0.5361  lr: 7.68e-03  max_mem: 10417M
+[11/28 13:22:51] fastreid.utils.events INFO:  eta: 2:48:00  epoch/iter: 3/619  total_loss: 14.58  loss_cls_id: 6.04  loss_cls_local: 5.39  loss_cls_view: 0.008387  loss_triplet_id: 1.329  loss_triplet_local: 0.8821  loss_oreg: 0.9582  load_balance_loss: 0.0003173  time: 3.3810  data_time: 0.5424  lr: 7.68e-03  max_mem: 10424M
+[11/28 13:23:59] fastreid.utils.events INFO:  eta: 2:46:46  epoch/iter: 3/639  total_loss: 14.34  loss_cls_id: 5.898  loss_cls_local: 5.277  loss_cls_view: 0.008026  loss_triplet_id: 1.294  loss_triplet_local: 0.8738  loss_oreg: 0.9572  load_balance_loss: 0.0003166  time: 3.3798  data_time: 0.5319  lr: 7.68e-03  max_mem: 10424M
+[11/28 13:25:07] fastreid.utils.events INFO:  eta: 2:45:42  epoch/iter: 3/659  total_loss: 14.03  loss_cls_id: 5.778  loss_cls_local: 5.135  loss_cls_view: 0.007813  loss_triplet_id: 1.273  loss_triplet_local: 0.8631  loss_oreg: 0.9563  load_balance_loss: 0.0003155  time: 3.3806  data_time: 0.5277  lr: 7.68e-03  max_mem: 10424M
+[11/28 13:26:15] fastreid.utils.events INFO:  eta: 2:44:29  epoch/iter: 3/679  total_loss: 13.8  loss_cls_id: 5.673  loss_cls_local: 5.042  loss_cls_view: 0.007626  loss_triplet_id: 1.253  loss_triplet_local: 0.857  loss_oreg: 0.9555  load_balance_loss: 0.0003151  time: 3.3801  data_time: 0.5229  lr: 7.68e-03  max_mem: 10428M
+[11/28 13:27:24] fastreid.utils.events INFO:  eta: 2:43:22  epoch/iter: 3/699  total_loss: 13.6  loss_cls_id: 5.59  loss_cls_local: 4.987  loss_cls_view: 0.007524  loss_triplet_id: 1.223  loss_triplet_local: 0.8479  loss_oreg: 0.9545  load_balance_loss: 0.0003147  time: 3.3806  data_time: 0.5357  lr: 7.68e-03  max_mem: 10428M
+[11/28 13:28:30] fastreid.utils.events INFO:  eta: 2:42:06  epoch/iter: 3/719  total_loss: 13.23  loss_cls_id: 5.394  loss_cls_local: 4.82  loss_cls_view: 0.007253  loss_triplet_id: 1.196  loss_triplet_local: 0.8429  loss_oreg: 0.9534  load_balance_loss: 0.0003145  time: 3.3780  data_time: 0.5224  lr: 7.68e-03  max_mem: 10431M
+[11/28 13:28:44] fastreid.utils.events INFO:  eta: 2:41:55  epoch/iter: 3/723  total_loss: 13.18  loss_cls_id: 5.351  loss_cls_local: 4.797  loss_cls_view: 0.007277  loss_triplet_id: 1.194  loss_triplet_local: 0.8414  loss_oreg: 0.9533  load_balance_loss: 0.0003145  time: 3.3785  data_time: 0.5261  lr: 7.68e-03  max_mem: 10431M
+[11/28 13:29:38] fastreid.utils.events INFO:  eta: 2:41:06  epoch/iter: 4/739  total_loss: 12.72  loss_cls_id: 5.165  loss_cls_local: 4.616  loss_cls_view: 0.007231  loss_triplet_id: 1.179  loss_triplet_local: 0.8331  loss_oreg: 0.9526  load_balance_loss: 0.0003145  time: 3.3782  data_time: 0.5504  lr: 7.39e-03  max_mem: 10415M
+[11/28 13:30:46] fastreid.utils.events INFO:  eta: 2:39:54  epoch/iter: 4/759  total_loss: 12.4  loss_cls_id: 5.028  loss_cls_local: 4.491  loss_cls_view: 0.007228  loss_triplet_id: 1.149  loss_triplet_local: 0.8261  loss_oreg: 0.9515  load_balance_loss: 0.0003145  time: 3.3779  data_time: 0.5591  lr: 7.39e-03  max_mem: 10420M
+[11/28 13:31:54] fastreid.utils.events INFO:  eta: 2:38:44  epoch/iter: 4/779  total_loss: 12.1  loss_cls_id: 4.876  loss_cls_local: 4.315  loss_cls_view: 0.007058  loss_triplet_id: 1.13  loss_triplet_local: 0.823  loss_oreg: 0.9506  load_balance_loss: 0.0003145  time: 3.3776  data_time: 0.5377  lr: 7.39e-03  max_mem: 10420M
+[11/28 13:33:03] fastreid.utils.events INFO:  eta: 2:37:36  epoch/iter: 4/799  total_loss: 11.8  loss_cls_id: 4.735  loss_cls_local: 4.196  loss_cls_view: 0.006763  loss_triplet_id: 1.112  loss_triplet_local: 0.8164  loss_oreg: 0.9492  load_balance_loss: 0.0003145  time: 3.3783  data_time: 0.5582  lr: 7.39e-03  max_mem: 10420M
+[11/28 13:34:11] fastreid.utils.events INFO:  eta: 2:36:30  epoch/iter: 4/819  total_loss: 11.6  loss_cls_id: 4.632  loss_cls_local: 4.102  loss_cls_view: 0.006453  loss_triplet_id: 1.098  loss_triplet_local: 0.8084  loss_oreg: 0.948  load_balance_loss: 0.000315  time: 3.3782  data_time: 0.5558  lr: 7.39e-03  max_mem: 10420M
+[11/28 13:35:19] fastreid.utils.events INFO:  eta: 2:35:25  epoch/iter: 4/839  total_loss: 11.36  loss_cls_id: 4.529  loss_cls_local: 4.018  loss_cls_view: 0.006619  loss_triplet_id: 1.085  loss_triplet_local: 0.8027  loss_oreg: 0.9466  load_balance_loss: 0.0003151  time: 3.3787  data_time: 0.5671  lr: 7.39e-03  max_mem: 10420M
+[11/28 13:36:27] fastreid.utils.events INFO:  eta: 2:34:12  epoch/iter: 4/859  total_loss: 11.22  loss_cls_id: 4.464  loss_cls_local: 3.976  loss_cls_view: 0.006442  loss_triplet_id: 1.07  loss_triplet_local: 0.7934  loss_oreg: 0.9454  load_balance_loss: 0.0003151  time: 3.3786  data_time: 0.5400  lr: 7.39e-03  max_mem: 10429M
+[11/28 13:37:36] fastreid.utils.events INFO:  eta: 2:33:08  epoch/iter: 4/879  total_loss: 11.03  loss_cls_id: 4.384  loss_cls_local: 3.876  loss_cls_view: 0.00641  loss_triplet_id: 1.058  loss_triplet_local: 0.7894  loss_oreg: 0.9441  load_balance_loss: 0.0003152  time: 3.3792  data_time: 0.5471  lr: 7.39e-03  max_mem: 10429M
+[11/28 13:38:44] fastreid.utils.events INFO:  eta: 2:31:58  epoch/iter: 4/899  total_loss: 10.68  loss_cls_id: 4.193  loss_cls_local: 3.744  loss_cls_view: 0.006242  loss_triplet_id: 1.048  loss_triplet_local: 0.7869  loss_oreg: 0.9426  load_balance_loss: 0.0003152  time: 3.3789  data_time: 0.5292  lr: 7.39e-03  max_mem: 10429M
+[11/28 13:39:01] fastreid.utils.events INFO:  eta: 2:31:41  epoch/iter: 4/904  total_loss: 10.64  loss_cls_id: 4.149  loss_cls_local: 3.705  loss_cls_view: 0.006338  loss_triplet_id: 1.045  loss_triplet_local: 0.7861  loss_oreg: 0.9423  load_balance_loss: 0.0003152  time: 3.3789  data_time: 0.5351  lr: 7.39e-03  max_mem: 10429M
+[11/28 13:39:01] fastreid.utils.checkpoint INFO: Saving checkpoint to <private-path>
+[11/28 13:39:53] fastreid.utils.events INFO:  eta: 2:30:50  epoch/iter: 5/919  total_loss: 10.46  loss_cls_id: 4.05  loss_cls_local: 3.625  loss_cls_view: 0.006242  loss_triplet_id: 1.036  loss_triplet_local: 0.7848  loss_oreg: 0.9413  load_balance_loss: 0.0003151  time: 3.3782  data_time: 0.5378  lr: 6.99e-03  max_mem: 10416M
+[11/28 13:41:01] fastreid.utils.events INFO:  eta: 2:29:42  epoch/iter: 5/939  total_loss: 10.21  loss_cls_id: 3.954  loss_cls_local: 3.497  loss_cls_view: 0.006134  loss_triplet_id: 1.025  loss_triplet_local: 0.7803  loss_oreg: 0.9395  load_balance_loss: 0.0003149  time: 3.3777  data_time: 0.5392  lr: 6.99e-03  max_mem: 10416M
+[11/28 13:42:08] fastreid.utils.events INFO:  eta: 2:28:32  epoch/iter: 5/959  total_loss: 9.98  loss_cls_id: 3.852  loss_cls_local: 3.401  loss_cls_view: 0.005982  loss_triplet_id: 1.007  loss_triplet_local: 0.7712  loss_oreg: 0.9378  load_balance_loss: 0.0003146  time: 3.3769  data_time: 0.5321  lr: 6.99e-03  max_mem: 10419M
+[11/28 13:43:17] fastreid.utils.events INFO:  eta: 2:27:25  epoch/iter: 5/979  total_loss: 9.756  loss_cls_id: 3.706  loss_cls_local: 3.315  loss_cls_view: 0.005827  loss_triplet_id: 1.003  loss_triplet_local: 0.7684  loss_oreg: 0.9359  load_balance_loss: 0.0003144  time: 3.3773  data_time: 0.5440  lr: 6.99e-03  max_mem: 10419M
+[11/28 13:44:23] fastreid.utils.events INFO:  eta: 2:26:14  epoch/iter: 5/999  total_loss: 9.563  loss_cls_id: 3.62  loss_cls_local: 3.22  loss_cls_view: 0.005936  loss_triplet_id: 0.9887  loss_triplet_local: 0.7646  loss_oreg: 0.9338  load_balance_loss: 0.0003142  time: 3.3756  data_time: 0.5246  lr: 6.99e-03  max_mem: 10419M
+[11/28 13:45:32] fastreid.utils.events INFO:  eta: 2:25:10  epoch/iter: 5/1019  total_loss: 9.352  loss_cls_id: 3.52  loss_cls_local: 3.136  loss_cls_view: 0.0061  loss_triplet_id: 0.9729  loss_triplet_local: 0.7616  loss_oreg: 0.9317  load_balance_loss: 0.0003139  time: 3.3762  data_time: 0.5294  lr: 6.99e-03  max_mem: 10419M
+[11/28 13:46:40] fastreid.utils.events INFO:  eta: 2:23:58  epoch/iter: 5/1039  total_loss: 9.164  loss_cls_id: 3.444  loss_cls_local: 3.069  loss_cls_view: 0.005936  loss_triplet_id: 0.9627  loss_triplet_local: 0.7587  loss_oreg: 0.9296  load_balance_loss: 0.0003132  time: 3.3766  data_time: 0.5430  lr: 6.99e-03  max_mem: 10420M
+[11/28 13:47:48] fastreid.utils.events INFO:  eta: 2:22:50  epoch/iter: 5/1059  total_loss: 8.932  loss_cls_id: 3.347  loss_cls_local: 2.967  loss_cls_view: 0.005902  loss_triplet_id: 0.9459  loss_triplet_local: 0.7542  loss_oreg: 0.9274  load_balance_loss: 0.0003129  time: 3.3760  data_time: 0.5339  lr: 6.99e-03  max_mem: 10420M
+[11/28 13:48:55] fastreid.utils.events INFO:  eta: 2:21:43  epoch/iter: 5/1079  total_loss: 8.718  loss_cls_id: 3.236  loss_cls_local: 2.896  loss_cls_view: 0.005712  loss_triplet_id: 0.9319  loss_triplet_local: 0.7482  loss_oreg: 0.9249  load_balance_loss: 0.0003126  time: 3.3756  data_time: 0.5301  lr: 6.99e-03  max_mem: 10420M
+[11/28 13:49:16] fastreid.utils.events INFO:  eta: 2:21:24  epoch/iter: 5/1085  total_loss: 8.659  loss_cls_id: 3.208  loss_cls_local: 2.871  loss_cls_view: 0.005738  loss_triplet_id: 0.9272  loss_triplet_local: 0.7471  loss_oreg: 0.9239  load_balance_loss: 0.0003125  time: 3.3756  data_time: 0.5330  lr: 6.99e-03  max_mem: 10420M
+[11/28 13:50:03] fastreid.utils.events INFO:  eta: 2:20:36  epoch/iter: 6/1099  total_loss: 8.546  loss_cls_id: 3.119  loss_cls_local: 2.779  loss_cls_view: 0.005673  loss_triplet_id: 0.9144  loss_triplet_local: 0.7449  loss_oreg: 0.9221  load_balance_loss: 0.000312  time: 3.3758  data_time: 0.5463  lr: 6.51e-03  max_mem: 10417M
+[11/28 13:51:11] fastreid.utils.events INFO:  eta: 2:19:29  epoch/iter: 6/1119  total_loss: 8.265  loss_cls_id: 3.038  loss_cls_local: 2.725  loss_cls_view: 0.005624  loss_triplet_id: 0.8954  loss_triplet_local: 0.7383  loss_oreg: 0.919  load_balance_loss: 0.0003113  time: 3.3757  data_time: 0.5530  lr: 6.51e-03  max_mem: 10417M
+[11/28 13:52:18] fastreid.utils.events INFO:  eta: 2:18:17  epoch/iter: 6/1139  total_loss: 8.134  loss_cls_id: 2.964  loss_cls_local: 2.657  loss_cls_view: 0.005441  loss_triplet_id: 0.878  loss_triplet_local: 0.7344  loss_oreg: 0.9156  load_balance_loss: 0.0003109  time: 3.3745  data_time: 0.5494  lr: 6.51e-03  max_mem: 10417M
+[11/28 13:53:27] fastreid.utils.events INFO:  eta: 2:17:16  epoch/iter: 6/1159  total_loss: 7.96  loss_cls_id: 2.888  loss_cls_local: 2.568  loss_cls_view: 0.005383  loss_triplet_id: 0.8645  loss_triplet_local: 0.7336  loss_oreg: 0.912  load_balance_loss: 0.0003106  time: 3.3748  data_time: 0.5563  lr: 6.51e-03  max_mem: 10427M
+[11/28 13:54:34] fastreid.utils.events INFO:  eta: 2:16:09  epoch/iter: 6/1179  total_loss: 7.796  loss_cls_id: 2.812  loss_cls_local: 2.512  loss_cls_view: 0.005383  loss_triplet_id: 0.85  loss_triplet_local: 0.7283  loss_oreg: 0.9079  load_balance_loss: 0.0003101  time: 3.3741  data_time: 0.5564  lr: 6.51e-03  max_mem: 10430M
+[11/28 13:55:42] fastreid.utils.events INFO:  eta: 2:15:02  epoch/iter: 6/1199  total_loss: 7.745  loss_cls_id: 2.778  loss_cls_local: 2.504  loss_cls_view: 0.005352  loss_triplet_id: 0.8415  loss_triplet_local: 0.7224  loss_oreg: 0.9039  load_balance_loss: 0.0003097  time: 3.3747  data_time: 0.5641  lr: 6.51e-03  max_mem: 10430M
+[11/28 13:56:50] fastreid.utils.events INFO:  eta: 2:13:56  epoch/iter: 6/1219  total_loss: 7.568  loss_cls_id: 2.684  loss_cls_local: 2.412  loss_cls_view: 0.005126  loss_triplet_id: 0.834  loss_triplet_local: 0.7183  loss_oreg: 0.899  load_balance_loss: 0.0003093  time: 3.3743  data_time: 0.5444  lr: 6.51e-03  max_mem: 10431M
+[11/28 13:57:58] fastreid.utils.events INFO:  eta: 2:12:49  epoch/iter: 6/1239  total_loss: 7.393  loss_cls_id: 2.611  loss_cls_local: 2.343  loss_cls_view: 0.005042  loss_triplet_id: 0.8283  loss_triplet_local: 0.7145  loss_oreg: 0.8941  load_balance_loss: 0.0003088  time: 3.3745  data_time: 0.5502  lr: 6.51e-03  max_mem: 10431M
+[11/28 13:59:06] fastreid.utils.events INFO:  eta: 2:11:46  epoch/iter: 6/1259  total_loss: 7.257  loss_cls_id: 2.526  loss_cls_local: 2.287  loss_cls_view: 0.004707  loss_triplet_id: 0.8181  loss_triplet_local: 0.7135  loss_oreg: 0.8884  load_balance_loss: 0.0003083  time: 3.3741  data_time: 0.5597  lr: 6.51e-03  max_mem: 10431M
+[11/28 13:59:30] fastreid.utils.events INFO:  eta: 2:11:21  epoch/iter: 6/1266  total_loss: 7.21  loss_cls_id: 2.503  loss_cls_local: 2.262  loss_cls_view: 0.004623  loss_triplet_id: 0.8181  loss_triplet_local: 0.7137  loss_oreg: 0.8862  load_balance_loss: 0.000308  time: 3.3742  data_time: 0.5662  lr: 6.51e-03  max_mem: 10431M
+[11/28 14:00:14] fastreid.utils.events INFO:  eta: 2:10:35  epoch/iter: 7/1279  total_loss: 7.117  loss_cls_id: 2.468  loss_cls_local: 2.217  loss_cls_view: 0.00464  loss_triplet_id: 0.8143  loss_triplet_local: 0.712  loss_oreg: 0.8811  load_balance_loss: 0.0003078  time: 3.3740  data_time: 0.5695  lr: 5.94e-03  max_mem: 10426M
+[11/28 14:01:23] fastreid.utils.events INFO:  eta: 2:09:33  epoch/iter: 7/1299  total_loss: 6.998  loss_cls_id: 2.42  loss_cls_local: 2.183  loss_cls_view: 0.004542  loss_triplet_id: 0.8098  loss_triplet_local: 0.7113  loss_oreg: 0.8733  load_balance_loss: 0.0003075  time: 3.3747  data_time: 0.5673  lr: 5.94e-03  max_mem: 10442M
+[11/28 14:02:31] fastreid.utils.events INFO:  eta: 2:08:25  epoch/iter: 7/1319  total_loss: 6.846  loss_cls_id: 2.361  loss_cls_local: 2.129  loss_cls_view: 0.004483  loss_triplet_id: 0.8009  loss_triplet_local: 0.7087  loss_oreg: 0.8637  load_balance_loss: 0.0003073  time: 3.3749  data_time: 0.5588  lr: 5.94e-03  max_mem: 10442M
+[11/28 14:03:39] fastreid.utils.events INFO:  eta: 2:07:18  epoch/iter: 7/1339  total_loss: 6.747  loss_cls_id: 2.326  loss_cls_local: 2.089  loss_cls_view: 0.004522  loss_triplet_id: 0.7976  loss_triplet_local: 0.7075  loss_oreg: 0.8516  load_balance_loss: 0.0003067  time: 3.3751  data_time: 0.5717  lr: 5.94e-03  max_mem: 10442M
+[11/28 14:04:47] fastreid.utils.events INFO:  eta: 2:06:11  epoch/iter: 7/1359  total_loss: 6.673  loss_cls_id: 2.298  loss_cls_local: 2.073  loss_cls_view: 0.004516  loss_triplet_id: 0.787  loss_triplet_local: 0.7003  loss_oreg: 0.8369  load_balance_loss: 0.0003058  time: 3.3748  data_time: 0.5506  lr: 5.94e-03  max_mem: 10461M
+[11/28 14:05:56] fastreid.utils.events INFO:  eta: 2:05:05  epoch/iter: 7/1379  total_loss: 6.553  loss_cls_id: 2.233  loss_cls_local: 2.017  loss_cls_view: 0.004514  loss_triplet_id: 0.7791  loss_triplet_local: 0.6985  loss_oreg: 0.8188  load_balance_loss: 0.0003047  time: 3.3752  data_time: 0.5512  lr: 5.94e-03  max_mem: 10461M
+[11/28 14:07:04] fastreid.utils.events INFO:  eta: 2:04:01  epoch/iter: 7/1399  total_loss: 6.368  loss_cls_id: 2.178  loss_cls_local: 1.983  loss_cls_view: 0.004404  loss_triplet_id: 0.771  loss_triplet_local: 0.6952  loss_oreg: 0.7964  load_balance_loss: 0.0003038  time: 3.3754  data_time: 0.5672  lr: 5.94e-03  max_mem: 10470M
+[11/28 14:08:11] fastreid.utils.events INFO:  eta: 2:02:53  epoch/iter: 7/1419  total_loss: 6.208  loss_cls_id: 2.128  loss_cls_local: 1.928  loss_cls_view: 0.004359  loss_triplet_id: 0.7664  loss_triplet_local: 0.6927  loss_oreg: 0.7613  load_balance_loss: 0.0003018  time: 3.3748  data_time: 0.5607  lr: 5.94e-03  max_mem: 10470M
+[11/28 14:09:21] fastreid.utils.events INFO:  eta: 2:01:49  epoch/iter: 7/1439  total_loss: 5.991  loss_cls_id: 2.091  loss_cls_local: 1.885  loss_cls_view: 0.00433  loss_triplet_id: 0.7596  loss_triplet_local: 0.6897  loss_oreg: 0.7111  load_balance_loss: 0.0002985  time: 3.3758  data_time: 0.5619  lr: 5.94e-03  max_mem: 10470M
+[11/28 14:09:48] fastreid.utils.events INFO:  eta: 2:01:23  epoch/iter: 7/1447  total_loss: 5.914  loss_cls_id: 2.071  loss_cls_local: 1.864  loss_cls_view: 0.004409  loss_triplet_id: 0.7556  loss_triplet_local: 0.6882  loss_oreg: 0.6814  load_balance_loss: 0.0002977  time: 3.3758  data_time: 0.5518  lr: 5.94e-03  max_mem: 10470M
+[11/28 14:10:29] fastreid.utils.events INFO:  eta: 2:00:43  epoch/iter: 8/1459  total_loss: 5.796  loss_cls_id: 2.049  loss_cls_local: 1.842  loss_cls_view: 0.004474  loss_triplet_id: 0.7537  loss_triplet_local: 0.6871  loss_oreg: 0.6172  load_balance_loss: 0.0002971  time: 3.3760  data_time: 0.5639  lr: 5.32e-03  max_mem: 10461M
+[11/28 14:11:39] fastreid.utils.events INFO:  eta: 1:59:39  epoch/iter: 8/1479  total_loss: 5.567  loss_cls_id: 1.993  loss_cls_local: 1.801  loss_cls_view: 0.004338  loss_triplet_id: 0.7482  loss_triplet_local: 0.685  loss_oreg: 0.4011  load_balance_loss: 0.0002971  time: 3.3773  data_time: 0.5737  lr: 5.32e-03  max_mem: 10473M
+[11/28 14:12:48] fastreid.utils.events INFO:  eta: 1:58:35  epoch/iter: 8/1499  total_loss: 5.354  loss_cls_id: 1.934  loss_cls_local: 1.747  loss_cls_view: 0.00425  loss_triplet_id: 0.7389  loss_triplet_local: 0.6807  loss_oreg: 0.04435  load_balance_loss: 0.0002971  time: 3.3777  data_time: 0.5504  lr: 5.32e-03  max_mem: 10473M
+[11/28 14:13:58] fastreid.utils.events INFO:  eta: 1:57:28  epoch/iter: 8/1519  total_loss: 5.153  loss_cls_id: 1.909  loss_cls_local: 1.716  loss_cls_view: 0.004182  loss_triplet_id: 0.7313  loss_triplet_local: 0.6781  loss_oreg: 0.02075  load_balance_loss: 0.0002971  time: 3.3790  data_time: 0.5564  lr: 5.32e-03  max_mem: 10473M
+[11/28 14:15:08] fastreid.utils.events INFO:  eta: 1:56:21  epoch/iter: 8/1539  total_loss: 5.003  loss_cls_id: 1.864  loss_cls_local: 1.683  loss_cls_view: 0.004056  loss_triplet_id: 0.7277  loss_triplet_local: 0.6755  loss_oreg: 0.01857  load_balance_loss: 0.0002971  time: 3.3802  data_time: 0.5736  lr: 5.32e-03  max_mem: 10473M
+[11/28 14:16:16] fastreid.utils.events INFO:  eta: 1:55:13  epoch/iter: 8/1559  total_loss: 4.884  loss_cls_id: 1.817  loss_cls_local: 1.645  loss_cls_view: 0.004033  loss_triplet_id: 0.7245  loss_triplet_local: 0.6728  loss_oreg: 0.0175  load_balance_loss: 0.0002974  time: 3.3801  data_time: 0.5597  lr: 5.32e-03  max_mem: 10474M
+[11/28 14:17:25] fastreid.utils.events INFO:  eta: 1:54:09  epoch/iter: 8/1579  total_loss: 4.803  loss_cls_id: 1.783  loss_cls_local: 1.609  loss_cls_view: 0.00395  loss_triplet_id: 0.7205  loss_triplet_local: 0.6703  loss_oreg: 0.01641  load_balance_loss: 0.0002979  time: 3.3808  data_time: 0.5288  lr: 5.32e-03  max_mem: 10474M
+[11/28 14:18:33] fastreid.utils.events INFO:  eta: 1:53:02  epoch/iter: 8/1599  total_loss: 4.75  loss_cls_id: 1.749  loss_cls_local: 1.582  loss_cls_view: 0.004008  loss_triplet_id: 0.7144  loss_triplet_local: 0.6644  loss_oreg: 0.01576  load_balance_loss: 0.0002988  time: 3.3806  data_time: 0.5389  lr: 5.32e-03  max_mem: 10474M
+[11/28 14:19:41] fastreid.utils.events INFO:  eta: 1:51:57  epoch/iter: 8/1619  total_loss: 4.658  loss_cls_id: 1.722  loss_cls_local: 1.557  loss_cls_view: 0.003993  loss_triplet_id: 0.7113  loss_triplet_local: 0.6616  loss_oreg: 0.01529  load_balance_loss: 0.0002996  time: 3.3810  data_time: 0.5605  lr: 5.32e-03  max_mem: 10474M
+[11/28 14:20:11] fastreid.utils.events INFO:  eta: 1:51:25  epoch/iter: 8/1628  total_loss: 4.627  loss_cls_id: 1.707  loss_cls_local: 1.545  loss_cls_view: 0.00391  loss_triplet_id: 0.7098  loss_triplet_local: 0.6616  loss_oreg: 0.01511  load_balance_loss: 0.0002998  time: 3.3805  data_time: 0.5347  lr: 5.32e-03  max_mem: 10474M
+[11/28 14:20:51] fastreid.utils.events INFO:  eta: 1:50:51  epoch/iter: 9/1639  total_loss: 4.596  loss_cls_id: 1.686  loss_cls_local: 1.532  loss_cls_view: 0.00391  loss_triplet_id: 0.7086  loss_triplet_local: 0.6607  loss_oreg: 0.01483  load_balance_loss: 0.0003  time: 3.3820  data_time: 0.5309  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:21:59] fastreid.utils.events INFO:  eta: 1:49:44  epoch/iter: 9/1659  total_loss: 4.497  loss_cls_id: 1.643  loss_cls_local: 1.487  loss_cls_view: 0.003734  loss_triplet_id: 0.7058  loss_triplet_local: 0.6576  loss_oreg: 0.0144  load_balance_loss: 0.0003005  time: 3.3818  data_time: 0.5478  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:23:08] fastreid.utils.events INFO:  eta: 1:48:37  epoch/iter: 9/1679  total_loss: 4.425  loss_cls_id: 1.593  loss_cls_local: 1.452  loss_cls_view: 0.003768  loss_triplet_id: 0.7017  loss_triplet_local: 0.6529  loss_oreg: 0.01394  load_balance_loss: 0.000301  time: 3.3822  data_time: 0.5660  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:24:15] fastreid.utils.events INFO:  eta: 1:47:29  epoch/iter: 9/1699  total_loss: 4.397  loss_cls_id: 1.586  loss_cls_local: 1.446  loss_cls_view: 0.003699  loss_triplet_id: 0.6987  loss_triplet_local: 0.6514  loss_oreg: 0.01346  load_balance_loss: 0.0003014  time: 3.3816  data_time: 0.5419  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:25:24] fastreid.utils.events INFO:  eta: 1:46:27  epoch/iter: 9/1719  total_loss: 4.346  loss_cls_id: 1.565  loss_cls_local: 1.421  loss_cls_view: 0.003625  loss_triplet_id: 0.6938  loss_triplet_local: 0.6501  loss_oreg: 0.01311  load_balance_loss: 0.0003016  time: 3.3818  data_time: 0.5516  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:26:31] fastreid.utils.events INFO:  eta: 1:45:16  epoch/iter: 9/1739  total_loss: 4.303  loss_cls_id: 1.531  loss_cls_local: 1.402  loss_cls_view: 0.00364  loss_triplet_id: 0.6923  loss_triplet_local: 0.6474  loss_oreg: 0.01294  load_balance_loss: 0.0003019  time: 3.3813  data_time: 0.5525  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:27:39] fastreid.utils.events INFO:  eta: 1:44:13  epoch/iter: 9/1759  total_loss: 4.227  loss_cls_id: 1.5  loss_cls_local: 1.361  loss_cls_view: 0.003606  loss_triplet_id: 0.6908  loss_triplet_local: 0.6445  loss_oreg: 0.01282  load_balance_loss: 0.0003021  time: 3.3814  data_time: 0.5547  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:28:47] fastreid.utils.events INFO:  eta: 1:43:05  epoch/iter: 9/1779  total_loss: 4.142  loss_cls_id: 1.461  loss_cls_local: 1.332  loss_cls_view: 0.003606  loss_triplet_id: 0.6852  loss_triplet_local: 0.6424  loss_oreg: 0.0126  load_balance_loss: 0.0003022  time: 3.3810  data_time: 0.5309  lr: 4.65e-03  max_mem: 10468M
+[11/28 14:29:54] fastreid.utils.events INFO:  eta: 1:41:58  epoch/iter: 9/1799  total_loss: 4.083  loss_cls_id: 1.433  loss_cls_local: 1.304  loss_cls_view: 0.003307  loss_triplet_id: 0.6843  loss_triplet_local: 0.6372  loss_oreg: 0.01254  load_balance_loss: 0.0003024  time: 3.3806  data_time: 0.5311  lr: 4.65e-03  max_mem: 10470M
+[11/28 14:30:29] fastreid.utils.events INFO:  eta: 1:41:24  epoch/iter: 9/1809  total_loss: 4.065  loss_cls_id: 1.421  loss_cls_local: 1.298  loss_cls_view: 0.003289  loss_triplet_id: 0.684  loss_triplet_local: 0.6372  loss_oreg: 0.01248  load_balance_loss: 0.0003025  time: 3.3810  data_time: 0.5296  lr: 4.65e-03  max_mem: 10470M
+[11/28 14:30:29] fastreid.utils.checkpoint INFO: Saving checkpoint to <private-path>
+[11/28 14:31:06] fastreid.utils.events INFO:  eta: 1:40:51  epoch/iter: 10/1819  total_loss: 4.025  loss_cls_id: 1.408  loss_cls_local: 1.283  loss_cls_view: 0.003239  loss_triplet_id: 0.6821  loss_triplet_local: 0.6362  loss_oreg: 0.01242  load_balance_loss: 0.0003026  time: 3.3815  data_time: 0.5582  lr: 3.96e-03  max_mem: 10465M
+[11/28 14:32:12] fastreid.utils.events INFO:  eta: 1:39:41  epoch/iter: 10/1839  total_loss: 3.99  loss_cls_id: 1.393  loss_cls_local: 1.273  loss_cls_view: 0.003207  loss_triplet_id: 0.6809  loss_triplet_local: 0.6355  loss_oreg: 0.01235  load_balance_loss: 0.0003029  time: 3.3806  data_time: 0.5366  lr: 3.96e-03  max_mem: 10465M
+[11/28 14:33:21] fastreid.utils.events INFO:  eta: 1:38:37  epoch/iter: 10/1859  total_loss: 3.967  loss_cls_id: 1.385  loss_cls_local: 1.265  loss_cls_view: 0.003341  loss_triplet_id: 0.6771  loss_triplet_local: 0.6303  loss_oreg: 0.01235  load_balance_loss: 0.000303  time: 3.3810  data_time: 0.5418  lr: 3.96e-03  max_mem: 10465M
+[11/28 14:34:29] fastreid.utils.events INFO:  eta: 1:37:29  epoch/iter: 10/1879  total_loss: 3.925  loss_cls_id: 1.365  loss_cls_local: 1.254  loss_cls_view: 0.003329  loss_triplet_id: 0.6761  loss_triplet_local: 0.6287  loss_oreg: 0.01226  load_balance_loss: 0.0003032  time: 3.3806  data_time: 0.5550  lr: 3.96e-03  max_mem: 10465M
+[11/28 14:35:37] fastreid.utils.events INFO:  eta: 1:36:23  epoch/iter: 10/1899  total_loss: 3.856  loss_cls_id: 1.341  loss_cls_local: 1.225  loss_cls_view: 0.003361  loss_triplet_id: 0.6686  loss_triplet_local: 0.623  loss_oreg: 0.01218  load_balance_loss: 0.0003033  time: 3.3804  data_time: 0.5575  lr: 3.96e-03  max_mem: 10465M
+[11/28 14:36:44] fastreid.utils.events INFO:  eta: 1:35:15  epoch/iter: 10/1919  total_loss: 3.815  loss_cls_id: 1.316  loss_cls_local: 1.198  loss_cls_view: 0.003344  loss_triplet_id: 0.6666  loss_triplet_local: 0.621  loss_oreg: 0.01207  load_balance_loss: 0.0003035  time: 3.3801  data_time: 0.5542  lr: 3.96e-03  max_mem: 10473M
+[11/28 14:37:52] fastreid.utils.events INFO:  eta: 1:34:09  epoch/iter: 10/1939  total_loss: 3.78  loss_cls_id: 1.302  loss_cls_local: 1.183  loss_cls_view: 0.003282  loss_triplet_id: 0.6666  loss_triplet_local: 0.6206  loss_oreg: 0.01201  load_balance_loss: 0.0003037  time: 3.3801  data_time: 0.5576  lr: 3.96e-03  max_mem: 10473M
+[11/28 14:38:59] fastreid.utils.events INFO:  eta: 1:33:01  epoch/iter: 10/1959  total_loss: 3.724  loss_cls_id: 1.279  loss_cls_local: 1.166  loss_cls_view: 0.003236  loss_triplet_id: 0.6662  loss_triplet_local: 0.6165  loss_oreg: 0.01191  load_balance_loss: 0.0003039  time: 3.3795  data_time: 0.5339  lr: 3.96e-03  max_mem: 10473M
+[11/28 14:40:06] fastreid.utils.events INFO:  eta: 1:31:53  epoch/iter: 10/1979  total_loss: 3.689  loss_cls_id: 1.25  loss_cls_local: 1.154  loss_cls_view: 0.003105  loss_triplet_id: 0.6657  loss_triplet_local: 0.6151  loss_oreg: 0.01186  load_balance_loss: 0.0003039  time: 3.3788  data_time: 0.5282  lr: 3.96e-03  max_mem: 10473M
+[11/28 14:40:43] fastreid.utils.events INFO:  eta: 1:31:16  epoch/iter: 10/1990  total_loss: 3.67  loss_cls_id: 1.238  loss_cls_local: 1.143  loss_cls_view: 0.003096  loss_triplet_id: 0.6651  loss_triplet_local: 0.6137  loss_oreg: 0.01177  load_balance_loss: 0.000304  time: 3.3787  data_time: 0.5262  lr: 3.96e-03  max_mem: 10473M
+[11/28 14:41:14] fastreid.utils.events INFO:  eta: 1:30:48  epoch/iter: 11/1999  total_loss: 3.647  loss_cls_id: 1.23  loss_cls_local: 1.139  loss_cls_view: 0.003115  loss_triplet_id: 0.6642  loss_triplet_local: 0.6121  loss_oreg: 0.01176  load_balance_loss: 0.000304  time: 3.3788  data_time: 0.5427  lr: 3.27e-03  max_mem: 10456M
+[11/28 14:42:22] fastreid.utils.events INFO:  eta: 1:29:39  epoch/iter: 11/2019  total_loss: 3.64  loss_cls_id: 1.228  loss_cls_local: 1.133  loss_cls_view: 0.003226  loss_triplet_id: 0.6606  loss_triplet_local: 0.6075  loss_oreg: 0.01168  load_balance_loss: 0.0003041  time: 3.3787  data_time: 0.5483  lr: 3.27e-03  max_mem: 10464M
+[11/28 14:43:30] fastreid.utils.events INFO:  eta: 1:28:33  epoch/iter: 11/2039  total_loss: 3.633  loss_cls_id: 1.227  loss_cls_local: 1.127  loss_cls_view: 0.003181  loss_triplet_id: 0.6584  loss_triplet_local: 0.6049  loss_oreg: 0.01165  load_balance_loss: 0.0003042  time: 3.3787  data_time: 0.5690  lr: 3.27e-03  max_mem: 10464M
+[11/28 14:44:39] fastreid.utils.events INFO:  eta: 1:27:25  epoch/iter: 11/2059  total_loss: 3.596  loss_cls_id: 1.219  loss_cls_local: 1.115  loss_cls_view: 0.003128  loss_triplet_id: 0.6556  loss_triplet_local: 0.6032  loss_oreg: 0.01159  load_balance_loss: 0.0003042  time: 3.3788  data_time: 0.5528  lr: 3.27e-03  max_mem: 10467M
+[11/28 14:45:47] fastreid.utils.events INFO:  eta: 1:26:18  epoch/iter: 11/2079  total_loss: 3.565  loss_cls_id: 1.2  loss_cls_local: 1.107  loss_cls_view: 0.003102  loss_triplet_id: 0.6556  loss_triplet_local: 0.602  loss_oreg: 0.01157  load_balance_loss: 0.0003043  time: 3.3789  data_time: 0.5455  lr: 3.27e-03  max_mem: 10467M
+[11/28 14:46:55] fastreid.utils.events INFO:  eta: 1:25:10  epoch/iter: 11/2099  total_loss: 3.556  loss_cls_id: 1.194  loss_cls_local: 1.097  loss_cls_view: 0.003068  loss_triplet_id: 0.6596  loss_triplet_local: 0.6054  loss_oreg: 0.01146  load_balance_loss: 0.0003044  time: 3.3788  data_time: 0.5498  lr: 3.27e-03  max_mem: 10470M
+[11/28 14:48:03] fastreid.utils.events INFO:  eta: 1:24:02  epoch/iter: 11/2119  total_loss: 3.526  loss_cls_id: 1.179  loss_cls_local: 1.079  loss_cls_view: 0.003013  loss_triplet_id: 0.6595  loss_triplet_local: 0.6049  loss_oreg: 0.01123  load_balance_loss: 0.0003044  time: 3.3787  data_time: 0.5555  lr: 3.27e-03  max_mem: 10470M
+[11/28 14:49:11] fastreid.utils.events INFO:  eta: 1:22:56  epoch/iter: 11/2139  total_loss: 3.488  loss_cls_id: 1.157  loss_cls_local: 1.062  loss_cls_view: 0.002944  loss_triplet_id: 0.6521  loss_triplet_local: 0.5967  loss_oreg: 0.01106  load_balance_loss: 0.0003045  time: 3.3788  data_time: 0.5357  lr: 3.27e-03  max_mem: 10470M
+[11/28 14:50:18] fastreid.utils.events INFO:  eta: 1:21:48  epoch/iter: 11/2159  total_loss: 3.455  loss_cls_id: 1.14  loss_cls_local: 1.045  loss_cls_view: 0.002935  loss_triplet_id: 0.6521  loss_triplet_local: 0.5964  loss_oreg: 0.01097  load_balance_loss: 0.0003045  time: 3.3785  data_time: 0.5451  lr: 3.27e-03  max_mem: 10470M
+[11/28 14:50:59] fastreid.utils.events INFO:  eta: 1:21:08  epoch/iter: 11/2171  total_loss: 3.436  loss_cls_id: 1.135  loss_cls_local: 1.039  loss_cls_view: 0.00296  loss_triplet_id: 0.6485  loss_triplet_local: 0.5927  loss_oreg: 0.01092  load_balance_loss: 0.0003046  time: 3.3785  data_time: 0.5509  lr: 3.27e-03  max_mem: 10470M
+[11/28 14:51:27] fastreid.utils.events INFO:  eta: 1:20:41  epoch/iter: 12/2179  total_loss: 3.41  loss_cls_id: 1.129  loss_cls_local: 1.031  loss_cls_view: 0.003033  loss_triplet_id: 0.6469  loss_triplet_local: 0.5869  loss_oreg: 0.01092  load_balance_loss: 0.0003046  time: 3.3787  data_time: 0.5606  lr: 2.61e-03  max_mem: 10467M
+[11/28 14:52:34] fastreid.utils.events INFO:  eta: 1:19:33  epoch/iter: 12/2199  total_loss: 3.382  loss_cls_id: 1.125  loss_cls_local: 1.027  loss_cls_view: 0.00304  loss_triplet_id: 0.6447  loss_triplet_local: 0.5851  loss_oreg: 0.0109  load_balance_loss: 0.0003046  time: 3.3782  data_time: 0.5322  lr: 2.61e-03  max_mem: 10467M
+[11/28 14:53:43] fastreid.utils.events INFO:  eta: 1:18:26  epoch/iter: 12/2219  total_loss: 3.351  loss_cls_id: 1.108  loss_cls_local: 1.016  loss_cls_view: 0.00296  loss_triplet_id: 0.641  loss_triplet_local: 0.5833  loss_oreg: 0.01089  load_balance_loss: 0.0003047  time: 3.3785  data_time: 0.5518  lr: 2.61e-03  max_mem: 10467M
+[11/28 14:54:51] fastreid.utils.events INFO:  eta: 1:17:18  epoch/iter: 12/2239  total_loss: 3.311  loss_cls_id: 1.093  loss_cls_local: 1.007  loss_cls_view: 0.003013  loss_triplet_id: 0.6383  loss_triplet_local: 0.5789  loss_oreg: 0.01086  load_balance_loss: 0.0003047  time: 3.3784  data_time: 0.5583  lr: 2.61e-03  max_mem: 10467M
+[11/28 14:55:59] fastreid.utils.events INFO:  eta: 1:16:10  epoch/iter: 12/2259  total_loss: 3.296  loss_cls_id: 1.086  loss_cls_local: 0.9962  loss_cls_view: 0.003013  loss_triplet_id: 0.6383  loss_triplet_local: 0.5783  loss_oreg: 0.01084  load_balance_loss: 0.0003047  time: 3.3784  data_time: 0.5417  lr: 2.61e-03  max_mem: 10468M
+[11/28 14:57:07] fastreid.utils.events INFO:  eta: 1:15:04  epoch/iter: 12/2279  total_loss: 3.286  loss_cls_id: 1.081  loss_cls_local: 0.9912  loss_cls_view: 0.002869  loss_triplet_id: 0.6385  loss_triplet_local: 0.5784  loss_oreg: 0.01076  load_balance_loss: 0.0003047  time: 3.3784  data_time: 0.5520  lr: 2.61e-03  max_mem: 10468M
+[11/28 14:58:15] fastreid.utils.events INFO:  eta: 1:13:54  epoch/iter: 12/2299  total_loss: 3.263  loss_cls_id: 1.069  loss_cls_local: 0.9783  loss_cls_view: 0.002757  loss_triplet_id: 0.6365  loss_triplet_local: 0.5751  loss_oreg: 0.01081  load_balance_loss: 0.0003047  time: 3.3783  data_time: 0.5521  lr: 2.61e-03  max_mem: 10476M
+[11/28 14:59:25] fastreid.utils.events INFO:  eta: 1:12:48  epoch/iter: 12/2319  total_loss: 3.219  loss_cls_id: 1.044  loss_cls_local: 0.957  loss_cls_view: 0.002767  loss_triplet_id: 0.635  loss_triplet_local: 0.5764  loss_oreg: 0.01086  load_balance_loss: 0.0003047  time: 3.3791  data_time: 0.5456  lr: 2.61e-03  max_mem: 10476M
+[11/28 15:00:32] fastreid.utils.events INFO:  eta: 1:11:40  epoch/iter: 12/2339  total_loss: 3.219  loss_cls_id: 1.043  loss_cls_local: 0.9552  loss_cls_view: 0.002736  loss_triplet_id: 0.6358  loss_triplet_local: 0.5761  loss_oreg: 0.01089  load_balance_loss: 0.0003047  time: 3.3789  data_time: 0.5295  lr: 2.61e-03  max_mem: 10476M
+[11/28 15:01:17] fastreid.utils.events INFO:  eta: 1:10:58  epoch/iter: 12/2352  total_loss: 3.23  loss_cls_id: 1.047  loss_cls_local: 0.9586  loss_cls_view: 0.002792  loss_triplet_id: 0.635  loss_triplet_local: 0.5738  loss_oreg: 0.0109  load_balance_loss: 0.0003047  time: 3.3791  data_time: 0.5264  lr: 2.61e-03  max_mem: 10476M
+[11/28 15:01:41] fastreid.utils.events INFO:  eta: 1:10:34  epoch/iter: 13/2359  total_loss: 3.23  loss_cls_id: 1.046  loss_cls_local: 0.9581  loss_cls_view: 0.002752  loss_triplet_id: 0.635  loss_triplet_local: 0.5733  loss_oreg: 0.01091  load_balance_loss: 0.0003047  time: 3.3791  data_time: 0.5311  lr: 1.98e-03  max_mem: 10453M
+[11/28 15:02:48] fastreid.utils.events INFO:  eta: 1:09:25  epoch/iter: 13/2379  total_loss: 3.213  loss_cls_id: 1.037  loss_cls_local: 0.9503  loss_cls_view: 0.002708  loss_triplet_id: 0.6349  loss_triplet_local: 0.574  loss_oreg: 0.01093  load_balance_loss: 0.0003048  time: 3.3788  data_time: 0.5464  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:03:56] fastreid.utils.events INFO:  eta: 1:08:13  epoch/iter: 13/2399  total_loss: 3.187  loss_cls_id: 1.033  loss_cls_local: 0.944  loss_cls_view: 0.002721  loss_triplet_id: 0.6349  loss_triplet_local: 0.5736  loss_oreg: 0.0109  load_balance_loss: 0.0003048  time: 3.3785  data_time: 0.5515  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:05:04] fastreid.utils.events INFO:  eta: 1:07:10  epoch/iter: 13/2419  total_loss: 3.171  loss_cls_id: 1.027  loss_cls_local: 0.9345  loss_cls_view: 0.002692  loss_triplet_id: 0.6347  loss_triplet_local: 0.5736  loss_oreg: 0.01089  load_balance_loss: 0.0003048  time: 3.3785  data_time: 0.5525  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:06:12] fastreid.utils.events INFO:  eta: 1:05:58  epoch/iter: 13/2439  total_loss: 3.145  loss_cls_id: 1.017  loss_cls_local: 0.9262  loss_cls_view: 0.002671  loss_triplet_id: 0.6342  loss_triplet_local: 0.5735  loss_oreg: 0.01092  load_balance_loss: 0.0003049  time: 3.3783  data_time: 0.5567  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:07:19] fastreid.utils.events INFO:  eta: 1:04:51  epoch/iter: 13/2459  total_loss: 3.129  loss_cls_id: 1.003  loss_cls_local: 0.9235  loss_cls_view: 0.002635  loss_triplet_id: 0.6347  loss_triplet_local: 0.5741  loss_oreg: 0.01091  load_balance_loss: 0.0003049  time: 3.3782  data_time: 0.5502  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:08:26] fastreid.utils.events INFO:  eta: 1:03:43  epoch/iter: 13/2479  total_loss: 3.085  loss_cls_id: 0.9869  loss_cls_local: 0.9002  loss_cls_view: 0.002691  loss_triplet_id: 0.6314  loss_triplet_local: 0.5678  loss_oreg: 0.0109  load_balance_loss: 0.0003049  time: 3.3776  data_time: 0.5346  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:09:35] fastreid.utils.events INFO:  eta: 1:02:37  epoch/iter: 13/2499  total_loss: 3.082  loss_cls_id: 0.9774  loss_cls_local: 0.8982  loss_cls_view: 0.0027  loss_triplet_id: 0.6331  loss_triplet_local: 0.5657  loss_oreg: 0.01087  load_balance_loss: 0.000305  time: 3.3779  data_time: 0.5627  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:10:43] fastreid.utils.events INFO:  eta: 1:01:29  epoch/iter: 13/2519  total_loss: 3.082  loss_cls_id: 0.9828  loss_cls_local: 0.8996  loss_cls_view: 0.002713  loss_triplet_id: 0.6246  loss_triplet_local: 0.5588  loss_oreg: 0.01082  load_balance_loss: 0.000305  time: 3.3779  data_time: 0.5595  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:11:31] fastreid.utils.events INFO:  eta: 1:00:42  epoch/iter: 13/2533  total_loss: 3.08  loss_cls_id: 0.9761  loss_cls_local: 0.8973  loss_cls_view: 0.002706  loss_triplet_id: 0.6217  loss_triplet_local: 0.5562  loss_oreg: 0.01082  load_balance_loss: 0.000305  time: 3.3780  data_time: 0.5316  lr: 1.98e-03  max_mem: 10473M
+[11/28 15:11:51] fastreid.utils.events INFO:  eta: 1:00:21  epoch/iter: 14/2539  total_loss: 3.073  loss_cls_id: 0.9736  loss_cls_local: 0.8936  loss_cls_view: 0.002719  loss_triplet_id: 0.6212  loss_triplet_local: 0.555  loss_oreg: 0.01081  load_balance_loss: 0.000305  time: 3.3780  data_time: 0.5326  lr: 1.42e-03  max_mem: 10441M
+[11/28 15:12:59] fastreid.utils.events INFO:  eta: 0:59:14  epoch/iter: 14/2559  total_loss: 3.065  loss_cls_id: 0.9711  loss_cls_local: 0.8888  loss_cls_view: 0.0027  loss_triplet_id: 0.6226  loss_triplet_local: 0.5539  loss_oreg: 0.01082  load_balance_loss: 0.000305  time: 3.3777  data_time: 0.5389  lr: 1.42e-03  max_mem: 10456M
+[11/28 15:14:06] fastreid.utils.events INFO:  eta: 0:58:07  epoch/iter: 14/2579  total_loss: 3.057  loss_cls_id: 0.9664  loss_cls_local: 0.8817  loss_cls_view: 0.002706  loss_triplet_id: 0.6241  loss_triplet_local: 0.5543  loss_oreg: 0.01081  load_balance_loss: 0.000305  time: 3.3775  data_time: 0.5418  lr: 1.42e-03  max_mem: 10456M
+[11/28 15:15:14] fastreid.utils.events INFO:  eta: 0:57:00  epoch/iter: 14/2599  total_loss: 3.032  loss_cls_id: 0.9605  loss_cls_local: 0.8759  loss_cls_view: 0.002604  loss_triplet_id: 0.6243  loss_triplet_local: 0.5533  loss_oreg: 0.01085  load_balance_loss: 0.000305  time: 3.3772  data_time: 0.5658  lr: 1.42e-03  max_mem: 10468M
+[11/28 15:16:21] fastreid.utils.events INFO:  eta: 0:55:52  epoch/iter: 14/2619  total_loss: 3.009  loss_cls_id: 0.9569  loss_cls_local: 0.8683  loss_cls_view: 0.002629  loss_triplet_id: 0.6248  loss_triplet_local: 0.5543  loss_oreg: 0.01085  load_balance_loss: 0.000305  time: 3.3771  data_time: 0.5452  lr: 1.42e-03  max_mem: 10468M
+[11/28 15:17:30] fastreid.utils.events INFO:  eta: 0:54:46  epoch/iter: 14/2639  total_loss: 2.998  loss_cls_id: 0.95  loss_cls_local: 0.8627  loss_cls_view: 0.00266  loss_triplet_id: 0.6241  loss_triplet_local: 0.5517  loss_oreg: 0.01084  load_balance_loss: 0.000305  time: 3.3772  data_time: 0.5509  lr: 1.42e-03  max_mem: 10468M
+[11/28 15:18:38] fastreid.utils.events INFO:  eta: 0:53:38  epoch/iter: 14/2659  total_loss: 2.976  loss_cls_id: 0.9411  loss_cls_local: 0.856  loss_cls_view: 0.002612  loss_triplet_id: 0.6212  loss_triplet_local: 0.5475  loss_oreg: 0.01084  load_balance_loss: 0.000305  time: 3.3770  data_time: 0.5477  lr: 1.42e-03  max_mem: 10468M
+[11/28 15:19:46] fastreid.utils.events INFO:  eta: 0:52:31  epoch/iter: 14/2679  total_loss: 2.984  loss_cls_id: 0.943  loss_cls_local: 0.8564  loss_cls_view: 0.002557  loss_triplet_id: 0.6207  loss_triplet_local: 0.5461  loss_oreg: 0.01088  load_balance_loss: 0.000305  time: 3.3771  data_time: 0.5501  lr: 1.42e-03  max_mem: 10472M
+[11/28 15:20:53] fastreid.utils.events INFO:  eta: 0:51:24  epoch/iter: 14/2699  total_loss: 2.977  loss_cls_id: 0.9436  loss_cls_local: 0.8564  loss_cls_view: 0.002596  loss_triplet_id: 0.6176  loss_triplet_local: 0.543  loss_oreg: 0.01093  load_balance_loss: 0.000305  time: 3.3769  data_time: 0.5313  lr: 1.42e-03  max_mem: 10472M
+[11/28 15:21:44] fastreid.utils.events INFO:  eta: 0:50:34  epoch/iter: 14/2714  total_loss: 2.973  loss_cls_id: 0.9411  loss_cls_local: 0.8548  loss_cls_view: 0.002569  loss_triplet_id: 0.6165  loss_triplet_local: 0.5437  loss_oreg: 0.01098  load_balance_loss: 0.000305  time: 3.3768  data_time: 0.5352  lr: 1.42e-03  max_mem: 10472M
+[11/28 15:21:44] fastreid.utils.checkpoint INFO: Saving checkpoint to <private-path>
+[11/28 15:22:04] fastreid.utils.events INFO:  eta: 0:50:17  epoch/iter: 15/2719  total_loss: 2.973  loss_cls_id: 0.9398  loss_cls_local: 0.853  loss_cls_view: 0.002559  loss_triplet_id: 0.6165  loss_triplet_local: 0.5447  loss_oreg: 0.01098  load_balance_loss: 0.000305  time: 3.3771  data_time: 0.5473  lr: 9.28e-04  max_mem: 10451M
+[11/28 15:23:13] fastreid.utils.events INFO:  eta: 0:49:10  epoch/iter: 15/2739  total_loss: 2.965  loss_cls_id: 0.9334  loss_cls_local: 0.8505  loss_cls_view: 0.002604  loss_triplet_id: 0.6184  loss_triplet_local: 0.5454  loss_oreg: 0.011  load_balance_loss: 0.000305  time: 3.3775  data_time: 0.5673  lr: 9.28e-04  max_mem: 10451M
+[11/28 15:24:20] fastreid.utils.events INFO:  eta: 0:48:02  epoch/iter: 15/2759  total_loss: 2.959  loss_cls_id: 0.9317  loss_cls_local: 0.8501  loss_cls_view: 0.002592  loss_triplet_id: 0.6155  loss_triplet_local: 0.5425  loss_oreg: 0.01103  load_balance_loss: 0.000305  time: 3.3770  data_time: 0.5503  lr: 9.28e-04  max_mem: 10457M
+[11/28 15:25:28] fastreid.utils.events INFO:  eta: 0:46:56  epoch/iter: 15/2779  total_loss: 2.942  loss_cls_id: 0.9265  loss_cls_local: 0.8436  loss_cls_view: 0.002564  loss_triplet_id: 0.6145  loss_triplet_local: 0.5407  loss_oreg: 0.01107  load_balance_loss: 0.000305  time: 3.3772  data_time: 0.5442  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:26:36] fastreid.utils.events INFO:  eta: 0:45:49  epoch/iter: 15/2799  total_loss: 2.929  loss_cls_id: 0.9181  loss_cls_local: 0.8352  loss_cls_view: 0.002537  loss_triplet_id: 0.6154  loss_triplet_local: 0.5434  loss_oreg: 0.01108  load_balance_loss: 0.000305  time: 3.3769  data_time: 0.5573  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:27:43] fastreid.utils.events INFO:  eta: 0:44:41  epoch/iter: 15/2819  total_loss: 2.9  loss_cls_id: 0.899  loss_cls_local: 0.8233  loss_cls_view: 0.002513  loss_triplet_id: 0.6152  loss_triplet_local: 0.5424  loss_oreg: 0.01111  load_balance_loss: 0.000305  time: 3.3767  data_time: 0.5637  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:28:51] fastreid.utils.events INFO:  eta: 0:43:35  epoch/iter: 15/2839  total_loss: 2.903  loss_cls_id: 0.9058  loss_cls_local: 0.8188  loss_cls_view: 0.002514  loss_triplet_id: 0.6149  loss_triplet_local: 0.5393  loss_oreg: 0.01111  load_balance_loss: 0.000305  time: 3.3764  data_time: 0.5357  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:29:59] fastreid.utils.events INFO:  eta: 0:42:27  epoch/iter: 15/2859  total_loss: 2.897  loss_cls_id: 0.8986  loss_cls_local: 0.8175  loss_cls_view: 0.002553  loss_triplet_id: 0.6131  loss_triplet_local: 0.537  loss_oreg: 0.0111  load_balance_loss: 0.000305  time: 3.3765  data_time: 0.5400  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:31:06] fastreid.utils.events INFO:  eta: 0:41:20  epoch/iter: 15/2879  total_loss: 2.879  loss_cls_id: 0.8933  loss_cls_local: 0.8149  loss_cls_view: 0.002573  loss_triplet_id: 0.6122  loss_triplet_local: 0.5347  loss_oreg: 0.01104  load_balance_loss: 0.000305  time: 3.3763  data_time: 0.5420  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:32:00] fastreid.utils.events INFO:  eta: 0:40:24  epoch/iter: 15/2895  total_loss: 2.881  loss_cls_id: 0.893  loss_cls_local: 0.8151  loss_cls_view: 0.002573  loss_triplet_id: 0.6124  loss_triplet_local: 0.535  loss_oreg: 0.01106  load_balance_loss: 0.0003051  time: 3.3762  data_time: 0.5256  lr: 9.28e-04  max_mem: 10462M
+[11/28 15:32:14] fastreid.utils.events INFO:  eta: 0:40:11  epoch/iter: 16/2899  total_loss: 2.881  loss_cls_id: 0.8921  loss_cls_local: 0.8149  loss_cls_view: 0.002573  loss_triplet_id: 0.6124  loss_triplet_local: 0.5356  loss_oreg: 0.01107  load_balance_loss: 0.0003051  time: 3.3762  data_time: 0.5324  lr: 5.32e-04  max_mem: 10456M
+[11/28 15:33:23] fastreid.utils.events INFO:  eta: 0:39:06  epoch/iter: 16/2919  total_loss: 2.894  loss_cls_id: 0.893  loss_cls_local: 0.8151  loss_cls_view: 0.002603  loss_triplet_id: 0.6131  loss_triplet_local: 0.5356  loss_oreg: 0.01111  load_balance_loss: 0.0003051  time: 3.3764  data_time: 0.5484  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:34:30] fastreid.utils.events INFO:  eta: 0:37:58  epoch/iter: 16/2939  total_loss: 2.882  loss_cls_id: 0.8893  loss_cls_local: 0.8074  loss_cls_view: 0.002594  loss_triplet_id: 0.6122  loss_triplet_local: 0.5343  loss_oreg: 0.01112  load_balance_loss: 0.0003051  time: 3.3762  data_time: 0.5524  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:35:39] fastreid.utils.events INFO:  eta: 0:36:52  epoch/iter: 16/2959  total_loss: 2.853  loss_cls_id: 0.8821  loss_cls_local: 0.8008  loss_cls_view: 0.002605  loss_triplet_id: 0.6111  loss_triplet_local: 0.5337  loss_oreg: 0.01112  load_balance_loss: 0.0003051  time: 3.3764  data_time: 0.5542  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:36:47] fastreid.utils.events INFO:  eta: 0:35:46  epoch/iter: 16/2979  total_loss: 2.843  loss_cls_id: 0.8757  loss_cls_local: 0.795  loss_cls_view: 0.00268  loss_triplet_id: 0.6117  loss_triplet_local: 0.534  loss_oreg: 0.01109  load_balance_loss: 0.000305  time: 3.3764  data_time: 0.5466  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:37:55] fastreid.utils.events INFO:  eta: 0:34:39  epoch/iter: 16/2999  total_loss: 2.812  loss_cls_id: 0.8726  loss_cls_local: 0.7888  loss_cls_view: 0.002735  loss_triplet_id: 0.6088  loss_triplet_local: 0.5317  loss_oreg: 0.01108  load_balance_loss: 0.000305  time: 3.3765  data_time: 0.5340  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:39:03] fastreid.utils.events INFO:  eta: 0:33:32  epoch/iter: 16/3019  total_loss: 2.835  loss_cls_id: 0.8798  loss_cls_local: 0.7977  loss_cls_view: 0.002764  loss_triplet_id: 0.6081  loss_triplet_local: 0.531  loss_oreg: 0.01106  load_balance_loss: 0.000305  time: 3.3765  data_time: 0.5460  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:40:11] fastreid.utils.events INFO:  eta: 0:32:24  epoch/iter: 16/3039  total_loss: 2.833  loss_cls_id: 0.8796  loss_cls_local: 0.7977  loss_cls_view: 0.002735  loss_triplet_id: 0.6066  loss_triplet_local: 0.5317  loss_oreg: 0.01101  load_balance_loss: 0.000305  time: 3.3765  data_time: 0.5360  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:41:19] fastreid.utils.events INFO:  eta: 0:31:18  epoch/iter: 16/3059  total_loss: 2.853  loss_cls_id: 0.8882  loss_cls_local: 0.8066  loss_cls_view: 0.002663  loss_triplet_id: 0.61  loss_triplet_local: 0.5344  loss_oreg: 0.01103  load_balance_loss: 0.000305  time: 3.3765  data_time: 0.5273  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:42:16] fastreid.utils.events INFO:  eta: 0:30:20  epoch/iter: 16/3076  total_loss: 2.87  loss_cls_id: 0.8921  loss_cls_local: 0.8089  loss_cls_view: 0.002663  loss_triplet_id: 0.6113  loss_triplet_local: 0.5359  loss_oreg: 0.01105  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5312  lr: 5.32e-04  max_mem: 10477M
+[11/28 15:42:27] fastreid.utils.events INFO:  eta: 0:30:10  epoch/iter: 17/3079  total_loss: 2.872  loss_cls_id: 0.8936  loss_cls_local: 0.8097  loss_cls_view: 0.002652  loss_triplet_id: 0.6113  loss_triplet_local: 0.536  loss_oreg: 0.01105  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5422  lr: 2.40e-04  max_mem: 10450M
+[11/28 15:43:35] fastreid.utils.events INFO:  eta: 0:29:03  epoch/iter: 17/3099  total_loss: 2.847  loss_cls_id: 0.8854  loss_cls_local: 0.8005  loss_cls_view: 0.002646  loss_triplet_id: 0.6099  loss_triplet_local: 0.5333  loss_oreg: 0.01106  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5628  lr: 2.40e-04  max_mem: 10454M
+[11/28 15:44:42] fastreid.utils.events INFO:  eta: 0:27:56  epoch/iter: 17/3119  total_loss: 2.809  loss_cls_id: 0.8737  loss_cls_local: 0.7839  loss_cls_view: 0.002541  loss_triplet_id: 0.6075  loss_triplet_local: 0.5264  loss_oreg: 0.01105  load_balance_loss: 0.000305  time: 3.3759  data_time: 0.5474  lr: 2.40e-04  max_mem: 10462M
+[11/28 15:45:52] fastreid.utils.events INFO:  eta: 0:26:49  epoch/iter: 17/3139  total_loss: 2.802  loss_cls_id: 0.8687  loss_cls_local: 0.7817  loss_cls_view: 0.002508  loss_triplet_id: 0.608  loss_triplet_local: 0.5272  loss_oreg: 0.01104  load_balance_loss: 0.000305  time: 3.3764  data_time: 0.5499  lr: 2.40e-04  max_mem: 10462M
+[11/28 15:46:59] fastreid.utils.events INFO:  eta: 0:25:42  epoch/iter: 17/3159  total_loss: 2.793  loss_cls_id: 0.8681  loss_cls_local: 0.7757  loss_cls_view: 0.002504  loss_triplet_id: 0.6099  loss_triplet_local: 0.5303  loss_oreg: 0.01105  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5552  lr: 2.40e-04  max_mem: 10467M
+[11/28 15:48:07] fastreid.utils.events INFO:  eta: 0:24:35  epoch/iter: 17/3179  total_loss: 2.793  loss_cls_id: 0.8715  loss_cls_local: 0.7793  loss_cls_view: 0.002487  loss_triplet_id: 0.6067  loss_triplet_local: 0.5264  loss_oreg: 0.01103  load_balance_loss: 0.000305  time: 3.3761  data_time: 0.5466  lr: 2.40e-04  max_mem: 10469M
+[11/28 15:49:15] fastreid.utils.events INFO:  eta: 0:23:28  epoch/iter: 17/3199  total_loss: 2.802  loss_cls_id: 0.875  loss_cls_local: 0.7839  loss_cls_view: 0.002468  loss_triplet_id: 0.6054  loss_triplet_local: 0.5242  loss_oreg: 0.01102  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5522  lr: 2.40e-04  max_mem: 10469M
+[11/28 15:50:24] fastreid.utils.events INFO:  eta: 0:22:21  epoch/iter: 17/3219  total_loss: 2.787  loss_cls_id: 0.8711  loss_cls_local: 0.7807  loss_cls_view: 0.002465  loss_triplet_id: 0.605  loss_triplet_local: 0.523  loss_oreg: 0.01105  load_balance_loss: 0.000305  time: 3.3766  data_time: 0.5495  lr: 2.40e-04  max_mem: 10469M
+[11/28 15:51:32] fastreid.utils.events INFO:  eta: 0:21:14  epoch/iter: 17/3239  total_loss: 2.786  loss_cls_id: 0.8699  loss_cls_local: 0.7784  loss_cls_view: 0.002453  loss_triplet_id: 0.6088  loss_triplet_local: 0.5239  loss_oreg: 0.01109  load_balance_loss: 0.000305  time: 3.3763  data_time: 0.5295  lr: 2.40e-04  max_mem: 10471M
+[11/28 15:52:32] fastreid.utils.events INFO:  eta: 0:20:13  epoch/iter: 17/3257  total_loss: 2.778  loss_cls_id: 0.8672  loss_cls_local: 0.7735  loss_cls_view: 0.002481  loss_triplet_id: 0.6046  loss_triplet_local: 0.5225  loss_oreg: 0.01109  load_balance_loss: 0.000305  time: 3.3760  data_time: 0.5269  lr: 2.40e-04  max_mem: 10471M
+[11/28 15:52:39] fastreid.utils.events INFO:  eta: 0:20:06  epoch/iter: 18/3259  total_loss: 2.774  loss_cls_id: 0.8672  loss_cls_local: 0.771  loss_cls_view: 0.002487  loss_triplet_id: 0.6042  loss_triplet_local: 0.5219  loss_oreg: 0.01109  load_balance_loss: 0.000305  time: 3.3761  data_time: 0.5339  lr: 6.18e-05  max_mem: 10446M
+[11/28 15:53:47] fastreid.utils.events INFO:  eta: 0:18:59  epoch/iter: 18/3279  total_loss: 2.767  loss_cls_id: 0.8638  loss_cls_local: 0.7685  loss_cls_view: 0.00243  loss_triplet_id: 0.6042  loss_triplet_local: 0.5212  loss_oreg: 0.01109  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5624  lr: 6.18e-05  max_mem: 10462M
+[11/28 15:54:55] fastreid.utils.events INFO:  eta: 0:17:53  epoch/iter: 18/3299  total_loss: 2.767  loss_cls_id: 0.8612  loss_cls_local: 0.7677  loss_cls_view: 0.002367  loss_triplet_id: 0.6049  loss_triplet_local: 0.5219  loss_oreg: 0.01104  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5629  lr: 6.18e-05  max_mem: 10462M
+[11/28 15:56:03] fastreid.utils.events INFO:  eta: 0:16:45  epoch/iter: 18/3319  total_loss: 2.768  loss_cls_id: 0.8578  loss_cls_local: 0.7645  loss_cls_view: 0.002361  loss_triplet_id: 0.6106  loss_triplet_local: 0.526  loss_oreg: 0.01096  load_balance_loss: 0.000305  time: 3.3761  data_time: 0.5543  lr: 6.18e-05  max_mem: 10466M
+[11/28 15:57:12] fastreid.utils.events INFO:  eta: 0:15:39  epoch/iter: 18/3339  total_loss: 2.77  loss_cls_id: 0.863  loss_cls_local: 0.7685  loss_cls_view: 0.002361  loss_triplet_id: 0.6097  loss_triplet_local: 0.5255  loss_oreg: 0.01103  load_balance_loss: 0.000305  time: 3.3763  data_time: 0.5547  lr: 6.18e-05  max_mem: 10467M
+[11/28 15:58:20] fastreid.utils.events INFO:  eta: 0:14:31  epoch/iter: 18/3359  total_loss: 2.784  loss_cls_id: 0.8655  loss_cls_local: 0.7738  loss_cls_view: 0.002378  loss_triplet_id: 0.6056  loss_triplet_local: 0.5239  loss_oreg: 0.01102  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5483  lr: 6.18e-05  max_mem: 10467M
+[11/28 15:59:28] fastreid.utils.events INFO:  eta: 0:13:24  epoch/iter: 18/3379  total_loss: 2.789  loss_cls_id: 0.8668  loss_cls_local: 0.7742  loss_cls_view: 0.002357  loss_triplet_id: 0.6076  loss_triplet_local: 0.5255  loss_oreg: 0.011  load_balance_loss: 0.000305  time: 3.3762  data_time: 0.5533  lr: 6.18e-05  max_mem: 10469M
+[11/28 16:00:34] fastreid.utils.events INFO:  eta: 0:12:17  epoch/iter: 18/3399  total_loss: 2.787  loss_cls_id: 0.8674  loss_cls_local: 0.7738  loss_cls_view: 0.002397  loss_triplet_id: 0.6065  loss_triplet_local: 0.5255  loss_oreg: 0.01098  load_balance_loss: 0.000305  time: 3.3757  data_time: 0.5330  lr: 6.18e-05  max_mem: 10469M
+[11/28 16:01:42] fastreid.utils.events INFO:  eta: 0:11:10  epoch/iter: 18/3419  total_loss: 2.789  loss_cls_id: 0.868  loss_cls_local: 0.7742  loss_cls_view: 0.002395  loss_triplet_id: 0.6085  loss_triplet_local: 0.5285  loss_oreg: 0.01098  load_balance_loss: 0.000305  time: 3.3757  data_time: 0.5256  lr: 6.18e-05  max_mem: 10469M
+[11/28 16:02:47] fastreid.utils.events INFO:  eta: 0:10:06  epoch/iter: 18/3438  total_loss: 2.779  loss_cls_id: 0.864  loss_cls_local: 0.7684  loss_cls_view: 0.00241  loss_triplet_id: 0.6081  loss_triplet_local: 0.5282  loss_oreg: 0.01096  load_balance_loss: 0.000305  time: 3.3756  data_time: 0.5409  lr: 6.18e-05  max_mem: 10469M
+[11/28 16:02:50] fastreid.utils.events INFO:  eta: 0:10:03  epoch/iter: 19/3439  total_loss: 2.779  loss_cls_id: 0.8653  loss_cls_local: 0.7684  loss_cls_view: 0.002397  loss_triplet_id: 0.6076  loss_triplet_local: 0.5282  loss_oreg: 0.01097  load_balance_loss: 0.000305  time: 3.3757  data_time: 0.5454  lr: 1.60e-06  max_mem: 10469M
+[11/28 16:03:58] fastreid.utils.events INFO:  eta: 0:08:55  epoch/iter: 19/3459  total_loss: 2.76  loss_cls_id: 0.8531  loss_cls_local: 0.7618  loss_cls_view: 0.002357  loss_triplet_id: 0.6077  loss_triplet_local: 0.5285  loss_oreg: 0.01097  load_balance_loss: 0.000305  time: 3.3754  data_time: 0.5450  lr: 1.60e-06  max_mem: 10470M
+[11/28 16:05:05] fastreid.utils.events INFO:  eta: 0:07:48  epoch/iter: 19/3479  total_loss: 2.729  loss_cls_id: 0.8422  loss_cls_local: 0.7569  loss_cls_view: 0.002415  loss_triplet_id: 0.6082  loss_triplet_local: 0.5285  loss_oreg: 0.01097  load_balance_loss: 0.000305  time: 3.3751  data_time: 0.5455  lr: 1.60e-06  max_mem: 10470M
+[11/28 16:06:13] fastreid.utils.events INFO:  eta: 0:06:41  epoch/iter: 19/3499  total_loss: 2.744  loss_cls_id: 0.8468  loss_cls_local: 0.7588  loss_cls_view: 0.002482  loss_triplet_id: 0.6091  loss_triplet_local: 0.5299  loss_oreg: 0.01097  load_balance_loss: 0.000305  time: 3.3752  data_time: 0.5554  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:07:22] fastreid.utils.events INFO:  eta: 0:05:34  epoch/iter: 19/3519  total_loss: 2.751  loss_cls_id: 0.8633  loss_cls_local: 0.7637  loss_cls_view: 0.002497  loss_triplet_id: 0.6062  loss_triplet_local: 0.523  loss_oreg: 0.01102  load_balance_loss: 0.000305  time: 3.3755  data_time: 0.5720  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:08:29] fastreid.utils.events INFO:  eta: 0:04:27  epoch/iter: 19/3539  total_loss: 2.751  loss_cls_id: 0.8636  loss_cls_local: 0.7618  loss_cls_view: 0.002545  loss_triplet_id: 0.6082  loss_triplet_local: 0.5223  loss_oreg: 0.01097  load_balance_loss: 0.000305  time: 3.3753  data_time: 0.5451  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:09:38] fastreid.utils.events INFO:  eta: 0:03:21  epoch/iter: 19/3559  total_loss: 2.751  loss_cls_id: 0.8627  loss_cls_local: 0.76  loss_cls_view: 0.002536  loss_triplet_id: 0.6077  loss_triplet_local: 0.5218  loss_oreg: 0.01101  load_balance_loss: 0.000305  time: 3.3754  data_time: 0.5575  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:10:46] fastreid.utils.events INFO:  eta: 0:02:14  epoch/iter: 19/3579  total_loss: 2.743  loss_cls_id: 0.8531  loss_cls_local: 0.7581  loss_cls_view: 0.002517  loss_triplet_id: 0.6047  loss_triplet_local: 0.5176  loss_oreg: 0.01104  load_balance_loss: 0.000305  time: 3.3753  data_time: 0.5524  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:11:53] fastreid.utils.events INFO:  eta: 0:01:07  epoch/iter: 19/3599  total_loss: 2.744  loss_cls_id: 0.8509  loss_cls_local: 0.7568  loss_cls_view: 0.002422  loss_triplet_id: 0.605  loss_triplet_local: 0.5187  loss_oreg: 0.01104  load_balance_loss: 0.000305  time: 3.3751  data_time: 0.5392  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:13:00] fastreid.utils.events INFO:  eta: 0:00:00  epoch/iter: 19/3619  total_loss: 2.714  loss_cls_id: 0.8451  loss_cls_local: 0.7494  loss_cls_view: 0.002467  loss_triplet_id: 0.5987  loss_triplet_local: 0.5161  loss_oreg: 0.01098  load_balance_loss: 0.000305  time: 3.3748  data_time: 0.5257  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:13:00] fastreid.utils.events INFO:  eta: 0:00:00  epoch/iter: 19/3619  total_loss: 2.714  loss_cls_id: 0.8451  loss_cls_local: 0.7494  loss_cls_view: 0.002467  loss_triplet_id: 0.5987  loss_triplet_local: 0.5161  loss_oreg: 0.01098  load_balance_loss: 0.000305  time: 3.3748  data_time: 0.5257  lr: 1.60e-06  max_mem: 10474M
+[11/28 16:13:00] fastreid.utils.checkpoint INFO: Saving checkpoint to <private-path>
+[11/28 16:13:02] fastreid.engine.hooks INFO: Overall training speed: 3618 iterations in 3:23:30 (3.3748 s / it)
+[11/28 16:13:02] fastreid.engine.hooks INFO: Total training time: 3:25:17 (0:01:47 on hooks)
+[11/28 16:13:05] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Loading pretrained model from <private-path>
+[11/28 16:13:05] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+[11/28 16:13:06] fastreid.engine.defaults INFO: Model:
+Baseline_multiview_ViSA(
+  (backbone): Vision_Transformer_ViSA(
+    (base): VisionTransformer_multiview(
+      (patch_embed): PatchEmbed_overlap(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(12, 12))
+      )
+      (pos_drop): Dropout(p=0.0, inplace=False)
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1-11): 11 x Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): DropPath()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+      (norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (b1): Sequential(
+      (0): Block(
+        (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (attn): Attention(
+          (qkv): Linear(in_features=768, out_features=2304, bias=True)
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): Linear(in_features=768, out_features=768, bias=True)
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (drop_path): DropPath()
+        (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (mlp): Mlp(
+          (fc1): Linear(in_features=768, out_features=3072, bias=True)
+          (act): GELU(approximate='none')
+          (fc2): Linear(in_features=3072, out_features=768, bias=True)
+          (drop): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (share_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (sky_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ground_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (share_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (sky_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (ground_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (share_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (view_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (norm_share): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (norm_view): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (final_attn_token_to_image): OutAttenBlock(
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+  (view_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2, scale=1, margin=0.0)
+  )
+  (local_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+)

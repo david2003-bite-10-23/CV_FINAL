@@ -1,0 +1,67 @@
+"""Canonical v1.5 formal matrix and fixed protocol settings."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC_SHA = "d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885"
+OFFICIAL = "22ff906c28c63144d382c160d097b0de6f4f0510"
+PEER = "768b863d0cbc96cc549d3a395083fea8bf78299e"
+METHODS = ("plain", "alpha_qe", "reranking")
+PROTOCOLS = {"CARGO": {"ALL": "CARGO", "AG": "CARGO_AG", "GG": "CARGO_GG", "AA": "CARGO_AA"},
+             "LAGPeR": {"AG": "LAGPeR_A2G", "GA": "LAGPeR_G2A", "GAG": "LAGPeR_G2AG"}}
+MODELS = (
+    ("M01", "R0", "JX8", 8, False, False, False, 0),
+    ("M02", "F-PV8", "PV8", 8, False, False, False, 1),
+    ("M03", "F-PV4", "PV4", 4, False, False, False, 0),
+    ("M04", "F-E6", "E6 SRCPS", 4, True, False, False, 1),
+    ("M05", "F-E7", "E7 MLP/Switch", 4, False, True, False, 1),
+    ("M06", "F-FULL", "Full", 4, True, True, False, 0),
+    ("M07", "Z-PV8", "Frozen PV8", 8, False, False, True, 0),
+    ("M09", "Z-FULL", "Frozen Full", 4, True, True, True, 0),
+)
+CHECKS = ("code_config", "training", *METHODS, "efficiency_local", "efficiency_canonical",
+          "diagnostics_applicable", "hf_weights", "reproducibility", "synced", "verified")
+
+def matrix():
+    for dataset, prefix, batch, instances, stride, prompts in (
+            ("CARGO", "C", 256, 4, [12, 12], 16), ("LAGPeR", "L", 128, 8, [12, 10], 8)):
+        for model, suffix, title, experts, e6, e7, frozen, priority in MODELS:
+            initialization = "JX" if model == "M01" else "E240"
+            group = "FROZEN" if frozen else ("OFFICIAL" if model == "M01" else "FORMAL-PV")
+            yield dict(id=f"{prefix}-{suffix}", model_id=model, label=title, dataset=dataset,
+                       group=f"{prefix}-{group}", priority=priority, batch=batch, instances=instances,
+                       resolution=[256, 128], stride=stride, prompt_length=prompts, prompt_depth=2,
+                       experts=experts, expert_top_k=2, graph_top_k=64, e6=e6, e7=e7, frozen=frozen,
+                       initialization=initialization, pretrained_lr_factor=0 if frozen else (1 if model == "M01" else .2),
+                       epochs=120, seed=0, warmup=2000, checkpoint_period=5, eval_batch=128,
+                       batch_accumulation=1, amp=True, activation_checkpointing=True,
+                       steps_per_epoch=200 if prefix == "C" else None, protocols=list(PROTOCOLS[dataset]),
+                       methods=list(METHODS), postprocessing={"alpha_qe":{"k":2,"alpha":3},
+                       "reranking":{"k1":20,"k2":6,"lambda":.3}}, required_checks=list(CHECKS))
+
+SPECS = {item["id"]: item for item in matrix()}
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+
+def read(path, default=None):
+    path = Path(path)
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else default
+
+def put(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        json.dump(obj, stream, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+        stream.write("\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary, path)

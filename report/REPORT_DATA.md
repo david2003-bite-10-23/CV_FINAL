@@ -1,0 +1,340 @@
+# ViSA 期末研究資料包
+
+v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
+
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `Pending`。
+
+完成 **0/16（0%）**。TODO 16 · RUNNING 0 · COMPLETED 0。
+
+狀態來源 本機初始化盤點，同步時間 待首次遠端同步。
+
+# 研究動機
+
+跨空地行人辨識同時受到視角、裁切、尺度、遮擋和光照影響。ViSA 以視角共通與特定的特徵支撐檢索。此研究檢驗 PersonViT 初始化、Expert 數量及兩項固定改進在 CARGO 與 LAGPeR 的效果。作者、學號與貢獻分工待組員填寫私有報告輸入。
+
+
+
+# ViSA 原始架構
+
+RGB 256×128 送入 ViT-B/16，寬度 768。CARGO 以 stride 12×12 形成 210 個 patch，LAGPeR 以 12×10 形成 252 個。VAB 有 CLS、view 與 patch tokens。ETGM 以 INV 路由 Shared，SPE 依視角路由 Aerial 或 Ground，使用三個 Expert bank，選取 Top-2 並對選中的 logits 做 softmax。原版 expert 以學習到的 prompt 查詢其輸入，分支輸出送入 DLFM 的 shared GCN。DLFM 以兩組 cosine 分數各選 64，gather 原始特徵，拼接語意 token 並建圖，接 attention、FFN 與融合。檢索用 1536 維全域與局部合併特徵。Loss 有全域／局部 identity CE 和 triplet，另有 view CE、正交與原 MoE 負載平衡。程式保留官方共享 GCN 與原梯度路徑，完整設定須核對各 run 的 resolved config。
+
+
+
+# 改進架構
+
+Full 使用 PersonViT Teacher E240、每組四個 experts、E6 和 E7。E6 保護原始 48，從 rank 49–96 greedy 補 16。R 是逐圖逐分支 min-max cosine。局部冗餘為 max(正 cosine × Gaussian grid proximity)，λ=.10、σ=1。SPE 再對已選 INV 的同一格扣 β=.03，重疊仍允許。E7 三組各用 768→64→4 MLP，中間 GELU。訓練負載平衡採 4 Σ stopgrad(fᵢ) pᵢ，fᵢ 由實際 Top-2 dispatch 計數，pᵢ 取完整 FP32 softmax 平均，保留 group reduction 與 0.0001 係數。E5、Depth、Mask 與 Parsing 屬歷史研究。
+
+
+
+# 實作細節
+
+CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。PV 預訓練 LR 為 0.2 倍，Frozen encoder 排除於 optimizer。測試 batch 128。LAGPeR 官方 Expert Top-3 在本研究覆寫為 Top-2。
+
+
+
+# 資料集
+
+CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批次數。正式 CARGO 使用完整官方 train，CARGO 測試為 ALL、AG、GG、AA。LAGPeR 保留 AG、GA、GAG。官方測試清單只在鎖定 E120 後載入，按官方 camera/view 排除規則。未取得本機 LAGPeR 完整資料的分割統計。
+
+
+
+# 實驗設計
+
+同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。共十六個 E120 任務。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
+
+
+
+# 正式主結果
+
+以下每格均為 Rank-1 / mAP。Published／TA 行為外部參考。空值代表缺少通過規範驗收的對應數據。
+
+## CARGO 正式 Plain 主表
+
+| 模型 | ALL | AG | GG | AA |
+|---|---|---|---|---|
+| ViSA published（Table 1） | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
+| TA B64（規格轉錄） | 68.59 / 62.98 | 70.21 / 70.20 | 85.71 / 78.14 | 82.50 / 66.98 |
+| M01 JX8 | — | — | — | — |
+| M02 PV8 | — | — | — | — |
+| M03 PV4 | — | — | — | — |
+| M04 E6 SRCPS | — | — | — | — |
+| M05 E7 MLP/Switch | — | — | — | — |
+| M06 Full | — | — | — | — |
+| M07 Frozen PV8 | — | — | — | — |
+| M09 Frozen Full | — | — | — | — |
+
+## LAGPeR 正式 Plain 主表
+
+| 模型 | AG | GA | GAG |
+|---|---|---|---|
+| ViSA published（Table 4） | 41.37 / 30.42 | 35.06 / 33.59 | 25.61 / 20.31 |
+| M01 JX8 | — | — | — |
+| M02 PV8 | — | — | — |
+| M03 PV4 | — | — | — |
+| M04 E6 SRCPS | — | — | — |
+| M05 E7 MLP/Switch | — | — | — |
+| M06 Full | — | — | — |
+| M07 Frozen PV8 | — | — | — |
+| M09 Frozen Full | — | — | — |
+
+
+# 消融
+
+百分點由同資料集同協議的 Plain 成績計算。PV8 對 PV4 隔離 Expert 數量，PV4/E6/E7/Full 組成 2×2，Frozen 比較同初始化與同凍結範圍。
+
+## CARGO 消融差值（R1 / mAP 百分點）
+
+| 比較 | ALL | AG | GG | AA |
+|---|---|---|---|---|
+| 預訓練組合與 LR | — / — | — / — | — / — | — / — |
+| 4 vs 8 Experts | — / — | — / — | — / — | — / — |
+| E6−PV4 | — / — | — / — | — / — | — / — |
+| E7−PV4 | — / — | — / — | — / — | — / — |
+| Full−E7 | — / — | — / — | — / — | — / — |
+| Full−E6 | — / — | — / — | — / — | — / — |
+| 交互作用 | — / — | — / — | — / — | — / — |
+| Frozen Full−Frozen PV8 | — / — | — / — | — / — | — / — |
+| Frozen PV8−PV8 | — / — | — / — | — / — | — / — |
+| Frozen Full−Full | — / — | — / — | — / — | — / — |
+
+## LAGPeR 消融差值（R1 / mAP 百分點）
+
+| 比較 | AG | GA | GAG |
+|---|---|---|---|
+| 預訓練組合與 LR | — / — | — / — | — / — |
+| 4 vs 8 Experts | — / — | — / — | — / — |
+| E6−PV4 | — / — | — / — | — / — |
+| E7−PV4 | — / — | — / — | — / — |
+| Full−E7 | — / — | — / — | — / — |
+| Full−E6 | — / — | — / — | — / — |
+| 交互作用 | — / — | — / — | — / — |
+| Frozen Full−Frozen PV8 | — / — | — / — | — / — |
+| Frozen PV8−PV8 | — / — | — / — | — / — |
+| Frozen Full−Full | — / — | — / — | — / — |
+
+
+# Frozen
+
+Freeze 包含 patch embedding、pos_embed、CLS、全 ViT blocks、base norm 與 b1。原 ViSA 新增 view/task tokens、Expert、共享 GCN 和 ReID heads 保持可訓練。檢查 encoder 初末 hash、參數梯度與 optimizer exclusion，並保持凍結 blocks 的 eval mode。
+
+
+
+# 效率
+
+共同硬體以 FP32、256×128、batch 1，先 warmup 50 次再記 200 個模型 CUDA event，兩次反序。Params 分總量、可訓練與推論，FLOP counter 附不支援的 ops。後處理與抽特徵獨立計時。
+
+| 模型 | 共同硬體 | 視角 | Total | Trainable | GFLOPs | Latency (ms) | GPU |
+|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | — |
+
+# 後處理
+
+Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後再 query expansion。Re-ranking 固定 k1=20、k2=6、λ=.3，用 k-reciprocal Jaccard 與原 cosine 距離混合。兩種後處理各自執行，PID 只用於評分。
+
+| 模型 | 方法 | 每協議 Rank-1 / mAP 與檢索時間 |
+|---|---|---|
+| C-R0 | plain | ALL — · AG — · GG — · AA — |
+| C-R0 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-R0 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-PV8 | plain | ALL — · AG — · GG — · AA — |
+| C-F-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-PV8 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-PV4 | plain | ALL — · AG — · GG — · AA — |
+| C-F-PV4 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-PV4 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-E6 | plain | ALL — · AG — · GG — · AA — |
+| C-F-E6 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-E6 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-E7 | plain | ALL — · AG — · GG — · AA — |
+| C-F-E7 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-E7 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-FULL | plain | ALL — · AG — · GG — · AA — |
+| C-F-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-FULL | reranking | ALL — · AG — · GG — · AA — |
+| C-Z-PV8 | plain | ALL — · AG — · GG — · AA — |
+| C-Z-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-Z-PV8 | reranking | ALL — · AG — · GG — · AA — |
+| C-Z-FULL | plain | ALL — · AG — · GG — · AA — |
+| C-Z-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-Z-FULL | reranking | ALL — · AG — · GG — · AA — |
+| L-R0 | plain | AG — · GA — · GAG — |
+| L-R0 | alpha_qe | AG — · GA — · GAG — |
+| L-R0 | reranking | AG — · GA — · GAG — |
+| L-F-PV8 | plain | AG — · GA — · GAG — |
+| L-F-PV8 | alpha_qe | AG — · GA — · GAG — |
+| L-F-PV8 | reranking | AG — · GA — · GAG — |
+| L-F-PV4 | plain | AG — · GA — · GAG — |
+| L-F-PV4 | alpha_qe | AG — · GA — · GAG — |
+| L-F-PV4 | reranking | AG — · GA — · GAG — |
+| L-F-E6 | plain | AG — · GA — · GAG — |
+| L-F-E6 | alpha_qe | AG — · GA — · GAG — |
+| L-F-E6 | reranking | AG — · GA — · GAG — |
+| L-F-E7 | plain | AG — · GA — · GAG — |
+| L-F-E7 | alpha_qe | AG — · GA — · GAG — |
+| L-F-E7 | reranking | AG — · GA — · GAG — |
+| L-F-FULL | plain | AG — · GA — · GAG — |
+| L-F-FULL | alpha_qe | AG — · GA — · GAG — |
+| L-F-FULL | reranking | AG — · GA — · GAG — |
+| L-Z-PV8 | plain | AG — · GA — · GAG — |
+| L-Z-PV8 | alpha_qe | AG — · GA — · GAG — |
+| L-Z-PV8 | reranking | AG — · GA — · GAG — |
+| L-Z-FULL | plain | AG — · GA — · GAG — |
+| L-Z-FULL | alpha_qe | AG — · GA — · GAG — |
+| L-Z-FULL | reranking | AG — · GA — · GAG — |
+
+# 歷史研究
+
+結果含上游研究與本機 E3–E7 的可追溯紀錄。低光、Depth、Mask、輕量 Expert 與探索型 Router 各自保留來源，歷史正負結果不代替正式 E120。
+
+| 模型 | 來源 | 協議 | 方法 | R1 | mAP | 證據 |
+|---|---|---|---|---|---|---|
+| C-P-E3 | local | AA | aqe | 91.57 | 89.94 | IMPORTED |
+| C-P-E3 | local | AA | plain | 89.96 | 84.64 | IMPORTED |
+| C-P-E3 | local | AA | reranking | 90.36 | 88.13 | IMPORTED |
+| C-P-E3 | local | AG | aqe | 88.80 | 89.65 | IMPORTED |
+| C-P-E3 | local | AG | plain | 90.00 | 85.99 | IMPORTED |
+| C-P-E3 | local | AG | reranking | 89.60 | 89.89 | IMPORTED |
+| C-P-E3 | local | ALL | aqe | 93.60 | 92.15 | IMPORTED |
+| C-P-E3 | local | ALL | plain | 93.40 | 87.77 | IMPORTED |
+| C-P-E3 | local | ALL | reranking | 94.00 | 93.33 | IMPORTED |
+| C-P-E3 | local | GG | aqe | 96.00 | 95.12 | IMPORTED |
+| C-P-E3 | local | GG | plain | 96.80 | 92.85 | IMPORTED |
+| C-P-E3 | local | GG | reranking | 96.80 | 95.50 | IMPORTED |
+| C-P-E4 | local | AA | aqe | 91.97 | 90.03 | IMPORTED |
+| C-P-E4 | local | AA | plain | 90.76 | 84.53 | IMPORTED |
+| C-P-E4 | local | AA | reranking | 91.16 | 88.27 | IMPORTED |
+| C-P-E4 | local | AG | aqe | 88.80 | 89.19 | IMPORTED |
+| C-P-E4 | local | AG | plain | 90.40 | 85.74 | IMPORTED |
+| C-P-E4 | local | AG | reranking | 90.80 | 90.40 | IMPORTED |
+| C-P-E4 | local | ALL | aqe | 94.20 | 92.42 | IMPORTED |
+| C-P-E4 | local | ALL | plain | 93.80 | 87.72 | IMPORTED |
+| C-P-E4 | local | ALL | reranking | 94.00 | 93.24 | IMPORTED |
+| C-P-E4 | local | GG | aqe | 95.60 | 95.21 | IMPORTED |
+| C-P-E4 | local | GG | plain | 96.40 | 92.85 | IMPORTED |
+| C-P-E4 | local | GG | reranking | 96.40 | 95.47 | IMPORTED |
+| C-P-E5 | local | AA | plain | 89.96 | 84.15 | IMPORTED |
+| C-P-E5 | local | AG | plain | 90.00 | 85.88 | IMPORTED |
+| C-P-E5 | local | ALL | plain | 93.40 | 87.72 | IMPORTED |
+| C-P-E5 | local | GG | plain | 96.40 | 92.81 | IMPORTED |
+| C-P-E6 | local | AA | plain | 91.97 | 84.83 | IMPORTED |
+| C-P-E6 | local | AG | plain | 91.20 | 86.33 | IMPORTED |
+| C-P-E6 | local | ALL | plain | 94.20 | 87.91 | IMPORTED |
+| C-P-E6 | local | GG | plain | 96.40 | 92.98 | IMPORTED |
+| C-P-E7 | local | AA | plain | 90.76 | 84.55 | IMPORTED |
+| C-P-E7 | local | AG | plain | 90.00 | 86.40 | IMPORTED |
+| C-P-E7 | local | ALL | plain | 93.80 | 88.05 | IMPORTED |
+| C-P-E7 | local | GG | plain | 96.00 | 93.03 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | base | 94.00 | 87.88 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | flip | 94.00 | 88.46 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | illum-center t=0.2 a=0.5 (agree 74%) | 93.80 | 87.89 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | illum-center t=0.2 a=1.0 (agree 74%) | 94.20 | 87.61 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | illum-center t=0.25 a=0.5 (agree 83%) | 94.00 | 87.90 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | illum-center t=0.25 a=1.0 (agree 83%) | 94.00 | 87.61 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | illum-center t=0.3 a=0.5 (agree 86%) | 94.00 | 87.91 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | illum-center t=0.3 a=1.0 (agree 86%) | 94.20 | 87.64 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | cam-center a=0.5 | 94.00 | 88.09 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | cam-center a=1.0 | 94.60 | 87.89 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k=1 alpha=1.0 | 94.00 | 92.05 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k=1 alpha=3.0 | 94.20 | 92.07 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k=2 alpha=1.0 | 93.60 | 92.33 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k=2 alpha=3.0 | 93.60 | 92.36 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k=3 alpha=1.0 | 93.60 | 92.54 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k=3 alpha=3.0 | 93.80 | 92.67 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | base | 89.60 | 86.00 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | flip | 90.00 | 86.69 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | illum-center t=0.2 a=0.5 (agree 76%) | 91.20 | 86.13 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | illum-center t=0.2 a=1.0 (agree 76%) | 90.00 | 85.83 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | illum-center t=0.25 a=0.5 (agree 83%) | 90.80 | 86.09 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | illum-center t=0.25 a=1.0 (agree 83%) | 90.00 | 85.89 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | illum-center t=0.3 a=0.5 (agree 84%) | 90.80 | 86.17 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | illum-center t=0.3 a=1.0 (agree 84%) | 90.00 | 85.97 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | cam-center a=0.5 | 90.80 | 86.03 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | cam-center a=1.0 | 90.00 | 85.80 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k=1 alpha=1.0 | 89.20 | 89.74 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k=1 alpha=3.0 | 89.20 | 89.76 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k=2 alpha=1.0 | 88.80 | 89.70 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k=2 alpha=3.0 | 88.80 | 89.92 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k=3 alpha=1.0 | 89.60 | 89.67 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k=3 alpha=3.0 | 89.60 | 89.65 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | base | 91.16 | 84.60 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | flip | 90.36 | 85.36 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | illum-center t=0.2 a=0.5 (agree 71%) | 90.76 | 84.42 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | illum-center t=0.2 a=1.0 (agree 71%) | 91.16 | 84.28 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | illum-center t=0.25 a=0.5 (agree 84%) | 91.16 | 84.54 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | illum-center t=0.25 a=1.0 (agree 84%) | 90.76 | 84.06 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | illum-center t=0.3 a=0.5 (agree 91%) | 90.76 | 84.52 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | illum-center t=0.3 a=1.0 (agree 91%) | 90.36 | 83.87 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | cam-center a=0.5 | 91.57 | 84.82 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | cam-center a=1.0 | 91.97 | 84.67 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k=1 alpha=1.0 | 89.56 | 88.75 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k=1 alpha=3.0 | 89.96 | 88.78 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k=2 alpha=1.0 | 91.16 | 89.47 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k=2 alpha=3.0 | 91.57 | 89.60 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k=3 alpha=1.0 | 90.76 | 89.31 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k=3 alpha=3.0 | 91.16 | 89.36 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | base | 96.80 | 92.98 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | flip | 97.20 | 93.50 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | illum-center t=0.2 a=0.5 (agree 75%) | 96.40 | 92.95 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | illum-center t=0.2 a=1.0 (agree 75%) | 96.40 | 92.70 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | illum-center t=0.25 a=0.5 (agree 82%) | 96.40 | 92.95 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | illum-center t=0.25 a=1.0 (agree 82%) | 96.40 | 92.70 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | illum-center t=0.3 a=0.5 (agree 83%) | 96.40 | 92.95 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | illum-center t=0.3 a=1.0 (agree 83%) | 96.40 | 92.65 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | cam-center a=0.5 | 96.40 | 93.06 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | cam-center a=1.0 | 96.40 | 92.90 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k=1 alpha=1.0 | 97.20 | 95.62 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k=1 alpha=3.0 | 97.20 | 95.65 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k=2 alpha=1.0 | 96.40 | 95.45 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k=2 alpha=3.0 | 96.40 | 95.46 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k=3 alpha=1.0 | 96.40 | 95.42 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k=3 alpha=3.0 | 96.40 | 95.43 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | base | 94.00 | 87.88 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe k2 a3 | 93.60 | 92.36 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | rerank k1=20 k2=6 l=0.3 | 94.60 | 93.76 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe -> rerank k1=20 k2=6 l=0.3 | 93.00 | 92.82 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL | aqe -> rerank k1=10 k2=6 l=0.3 | 92.60 | 91.69 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | base | 89.60 | 86.00 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe k2 a3 | 88.80 | 89.92 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | rerank k1=20 k2=6 l=0.3 | 90.40 | 90.03 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe -> rerank k1=20 k2=6 l=0.3 | 89.60 | 89.23 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AG | aqe -> rerank k1=10 k2=6 l=0.3 | 89.60 | 90.04 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | base | 91.16 | 84.60 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe k2 a3 | 91.57 | 89.60 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | rerank k1=20 k2=6 l=0.3 | 90.76 | 88.52 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe -> rerank k1=20 k2=6 l=0.3 | 91.16 | 88.43 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_AA | aqe -> rerank k1=10 k2=6 l=0.3 | 90.76 | 88.95 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | base | 96.80 | 92.98 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe k2 a3 | 96.40 | 95.46 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | rerank k1=20 k2=6 l=0.3 | 96.80 | 95.62 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe -> rerank k1=20 k2=6 l=0.3 | 96.80 | 94.62 | IMPORTED |
+| C-P-PV4 | peer | CARGO_VAL_GG | aqe -> rerank k1=10 k2=6 l=0.3 | 96.80 | 95.44 | IMPORTED |
+
+# 失敗案例
+
+正式圖需在相同 query 比較 JX8、PV4、Full，沿七協議抽固定 seed0 的成功和失敗案例，每類最多缺額時如實記錄。報告先記錄案例、排名和樣本標示，對遮擋或光照的推測清楚註記。發布圖需資料授權。
+
+
+
+# 限制
+
+單 seed 不能估計跨種子不確定性。CARGO AA 有效 query 較少，Rank-1 離散。已開發方案與過往 test 使用必須追溯。現階段主要缺口包括正式權重與原始證據、LAGPeR 本機資料、共同 GPU 計時、目標 GitHub／HF 和散布權。
+
+
+
+# 重現
+
+依 README 安裝固定環境。具權限時，用公開 HF 固定 revision 匿名下載 E120，驗 SHA256、strict load 並以鎖定 parser/evaluator 重算。乾淨 clone 須重算兩資料集 JX8/PV4/Full 的完整協議。GPU smoke 與 E120 重算、重新訓練的證據分開記錄。
+
+
+
+## 待補項目
+
+| 項目 | 狀態 |
+|---|---|
+| 正式資料稽核 | CARGO 待全量與測試隔離稽核，LAGPeR 缺資料 |
+| 四項跨模型診斷 | 待正式模型 |
+| 七協議檢索圖 | 待正式模型及圖片散布許可 |
+| 共同硬體 benchmark | 待 E120 及共同硬體 |
+| GitHub/HF 真實測試 | 待帳號、目標 URL、授權 |
+| GPT 論文資料包 | 初始化版，正式數據待驗收 |
+| 乾淨 clone 與繳交 | 待發布與完整實驗 |

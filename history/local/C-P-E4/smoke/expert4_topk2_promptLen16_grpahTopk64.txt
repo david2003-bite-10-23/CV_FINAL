@@ -1,0 +1,1398 @@
+[11/27 19:27:52] fastreid INFO: Rank of current process: 0. World size: 1
+[11/27 19:27:52] fastreid INFO: Environment info:
+----------------------  ------------------------------------------------------------------------------------------------------
+sys.platform            win32
+Python                  3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]
+numpy                   1.26.4
+fastreid                1.3 @<private-path>
+FASTREID_ENV_MODULE     <not set>
+PyTorch                 2.11.0+cu126 @<private-path>
+PyTorch debug build     False
+GPU available           True
+GPU 0                   NVIDIA GeForce RTX 3080 Ti Laptop GPU
+CUDA_HOME               None
+Pillow                  13.0.0
+torchvision             0.26.0+cu126 @<private-path>
+torchvision arch flags  <private-path>
+fvcore                  0.1.5.post20221221
+cv2                     4.11.0
+----------------------  ------------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 194234444
+  - Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.6
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 91.0.2  (built against CUDA 12.9)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.6, CUDNN_VERSION=9.10.2, CXX_COMPILER=<private-path>
+
+[11/27 19:27:52] fastreid INFO: Command line arguments: Namespace(eval_only=False)
+[11/27 19:27:52] fastreid INFO: Running with full config:
+CUDNN_BENCHMARK: True
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 0
+  SAMPLER_TRAIN: NaiveIdentitySampler
+  SET_WEIGHT: []
+DATASETS:
+  COMBINEALL: False
+  NAMES: ('CARGO_VAL',)
+  TESTS: ('CARGO_VAL', 'CARGO_VAL_AG', 'CARGO_VAL_AA', 'CARGO_VAL_GG')
+INPUT:
+  AFFINE:
+    ENABLED: False
+  AUGMIX:
+    ENABLED: False
+    PROB: 0.0
+  AUTOAUG:
+    ENABLED: False
+    PROB: 0.0
+  AUTOGAMMA:
+    ENABLED: False
+    MIN_GAMMA: 0.4
+    TARGET: 0.45
+  CAMERA: 0
+  CJ:
+    BRIGHTNESS: 0.15
+    CONTRAST: 0.15
+    ENABLED: False
+    HUE: 0.1
+    PROB: 0.5
+    SATURATION: 0.1
+  CROP:
+    ENABLED: False
+    RATIO: [0.75, 1.3333333333333333]
+    SCALE: [0.16, 1]
+    SIZE: [224, 224]
+  FLIP:
+    ENABLED: True
+    PROB: 0.5
+  LOWLIGHT:
+    BRIGHT_GAMMA: [0.4, 0.75]
+    BRIGHT_THRESH: 0.38
+    CONTRAST: [0.3, 0.7]
+    DARK_GAMMA: [2.0, 4.0]
+    DARK_THRESH: 0.3
+    ENABLED: False
+    NOISE: 0.02
+    PROB: 0.5
+    SATURATION: [0.3, 0.8]
+  PADDING:
+    ENABLED: True
+    MODE: constant
+    SIZE: 10
+  REA:
+    ENABLED: True
+    PROB: 0.5
+    VALUE: [123.675, 116.28, 103.53]
+  ROTATION:
+    DEGREES: 30
+    ENABLED: False
+  RPT:
+    ENABLED: False
+    PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+KD:
+  EMA:
+    ENABLED: False
+    MOMENTUM: 0.999
+  MODEL_CONFIG: []
+  MODEL_WEIGHTS: []
+MODEL:
+  BACKBONE:
+    ACTIVATION_CHECKPOINTING: True
+    ATT_DROP_RATE: 0.0
+    DEPTH: base
+    DROP_PATH_RATIO: 0.1
+    DROP_RATIO: 0.0
+    EXPERTS: 4
+    EXPERT_KV: global
+    EXPERT_PROMPT_STD: 0.02
+    EXPERT_QK_NORM: False
+    EXPERT_QK_SCALE_INIT: 10.0
+    FEAT_DIM: 768
+    GRAPH_PER_QUERY: False
+    GRAPH_TOP_K: 64
+    INNER_SUB: True
+    LAST_STRIDE: 1
+    MOE_BALANCE_LAMBDA: 0.0001
+    MOE_BALANCE_LOSS: official
+    NAME: build_multiview_vit_backbone_ViSA
+    NORM: BN
+    PILOT_VARIANT: E4
+    PRETRAIN: True
+    PRETRAIN_PATH: <private-path>
+    PROMPT_DEPTH: 2
+    PROMPT_LEN: 16
+    PROMPT_NAIVE_PROMPT: False
+    PROMPT_SCALE: 20.0
+    PROMPT_SHIFT: 5.0
+    ROUTER_INPUT: view
+    ROUTER_NOISE_STD: 0.0
+    SEPARATE_VIEW_GCN: False
+    SIE_COE: 3.0
+    STRIDE_SIZE: (12, 12)
+    TOP_K: 2
+    USE_PRM: True
+    USE_PROMPT: False
+    WITH_IBN: False
+    WITH_NL: False
+    WITH_SE: False
+  DEVICE: cuda
+  FREEZE_LAYERS: []
+  HEADS:
+    CLS_LAYER: Linear
+    EMBEDDING_DIM: 0
+    MARGIN: 0.0
+    NAME: EmbeddingHead
+    NECK_FEAT: before
+    NORM: BN
+    NUM_CLASSES: 0
+    POOL_LAYER: Identity
+    SCALE: 1
+    WITH_BNNECK: True
+  LOSSES:
+    CE:
+      ALPHA: 0.2
+      EPSILON: 0.0
+      SCALE: 1.0
+      VIEW_ID: True
+      VIEW_LAMBDA: 1.0
+      VIEW_OREG: True
+    CIRCLE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    COSFACE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    FL:
+      ALPHA: 0.25
+      GAMMA: 2
+      SCALE: 1.0
+    ILLUM:
+      ENABLED: False
+      NUM: 64
+      WEIGHT: 1.0
+    NAME: ('CrossEntropyLoss', 'TripletLoss')
+    PCL:
+      CROSS_WEIGHT: 0.5
+      ENABLED: False
+      MOMENTUM: 0.2
+      TEMP: 0.05
+      WEIGHT: 0.5
+    TRI:
+      HARD_MINING: True
+      MARGIN: 0.0
+      NORM_FEAT: False
+      SCALE: 1.0
+  META_ARCHITECTURE: Baseline_multiview_ViSA
+  PIXEL_MEAN: [127.5, 127.5, 127.5]
+  PIXEL_STD: [127.5, 127.5, 127.5]
+  QUEUE_SIZE: 8192
+  USE_VISA: True
+  WEIGHTS: 
+OUTPUT_DIR: <private-path>
+SEED: 0
+SOLVER:
+  AMP:
+    ENABLED: True
+  BASE_LR: 0.008
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 5
+  CLIP_GRADIENTS:
+    CLIP_TYPE: norm
+    CLIP_VALUE: 5.0
+    ENABLED: True
+    NORM_TYPE: 2.0
+  DELAY_EPOCHS: 0
+  ETA_MIN_LR: 1.6e-06
+  FREEZE_ITERS: 0
+  GAMMA: 0.1
+  HEADS_LR_FACTOR: 1.0
+  IMS_PER_BATCH: 256
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NESTEROV: False
+  OPT: SGD
+  PRETRAINED_LR_FACTOR: 0.2
+  PRETRAINED_PREFIXES: ['backbone.base.', 'backbone.b1.']
+  SCHED: CosineAnnealingLR
+  STEPS: [30, 55]
+  WARMUP_FACTOR: 0.01
+  WARMUP_ITERS: 300
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0005
+  WEIGHT_DECAY_NORM: 0.0005
+TEST:
+  AQE:
+    ALPHA: 3.0
+    ENABLED: False
+    QE_K: 5
+    QE_TIME: 1
+  EVAL_PERIOD: 5
+  FLIP:
+    ENABLED: False
+  IMS_PER_BATCH: 128
+  METRIC: cosine
+  NUM_WORKERS: 0
+  PRECISE_BN:
+    DATASET: Market1501
+    ENABLED: False
+    NUM_ITER: 300
+  RERANK:
+    ENABLED: False
+    K1: 20
+    K2: 6
+    LAMBDA: 0.3
+  ROC:
+    ENABLED: False
+[11/27 19:27:52] fastreid INFO: Full config saved to <private-path>
+[11/27 19:27:53] fastreid.engine.defaults INFO: Auto-scaling the num_classes=2250
+[11/27 19:27:54] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Loading pretrained model from <private-path>
+[11/27 19:27:54] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+[11/27 19:27:55] fastreid.engine.defaults INFO: Model:
+Baseline_multiview_ViSA(
+  (backbone): Vision_Transformer_ViSA(
+    (base): VisionTransformer_multiview(
+      (patch_embed): PatchEmbed_overlap(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(12, 12))
+      )
+      (pos_drop): Dropout(p=0.0, inplace=False)
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1-11): 11 x Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): DropPath()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+      (norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (b1): Sequential(
+      (0): Block(
+        (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (attn): Attention(
+          (qkv): Linear(in_features=768, out_features=2304, bias=True)
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): Linear(in_features=768, out_features=768, bias=True)
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (drop_path): DropPath()
+        (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (mlp): Mlp(
+          (fc1): Linear(in_features=768, out_features=3072, bias=True)
+          (act): GELU(approximate='none')
+          (fc2): Linear(in_features=3072, out_features=768, bias=True)
+          (drop): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (share_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (sky_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ground_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (share_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (sky_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (ground_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (share_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (view_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (norm_share): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (norm_view): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (final_attn_token_to_image): OutAttenBlock(
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+  (view_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2, scale=1, margin=0.0)
+  )
+  (local_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+)
+[11/27 19:28:42] fastreid INFO: Rank of current process: 0. World size: 1
+[11/27 19:28:42] fastreid INFO: Environment info:
+----------------------  ------------------------------------------------------------------------------------------------------
+sys.platform            win32
+Python                  3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]
+numpy                   1.26.4
+fastreid                1.3 @<private-path>
+FASTREID_ENV_MODULE     <not set>
+PyTorch                 2.11.0+cu126 @<private-path>
+PyTorch debug build     False
+GPU available           True
+GPU 0                   NVIDIA GeForce RTX 3080 Ti Laptop GPU
+CUDA_HOME               None
+Pillow                  13.0.0
+torchvision             0.26.0+cu126 @<private-path>
+torchvision arch flags  <private-path>
+fvcore                  0.1.5.post20221221
+cv2                     4.11.0
+----------------------  ------------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 194234444
+  - Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.6
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 91.0.2  (built against CUDA 12.9)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.6, CUDNN_VERSION=9.10.2, CXX_COMPILER=<private-path>
+
+[11/27 19:28:42] fastreid INFO: Command line arguments: Namespace(eval_only=False)
+[11/27 19:28:42] fastreid INFO: Running with full config:
+CUDNN_BENCHMARK: True
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 0
+  SAMPLER_TRAIN: NaiveIdentitySampler
+  SET_WEIGHT: []
+DATASETS:
+  COMBINEALL: False
+  NAMES: ('CARGO_VAL',)
+  TESTS: ('CARGO_VAL', 'CARGO_VAL_AG', 'CARGO_VAL_AA', 'CARGO_VAL_GG')
+INPUT:
+  AFFINE:
+    ENABLED: False
+  AUGMIX:
+    ENABLED: False
+    PROB: 0.0
+  AUTOAUG:
+    ENABLED: False
+    PROB: 0.0
+  AUTOGAMMA:
+    ENABLED: False
+    MIN_GAMMA: 0.4
+    TARGET: 0.45
+  CAMERA: 0
+  CJ:
+    BRIGHTNESS: 0.15
+    CONTRAST: 0.15
+    ENABLED: False
+    HUE: 0.1
+    PROB: 0.5
+    SATURATION: 0.1
+  CROP:
+    ENABLED: False
+    RATIO: [0.75, 1.3333333333333333]
+    SCALE: [0.16, 1]
+    SIZE: [224, 224]
+  FLIP:
+    ENABLED: True
+    PROB: 0.5
+  LOWLIGHT:
+    BRIGHT_GAMMA: [0.4, 0.75]
+    BRIGHT_THRESH: 0.38
+    CONTRAST: [0.3, 0.7]
+    DARK_GAMMA: [2.0, 4.0]
+    DARK_THRESH: 0.3
+    ENABLED: False
+    NOISE: 0.02
+    PROB: 0.5
+    SATURATION: [0.3, 0.8]
+  PADDING:
+    ENABLED: True
+    MODE: constant
+    SIZE: 10
+  REA:
+    ENABLED: True
+    PROB: 0.5
+    VALUE: [123.675, 116.28, 103.53]
+  ROTATION:
+    DEGREES: 30
+    ENABLED: False
+  RPT:
+    ENABLED: False
+    PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+KD:
+  EMA:
+    ENABLED: False
+    MOMENTUM: 0.999
+  MODEL_CONFIG: []
+  MODEL_WEIGHTS: []
+MODEL:
+  BACKBONE:
+    ACTIVATION_CHECKPOINTING: True
+    ATT_DROP_RATE: 0.0
+    DEPTH: base
+    DROP_PATH_RATIO: 0.1
+    DROP_RATIO: 0.0
+    EXPERTS: 4
+    EXPERT_KV: global
+    EXPERT_PROMPT_STD: 0.02
+    EXPERT_QK_NORM: False
+    EXPERT_QK_SCALE_INIT: 10.0
+    FEAT_DIM: 768
+    GRAPH_PER_QUERY: False
+    GRAPH_TOP_K: 64
+    INNER_SUB: True
+    LAST_STRIDE: 1
+    MOE_BALANCE_LAMBDA: 0.0001
+    MOE_BALANCE_LOSS: official
+    NAME: build_multiview_vit_backbone_ViSA
+    NORM: BN
+    PILOT_VARIANT: E4
+    PRETRAIN: True
+    PRETRAIN_PATH: <private-path>
+    PROMPT_DEPTH: 2
+    PROMPT_LEN: 16
+    PROMPT_NAIVE_PROMPT: False
+    PROMPT_SCALE: 20.0
+    PROMPT_SHIFT: 5.0
+    ROUTER_INPUT: view
+    ROUTER_NOISE_STD: 0.0
+    SEPARATE_VIEW_GCN: False
+    SIE_COE: 3.0
+    STRIDE_SIZE: (12, 12)
+    TOP_K: 2
+    USE_PRM: True
+    USE_PROMPT: False
+    WITH_IBN: False
+    WITH_NL: False
+    WITH_SE: False
+  DEVICE: cuda
+  FREEZE_LAYERS: []
+  HEADS:
+    CLS_LAYER: Linear
+    EMBEDDING_DIM: 0
+    MARGIN: 0.0
+    NAME: EmbeddingHead
+    NECK_FEAT: before
+    NORM: BN
+    NUM_CLASSES: 0
+    POOL_LAYER: Identity
+    SCALE: 1
+    WITH_BNNECK: True
+  LOSSES:
+    CE:
+      ALPHA: 0.2
+      EPSILON: 0.0
+      SCALE: 1.0
+      VIEW_ID: True
+      VIEW_LAMBDA: 1.0
+      VIEW_OREG: True
+    CIRCLE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    COSFACE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    FL:
+      ALPHA: 0.25
+      GAMMA: 2
+      SCALE: 1.0
+    ILLUM:
+      ENABLED: False
+      NUM: 64
+      WEIGHT: 1.0
+    NAME: ('CrossEntropyLoss', 'TripletLoss')
+    PCL:
+      CROSS_WEIGHT: 0.5
+      ENABLED: False
+      MOMENTUM: 0.2
+      TEMP: 0.05
+      WEIGHT: 0.5
+    TRI:
+      HARD_MINING: True
+      MARGIN: 0.0
+      NORM_FEAT: False
+      SCALE: 1.0
+  META_ARCHITECTURE: Baseline_multiview_ViSA
+  PIXEL_MEAN: [127.5, 127.5, 127.5]
+  PIXEL_STD: [127.5, 127.5, 127.5]
+  QUEUE_SIZE: 8192
+  USE_VISA: True
+  WEIGHTS: 
+OUTPUT_DIR: <private-path>
+SEED: 0
+SOLVER:
+  AMP:
+    ENABLED: True
+  BASE_LR: 0.008
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 5
+  CLIP_GRADIENTS:
+    CLIP_TYPE: norm
+    CLIP_VALUE: 5.0
+    ENABLED: True
+    NORM_TYPE: 2.0
+  DELAY_EPOCHS: 0
+  ETA_MIN_LR: 1.6e-06
+  FREEZE_ITERS: 0
+  GAMMA: 0.1
+  HEADS_LR_FACTOR: 1.0
+  IMS_PER_BATCH: 256
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NESTEROV: False
+  OPT: SGD
+  PRETRAINED_LR_FACTOR: 0.2
+  PRETRAINED_PREFIXES: ['backbone.base.', 'backbone.b1.']
+  SCHED: CosineAnnealingLR
+  STEPS: [30, 55]
+  WARMUP_FACTOR: 0.01
+  WARMUP_ITERS: 300
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0005
+  WEIGHT_DECAY_NORM: 0.0005
+TEST:
+  AQE:
+    ALPHA: 3.0
+    ENABLED: False
+    QE_K: 5
+    QE_TIME: 1
+  EVAL_PERIOD: 5
+  FLIP:
+    ENABLED: False
+  IMS_PER_BATCH: 128
+  METRIC: cosine
+  NUM_WORKERS: 0
+  PRECISE_BN:
+    DATASET: Market1501
+    ENABLED: False
+    NUM_ITER: 300
+  RERANK:
+    ENABLED: False
+    K1: 20
+    K2: 6
+    LAMBDA: 0.3
+  ROC:
+    ENABLED: False
+[11/27 19:28:42] fastreid INFO: Full config saved to <private-path>
+[11/27 19:28:43] fastreid.engine.defaults INFO: Auto-scaling the num_classes=2250
+[11/27 19:28:45] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Loading pretrained model from <private-path>
+[11/27 19:28:45] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+[11/27 19:28:45] fastreid.engine.defaults INFO: Model:
+Baseline_multiview_ViSA(
+  (backbone): Vision_Transformer_ViSA(
+    (base): VisionTransformer_multiview(
+      (patch_embed): PatchEmbed_overlap(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(12, 12))
+      )
+      (pos_drop): Dropout(p=0.0, inplace=False)
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1-11): 11 x Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): DropPath()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+      (norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (b1): Sequential(
+      (0): Block(
+        (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (attn): Attention(
+          (qkv): Linear(in_features=768, out_features=2304, bias=True)
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): Linear(in_features=768, out_features=768, bias=True)
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (drop_path): DropPath()
+        (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (mlp): Mlp(
+          (fc1): Linear(in_features=768, out_features=3072, bias=True)
+          (act): GELU(approximate='none')
+          (fc2): Linear(in_features=3072, out_features=768, bias=True)
+          (drop): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (share_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (sky_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ground_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (share_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (sky_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (ground_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (share_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (view_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (norm_share): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (norm_view): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (final_attn_token_to_image): OutAttenBlock(
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+  (view_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2, scale=1, margin=0.0)
+  )
+  (local_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+)
+[11/27 19:33:14] fastreid INFO: Rank of current process: 0. World size: 1
+[11/27 19:33:14] fastreid INFO: Environment info:
+----------------------  ------------------------------------------------------------------------------------------------------
+sys.platform            win32
+Python                  3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:05) [MSC v.1942 64 bit (AMD64)]
+numpy                   1.26.4
+fastreid                1.3 @<private-path>
+FASTREID_ENV_MODULE     <not set>
+PyTorch                 2.11.0+cu126 @<private-path>
+PyTorch debug build     False
+GPU available           True
+GPU 0                   NVIDIA GeForce RTX 3080 Ti Laptop GPU
+CUDA_HOME               None
+Pillow                  13.0.0
+torchvision             0.26.0+cu126 @<private-path>
+torchvision arch flags  <private-path>
+fvcore                  0.1.5.post20221221
+cv2                     4.11.0
+----------------------  ------------------------------------------------------------------------------------------------------
+PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 194234444
+  - Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.6
+  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90
+  - CuDNN 91.0.2  (built against CUDA 12.9)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.6, CUDNN_VERSION=9.10.2, CXX_COMPILER=<private-path>
+
+[11/27 19:33:14] fastreid INFO: Command line arguments: Namespace(eval_only=False)
+[11/27 19:33:14] fastreid INFO: Running with full config:
+CUDNN_BENCHMARK: True
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 0
+  SAMPLER_TRAIN: NaiveIdentitySampler
+  SET_WEIGHT: []
+DATASETS:
+  COMBINEALL: False
+  NAMES: ('CARGO_VAL',)
+  TESTS: ('CARGO_VAL', 'CARGO_VAL_AG', 'CARGO_VAL_AA', 'CARGO_VAL_GG')
+INPUT:
+  AFFINE:
+    ENABLED: False
+  AUGMIX:
+    ENABLED: False
+    PROB: 0.0
+  AUTOAUG:
+    ENABLED: False
+    PROB: 0.0
+  AUTOGAMMA:
+    ENABLED: False
+    MIN_GAMMA: 0.4
+    TARGET: 0.45
+  CAMERA: 0
+  CJ:
+    BRIGHTNESS: 0.15
+    CONTRAST: 0.15
+    ENABLED: False
+    HUE: 0.1
+    PROB: 0.5
+    SATURATION: 0.1
+  CROP:
+    ENABLED: False
+    RATIO: [0.75, 1.3333333333333333]
+    SCALE: [0.16, 1]
+    SIZE: [224, 224]
+  FLIP:
+    ENABLED: True
+    PROB: 0.5
+  LOWLIGHT:
+    BRIGHT_GAMMA: [0.4, 0.75]
+    BRIGHT_THRESH: 0.38
+    CONTRAST: [0.3, 0.7]
+    DARK_GAMMA: [2.0, 4.0]
+    DARK_THRESH: 0.3
+    ENABLED: False
+    NOISE: 0.02
+    PROB: 0.5
+    SATURATION: [0.3, 0.8]
+  PADDING:
+    ENABLED: True
+    MODE: constant
+    SIZE: 10
+  REA:
+    ENABLED: True
+    PROB: 0.5
+    VALUE: [123.675, 116.28, 103.53]
+  ROTATION:
+    DEGREES: 30
+    ENABLED: False
+  RPT:
+    ENABLED: False
+    PROB: 0.5
+  SIZE_TEST: [256, 128]
+  SIZE_TRAIN: [256, 128]
+KD:
+  EMA:
+    ENABLED: False
+    MOMENTUM: 0.999
+  MODEL_CONFIG: []
+  MODEL_WEIGHTS: []
+MODEL:
+  BACKBONE:
+    ACTIVATION_CHECKPOINTING: True
+    ATT_DROP_RATE: 0.0
+    DEPTH: base
+    DROP_PATH_RATIO: 0.1
+    DROP_RATIO: 0.0
+    EXPERTS: 4
+    EXPERT_KV: global
+    EXPERT_PROMPT_STD: 0.02
+    EXPERT_QK_NORM: False
+    EXPERT_QK_SCALE_INIT: 10.0
+    FEAT_DIM: 768
+    GRAPH_PER_QUERY: False
+    GRAPH_TOP_K: 64
+    INNER_SUB: True
+    LAST_STRIDE: 1
+    MOE_BALANCE_LAMBDA: 0.0001
+    MOE_BALANCE_LOSS: official
+    NAME: build_multiview_vit_backbone_ViSA
+    NORM: BN
+    PILOT_VARIANT: E4
+    PRETRAIN: True
+    PRETRAIN_PATH: <private-path>
+    PROMPT_DEPTH: 2
+    PROMPT_LEN: 16
+    PROMPT_NAIVE_PROMPT: False
+    PROMPT_SCALE: 20.0
+    PROMPT_SHIFT: 5.0
+    ROUTER_INPUT: view
+    ROUTER_NOISE_STD: 0.0
+    SEPARATE_VIEW_GCN: False
+    SIE_COE: 3.0
+    STRIDE_SIZE: (12, 12)
+    TOP_K: 2
+    USE_PRM: True
+    USE_PROMPT: False
+    WITH_IBN: False
+    WITH_NL: False
+    WITH_SE: False
+  DEVICE: cuda
+  FREEZE_LAYERS: []
+  HEADS:
+    CLS_LAYER: Linear
+    EMBEDDING_DIM: 0
+    MARGIN: 0.0
+    NAME: EmbeddingHead
+    NECK_FEAT: before
+    NORM: BN
+    NUM_CLASSES: 0
+    POOL_LAYER: Identity
+    SCALE: 1
+    WITH_BNNECK: True
+  LOSSES:
+    CE:
+      ALPHA: 0.2
+      EPSILON: 0.0
+      SCALE: 1.0
+      VIEW_ID: True
+      VIEW_LAMBDA: 1.0
+      VIEW_OREG: True
+    CIRCLE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    COSFACE:
+      GAMMA: 128
+      MARGIN: 0.25
+      SCALE: 1.0
+    FL:
+      ALPHA: 0.25
+      GAMMA: 2
+      SCALE: 1.0
+    ILLUM:
+      ENABLED: False
+      NUM: 64
+      WEIGHT: 1.0
+    NAME: ('CrossEntropyLoss', 'TripletLoss')
+    PCL:
+      CROSS_WEIGHT: 0.5
+      ENABLED: False
+      MOMENTUM: 0.2
+      TEMP: 0.05
+      WEIGHT: 0.5
+    TRI:
+      HARD_MINING: True
+      MARGIN: 0.0
+      NORM_FEAT: False
+      SCALE: 1.0
+  META_ARCHITECTURE: Baseline_multiview_ViSA
+  PIXEL_MEAN: [127.5, 127.5, 127.5]
+  PIXEL_STD: [127.5, 127.5, 127.5]
+  QUEUE_SIZE: 8192
+  USE_VISA: True
+  WEIGHTS: 
+OUTPUT_DIR: <private-path>
+SEED: 0
+SOLVER:
+  AMP:
+    ENABLED: True
+  BASE_LR: 0.008
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 5
+  CLIP_GRADIENTS:
+    CLIP_TYPE: norm
+    CLIP_VALUE: 5.0
+    ENABLED: True
+    NORM_TYPE: 2.0
+  DELAY_EPOCHS: 0
+  ETA_MIN_LR: 1.6e-06
+  FREEZE_ITERS: 0
+  GAMMA: 0.1
+  HEADS_LR_FACTOR: 1.0
+  IMS_PER_BATCH: 256
+  MAX_EPOCH: 20
+  MOMENTUM: 0.9
+  NESTEROV: False
+  OPT: SGD
+  PRETRAINED_LR_FACTOR: 0.2
+  PRETRAINED_PREFIXES: ['backbone.base.', 'backbone.b1.']
+  SCHED: CosineAnnealingLR
+  STEPS: [30, 55]
+  WARMUP_FACTOR: 0.01
+  WARMUP_ITERS: 300
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: 0.0005
+  WEIGHT_DECAY_NORM: 0.0005
+TEST:
+  AQE:
+    ALPHA: 3.0
+    ENABLED: False
+    QE_K: 5
+    QE_TIME: 1
+  EVAL_PERIOD: 5
+  FLIP:
+    ENABLED: False
+  IMS_PER_BATCH: 128
+  METRIC: cosine
+  NUM_WORKERS: 0
+  PRECISE_BN:
+    DATASET: Market1501
+    ENABLED: False
+    NUM_ITER: 300
+  RERANK:
+    ENABLED: False
+    K1: 20
+    K2: 6
+    LAMBDA: 0.3
+  ROC:
+    ENABLED: False
+[11/27 19:33:14] fastreid INFO: Full config saved to <private-path>
+[11/27 19:33:15] fastreid.engine.defaults INFO: Auto-scaling the num_classes=2250
+[11/27 19:33:17] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Loading pretrained model from <private-path>
+[11/27 19:33:17] fastreid.modeling.backbones.vision_transformer_multiview_ViSA INFO: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+[11/27 19:33:18] fastreid.engine.defaults INFO: Model:
+Baseline_multiview_ViSA(
+  (backbone): Vision_Transformer_ViSA(
+    (base): VisionTransformer_multiview(
+      (patch_embed): PatchEmbed_overlap(
+        (proj): Conv2d(3, 768, kernel_size=(16, 16), stride=(12, 12))
+      )
+      (pos_drop): Dropout(p=0.0, inplace=False)
+      (blocks): ModuleList(
+        (0): Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): Identity()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+        (1-11): 11 x Block(
+          (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=True)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (drop_path): DropPath()
+          (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=3072, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=3072, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+        )
+      )
+      (norm): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (b1): Sequential(
+      (0): Block(
+        (norm1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (attn): Attention(
+          (qkv): Linear(in_features=768, out_features=2304, bias=True)
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): Linear(in_features=768, out_features=768, bias=True)
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (drop_path): DropPath()
+        (norm2): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+        (mlp): Mlp(
+          (fc1): Linear(in_features=768, out_features=3072, bias=True)
+          (act): GELU(approximate='none')
+          (fc2): Linear(in_features=3072, out_features=768, bias=True)
+          (drop): Dropout(p=0.0, inplace=False)
+        )
+      )
+      (1): LayerNorm((768,), eps=1e-06, elementwise_affine=True)
+    )
+    (share_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (sky_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (ground_experts): ModuleList(
+      (0-3): 4 x MoEBlock(
+        (prm): PromptRecapBlock(
+          (cross_attn): CrossAttention(
+            (q_proj): Linear(in_features=768, out_features=768, bias=True)
+            (k_proj): Linear(in_features=768, out_features=768, bias=True)
+            (v_proj): Linear(in_features=768, out_features=768, bias=True)
+            (out_proj): Linear(in_features=768, out_features=768, bias=True)
+          )
+          (norm1): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+          (attn): Attention(
+            (qkv): Linear(in_features=768, out_features=2304, bias=False)
+            (attn_drop): Dropout(p=0.0, inplace=False)
+            (proj): Linear(in_features=768, out_features=768, bias=True)
+            (proj_drop): Dropout(p=0.0, inplace=False)
+          )
+          (mlp): Mlp(
+            (fc1): Linear(in_features=768, out_features=1536, bias=True)
+            (act): GELU(approximate='none')
+            (fc2): Linear(in_features=1536, out_features=768, bias=True)
+            (drop): Dropout(p=0.0, inplace=False)
+          )
+          (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+    (share_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (sky_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (ground_router): Router(
+      (gate): Linear(in_features=768, out_features=4, bias=True)
+    )
+    (share_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (view_gcn): GraphConvolution(
+      (act): Tanh()
+    )
+    (norm_share): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (norm_view): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    (final_attn_token_to_image): OutAttenBlock(
+      (attn): Attention(
+        (qkv): Linear(in_features=768, out_features=2304, bias=False)
+        (attn_drop): Dropout(p=0.0, inplace=False)
+        (proj): Linear(in_features=768, out_features=768, bias=True)
+        (proj_drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm2): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+      (mlp): Mlp(
+        (fc1): Linear(in_features=768, out_features=3072, bias=True)
+        (act): GELU(approximate='none')
+        (fc2): Linear(in_features=3072, out_features=768, bias=True)
+        (drop): Dropout(p=0.0, inplace=False)
+      )
+      (norm3): LayerNorm((768,), eps=1e-05, elementwise_affine=True)
+    )
+  )
+  (heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+  (view_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2, scale=1, margin=0.0)
+  )
+  (local_heads): EmbeddingHead(
+    (pool_layer): Identity()
+    (bottleneck): Sequential(
+      (0): BatchNorm(768, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    )
+    (cls_layer): Linear(num_classes=2250, scale=1, margin=0.0)
+  )
+)

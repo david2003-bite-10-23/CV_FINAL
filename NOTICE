@@ -1,0 +1,7 @@
+ViSA research workspace incorporates work by the authors of View-Aware Semantic
+Alignment for Aerial-Ground Person Re-Identification (CVPR 2026), FastReID
+contributors, and the ViSA course project team. See docs/SOURCES.md.
+
+Upstream redistribution terms must be verified before public release. This
+notice is attribution and does not grant a license for upstream sources or
+model weights.

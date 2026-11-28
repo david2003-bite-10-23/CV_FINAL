@@ -1,0 +1,22 @@
+name: Workspace acceptance
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-windows.txt -r requirements-workspace.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/bootstrap_static.py
+      - run: python scripts/workspace.py collect
+      - run: git diff --exit-code
+      - run: python -c "from visa_workspace.publication import audit_staged; audit_staged(all_tracked=True)"

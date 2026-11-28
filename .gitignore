@@ -1,0 +1,17 @@
+/.local/
+/local.yaml
+/.venv/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+*.pth
+*.pt
+*.safetensors
+*.npz
+*.npy
+*.sqlite*
+.env*
+*.zip
+/datasets/
+/runs/
+/report/figures/private/

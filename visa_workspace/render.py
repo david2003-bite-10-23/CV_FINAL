@@ -1,0 +1,154 @@
+"""Generate human Dashboard and the standalone GPT fact pack from canonical data."""
+import csv
+from pathlib import Path
+from urllib.parse import quote
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from .spec import METHODS, OFFICIAL, PEER, PROTOCOLS, ROOT, SPEC_SHA, SPECS, put, read, sha
+
+def make(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.rstrip()+"\n", encoding="utf-8", newline="\n")
+
+def section(title, content):
+    return f"## {title}\n\n{content}\n"
+
+def render(metrics, efficiency, training, weights, history):
+    from .results import markdown_table as table
+    snapshot = read(ROOT/"registry/snapshot.json", {})
+    states = snapshot.get("states", {})
+    candidates = read(ROOT/"registry/inventory.json", {})
+    refs = read(ROOT/"results/published/reference.json", [])
+    index = {(r["experiment_id"], r["protocol"], r["postproc"]): r for r in metrics}
+    costmap = {}
+    for manifest in sorted((ROOT/"results/runs").glob("*/*/postproc_cost.json")):
+        for name, value in read(manifest, {}).items():
+            costmap[(manifest.parent.parent.name, manifest.parent.name, name)] = value
+    count = [sum(states.get(k,{}).get("status","TODO") == stage for k in SPECS)
+             for stage in ("TODO","RUNNING","COMPLETED")]
+    progress = f"完成 **{count[2]}/16（{100*count[2]/16:.0f}%）**。TODO {count[0]} · RUNNING {count[1]} · COMPLETED {count[2]}。"
+    progress += f"\n\n狀態來源 {snapshot.get('commit', '本機初始化盤點')}，同步時間 {snapshot.get('captured_at', '待首次遠端同步')}。"
+    def value(key, protocol, method="plain"):
+        row = index.get((key,protocol,method))
+        return "—" if not row else f"{row['rank1_pct']:.2f} / {row['map_pct']:.2f}"
+    def delta(metric, protocol, terms):
+        values = [(index.get((key,protocol,"plain")), sign) for key, sign in terms]
+        if not all(row for row,_ in values):
+            return "—"
+        return f"{sum(row[metric]*sign for row,sign in values):+.2f}"
+    result, status, comparisons = [], [], []
+    for dataset, protocols in PROTOCOLS.items():
+        models = [r for r in SPECS.values() if r["dataset"] == dataset]
+        rows = []
+        for spec in models:
+            key = spec["id"]
+            stage = states.get(key,{})
+            checks = stage.get("completion_checks",{})
+            rows.append([spec["model_id"],spec["label"],stage.get("owner") or "—",
+                         stage.get("current_epoch") or "—",
+                         *["✓" if checks.get(m) else "—" for m in (*METHODS,"efficiency_canonical","hf_weights")],
+                         stage.get("status","TODO"), stage.get("blocked_reason") or candidates.get(key,{}).get("blocker","—")])
+        status.append(section(dataset+" 進度", table(
+            ["模型","方法","負責人","Epoch /120","Plain","QE","RR","效率","HF","狀態","缺口"],rows)))
+        ref_rows = [r for r in refs if r["dataset"] == dataset]
+        result.append(section(dataset+" 正式 Plain 主表",table(
+            ["模型",*protocols],[
+            *[[r["label"],*[r["values"].get(p,"—") for p in protocols]] for r in ref_rows],
+            *[[m["model_id"]+" "+m["label"],*[value(m["id"],p) for p in protocols]] for m in models]])))
+        ids = {r["model_id"]:r["id"] for r in models}
+        contrasts = (("預訓練組合與 LR",(("M02",1),("M01",-1))),("4 vs 8 Experts",(("M03",1),("M02",-1))),
+                     ("E6−PV4",(("M04",1),("M03",-1))),("E7−PV4",(("M05",1),("M03",-1))),
+                     ("Full−E7",(("M06",1),("M05",-1))),("Full−E6",(("M06",1),("M04",-1))),
+                     ("交互作用",(("M06",1),("M04",-1),("M05",-1),("M03",1))),
+                     ("Frozen Full−Frozen PV8",(("M09",1),("M07",-1))),
+                     ("Frozen PV8−PV8",(("M07",1),("M02",-1))),
+                     ("Frozen Full−Full",(("M09",1),("M06",-1))))
+        comparisons.append(section(dataset+" 消融差值（R1 / mAP 百分點）",table(["比較",*protocols],
+            [[label,*[" / ".join(delta(m,p,[(ids[k],s) for k,s in terms])
+                                 for m in ("rank1_pct","map_pct")) for p in protocols]] for label,terms in contrasts])))
+    experiment = table(["資料集","ID","模型","E6","E7","Frozen","預訓練","Experts／組","LR 倍率"],
+                       [[r["dataset"],r["id"],r["model_id"]+" "+r["label"],r["e6"],r["e7"],r["frozen"],
+                         r["initialization"],r["experts"],r["pretrained_lr_factor"]] for r in SPECS.values()])
+    def methods_cost(spec, method):
+        vals = []
+        for protocol in spec["protocols"]:
+            row = index.get((spec["id"],protocol,method))
+            text = value(spec["id"],protocol,method)
+            if row:
+                key = spec["id"],row["run_id"]
+                entry = costmap.get((*key,f"{method}/{protocol}"),{})
+                baseline = costmap.get((*key,f"plain/{protocol}"),{})
+                base_row = index.get((spec["id"],protocol,"plain"))
+                if entry and baseline and base_row:
+                    text += (f" (Δ {row['rank1_pct']-base_row['rank1_pct']:+.2f}/{row['map_pct']-base_row['map_pct']:+.2f} pp, "
+                             f"{entry['median_seconds']:.3f}s, Δ {entry['median_seconds']-baseline['median_seconds']:+.3f}s)")
+            vals.append(f"{protocol} {text}")
+        return " · ".join(vals)
+    post = table(["模型","方法","每協議 Rank-1 / mAP 與檢索時間"],
+                 [[r["id"],m,methods_cost(r,m)] for r in SPECS.values() for m in METHODS])
+    hardware = table(["模型","共同硬體","視角","Total","Trainable","GFLOPs","Latency (ms)","GPU"],
+                     [[r["experiment_id"],r["canonical"],r["view"],r["params_total"],r["params_trainable"],
+                       f"{r['gflops']:.3f}",f"{r['latency_median_ms']:.3f}",r["hardware"]["gpu"]] for r in efficiency]
+                     or [["—"]*8])
+    historical = table(["模型","來源","協議","方法","R1","mAP","證據"],
+        [[r["experiment_id"],r["source"],r.get("protocol","—"),r.get("postproc","—"),
+          "—" if r.get("rank1_pct") is None else f"{r['rank1_pct']:.2f}",
+          "—" if r.get("map_pct") is None else f"{r['map_pct']:.2f}",r["verification_level"]] for r in history]
+        or [["—"]*7])
+    def download(spec):
+        row = next((r for r in weights if r["experiment_id"]==spec["id"]),None)
+        if not row:
+            return ["Pending","—","—"]
+        url = f"https://huggingface.co/{quote(row['repo_id'],safe='/')}/resolve/{row['revision']}/{quote(row['path'],safe='/')}"
+        return [f"[E120]({url})", f"{row['bytes']/2**20:.1f} MiB", f"`{row['sha256'][:12]}`"]
+    zoo = table(["模型","權重","大小","SHA256"],[[r["id"],*download(r)] for r in SPECS.values()])
+    projects = read(ROOT/"registry/project_checks/checklist.json", {})
+    completed = table(["項目","狀態"],projects.items())
+    overview = (ROOT/"docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
+    overview = overview.replace("<!-- dashboard -->", "\n".join([
+        section("進度",progress), *status, *result, section("實驗矩陣",experiment), *comparisons,
+        section("後處理附表",post), section("效率",hardware),
+        section("歷史研究",historical), section("Model Zoo",zoo), section("專案完整性",completed)]))
+    make(ROOT/"README.md",overview)
+    report = ROOT/"report"
+    notes = read(ROOT/"docs/report_sections.json", {})
+    sections = {
+        "MAIN_RESULTS": "\n".join(result),
+        "ABLATION_ANALYSIS": "\n".join(comparisons),
+        "EFFICIENCY_ANALYSIS": hardware,
+        "POSTPROCESSING": post,
+        "HISTORICAL_RESEARCH": historical,
+    }
+    for name, static in notes.items():
+        make(report/f"{name}.md", static+"\n\n"+sections.get(name,""))
+    head = "# ViSA 期末研究資料包\n\n" + (
+           f"v1.5 SHA256 `{SPEC_SHA}`\n\n官方來源 `{OFFICIAL}`。團隊來源 `{PEER}`。"
+           f"狀態快照 `{snapshot.get('commit','Pending')}`。\n\n")
+    head += progress + "\n\n" + "\n\n".join(notes[name]+"\n\n"+sections.get(name,"") for name in notes)
+    head += "\n\n## 待補項目\n\n" + completed
+    make(report/"REPORT_DATA.md",head)
+    figures = report/"figures"
+    manifest = [dict(path=f"figures/{f.name}",sha256=sha(f),caption="ViSA v1.5 方法資料流",
+                     rights="Team-authored schematic",source_runs=[]) for f in sorted(figures.glob("*.svg"))]
+    put(report/"figure_manifest.json",manifest)
+    put(report/"provenance_index.json", dict(spec_sha=SPEC_SHA,official=OFFICIAL,peer=PEER,
+                                           registry=snapshot.get("commit"), generated_at=snapshot.get("captured_at"),
+                                           sources=[dict(file=str(f.relative_to(ROOT)),sha256=sha(f))
+                                           for f in sorted((ROOT/"results").glob("*MASTER*.csv"))]))
+    for source in (ROOT/"results").glob("*MASTER*.csv"):
+        make(report/"tables"/source.name,source.read_text(encoding="utf-8"))
+    put(report/"tables"/"config_summary.json",SPECS)
+    make(report/"tables"/"README.md","CSV 欄位與中央結果一致，空值顯示 Pending。正式 LaTeX 數值由完整原始資料生成。")
+    tex_rows = ["\\begin{tabular}{lllrr}", "Dataset & Model & Protocol & R1 & mAP \\\\"]
+    tex_rows.extend(f"{r['dataset']} & {r['model_id']} & {r['protocol']} & {r['rank1_pct']:.2f} & {r['map_pct']:.2f} " + chr(92)*2
+                    for r in metrics if r["postproc"]=="plain")
+    tex_rows.append("\\end{tabular}")
+    make(report/"tables"/"plain.tex","\n".join(tex_rows))
+    out = ROOT/".local"/"REPORT_PACKAGE.zip"
+    out.parent.mkdir(exist_ok=True)
+    with ZipFile(out,"w",compression=ZIP_DEFLATED) as archive:
+        for file in sorted(report.rglob("*")):
+            if file.is_file() and "private" not in file.relative_to(report).parts:
+                zi = ZipInfo(file.relative_to(report).as_posix())
+                archive.writestr(zi,file.read_bytes(),compress_type=ZIP_DEFLATED)
+    make(out.with_suffix(".sha256"),sha(out)+"  REPORT_PACKAGE.zip")

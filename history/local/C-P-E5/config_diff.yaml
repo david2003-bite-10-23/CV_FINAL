@@ -1,0 +1,4 @@
+MODEL:
+  BACKBONE:
+    PILOT_VARIANT: E5
+OUTPUT_DIR: <private-path>

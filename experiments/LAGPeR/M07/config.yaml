@@ -1,0 +1,76 @@
+{
+  "locked": {
+    "activation_checkpointing": true,
+    "amp": true,
+    "batch": 128,
+    "batch_accumulation": 1,
+    "checkpoint_period": 5,
+    "dataset": "LAGPeR",
+    "e6": false,
+    "e7": false,
+    "epochs": 120,
+    "eval_batch": 128,
+    "expert_top_k": 2,
+    "experts": 8,
+    "frozen": true,
+    "graph_top_k": 64,
+    "group": "L-FROZEN",
+    "id": "L-Z-PV8",
+    "initialization": "E240",
+    "instances": 8,
+    "label": "Frozen PV8",
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "model_id": "M07",
+    "postprocessing": {
+      "alpha_qe": {
+        "alpha": 3,
+        "k": 2
+      },
+      "reranking": {
+        "k1": 20,
+        "k2": 6,
+        "lambda": 0.3
+      }
+    },
+    "pretrained_lr_factor": 0,
+    "priority": 0,
+    "prompt_depth": 2,
+    "prompt_length": 8,
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "required_checks": [
+      "code_config",
+      "training",
+      "plain",
+      "alpha_qe",
+      "reranking",
+      "efficiency_local",
+      "efficiency_canonical",
+      "diagnostics_applicable",
+      "hf_weights",
+      "reproducibility",
+      "synced",
+      "verified"
+    ],
+    "resolution": [
+      256,
+      128
+    ],
+    "seed": 0,
+    "steps_per_epoch": null,
+    "stride": [
+      12,
+      10
+    ],
+    "warmup": 2000
+  },
+  "matrix_entry": "L-Z-PV8",
+  "pinned_base": "configs/LAGPeR/visa.yml"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "dataset": "CARGO",
+    "label": "ViSA published（Table 1）",
+    "source": "https://arxiv.org/html/2605.18192v1",
+    "values": {
+      "ALL": "70.51 / 65.46",
+      "AG": "71.28 / 69.00",
+      "GG": "88.39 / 83.90",
+      "AA": "82.50 / 67.78"
+    }
+  },
+  {
+    "dataset": "LAGPeR",
+    "label": "ViSA published（Table 4）",
+    "source": "https://arxiv.org/html/2605.18192v1",
+    "values": {
+      "AG": "41.37 / 30.42",
+      "GA": "35.06 / 33.59",
+      "GAG": "25.61 / 20.31"
+    }
+  },
+  {
+    "dataset": "CARGO",
+    "label": "TA B64（規格轉錄）",
+    "source": "../../docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md",
+    "values": {
+      "ALL": "68.59 / 62.98",
+      "AG": "70.21 / 70.20",
+      "GG": "85.71 / 78.14",
+      "AA": "82.50 / 66.98"
+    }
+  }
+]
