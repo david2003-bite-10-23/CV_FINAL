@@ -6,7 +6,7 @@
 
 完成 **0/16（0%）**。TODO 15 · RUNNING 1 · COMPLETED 0。
 
-狀態來源 eb3e91c421d1109129e99202c024ca10d876bb32，同步時間 2026-11-28T16:21:37+00:00。
+狀態來源 4b8b1814aa8cf68231de7b77208a705495f7c2a2，同步時間 2026-11-28T18:39:01+00:00。
 
 ## 模型架構
 
@@ -104,7 +104,7 @@
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | david2003-bite-10-23 | 4 | — | — | — | — | — | RUNNING | None |
+| M01 | JX8 | david2003-bite-10-23 | 12 | — | — | — | — | — | RUNNING | None |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
