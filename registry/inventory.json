@@ -249,8 +249,9 @@
     "owner": null
   },
   "L-R0": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "decision": "Project requester confirmed that no reusable LAGPeR E120 exists and approved a new L-R0 run.",
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
