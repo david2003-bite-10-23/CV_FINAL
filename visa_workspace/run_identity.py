@@ -51,11 +51,16 @@ def import_verified_run(spec, run_id, approval, local, destination):
     from .evaluation import checkpoint_proof
     from .results import FILES
 
-    source_path = local.get("reuse_runs", {}).get(spec["id"])
-    if not source_path or approval.get("run_id") != run_id:
+    location = local.get("reuse_runs", {}).get(spec["id"])
+    if not location or approval.get("run_id") != run_id:
         raise Blocked("Approved reuse needs its original run ID and a local reuse_runs path")
-    source = Path(source_path).resolve()
-    checkpoint, lock, _ = checkpoint_proof(source, spec, run_id)
+    location = dict(path=location) if isinstance(location, str) else location
+    source = Path(location["path"]).resolve()
+    checkpoint_name = location.get("checkpoint", "E120.pth")
+    proof_name = location.get("manifest", "E120.manifest.json")
+    if not all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]+", name) for name in (checkpoint_name, proof_name)):
+        raise Blocked("Legacy checkpoint and manifest must be filenames inside the original run")
+    checkpoint, lock, _ = checkpoint_proof(source, spec, run_id, checkpoint_name, proof_name)
     if approval.get("checkpoint_sha") != lock["weight_sha"]:
         raise Blocked("Existing checkpoint differs from the approved reuse hash")
     bundle = read(source/"artifact_manifest.json", {})
@@ -63,7 +68,7 @@ def import_verified_run(spec, run_id, approval, local, destination):
             or bundle.get("lock", {}).get("weight_sha") != lock["weight_sha"]
             or bundle.get("lock", {}).get("identity") != lock["identity"]):
         raise Blocked("Existing run lacks a matching provenance manifest")
-    keys = ("identity.json", "train_manifest.json", "E120.manifest.json", "resolved.yaml", "provenance.json")
+    keys = ("identity.json", "train_manifest.json", proof_name, "resolved.yaml", "provenance.json")
     if any(key not in bundle.get("sha256", {}) for key in keys):
         raise Blocked("Reuse needs a SHA256 manifest covering the original training evidence")
     files = {}
@@ -78,6 +83,7 @@ def import_verified_run(spec, run_id, approval, local, destination):
     if (digest(files["resolved.yaml"].read_text(encoding="utf-8")) != lock["identity"]["resolved_config_sha"]
         or read(files["provenance.json"], {}).get("identity") != lock["identity"]):
         raise Blocked("Imported resolved configuration or provenance differs from the original run")
+    files["E120.manifest.json"] = files.pop(proof_name)
     destination.mkdir(parents=True, exist_ok=True)
     for name, path in {**files, "E120.pth": checkpoint}.items():
         copy_verified(path, destination / name)

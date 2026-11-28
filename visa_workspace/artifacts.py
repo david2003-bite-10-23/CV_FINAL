@@ -80,7 +80,8 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
                       bytes=filename.stat().st_size, sha256=expected, checkpoint_sha=lock["weight_sha"],
                       format="safetensors", code_commit=lock["identity"]["code_sha"],
                       resolved_config_sha=lock["identity"]["resolved_config_sha"], split_sha=lock["identity"]["manifest_sha"],
-                      init_weight_sha=lock["identity"]["init_weight_sha"], source_license=settings["source_license"],
+                      init_weight_sha=lock["identity"]["init_weight_sha"],
+                      init_tensor_sha=lock["identity"].get("init_tensor_sha"), source_license=settings["source_license"],
                       verification_timestamp=now(), lock=lock)
         with TemporaryDirectory() as anonymous:
             restored = download(record, cache=anonymous)

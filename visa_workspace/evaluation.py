@@ -46,9 +46,9 @@ def evaluator_sha():
         backbone.__file__, architecture.__file__
     )])
 
-def checkpoint_proof(folder, spec, run_id):
-    path = folder / "E120.pth"
-    proof = read(path.with_suffix(".manifest.json"), {})
+def checkpoint_proof(folder, spec, run_id, checkpoint_name="E120.pth", proof_name="E120.manifest.json"):
+    path = folder/checkpoint_name
+    proof = read(folder/proof_name, {})
     identity = read(folder / "identity.json", {})
     train = read(folder / "train_manifest.json", {})
     if (not path.is_file() or proof.get("epoch") != 120 or proof.get("identity") != identity

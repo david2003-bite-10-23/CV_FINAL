@@ -162,21 +162,22 @@ class ContractTests(unittest.TestCase):
             config="fixture: true\n"
             identity=dict(id=spec["id"], run_id=run_id, manifest_sha=manifest["sha256"],
                           resolved_config_sha=digest(config), spec_sha=digest(spec))
-            path=source/"E120.pth"
+            path=source/"model_final.pth"
             torch.save(dict(model=torch.nn.Linear(2,1).state_dict(), identity=identity,
                 epoch=120, step=24000, optimizer={}, lr_sched={}, warmup_sched={},
                 grad_scaler={}, random_state={}, sampler_seed=0),path)
-            put(source/"E120.manifest.json", dict(sha256=sha(path), epoch=120, step=24000, identity=identity))
+            proof_name="original.manifest.json"
+            put(source/proof_name, dict(sha256=sha(path), epoch=120, step=24000, identity=identity))
             put(source/"identity.json", identity)
             put(source/"train_manifest.json", manifest)
             put(source/"provenance.json", dict(identity=identity))
             (source/"resolved.yaml").write_text(config, encoding="utf-8")
-            _, final, _ = checkpoint_proof(source,spec,run_id)
+            _, final, _ = checkpoint_proof(source,spec,run_id,path.name,proof_name)
             put(source/"artifact_manifest.json", dict(lock=final,sha256={
                 item.name:sha(item) for item in source.iterdir() if item != path}))
             approval=dict(run_id=run_id, checkpoint_sha=final["weight_sha"])
             copied=Path(tmp)/"copied"
-            local=dict(reuse_runs={spec["id"]:str(source)})
+            local=dict(reuse_runs={spec["id"]:dict(path=str(source),checkpoint=path.name,manifest=proof_name)})
             import_verified_run(spec,run_id,approval,local,copied)
             self.assertEqual(sha(copied/"E120.pth"),sha(path))
             self.assertEqual(read(copied/"identity.json"),identity)
@@ -205,7 +206,8 @@ class ContractTests(unittest.TestCase):
             stage_artifacts(root,spec,folder,lock)
             process(root,"add",".gitattributes","results")
             process(root,"commit","-qm","original evidence")
-            with patch("visa_workspace.results.ROOT",root), patch("visa_workspace.results.RESULTS",root/"results"), +                 patch("visa_workspace.run_identity.ROOT",root):
+            with (patch("visa_workspace.results.ROOT",root), patch("visa_workspace.results.RESULTS",root/"results"),
+                  patch("visa_workspace.run_identity.ROOT",root)):
                 self.assertEqual(remote_bundle(spec,lock,ref="HEAD")["resolved.yaml"],original)
                 cfg.write_bytes(b"fixture: false\r\n")
                 self.assertRaises(Blocked,stage_artifacts,root,spec,folder,lock)
@@ -260,9 +262,7 @@ class ModelTests(unittest.TestCase):
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
                      if line[:2] in ("+ ","- ")}
-            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV",
-                "- backbone.base.", "- backbone.base.patch_embed.", "- backbone.base.blocks.",
-                "- backbone.base.norm.", "- backbone.b1."})
+            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV"})
 
     def test_real_optimizer_and_training_components_for_all_configs(self):
         import gc
@@ -280,10 +280,12 @@ class ModelTests(unittest.TestCase):
                     optimizer,wrapper=build_optimizer(cfg,model)
                     groups=optimizer_evidence(cfg,model,optimizer,wrapper)
                     rates={name: group["lr"] for group in groups for name in group["names"]}
-                    self.assertEqual(all(name in rates for name in VIEW_TOKENS),True)
+                    self.assertEqual({rates[name] for name in VIEW_TOKENS},{cfg.SOLVER.BASE_LR})
                     if spec["frozen"]:
                         self.assertFalse(set(frozen_names(model)) & rates.keys())
-                        self.assertEqual({rates[name] for name in VIEW_TOKENS},{cfg.SOLVER.BASE_LR})
+                    else:
+                        self.assertEqual({rates[name] for name in frozen_names(model)},
+                                         {cfg.SOLVER.BASE_LR*spec["pretrained_lr_factor"]})
                     steps=research_lock()["datasets"][spec["dataset"]]["steps_per_epoch"]
                     self.assertTrue(build_lr_scheduler(cfg,optimizer,steps))
                     self.assertEqual(cfg.DATALOADER.SAMPLER_TRAIN,"NaiveIdentitySampler")

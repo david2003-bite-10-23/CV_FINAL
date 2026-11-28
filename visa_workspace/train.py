@@ -25,7 +25,7 @@ from .datasets import train_manifest
 from .model import build, frozen_names, hash_parameters, optimizer_evidence, resolved, routers
 from .registry import now, process
 from .run_identity import training_revision
-from .settings import Blocked, inputs
+from .settings import Blocked, inputs, research_lock
 from .spec import ROOT, digest, put, read, sha
 
 def save_checkpoint(checkpointer, folder, epoch, step, identity, sampler_seed, frozen):
@@ -251,8 +251,11 @@ def require_cuda():
         raise Blocked("CUDA is required for a physical-batch preflight or train")
     data_build.DataLoaderX = SyncLoader
 
-def training_identity(spec, dataset, weight, cfg, code):
-    return dict(id=spec["id"], manifest_sha=dataset["sha256"], init_weight_sha=sha(weight),
+def training_identity(spec, dataset, cfg, code):
+    source = research_lock()["initialization"][spec["initialization"]]
+    tensors = source[spec["dataset"]] if spec["initialization"] == "E240" else source
+    return dict(id=spec["id"], manifest_sha=dataset["sha256"], init_weight_sha=source["sha256"],
+                init_tensor_sha=tensors["tensor_sha256"],
                 spec_sha=digest(spec), resolved_config_sha=digest(cfg.dump()), code_sha=code,
                 num_classes=dataset["identities"])
 
@@ -297,9 +300,12 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     if process(ROOT, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
         raise Blocked("Commit the exact code and resolved spec before running the train worker")
     pinned, tree = training_revision(folder, head, expected=training_head)
-    identity = training_identity(spec, manifest, weight, portable, pinned)
+    identity = training_identity(spec, manifest, portable, pinned)
     folder.mkdir(parents=True, exist_ok=True)
     saved = read(folder / "identity.json")
+    if saved and "init_tensor_sha" not in saved:
+        identity.pop("init_tensor_sha")
+        identity["init_weight_sha"] = sha(weight)
     if run_id and (not saved or "run_id" in saved):
         identity["run_id"] = run_id
     if not saved or "training_tree" in saved:
@@ -316,7 +322,8 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     if not provenance.exists():
         put(provenance, dict(identity=identity, hardware=device_info(),
                             data_image_count=manifest["images"], data_id_count=manifest["identities"],
-                            steps_per_epoch=steps, total_steps=120*steps, timestamp=now()))
+                            loaded_init_file_sha=sha(weight), steps_per_epoch=steps, total_steps=120*steps,
+                            timestamp=now()))
     (folder / "commands.md").write_text(
         f"# {spec['id']}\n\n`python scripts/workspace.py run --id {spec['id']}`\n", encoding="utf-8")
     with device_writer():

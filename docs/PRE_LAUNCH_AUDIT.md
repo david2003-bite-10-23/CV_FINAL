@@ -4,7 +4,7 @@
 
 | 項目 | 原始問題與位置 | 修正及已核對內容 | 仍需取得的真實證據 |
 | --- | --- | --- | --- |
-| 1. Frozen optimizer | `model.py` 中的 `backbone.base.` prefix 把新增 View Tokens 也乘上 Frozen 的 0 factor | 以指定 encoder 的子模組標示 Frozen。實際檢查 flattened optimizer groups，輸出 `optimizer_groups.json`。四組 Frozen 的兩個 token 初始 LR 都是 0.008，凍結 encoder 未進入 optimizer。 | 每組正式 run 再各自保存實際分組。 |
+| 1. Frozen optimizer | `model.py` 中的 `backbone.base.` prefix 把新增 View Tokens 也乘上 Frozen 的 0 factor，其餘 PersonViT 組則誤套 .2 factor | 以實際載入的 encoder 範圍分類。所有 16 組的新增 token 採 v1.5 的新參數規則，初始 LR 0.008，未凍結 PersonViT encoder 維持 0.0016。實際檢查 optimizer groups 並輸出 `optimizer_groups.json`。四組 Frozen encoder 未進入 optimizer。 | 每組正式 run 再各自保存實際分組。 |
 | 2. 共同效能 | `scripts/benchmark.py` 同時要求 16 個 Lease | 用中央硬體設定，依已鎖定的模型子集測量。保留兩趟原始計時及順序，獨立發布供各持有者匯入。Finalize 強制核對 canonical 結果。 | v1.5 優先 RTX 5070 Ti，仍待在兩組員選定的 GPU 鎖定 profile。E120 出現後實際測量。 |
 | 3. 任務狀態 | `registry.py`、`workspace.py` 釋放直接重排，缺少可核對的重啟入口 | 狀態仍為 TODO／RUNNING／COMPLETED。blocked、paused、retry_pending 是 phase。只有原持有者能明確 retry，保留 run、證據與檢查。隔離 Git CAS 已測競爭、暫停、釋放與交接。 | 正式 registry 仍待組員開始操作。 |
 | 4. 復用 | `workspace.py` 以新目錄是否有 E120 判斷 | `verified_reuse` 以獲准的原 Run ID、E120 hash 與來源證據匯入，檔案衝突會停下。補項路徑不啟動訓練。隔離測試涵蓋成功匯入和衝突。 | `C-R0`、`C-F-PV4` 歷史候選待原組員提供或查驗 E120 及完整 provenance。只有數字或舊評估紀錄的成果仍屬歷史。 |
@@ -34,7 +34,12 @@
 
 ## 重跑本機驗收
 
-本機 RTX 3080 Ti 的 LAGPeR Frozen Full B128 train-only smoke 通過。8 個 step 內完成 5 次通過 AMP finite 檢查的更新。PyTorch peak allocated 約 4.41 GiB，peak reserved 約 5.49 GiB。凍結參數的 hash 與梯度檢查通過。16 組 optimizer groups 的本機原始輸出位於 `.local/pre-launch-audit/optimizer/`。
+| RTX 3080 Ti train-only smoke | 執行步數 | 通過 AMP finite 檢查的更新 | Peak allocated | Peak reserved |
+| --- | ---: | ---: | ---: | ---: |
+| CARGO Frozen Full B256 | 7 | 5 | 9.34 GiB | 10.09 GiB |
+| LAGPeR Frozen Full B128 | 8 | 5 | 4.41 GiB | 5.49 GiB |
+
+兩次 smoke 的凍結參數 hash 與梯度檢查通過。16 組 optimizer groups 的本機原始輸出位於 `.local/pre-launch-audit/optimizer-verified/`。隔離 Git 遠端另測結果分支建立、合併、重新讀回 raw SHA256 與重複同步。
 
 ```powershell
 $py = "$env:USERPROFILE\anaconda3\envs\visa-v75-local\python.exe"

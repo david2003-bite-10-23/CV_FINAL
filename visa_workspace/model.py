@@ -11,6 +11,7 @@ from .spec import PROTOCOLS, ROOT
 
 ENCODER_MODULES = ("backbone.base.patch_embed.", "backbone.base.blocks.",
                    "backbone.base.norm.", "backbone.b1.")
+ENCODER_TOKENS = ("backbone.base.pos_embed", "backbone.base.cls_token")
 VIEW_TOKENS = ("backbone.base.view_token_sky", "backbone.base.view_token_ground")
 
 def switch_balance(logits, selected):
@@ -33,7 +34,7 @@ def routers(backbone):
 def frozen_names(model):
     return [name for name, _ in model.named_parameters()
             if name.startswith(ENCODER_MODULES)
-            or name in ("backbone.base.pos_embed", "backbone.base.cls_token")]
+            or name in ENCODER_TOKENS]
 
 def optimizer_evidence(cfg, model, optimizer, wrapper):
     names = {id(parameter): name for name, parameter in model.named_parameters()}
@@ -48,10 +49,9 @@ def optimizer_evidence(cfg, model, optimizer, wrapper):
     included = {name for group in actual for name in group["names"]}
     if groups or included != {name for name, p in model.named_parameters() if p.requires_grad}:
         raise Blocked("Actual optimizer groups do not match trainable parameters")
-    if cfg.SOLVER.PRETRAINED_LR_FACTOR == 0:
-        rates = {name: group["lr"] for group in actual for name in group["names"]}
-        if any(rates.get(name) != cfg.SOLVER.BASE_LR for name in VIEW_TOKENS):
-            raise Blocked("Trainable ViSA View Tokens must use the base learning rate")
+    rates = {name: group["lr"] for group in actual for name in group["names"]}
+    if any(rates.get(name) != cfg.SOLVER.BASE_LR for name in VIEW_TOKENS):
+        raise Blocked("Trainable ViSA View Tokens must use the base learning rate")
     return actual
 
 def train_frozen(self, mode=True):
@@ -116,8 +116,7 @@ def resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=None
     cfg.DATALOADER.NUM_WORKERS = workers
     cfg.SOLVER.IMS_PER_BATCH = spec["batch"]
     cfg.SOLVER.PRETRAINED_LR_FACTOR = spec["pretrained_lr_factor"]
-    if spec["frozen"]:
-        cfg.SOLVER.PRETRAINED_PREFIXES = list(ENCODER_MODULES)
+    cfg.SOLVER.PRETRAINED_PREFIXES = [*ENCODER_MODULES, *ENCODER_TOKENS]
     cfg.SOLVER.CHECKPOINT_PERIOD = spec["checkpoint_period"]
     cfg.SOLVER.AMP.ENABLED = True
     cfg.TEST.IMS_PER_BATCH = spec["eval_batch"]

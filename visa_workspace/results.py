@@ -8,11 +8,10 @@ import subprocess
 from statistics import mean, median, stdev
 from pathlib import Path
 from urllib.parse import quote
-from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from .registry import process
 from .settings import Blocked
-from .spec import CHECKS, METHODS, ROOT, SPECS, digest, put, read, sha
+from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
 
 RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
@@ -22,6 +21,12 @@ FILES = (*TRAIN_FILES, "train.log", "plain.json", "alpha_qe.json", "test_summary
 
 def destination(spec, lock):
     return RESULTS/"runs"/spec["id"]/lock["run_id"]
+
+def main_commit():
+    remote = process(ROOT, "ls-remote", "--exit-code", "origin", "refs/heads/main")
+    revision = remote.stdout.split()[0]
+    process(ROOT, "fetch", "--no-tags", "origin", revision)
+    return revision
 
 def metrics_valid(rows, spec, lock, method):
     if not isinstance(rows,list) or len(rows) != len(spec["protocols"]):
@@ -38,16 +43,11 @@ def metrics_valid(rows, spec, lock, method):
         and all(isinstance(r.get(k), (int,float)) and math.isfinite(r[k]) and 0 <= r[k] <= 100
                 for k in ("rank1_pct", "map_pct")) for r in rows)
 
-def artifact_paths(spec, lock):
-    dest = destination(spec, lock)
-    return [dest/name for name in FILES if (dest/name).is_file()]
-
 def remote_bundle(spec, lock, ref=None):
     from .run_identity import git_blob
     directory = destination(spec, lock).relative_to(ROOT).as_posix()
     if ref is None:
-        process(ROOT, "fetch", "-q", "origin", "main")
-        ref = process(ROOT, "rev-parse", "FETCH_HEAD").stdout.strip()
+        ref = main_commit()
     present = process(ROOT, "show", f"{ref}:{directory}/artifact_manifest.json", check=False)
     if present.returncode:
         return {}
@@ -291,10 +291,11 @@ def sync_run(session):
     if session.confirm().get("final_allowlist") != lock:
         raise Blocked("Synchronization requires a committed E120 evaluation lock")
     import_measurement(spec, folder, lock)
+    if bundle_matches_local(spec, lock, folder):
+        return
     branch = f"results/{spec['id']}/{lock['run_id']}"
     ref = f"refs/heads/{branch}"
-    process(ROOT, "fetch", "--no-tags", "origin", "main")
-    main = process(ROOT, "rev-parse", "FETCH_HEAD").stdout.strip()
+    main = main_commit()
     tip = process(ROOT, "ls-remote", "origin", ref).stdout.split()
     if tip:
         process(ROOT, "fetch", "--no-tags", "origin", tip[0])
@@ -348,8 +349,7 @@ def publish_snapshot(registry):
     import sys
     from tempfile import TemporaryDirectory
     from .workspace import write_snapshot
-    process(ROOT, "fetch", "--no-tags", "origin", "main")
-    main = process(ROOT, "rev-parse", "FETCH_HEAD").stdout.strip()
+    main = main_commit()
     with TemporaryDirectory() as tmp:
         root = Path(tmp)/"snapshot"
         process(ROOT, "worktree", "add", "--detach", str(root), main)

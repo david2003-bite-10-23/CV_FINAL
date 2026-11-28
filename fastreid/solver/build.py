@@ -301,12 +301,12 @@ def get_default_optimizer_params(
             hyperparams.update(overrides.get(module_param_name, {}))
             if module_name.split('.')[0] == "heads" and (heads_lr_factor is not None and heads_lr_factor != 1.0):
                 hyperparams["lr"] = hyperparams.get("lr", base_lr) * heads_lr_factor
+            name = module_name + '.' + module_param_name
             # Lower LR for modules initialised from a pretrained checkpoint (e.g. the
             # self-supervised PersonViT backbone); 1.0 keeps the official behaviour.
             if pretrained_lr_factor != 1.0 and any(
-                    (module_name + '.').startswith(p) for p in pretrained_prefixes):
+                    name.startswith(p) for p in pretrained_prefixes):
                 hyperparams["lr"] = hyperparams.get("lr", base_lr) * pretrained_lr_factor
-            name = module_name + '.' + module_param_name
             freeze_status = "normal"
             # Search freeze layer names, it must match from beginning, so use `match` not `search`
             for pattern in layer_names_pattern:

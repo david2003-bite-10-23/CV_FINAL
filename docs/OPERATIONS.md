@@ -32,6 +32,8 @@ python scripts/verify_registry_remote.py
 
 兩位組員批准可重用模型後，在 `registry/inventory.json` 登記 `verified_reuse`、原始 `run_id`、`checkpoint_sha`，並在本機 `local.yaml` 的 `reuse_runs` 設定原始目錄。匯入須提供原始 E120、身份、訓練清單、resolved config、provenance 與 SHA256 manifest。已發布的正式 run 可以公開 HF 固定 revision 與已合併證據接續。找不到已批准的權重或證據會保留 blocker。
 
+舊檔名可在 `reuse_runs` 以 `{path: "...", checkpoint: "model_final.pth", manifest: "original.manifest.json"}` 指定。已核對的 bytes 會複製到原 Run ID 的新目錄，舊檔保留。
+
 ## 共用效能與 GitHub 成果
 
 以 v1.5 優先指定的 RTX 5070 Ti 產生 `python scripts/benchmark.py --hardware-profile`。組員確認後將該設定放入 `registry/benchmark_hardware.json`。指定 GPU 的操作者執行 `python scripts/benchmark.py --run --id C-F-FULL --id L-F-FULL` 可測已鎖定的子集。相同硬體與固定工作條件下，每批正向及反向各一趟。測量證據由專用分支傳遞，各 run 的 `efficiency` 或 `sync` 匯入。
