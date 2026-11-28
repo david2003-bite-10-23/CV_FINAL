@@ -63,6 +63,10 @@ def checkpoint_proof(folder, spec, run_id, checkpoint_name="E120.pth", proof_nam
     if (not required <= payload.keys() or not payload.get("model") or payload.get("identity") != identity
         or payload.get("epoch") != 120 or payload.get("step") != proof["step"]):
         raise Blocked("E120 payload must contain the original complete training state")
+    if spec["frozen"]:
+        audit = read(folder/"frozen_parameters.json", {})
+        if not audit.get("parameters") or audit != proof.get("frozen") or audit != payload.get("frozen"):
+            raise Blocked("E120 and the original Frozen optimizer evidence disagree")
     return path, dict(experiment_id=spec["id"], run_id=run_id, epoch=120, step=proof["step"],
                       weight_sha=proof["sha256"], evaluator_sha=evaluator_sha(), methods=list(METHODS),
                       protocols=spec["protocols"], spec_sha=digest(spec), identity=identity), train

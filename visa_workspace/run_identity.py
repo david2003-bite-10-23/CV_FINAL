@@ -69,6 +69,8 @@ def import_verified_run(spec, run_id, approval, local, destination):
             or bundle.get("lock", {}).get("identity") != lock["identity"]):
         raise Blocked("Existing run lacks a matching provenance manifest")
     keys = ("identity.json", "train_manifest.json", proof_name, "resolved.yaml", "provenance.json")
+    if spec["frozen"]:
+        keys += ("frozen_parameters.json",)
     if any(key not in bundle.get("sha256", {}) for key in keys):
         raise Blocked("Reuse needs a SHA256 manifest covering the original training evidence")
     files = {}

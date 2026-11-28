@@ -150,6 +150,12 @@ class Trainer(DefaultTrainer):
         self.frozen_evidence = dict(sha256=self.pinned_hash, parameters={
             name: list(p.shape) for name, p in self.model.named_parameters() if name in self.pinned},
             excluded_from_optimizer=True)
+        if self.pinned:
+            proof = self.folder/"frozen_parameters.json"
+            if proof.exists() and read(proof) != self.frozen_evidence:
+                raise Blocked("Frozen encoder evidence differs from the original run")
+            if not proof.exists():
+                put(proof, self.frozen_evidence)
 
     def build_model(self, cfg):
         return build(self.spec, cfg)

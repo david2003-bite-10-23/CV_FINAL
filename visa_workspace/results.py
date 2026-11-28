@@ -15,7 +15,7 @@ from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
 
 RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
-FILES = (*TRAIN_FILES, "train.log", "plain.json", "alpha_qe.json", "test_summary.json",
+FILES = (*TRAIN_FILES, "frozen_parameters.json", "train.log", "plain.json", "alpha_qe.json", "test_summary.json",
          "reranking.json", "efficiency.json", "efficiency_canonical.json", "postproc_cost.json", "hf.json",
          "verification.json", "evaluation_identity.json", "reproducibility.json", "diagnostics.json")
 
@@ -34,7 +34,12 @@ def metrics_valid(rows, spec, lock, method):
     return set(spec["protocols"]) == {r.get("protocol") for r in rows} and all(
         r.get("epoch") == 120 and r.get("global_step") == lock["step"]
         and r.get("experiment_id") == spec["id"] and r.get("run_id") == lock["run_id"]
+        and r.get("model_id") == spec["model_id"] and r.get("group_ids") == [spec["group"]]
+        and r.get("seed") == spec["seed"] and r.get("code_sha") == lock["identity"]["code_sha"]
         and r.get("dataset") == spec["dataset"] and r.get("split") == "official_test"
+        and r.get("source_kind") == "official" and r.get("verification_level") == "raw"
+        and isinstance(r.get("timestamp"), str) and bool(r.get("timestamp"))
+        and bool(re.fullmatch(r"[0-9a-f]{64}", str(r.get("hardware_id", ""))))
         and r.get("postproc") == method and r.get("evaluator_sha") == lock["evaluator_sha"]
         and r.get("resolved_config_sha") == lock["identity"]["resolved_config_sha"]
         and r.get("checkpoint_sha") == lock["weight_sha"]
@@ -64,7 +69,10 @@ def remote_bundle(spec, lock, ref=None):
 
 def hydrate_remote(spec, folder, lock):
     files = remote_bundle(spec, lock)
-    if not {*TRAIN_FILES, "hf.json"} <= files.keys():
+    needed = {*TRAIN_FILES, "hf.json"}
+    if spec["frozen"]:
+        needed.add("frozen_parameters.json")
+    if not needed <= files.keys():
         raise Blocked("Remote handoff bundle lacks original training and HF evidence")
     folder.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
@@ -91,6 +99,8 @@ def hf_valid(record, lock):
 def verified_remote(spec, lock, folder=None, handoff=False):
     files = remote_bundle(spec, lock)
     needed = {*TRAIN_FILES, "hf.json"}
+    if spec["frozen"]:
+        needed.add("frozen_parameters.json")
     if not handoff:
         needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency.json efficiency_canonical.json reproducibility.json".split())
         if spec["e6"] or spec["e7"]:
@@ -137,7 +147,7 @@ def efficiency_valid(row, lock, canonical=False):
             return False
     return True
 
-def training_valid(folder, lock, train):
+def training_valid(spec, folder, lock, train):
     cfg = folder/"resolved.yaml"
     identity = lock["identity"]
     provenance = read(folder/"provenance.json", {})
@@ -150,6 +160,16 @@ def training_valid(folder, lock, train):
         type(group.get("lr")) not in (float, int) or group["lr"] <= 0 for group in groups
     ):
         return False
+    if spec["frozen"]:
+        frozen = read(folder/"frozen_parameters.json", {})
+        parameters = frozen.get("parameters", {})
+        from .model import VIEW_TOKENS
+        rates = {name: group["lr"] for group in groups for name in group["names"]}
+        if (not parameters or set(parameters) & rates.keys()
+            or not re.fullmatch(r"[0-9a-f]{64}", frozen.get("sha256", ""))
+            or frozen.get("excluded_from_optimizer") is not True
+            or any(rates.get(name) != .008 for name in VIEW_TOKENS)):
+            return False
     if (digest(cfg.read_text(encoding="utf-8")) != identity["resolved_config_sha"]
         or provenance.get("identity") != identity or train.get("sha256") != identity["manifest_sha"]
         or provenance.get("total_steps") != lock["step"] or lock["step"] != 120*train["steps_per_epoch"]):
@@ -190,7 +210,7 @@ def validate_run(spec, folder, lock, train, public=False, official=None):
     repro = read(folder/"reproducibility.json", {})
     diag = read(folder/"diagnostics.json", {})
     checks = dict(code_config=lock["identity"]["spec_sha"] == digest(spec),
-                  training=training_valid(folder, lock, train), **methods,
+                  training=training_valid(spec, folder, lock, train), **methods,
                   efficiency_local=efficiency_valid(efficiency, lock),
                   efficiency_canonical=efficiency_valid(canonical, lock, canonical=True),
                   diagnostics_applicable=(not (spec["e6"] or spec["e7"])) or

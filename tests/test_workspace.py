@@ -32,12 +32,15 @@ class ContractTests(unittest.TestCase):
         spec=SPECS["C-F-FULL"]
         lock=dict(step=24000,run_id="one",weight_sha="a"*64,evaluator_sha="b"*64,
                   test_split_sha="d"*64,
-                  identity={"resolved_config_sha":"c"*64})
+                  identity={"resolved_config_sha":"c"*64,"code_sha":"e"*40})
         rows=[dict(experiment_id=spec["id"],run_id="one",dataset="CARGO",split="official_test",protocol=proto,
                    epoch=120,global_step=24000,postproc="plain",checkpoint_sha=lock["weight_sha"],
                    split_sha="d"*64,evaluator_sha=lock["evaluator_sha"],
                    resolved_config_sha=lock["identity"]["resolved_config_sha"], n_valid_query=3,n_query=4,
-                   n_gallery=10,rank1_pct=50.0,map_pct=45.) for proto in spec["protocols"]]
+                   n_gallery=10,rank1_pct=50.0,map_pct=45.,model_id=spec["model_id"],
+                   group_ids=[spec["group"]],seed=spec["seed"],code_sha="e"*40,hardware_id="f"*64,
+                   timestamp="2026-11-28T00:00:00+00:00",source_kind="official",
+                   verification_level="raw") for proto in spec["protocols"]]
         self.assertTrue(metrics_valid(rows,spec,lock,"plain"))
         self.assertFalse(metrics_valid(rows[:-1],spec,lock,"plain"))
         self.assertFalse(metrics_valid(rows[:-1]+rows[:1],spec,lock,"plain"))

@@ -39,7 +39,7 @@
 | CARGO Frozen Full B256 | 7 | 5 | 9.34 GiB | 10.09 GiB |
 | LAGPeR Frozen Full B128 | 8 | 5 | 4.41 GiB | 5.49 GiB |
 
-兩次 smoke 的凍結參數 hash 與梯度檢查通過。16 組 optimizer groups 的本機原始輸出位於 `.local/pre-launch-audit/optimizer-verified/`。隔離 Git 遠端另測結果分支建立、合併、重新讀回 raw SHA256 與重複同步。
+兩次 smoke 的凍結參數 hash 與梯度檢查通過。16 組 optimizer groups 的本機原始輸出位於 `.local/pre-launch-audit/optimizer-verified/`。Frozen 正式 run 另保存 `frozen_parameters.json`，供 E120、跨機接手及 finalize 核對。隔離 Git 遠端另測結果分支建立、合併、重新讀回 raw SHA256 與重複同步。
 
 ```powershell
 $py = "$env:USERPROFILE\anaconda3\envs\visa-v75-local\python.exe"
