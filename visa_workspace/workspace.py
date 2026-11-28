@@ -188,16 +188,24 @@ def run_stage(session, stage):
         command = [sys.executable, "-X", "utf8", "-u", str(script), "_train_worker", "--id", session.key,
                    *([] if stage != "preflight" else ["--smoke"])]
         log_name = "preflight.log" if stage == "preflight" else "train.log"
-        with (directory/log_name).open("a", encoding="utf-8") as log, subprocess.Popen(
+        from .console import TrainingConsole
+        log_path = directory/log_name
+        console = TrainingConsole()
+        console.message(f"{session.key} | 完整日誌 {log_path}")
+        with log_path.open("a", encoding="utf-8") as log, subprocess.Popen(
             command, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
             encoding="utf-8", errors="replace"
         ) as child:
-            for line in child.stdout:
-                log.write(line)
-                log.flush()
-                print(line, end="", flush=True)
+            try:
+                for line in child.stdout:
+                    if console.handle(line):
+                        log.write(line)
+                        log.flush()
+            finally:
+                console.finish()
             if child.wait():
-                raise subprocess.CalledProcessError(child.returncode, command)
+                reason = console.error or f"訓練程序結束，代碼 {child.returncode}"
+                raise Blocked(f"{reason}。詳見 {log_path}")
         return
     if stage == "sync":
         from .results import sync_run
@@ -475,9 +483,10 @@ def main(argv=None):
                         or session.row.get("training_machine") != machine_id()):
                         raise Blocked("Formal worker requires a pinned, locally owned new training run")
                 from .train import execute
+                from .console import emit
                 execute(session.spec, local, session.directory, smoke=args.smoke,
                         heartbeat=lambda e,phase: heartbeat_fields(session, phase, e),
-                        training_head=session.row.get("training_head"), run_id=session.row["run_id"])
+                        training_head=session.row.get("training_head"), run_id=session.row["run_id"], progress=emit)
             elif command in ("run", "repair"):
                 run_pipeline(session, repair=command == "repair")
             elif command == "heartbeat":

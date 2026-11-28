@@ -13,6 +13,26 @@ from visa_workspace.settings import Blocked
 from visa_workspace.spec import METHODS, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
+    def test_training_console_renders_events_without_logging_every_batch(self):
+        import io
+        import json
+        from visa_workspace.console import PREFIX, TrainingConsole
+        stream = io.StringIO()
+        console = TrainingConsole(stream)
+        event = dict(kind="progress", timestamp="2026-11-28 22:33:00 +0800", model="L-R0",
+                     epoch=1, epochs=120, step=0, steps=318, loss=None, elapsed=0)
+        self.assertTrue(console.handle("Old API warning\n"))
+        self.assertFalse(console.handle(PREFIX + json.dumps(event)))
+        self.assertFalse(console.handle(PREFIX + json.dumps(dict(event, step=1, loss=1, elapsed=2))))
+        self.assertFalse(console.handle(PREFIX + json.dumps(dict(event, step=318, loss=1, elapsed=660))))
+        self.assertTrue(console.handle("BLOCKED: checkpoint mismatch\n"))
+        output = stream.getvalue()
+        self.assertIn("E001/120", output)
+        self.assertIn("318/318 | loss 1.0000 | ETA 0:00:00", output)
+        self.assertNotIn("Old API warning", output)
+        self.assertNotIn("\r", output)
+        self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
+
     def test_matrix_matches_committed_specs(self):
         self.assertEqual(len(SPECS),16)
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)

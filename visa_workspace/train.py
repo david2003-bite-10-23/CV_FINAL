@@ -137,9 +137,10 @@ def recover_log(folder, epoch):
     os.replace(pending, path)
 
 class Trainer(DefaultTrainer):
-    def __init__(self, cfg, spec, data, root, folder, identity, heartbeat=None):
+    def __init__(self, cfg, spec, data, root, folder, identity, heartbeat=None, progress=None):
         self.spec, self.data, self.root = spec, data, root
         self.folder, self.identity, self.heartbeat = folder, identity, heartbeat
+        self.progress = progress
         super().__init__(cfg)
         if self.iters_per_epoch != data["steps_per_epoch"]:
             raise Blocked("Trainer steps differ from locked manifest")
@@ -210,10 +211,23 @@ class Trainer(DefaultTrainer):
         self.selector_counts = None
         self.start_clock = time.monotonic()
         torch.cuda.reset_peak_memory_stats()
+        self.progress_clock = self.start_clock
+        if self.progress:
+            self.report_progress(0, None, 0)
+
+    def report_progress(self, step, loss, elapsed):
+        self.progress("progress", model=self.spec["id"], epoch=self.epoch+1, epochs=self.spec["epochs"],
+                      step=step, steps=self.iters_per_epoch, loss=loss, elapsed=elapsed)
 
     def after_step(self):
         super().after_step()
         self.losses.append(float(self.storage.latest()["total_loss"][0]))
+        if self.progress:
+            current = time.monotonic()
+            step = self.iter % self.iters_per_epoch + 1
+            if step in (1, self.iters_per_epoch) or current-self.progress_clock >= 1:
+                self.report_progress(step, self.losses[-1], current-self.start_clock)
+                self.progress_clock = current
         if self.spec["e7"]:
             for name, router in routers(self.model.backbone).items():
                 data = getattr(router, "workspace_load", None)
@@ -243,11 +257,19 @@ class Trainer(DefaultTrainer):
         if self.route_sums:
             row["routing"] = {key: [value.tolist() for value in values] for key, values in self.route_sums.items()}
         add_log(self.folder / "train.jsonl", row)
-        print(f"[{row['timestamp']}] {self.spec['id']} E{epoch:03d}/120 loss {row['loss']:.4f} time {elapsed:.1f}s", flush=True)
+        summary = f"{self.spec['id']} E{epoch:03d}/{self.spec['epochs']:03d} 完成 | 平均 loss {row['loss']:.4f} | {elapsed:.1f}s"
+        if self.progress:
+            self.progress("message", message=summary)
+        else:
+            print(f"[{row['timestamp']}] {summary}", flush=True)
         if epoch % self.spec["checkpoint_period"] == 0 or epoch == self.spec["epochs"]:
+            if self.progress:
+                self.progress("message", message=f"正在儲存 E{epoch:03d} checkpoint")
             self.check_frozen()
             save_checkpoint(self.checkpointer, self.folder, epoch, self.iter, self.identity,
                             self.sampler._seed, self.frozen_evidence)
+            if self.progress:
+                self.progress("message", message=f"已儲存 E{epoch:03d} checkpoint")
             if self.heartbeat:
                 self.heartbeat(epoch, phase="training")
                 self.heartbeat_clock = time.monotonic()
@@ -291,8 +313,10 @@ def trial(trainer, folder):
     put(folder / "preflight.json", record)
     return record
 
-def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None):
+def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None):
     require_cuda()
+    if progress:
+        progress("message", message="檢查訓練資料與初始化權重")
     root, weight, steps = inputs(spec, local)
     if int(local.get("workers", 0)) != 0:
         raise Blocked("Verified resumable worker profile uses synchronous image loading")
@@ -336,6 +360,8 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
         proof = read(folder / "preflight.json", {})
         checkpoints = sorted(folder.glob("E[0-9][0-9][0-9].pth"))
         if smoke or proof.get("identity") != identity or proof.get("status") != "passed":
+            if progress:
+                progress("message", message=f"執行 B{spec['batch']} 訓練前檢查")
             seed_all_rng(spec["seed"])
             cfg = resolved(spec, weight, classes=manifest["identities"], output=folder)
             trainer = Trainer(cfg, spec, manifest, root, folder, identity)
@@ -343,19 +369,23 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
             del trainer
             gc.collect()
             torch.cuda.empty_cache()
+            if progress:
+                progress("message", message="訓練前檢查通過")
         if smoke:
             return
         if checkpoints and checkpoints[-1].name == "E120.pth":
             raise Blocked("Existing E120 requires repair or evaluation, never retraining")
         seed_all_rng(spec["seed"])
         cfg = resolved(spec, weight, classes=manifest["identities"], output=folder)
-        trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat)
+        trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat, progress)
         if checkpoints:
             last = checkpoints[-1]
             committed = read(last.with_suffix(".manifest.json"), {})
             if sha(last) != committed.get("sha256"):
                 raise Blocked("Latest checkpoint checksum differs; inspect the preserved checkpoint")
             trainer.restore(last)
+            if progress:
+                progress("message", message=f"已從 {last.name} 恢復")
         recover_log(folder, trainer.start_epoch)
         trainer.heartbeat_clock = time.monotonic()
         if heartbeat:

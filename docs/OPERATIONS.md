@@ -41,3 +41,8 @@ python scripts/verify_registry_remote.py
 `sync` 保留原始檔與衝突，從獨立 worktree 提交 result branch 和 PR，並重新產生 README、中央 CSV 與報告資料包。兩位組員按規格審核 PR，合併後再運行 `verify`、`finalize`。Finalize 另提出 registry snapshot PR，可用 `snapshot-publish` 重試。
 
 正式訓練每兩個 epoch 儲存一次，只保留最新一份。完訓時保留 E120。斷線、crash 或關機後保留日誌及 local GPU lock 的 owner 資訊。先確認原程序和遠端 lease，再操作復原。
+## 終端訓練輸出
+
+用 PowerShell 在前景執行 `python -X utf8 -u scripts/workspace.py train --id ID`。終端顯示啟動、檢查、epoch、batch 進度、即時 loss、ETA 與 checkpoint 事件。使用 Conda 時加上 `run --no-capture-output`，讓 PowerShell 即時更新。完整輸出、警告及錯誤保存在該 run 的 `train.log`，每輪數據留在 `train.jsonl`。
+
+在此改版前已建立訓練身分的 run，須在原始 revision 執行。啟動過且仍未完成第一個 checkpoint 的 run 使用 `train` 從第 1 輪重跑。已有 checkpoint 時使用 `resume`。
