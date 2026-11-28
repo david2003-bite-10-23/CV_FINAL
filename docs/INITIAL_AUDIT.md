@@ -11,7 +11,7 @@
 
 | 項目 | 狀態 |
 |---|---|
-| GitHub | 指定帳號公開查詢 404。目標 repo URL／寫權待核對。本機 CAS 測試使用臨時 bare repo。 |
+| GitHub | 目標已確認為 `david2003-bite-10-23/CV_FINAL`，空 repo 的 main 寫入演練已通過。完整公開推送仍需原始碼散布權證據。本機 CAS 測試使用臨時 bare repo。 |
 | HF | 公開 namespace、最小寫權、可散布授權和正式 E120 待確認。 |
 | 原碼授權 | 官方與同學 repo 的 license API 均回傳 404。保留 NOTICE 與來源，發布前補查條款。 |
 | LAGPeR | 官方 B128／8 已查，資料檔及實際 loader 步數未取得。本機沒有 LAGPeR GPU 短測證據。 |

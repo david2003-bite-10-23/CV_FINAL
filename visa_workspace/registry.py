@@ -10,6 +10,7 @@ from .settings import Blocked
 from .spec import ROOT, SPECS, put, read
 
 BRANCH = "refs/heads/registry-state"
+TARGET_REPOSITORY = "https://github.com/david2003-bite-10-23/CV_FINAL"
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -38,8 +39,8 @@ def process(directory, *args, check=True):
 def target(local):
     url = local.get("github_target", "")
     owner = local.get("owner", "")
-    if not re.fullmatch(r"https://github\.com/ben1050355/[A-Za-z0-9_.-]+(?:\.git)?", url, flags=re.I):
-        raise Blocked("Configure the verified new GitHub URL under ben1050355")
+    if url.removesuffix(".git").lower() != TARGET_REPOSITORY.lower():
+        raise Blocked(f"Configure the confirmed new GitHub target: {TARGET_REPOSITORY}")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", owner):
         raise Blocked("Configure your verified GitHub login")
     origin = process(ROOT, "remote", "get-url", "origin", check=False).stdout.strip()
