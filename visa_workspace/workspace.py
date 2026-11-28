@@ -8,7 +8,7 @@ import time
 from uuid import uuid4
 
 from .registry import Registry, initial, now, process, stale, target
-from .run_identity import import_verified_run, machine_id, source_tree, training_revision
+from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
 from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
 
@@ -38,6 +38,19 @@ def readiness(spec, local):
     except Blocked as exc:
         return str(exc)
     return None
+
+def check_claim_local(spec, local, disposition):
+    from .datasets import train_manifest
+    from .settings import dataset_inputs
+    if process(ROOT, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
+        raise Blocked("認領前須使用乾淨的 workspace Git 工作目錄")
+    root, steps = dataset_inputs(spec, local)
+    manifest = train_manifest(spec, root, steps)
+    if disposition == "approved_new":
+        import torch
+        if not torch.cuda.is_available():
+            raise Blocked("本機 CUDA 不可用，無法認領新的訓練工作")
+    return manifest
 
 class Session:
     def __init__(self, local, key):
@@ -86,8 +99,18 @@ def claim(local, key=None):
             continue
         try:
             approval = approval_for(candidate)
+            manifest = check_claim_local(spec, local, approval["disposition"])
+        except (Blocked, OSError, RuntimeError) as exc:
+            if key:
+                raise
+            print(f"{candidate} 本機檢查未通過：{exc}", file=sys.stderr)
+            continue
+        try:
             original = approval.get("run_id") if approval.get("disposition") == "verified_reuse" else None
-            return registry.claim(candidate, owner, approved_run=original)
+            row = registry.claim(candidate, owner, approved_run=original)
+            print(f"{candidate} 本機檢查通過，{manifest['images']} 張訓練圖，"
+                  f"{manifest['steps_per_epoch']} batches／epoch", file=sys.stderr)
+            return row
         except Blocked:
             if key or registry.snapshot()[1][candidate]["status"] == "TODO":
                 raise
@@ -171,10 +194,8 @@ def run_stage(session, stage):
         script = ROOT/"scripts/workspace.py"
         if stage != "preflight":
             head = process(ROOT, "rev-parse", "HEAD").stdout.strip()
-            pinned, _ = training_revision(directory, head)
             previous = session.row.get("training_head")
-            if previous and source_tree(previous) != source_tree(head):
-                raise Blocked(f"Resume requires the original training snapshot {previous}")
+            pinned, _ = training_revision(directory, head, expected=previous)
             machine = machine_id()
             if session.row.get("training_machine") not in (None, machine):
                 raise Blocked("Incomplete training can resume only on the original machine")

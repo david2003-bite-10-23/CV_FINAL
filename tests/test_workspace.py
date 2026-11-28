@@ -168,7 +168,16 @@ class ContractTests(unittest.TestCase):
             runtime.write_text("raise RuntimeError")
             process(root,"add",str(runtime))
             process(root,"commit","-qm","change runtime")
-            self.assertRaises(Blocked,training_revision,run,process(root,"rev-parse","HEAD").stdout.strip(),root)
+            changed=process(root,"rev-parse","HEAD").stdout.strip()
+            self.assertRaises(Blocked,training_revision,run,changed,root)
+            from visa_workspace.run_identity import source_tree
+            put(root/"registry/training_console_compat.json",{original:[source_tree(changed,root)]})
+            process(root,"add","registry/training_console_compat.json")
+            process(root,"commit","-qm","approve exact presentation snapshot")
+            approved=process(root,"rev-parse","HEAD").stdout.strip()
+            self.assertEqual(training_revision(run,approved,root,expected=original),(pinned,tree))
+            put(run/"identity.json",dict(code_sha=pinned,training_tree="tampered"))
+            self.assertRaises(Blocked,training_revision,run,approved,root)
 
     def test_approved_legacy_bundle_import_preserves_identity_and_avoids_retraining(self):
         import torch

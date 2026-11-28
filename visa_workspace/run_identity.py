@@ -13,6 +13,8 @@ from .spec import ROOT, digest, read, sha
 SOURCE_PATHS = ("fastreid", "configs", "protocols", "visa_workspace", "scripts",
                 "registry/research_lock.json", "requirements-lock.txt",
                 "requirements-windows.txt", "requirements-workspace.txt", "tools/convert_personvit.py")
+CONSOLE_PATHS = {"visa_workspace/console.py", "visa_workspace/train.py",
+                 "visa_workspace/workspace.py", "visa_workspace/run_identity.py"}
 
 
 def source_tree(revision, root=ROOT):
@@ -27,9 +29,17 @@ def training_revision(folder, head, root=ROOT, expected=None):
     if expected and expected != pinned:
         raise Blocked("Local and registered training revisions differ")
     tree = source_tree(head, root)
-    if tree != source_tree(pinned, root) or saved.get("training_tree", tree) != tree:
+    pinned_tree = source_tree(pinned, root)
+    compatible = tree == pinned_tree
+    if not compatible:
+        approved = read(root/"registry/training_console_compat.json", {}).get(pinned, [])
+        if tree in approved:
+            changes = process(root, "diff", "--name-only", "--no-renames", pinned, head,
+                              "--", *SOURCE_PATHS).stdout.splitlines()
+            compatible = bool(changes) and set(changes) <= CONSOLE_PATHS
+    if not compatible or saved.get("training_tree", pinned_tree) != pinned_tree:
         raise Blocked(f"Training sources changed; resume with the original training snapshot {pinned}")
-    return pinned, tree
+    return pinned, pinned_tree
 
 
 def machine_id():

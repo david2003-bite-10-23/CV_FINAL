@@ -45,4 +45,6 @@ python scripts/verify_registry_remote.py
 
 用 PowerShell 在前景執行 `python -X utf8 -u scripts/workspace.py train --id ID`。終端顯示啟動、檢查、epoch、batch 進度、即時 loss、ETA 與 checkpoint 事件。使用 Conda 時加上 `run --no-capture-output`，讓 PowerShell 即時更新。完整輸出、警告及錯誤保存在該 run 的 `train.log`，每輪數據留在 `train.jsonl`。
 
-在此改版前已建立訓練身分的 run，須在原始 revision 執行。啟動過且仍未完成第一個 checkpoint 的 run 使用 `train` 從第 1 輪重跑。已有 checkpoint 時使用 `resume`。
+既有 run 保留原始 revision 與訓練指紋。只有 `registry/training_console_compat.json` 中經核對的終端相容版本能沿用原身分，其餘程式變更須回到原始 revision。啟動過且仍未完成第一個 checkpoint 的 run 使用 `train` 從第 1 輪重跑。已有 checkpoint 時使用 `resume`。
+
+認領前會核對本機訓練資料路徑、官方訓練清單與步數。新訓練還會核對初始化權重及 CUDA。本機訓練前檢查在前景執行 `train` 時進行。
