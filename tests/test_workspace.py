@@ -186,6 +186,36 @@ class ContractTests(unittest.TestCase):
             self.assertRaises(Blocked,import_verified_run,spec,run_id,approval,local,copied)
             self.assertEqual((copied/"resolved.yaml").read_text(encoding="utf-8"),"different")
 
+    def test_results_bundle_hashes_raw_git_bytes_and_rejects_conflicts(self):
+        from visa_workspace.registry import process
+        from visa_workspace.results import remote_bundle, stage_artifacts
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            folder=root/"local"
+            folder.mkdir()
+            cfg=folder/"resolved.yaml"
+            original=b"fixture: true\r\n"
+            cfg.write_bytes(original)
+            process(root,"init","-q")
+            process(root,"config","user.name","Fixture")
+            process(root,"config","user.email","fixture@example.invalid")
+            (root/".gitattributes").write_text("/results/runs/** -text -eol\n",encoding="utf-8")
+            spec=SPECS["C-R0"]
+            lock={"run_id":"fixture"}
+            stage_artifacts(root,spec,folder,lock)
+            process(root,"add",".gitattributes","results")
+            process(root,"commit","-qm","original evidence")
+            with patch("visa_workspace.results.ROOT",root), patch("visa_workspace.results.RESULTS",root/"results"), +                 patch("visa_workspace.run_identity.ROOT",root):
+                self.assertEqual(remote_bundle(spec,lock,ref="HEAD")["resolved.yaml"],original)
+                cfg.write_bytes(b"fixture: false\r\n")
+                self.assertRaises(Blocked,stage_artifacts,root,spec,folder,lock)
+                central=next((root/"results").rglob("resolved.yaml"))
+                self.assertEqual(central.read_bytes(),original)
+                central.write_bytes(b"tampered")
+                process(root,"add","results")
+                process(root,"commit","-qm","tampered evidence")
+                self.assertRaises(Blocked,remote_bundle,spec,lock,ref="HEAD")
+
     def test_stale_is_metadata_not_a_fourth_state(self):
         from visa_workspace.registry import stale
         row=dict(status="RUNNING",heartbeat_at="2026-11-28T00:00:00+00:00")

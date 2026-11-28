@@ -38,7 +38,13 @@ def alpha_qe(features, nq, chunk=128):
 def evaluator_sha():
     from fastreid.evaluation import rank
     from fastreid.utils import compute_dist
-    return digest([sha(__file__), sha(rank.__file__), sha(compute_dist.__file__)])
+    from . import model, srcps
+    from fastreid.modeling.backbones import vision_transformer_multiview_ViSA as backbone
+    from fastreid.modeling.meta_arch import baseline_multi_view_ViSA as architecture
+    return digest([sha(path) for path in (
+        __file__, rank.__file__, compute_dist.__file__, model.__file__, srcps.__file__,
+        backbone.__file__, architecture.__file__
+    )])
 
 def checkpoint_proof(folder, spec, run_id):
     path = folder / "E120.pth"

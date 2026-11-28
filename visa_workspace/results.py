@@ -122,6 +122,7 @@ def efficiency_valid(row, lock, canonical=False):
         key = lock["identity"]["id"]
         if (not profile or row.get("hardware") != profile["hardware"]
             or row.get("profile_sha256") != digest(profile)
+            or len(row.get("conditions", [])) != 2
             or not row.get("session") or not scope or scope != sorted(set(scope))
             or not set(scope) <= SPECS.keys() or key not in scope
             or row.get("orders") != [[1, scope.index(key)], [2, len(scope)-1-scope.index(key)]]):

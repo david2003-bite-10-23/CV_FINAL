@@ -104,15 +104,20 @@ def heartbeat_fields(session, phase, epoch=None):
 def official_weight(session):
     return locked_weight(session.spec, session.directory, session.row, session.local)
 
-def locked_weight(spec, directory, row, local):
+def locked_weight(spec, directory, row, local, verify_train_split=True):
     from .artifacts import download, WEIGHTS
     from .datasets import train_manifest
     from .evaluation import checkpoint_proof, evaluator_sha
     from .settings import dataset_inputs
-    root, steps = dataset_inputs(spec, local)
+    current_train = None
+    if verify_train_split:
+        root, steps = dataset_inputs(spec, local)
+        current_train = train_manifest(spec, root, steps)
+    elif not row.get("final_allowlist"):
+        raise Blocked("Synthetic-only use requires a published evaluation lock")
     if (directory/"E120.pth").is_file():
         path, lock, train = checkpoint_proof(directory, spec, row["run_id"])
-        if train["sha256"] != train_manifest(spec, root, steps)["sha256"]:
+        if current_train and train["sha256"] != current_train["sha256"]:
             raise Blocked("Local dataset differs from the original E120 training split")
         fixed = row.get("final_allowlist")
         if fixed and {k:v for k,v in fixed.items() if k!="test_split_sha"} != lock:
@@ -130,10 +135,9 @@ def locked_weight(spec, directory, row, local):
     lock = record["lock"]
     if lock != row.get("final_allowlist") or lock["evaluator_sha"] != evaluator_sha():
         raise Blocked("Public weight does not match the published E120 evaluation lock")
-    train = train_manifest(spec, root, steps)
-    if train["sha256"] != lock["identity"]["manifest_sha"]:
+    if current_train and current_train["sha256"] != lock["identity"]["manifest_sha"]:
         raise Blocked("Cross-machine training split fingerprint differs")
-    return download(record), lock, train, True
+    return download(record), lock, current_train, True
 
 def prepare_reuse(session):
     approval = approval_for(session.key)

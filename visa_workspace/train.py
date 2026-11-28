@@ -157,7 +157,11 @@ class Trainer(DefaultTrainer):
     def build_optimizer(self, cfg, model):
         optimizer, wrapper = super().build_optimizer(cfg, model)
         self.optimizer_groups = optimizer_evidence(cfg, model, optimizer, wrapper)
-        put(self.folder / "optimizer_groups.json", self.optimizer_groups)
+        proof = self.folder/"optimizer_groups.json"
+        if proof.exists() and read(proof) != self.optimizer_groups:
+            raise Blocked("Optimizer groups differ from the original run")
+        if not proof.exists():
+            put(proof, self.optimizer_groups)
         return optimizer, wrapper
 
     def build_train_loader(self, cfg):
@@ -306,9 +310,13 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     put(folder / "train_manifest.json", manifest)
     (folder / "resolved.yaml").write_text(portable.dump(), encoding="utf-8")
     from .evaluation import device_info
-    put(folder / "provenance.json", dict(identity=identity, hardware=device_info(),
-                                        data_image_count=manifest["images"], data_id_count=manifest["identities"],
-                                        steps_per_epoch=steps, total_steps=120*steps, timestamp=now()))
+    provenance = folder/"provenance.json"
+    if provenance.exists() and read(provenance).get("identity") != identity:
+        raise Blocked("Original run provenance differs from the verified resume identity")
+    if not provenance.exists():
+        put(provenance, dict(identity=identity, hardware=device_info(),
+                            data_image_count=manifest["images"], data_id_count=manifest["identities"],
+                            steps_per_epoch=steps, total_steps=120*steps, timestamp=now()))
     (folder / "commands.md").write_text(
         f"# {spec['id']}\n\n`python scripts/workspace.py run --id {spec['id']}`\n", encoding="utf-8")
     with device_writer():

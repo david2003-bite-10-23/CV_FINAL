@@ -20,7 +20,8 @@
   "initialization": {
     "JX": {
       "source": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_p16_224-80ecf9dd.pth",
-      "revision": "v0.1-vitjx",
+      "release": "v0.1-vitjx",
+      "revision": "7613094fb5cb960813f606a5c42e3c00c961bc8f",
       "sha256": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
       "tensor_sha256": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a"
     },

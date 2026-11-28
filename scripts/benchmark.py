@@ -11,8 +11,8 @@ from visa_workspace.settings import Blocked, local_settings
 from visa_workspace.spec import ROOT, SPECS, digest, put, read
 from visa_workspace.registry import Registry, target
 from visa_workspace.workspace import folder_for, locked_weight
-from visa_workspace.run_identity import machine_id
-from visa_workspace.benchmarking import hardware_lock, import_measurement, measurement_exists, publish_measurement
+from visa_workspace.benchmarking import (conditions, hardware_lock, hardware_profile, import_measurement,
+                                         measurement_exists, publish_measurement)
 
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -28,9 +28,8 @@ def run():
             if not records.get(key,{}).get("completion_checks",{}).get("efficiency_canonical"):
                 print(key)
         return 0
-    from visa_workspace.evaluation import device_info
     import json
-    profile = dict(machine=machine_id(), hardware=device_info())
+    profile = hardware_profile()
     if args.hardware_profile:
         print(json.dumps(profile, indent=2))
         return 0
@@ -53,20 +52,23 @@ def run():
     if not pending:
         return 0
     keys=pending
-    weights={key:locked_weight(SPECS[key],folders[key],records[key],local) for key in keys}
+    weights={key:locked_weight(SPECS[key],folders[key],records[key],local,verify_train_split=False) for key in keys}
     token=uuid4().hex
     combined={}
     for index, sweep in enumerate((keys,list(reversed(keys))),1):
         for position,key in enumerate(sweep):
             weight, lock, _, public=weights[key]
+            before = conditions()
             result=benchmark(SPECS[key],folders[key],weight,lock,session=token,order=[index,position],public=public)
+            result["conditions_before_after"] = [before, conditions()]
             combined.setdefault(key,[]).append(result)
             put(ROOT/".local/benchmarks"/token/f"{key}.json",combined[key])
     for key,(first,second) in combined.items():
         if first["hardware"] != second["hardware"]:
             raise Blocked("Canonical benchmark hardware changed between sweeps")
         output=dict(first,canonical=True,reversed_order=True,repeats=2,orders=[first["order"],second["order"]],
-                    scope=keys, profile_sha256=digest(profile))
+                    hardware=profile["hardware"],scope=keys,profile_sha256=digest(profile),
+                    conditions=[first["conditions_before_after"],second["conditions_before_after"]])
         for view, row in output["view"].items():
             values=row["samples_ms"]+second["view"][view]["samples_ms"]
             row.update(samples_ms=values,latency_median_ms=median(values),latency_mean_ms=mean(values),

@@ -10,6 +10,24 @@ from .spec import ROOT, digest, put, read
 def hardware_lock():
     return read(ROOT/"registry/benchmark_hardware.json")
 
+def conditions():
+    try:
+        query = subprocess.run(["nvidia-smi", "--query-gpu=driver_version,pstate,clocks.current.graphics,"
+            "clocks.current.memory,temperature.gpu,utilization.gpu", "--format=csv,noheader,nounits"],
+            capture_output=True, text=True, timeout=5, check=True)
+        return [line.strip().split(", ") for line in query.stdout.splitlines()]
+    except (OSError, subprocess.SubprocessError):
+        return []
+
+def hardware_profile():
+    from .evaluation import device_info
+    from .run_identity import machine_id
+    hardware = device_info()
+    telemetry = conditions()
+    if telemetry:
+        hardware["nvidia_driver_versions"] = [row[0] for row in telemetry]
+    return dict(machine=machine_id(), hardware=hardware)
+
 
 def evidence_branch(spec, lock):
     return f"refs/heads/benchmark/{spec['id']}/{lock['run_id']}"

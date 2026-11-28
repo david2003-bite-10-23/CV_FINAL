@@ -26,11 +26,15 @@
 
 資料列雜湊涵蓋相對路徑、PID、camera 與 view，兩份官方 baseline YAML 與 pin 住的官方提交逐行相同。LAGPeR 沿用本地 Moodle 解壓資料。PersonViT 原檔 SHA256 與固定 revision 的公開 LFS metadata 一致。各 stride 的轉換 tensor hash 單獨鎖定，避免把封裝器差異當作參數內容差異。 [中央鎖](../registry/research_lock.json) · [JX release](https://github.com/huggingface/pytorch-image-models/releases/tag/v0.1-vitjx) · [PersonViT fixed revision](https://huggingface.co/lakeAGI/PersonViT/tree/db5f050e08e827aac0227394a317b6bd7175a471)
 
+上游 CARGO YAML 本身列 B128。上表 B256 來自 v1.5 已批准的本專案 CARGO 正式設定。LAGPeR B128 依上游 YAML。訓練清單按相對檔路徑作固定排序，讓兩台電腦使用同一個 sampler 輸入順序。
+
 ## E6 梯度差異
 
 官方 ViSA 的 `gather` 位於 `no_grad` 外，因此單獨測試 `gather` 可回傳到選中的 patch。官方實際 Graph 路徑在 `torch.no_grad()` 內拼接 `feat_sp/feat_vp` 並建立 edge，Graph 的直接輸入對 patch 斷梯度。保留該行為及外側 residual。若附錄 A.6 的驗收文字指的是「Graph 直接把梯度送回 patch」，請組員確認將驗收文字修訂為官方行為，或另行批准科學定義變更。此工程 PR 保留官方當前行為。 [v1.5 附錄 A.6](specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md#a6-參考演算法與工程實作)
 
 ## 重跑本機驗收
+
+本機 RTX 3080 Ti 的 LAGPeR Frozen Full B128 train-only smoke 通過。8 個 step 內完成 5 次通過 AMP finite 檢查的更新。PyTorch peak allocated 約 4.41 GiB，peak reserved 約 5.49 GiB。凍結參數的 hash 與梯度檢查通過。16 組 optimizer groups 的本機原始輸出位於 `.local/pre-launch-audit/optimizer/`。
 
 ```powershell
 $py = "$env:USERPROFILE\anaconda3\envs\visa-v75-local\python.exe"
