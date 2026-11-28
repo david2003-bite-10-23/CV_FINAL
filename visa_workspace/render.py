@@ -133,11 +133,12 @@ def render(metrics, efficiency, training, weights, history):
     manifest = [dict(path=f"figures/{f.name}",sha256=sha(f),caption="ViSA v1.5 方法資料流",
                      rights="Team-authored schematic",source_runs=[]) for f in sorted(figures.glob("*.svg"))]
     put(report/"figure_manifest.json",manifest)
+    tables = sorted((ROOT/"results").glob("*MASTER*.csv"), key=lambda path: path.name)
     put(report/"provenance_index.json", dict(spec_sha=SPEC_SHA,official=OFFICIAL,peer=PEER,
                                            registry=snapshot.get("commit"), generated_at=snapshot.get("captured_at"),
-                                           sources=[dict(file=str(f.relative_to(ROOT)),sha256=sha(f))
-                                           for f in sorted((ROOT/"results").glob("*MASTER*.csv"))]))
-    for source in (ROOT/"results").glob("*MASTER*.csv"):
+                                           sources=[dict(file=f.relative_to(ROOT).as_posix(),sha256=sha(f))
+                                                    for f in tables]))
+    for source in tables:
         make(report/"tables"/source.name,source.read_text(encoding="utf-8"))
     put(report/"tables"/"config_summary.json",SPECS)
     make(report/"tables"/"README.md","CSV 欄位與中央結果一致，空值顯示 Pending。正式 LaTeX 數值由完整原始資料生成。")
@@ -149,8 +150,10 @@ def render(metrics, efficiency, training, weights, history):
     out = ROOT/".local"/"REPORT_PACKAGE.zip"
     out.parent.mkdir(exist_ok=True)
     with ZipFile(out,"w",compression=ZIP_DEFLATED) as archive:
-        for file in sorted(report.rglob("*")):
+        for file in sorted(report.rglob("*"), key=lambda path: path.as_posix()):
             if file.is_file() and "private" not in file.relative_to(report).parts:
                 zi = ZipInfo(file.relative_to(report).as_posix())
+                zi.create_system = 3
+                zi.external_attr = 0o100644 << 16
                 archive.writestr(zi,file.read_bytes(),compress_type=ZIP_DEFLATED)
     make(out.with_suffix(".sha256"),sha(out)+"  REPORT_PACKAGE.zip")

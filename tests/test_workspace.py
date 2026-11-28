@@ -95,6 +95,25 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(stale(row,"2026-11-29T00:00:00+00:00"))
         self.assertEqual(row["status"],"RUNNING")
 
+    def test_report_provenance_and_zip_use_portable_metadata(self):
+        from zipfile import ZipFile
+        from visa_workspace.render import render
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs/DASHBOARD_INTRO.md").write_text("<!-- dashboard -->", encoding="utf-8")
+            (root / "results").mkdir()
+            table = root / "results/MASTER_RESULTS.csv"
+            table.write_bytes(b"model,rank1_pct\n")
+            with patch("visa_workspace.render.ROOT", root):
+                render([], [], [], [], [])
+            sources = read(root / "report/provenance_index.json")["sources"]
+            self.assertEqual(sources, [{"file": "results/MASTER_RESULTS.csv", "sha256": sha(table)}])
+            with ZipFile(root / ".local/REPORT_PACKAGE.zip") as archive:
+                entry = archive.getinfo("tables/MASTER_RESULTS.csv")
+                self.assertEqual((entry.create_system, entry.external_attr >> 16), (3, 0o100644))
+                self.assertEqual(archive.read(entry), table.read_bytes())
+
 class ModelTests(unittest.TestCase):
     def test_effective_configs_and_allowed_differences(self):
         from visa_workspace.model import resolved
