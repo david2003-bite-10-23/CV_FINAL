@@ -3,7 +3,7 @@
   "amp": true,
   "batch": 256,
   "batch_accumulation": 1,
-  "checkpoint_period": 5,
+  "checkpoint_period": 2,
   "dataset": "CARGO",
   "e6": false,
   "e7": false,

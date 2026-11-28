@@ -4,7 +4,7 @@
     "amp": true,
     "batch": 128,
     "batch_accumulation": 1,
-    "checkpoint_period": 5,
+    "checkpoint_period": 2,
     "dataset": "LAGPeR",
     "e6": false,
     "e7": true,

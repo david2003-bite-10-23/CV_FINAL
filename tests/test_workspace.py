@@ -25,6 +25,7 @@ class ContractTests(unittest.TestCase):
             self.assertNotEqual(spec["model_id"],"M08")
             self.assertTrue(spec["amp"] and spec["activation_checkpointing"])
             self.assertEqual((spec["expert_top_k"],spec["graph_top_k"],spec["warmup"],spec["epochs"]),(2,64,2000,120))
+            self.assertEqual(spec["checkpoint_period"], 2)
             self.assertEqual((spec["batch"],spec["instances"]),(256,4) if key.startswith("C") else (128,8))
 
     def test_metrics_reject_missing_duplicate_or_mutated_identity(self):
@@ -175,10 +176,10 @@ class ModelTests(unittest.TestCase):
         objects=dict(optimizer=optimizer,scheduler=scheduler,grad_scaler=scaler,random_state=RandomState())
         original=model.weight.detach().clone()
         rng=torch.get_rng_state().clone()
-        state=dict(model={k:v.clone() for k,v in model.state_dict().items()},identity={"tag":"fixture"},epoch=5,step=1000,
+        state=dict(model={k:v.clone() for k,v in model.state_dict().items()},identity={"tag":"fixture"},epoch=6,step=1200,
                    sampler_seed=0,**{key:obj.state_dict() for key,obj in objects.items()})
         with TemporaryDirectory() as directory:
-            path=Path(directory)/"E005.pth"
+            path=Path(directory)/"E006.pth"
             torch.save(state,path)
             with torch.no_grad():
                 model.weight.zero_()
@@ -187,11 +188,35 @@ class ModelTests(unittest.TestCase):
                               checkpointer=SimpleNamespace(checkpointables=objects),sampler=SimpleNamespace(),
                               _trainer=SimpleNamespace(),data_loader=[],check_frozen=lambda:None)
             Trainer.restore(t,path)
-            self.assertEqual(t.start_epoch,5)
-            self.assertEqual(t.sampler.consumed,1000*256)
+            self.assertEqual(t.start_epoch,6)
+            self.assertEqual(t.sampler.consumed,1200*256)
             self.assertTrue(torch.equal(model.weight,original) and torch.equal(torch.get_rng_state(),rng))
             t.identity={"tag":"different"}
             self.assertRaises(Blocked,Trainer.restore,t,path)
+
+    def test_checkpoint_rotation_keeps_previous_until_new_commit(self):
+        import torch
+        from fastreid.utils.checkpoint import Checkpointer
+        from visa_workspace.train import save_checkpoint
+        with TemporaryDirectory() as directory:
+            folder = Path(directory)
+            identity = {"id": "fixture"}
+            saver = Checkpointer(torch.nn.Linear(2, 1), directory)
+            save_checkpoint(saver, folder, 2, 400, identity, 0, {})
+            old = folder / "E002.pth"
+            with patch("visa_workspace.train.put", side_effect=OSError("write failed")):
+                with self.assertRaises(OSError):
+                    save_checkpoint(saver, folder, 4, 800, identity, 0, {})
+            self.assertTrue(old.exists())
+            self.assertFalse((folder / "E004.pth").exists())
+            self.assertEqual(saver.save_dir, directory)
+            save_checkpoint(saver, folder, 4, 800, identity, 0, {})
+            save_checkpoint(saver, folder, 120, 24000, identity, 0, {})
+            self.assertEqual([p.name for p in folder.glob("*.pth")], ["E120.pth"])
+            self.assertEqual([p.name for p in folder.glob("*.manifest.json")], ["E120.manifest.json"])
+            final = folder / "E120.pth"
+            self.assertEqual(read(final.with_suffix(".manifest.json"))["sha256"], sha(final))
+            self.assertEqual(torch.load(final, weights_only=True)["epoch"], 120)
 
     def test_qe_chunk_matches_upstream_formula(self):
         import numpy as np

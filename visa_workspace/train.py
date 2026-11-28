@@ -2,6 +2,8 @@
 from contextlib import contextmanager
 from itertools import islice
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import is_zipfile
 import gc
 import os
 import time
@@ -24,6 +26,36 @@ from .model import build, frozen_names, hash_parameters, resolved, routers
 from .registry import now, process
 from .settings import Blocked, inputs
 from .spec import ROOT, digest, put, read, sha
+
+def save_checkpoint(checkpointer, folder, epoch, step, identity, sampler_seed, frozen):
+    name = f"E{epoch:03d}"
+    path = folder / f"{name}.pth"
+    if path.exists():
+        raise Blocked("Refusing to replace an existing checkpoint")
+    previous_dir = checkpointer.save_dir
+    with TemporaryDirectory(prefix=".checkpoint-", dir=folder) as pending_dir:
+        pending = Path(pending_dir) / path.name
+        checkpointer.save_dir = pending_dir
+        try:
+            checkpointer.save(name, epoch=epoch, step=step, identity=identity,
+                              sampler_seed=sampler_seed, frozen=frozen)
+        finally:
+            checkpointer.save_dir = previous_dir
+        if not is_zipfile(pending):
+            raise Blocked("New checkpoint is missing or unreadable")
+        # A checkpoint becomes visible to resume only after its manifest exists.
+        put(path.with_suffix(".manifest.json"), dict(sha256=sha(pending), epoch=epoch, step=step,
+                                                     frozen=frozen, identity=identity))
+        os.replace(pending, path)
+    checkpointer.tag_last_checkpoint(path.name)
+    for previous in folder.glob("E[0-9][0-9][0-9].pth"):
+        if previous.stem >= name:
+            continue
+        manifest = previous.with_suffix(".manifest.json")
+        metadata = read(manifest, {})
+        if metadata.get("identity") == identity and metadata.get("epoch") == int(previous.stem[1:]):
+            previous.unlink()
+            manifest.unlink()
 
 class ReplaySampler(NaiveIdentitySampler):
     consumed = 0
@@ -167,16 +199,10 @@ class Trainer(DefaultTrainer):
             row["routing"] = {key: [value.tolist() for value in values] for key, values in self.route_sums.items()}
         add_log(self.folder / "train.jsonl", row)
         print(f"[{row['timestamp']}] {self.spec['id']} E{epoch:03d}/120 loss {row['loss']:.4f} time {elapsed:.1f}s", flush=True)
-        if epoch % self.spec["checkpoint_period"] == 0:
+        if epoch % self.spec["checkpoint_period"] == 0 or epoch == self.spec["epochs"]:
             self.check_frozen()
-            name = f"E{epoch:03d}"
-            path = self.folder / f"{name}.pth"
-            if path.exists():
-                raise Blocked("Refusing to replace an existing checkpoint")
-            self.checkpointer.save(name, epoch=epoch, step=self.iter, identity=self.identity,
-                                   sampler_seed=self.sampler._seed, frozen=self.frozen_evidence)
-            put(self.folder / f"{name}.manifest.json", dict(sha256=sha(path), epoch=epoch, step=self.iter,
-                                                          frozen=self.frozen_evidence, identity=self.identity))
+            save_checkpoint(self.checkpointer, self.folder, epoch, self.iter, self.identity,
+                            self.sampler._seed, self.frozen_evidence)
             if self.heartbeat:
                 self.heartbeat(epoch, phase="training")
                 self.heartbeat_clock = time.monotonic()

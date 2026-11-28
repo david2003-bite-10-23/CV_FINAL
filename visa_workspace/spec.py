@@ -37,7 +37,7 @@ def matrix():
                        resolution=[256, 128], stride=stride, prompt_length=prompts, prompt_depth=2,
                        experts=experts, expert_top_k=2, graph_top_k=64, e6=e6, e7=e7, frozen=frozen,
                        initialization=initialization, pretrained_lr_factor=0 if frozen else (1 if model == "M01" else .2),
-                       epochs=120, seed=0, warmup=2000, checkpoint_period=5, eval_batch=128,
+                       epochs=120, seed=0, warmup=2000, checkpoint_period=2, eval_batch=128,
                        batch_accumulation=1, amp=True, activation_checkpointing=True,
                        steps_per_epoch=200 if prefix == "C" else None, protocols=list(PROTOCOLS[dataset]),
                        methods=list(METHODS), postprocessing={"alpha_qe":{"k":2,"alpha":3},
