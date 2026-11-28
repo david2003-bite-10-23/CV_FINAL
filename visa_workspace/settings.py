@@ -23,6 +23,8 @@ def inputs(spec, local):
     dataset = local.get("datasets", {}).get(spec["dataset"], {})
     root = Path(dataset.get("root", ""))
     if not dataset.get("root") or not root.is_dir():
+        if spec["dataset"] == "LAGPeR":
+            raise Blocked("Download LAGPeR manually from Moodle, extract it locally, and set datasets.LAGPeR.root in local.yaml")
         raise Blocked(f"{spec['dataset']} dataset root is not configured")
     evidence = dataset.get("baseline_evidence", {})
     if (not evidence.get("steps_per_epoch") or evidence.get("batch") != spec["batch"]

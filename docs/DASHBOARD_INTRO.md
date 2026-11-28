@@ -14,6 +14,8 @@ CARGO 使用完整官方 train，B256、4 instances/ID、預期 200 steps/epoch�
 
 取得新工作區和合法資料，依 [環境](ENVIRONMENT.md) 配置 Python／PyTorch。權重公開後檢查 Model Zoo。
 
+LAGPeR 由使用者從課程 Moodle 手動下載及解壓，工作區讀取設定的本機路徑。
+
 ```text
 python scripts/download_weights.py --dataset CARGO --model M06
 python scripts/workspace.py reproduce --id C-F-FULL --dataset-root <CARGO> --output <output>

@@ -7,3 +7,7 @@ python -m pip install -r requirements-windows.txt
 python -m pip install -r requirements-workspace.txt
 python -m unittest discover -s tests -v
 ```
+
+## LAGPeR 資料集
+
+請自行登入課程 Moodle，下載 LAGPeR 並在本機解壓縮。在 `local.yaml` 的 `datasets.LAGPeR.root` 填入解壓後的 `LAGPeR` 資料夾路徑。該資料夾下應有 `bounding_box_train`，並保留 Moodle 壓縮檔提供的目錄結構和 `exp3_A2G+.txt`、`exp4_G2A+.txt`、`exp5_G2A+G.txt`。工作區從該本機路徑讀取資料，正式訓練前仍需核對 baseline 的實際步數。
