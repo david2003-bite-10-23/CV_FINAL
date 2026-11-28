@@ -5,7 +5,7 @@
   "IMPLEMENTATION_DETAILS": "# 實作細節\n\nCARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。PV 預訓練 LR 為 0.2 倍，Frozen encoder 排除於 optimizer。測試 batch 128。LAGPeR 官方 Expert Top-3 在本研究覆寫為 Top-2。",
   "DATASET_STATISTICS": "# 資料集\n\nCARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批次數。正式 CARGO 使用完整官方 train，CARGO 測試為 ALL、AG、GG、AA。LAGPeR 保留 AG、GA、GAG。官方測試清單只在鎖定 E120 後載入，按官方 camera/view 排除規則。未取得本機 LAGPeR 完整資料的分割統計。",
   "EXPERIMENT_DESIGN": "# 實驗設計\n\n同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。共十六個 E120 任務。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。",
-  "MAIN_RESULTS": "# 正式主結果\n\n以下每格均為 Rank-1 / mAP。Published／TA 行為外部參考。空值代表缺少通過規範驗收的對應數據。",
+  "MAIN_RESULTS": "# 正式主結果\n\n以下每格均為 Rank-1 / mAP。ViSA published 列為原論文的對照結果。空值代表正式結果待驗收。",
   "ABLATION_ANALYSIS": "# 消融\n\n百分點由同資料集同協議的 Plain 成績計算。PV8 對 PV4 隔離 Expert 數量，PV4/E6/E7/Full 組成 2×2，Frozen 比較同初始化與同凍結範圍。",
   "FROZEN_ANALYSIS": "# Frozen\n\nFreeze 包含 patch embedding、pos_embed、CLS、全 ViT blocks、base norm 與 b1。原 ViSA 新增 view/task tokens、Expert、共享 GCN 和 ReID heads 保持可訓練。檢查 encoder 初末 hash、參數梯度與 optimizer exclusion，並保持凍結 blocks 的 eval mode。",
   "EFFICIENCY_ANALYSIS": "# 效率\n\n共同硬體以 FP32、256×128、batch 1，先 warmup 50 次再記 200 個模型 CUDA event，兩次反序。Params 分總量、可訓練與推論，FLOP counter 附不支援的 ops。後處理與抽特徵獨立計時。",

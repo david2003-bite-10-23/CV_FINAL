@@ -19,16 +19,5 @@
       "GA": "35.06 / 33.59",
       "GAG": "25.61 / 20.31"
     }
-  },
-  {
-    "dataset": "CARGO",
-    "label": "TA B64（規格轉錄）",
-    "source": "../../docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md",
-    "values": {
-      "ALL": "68.59 / 62.98",
-      "AG": "70.21 / 70.20",
-      "GG": "85.71 / 78.14",
-      "AA": "82.50 / 66.98"
-    }
   }
 ]
