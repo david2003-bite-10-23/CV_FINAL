@@ -25,11 +25,11 @@ def main():
                 'sys.path.insert(0, str(Path(__file__).resolve().parents[3]))\n'
                 'from visa_workspace.workspace import main\n\n'
                 f'if __name__ == "__main__":\n    raise SystemExit(main([{command!r}, "--id", {key!r}, *sys.argv[1:]]))\n',
-                encoding="utf-8")
+                encoding="utf-8", newline="\n")
         (directory/"README.md").write_text(f"# {key} · {spec['label']}\n\n"
             f"[專案首頁](../../../README.md) · [原始結果](../../../results/runs/)\n\n"
             f"檢視固定配置 `python run.py --dry-run`。以工作區契約的身分與認領執行。\n",
-            encoding="utf-8")
+            encoding="utf-8", newline="\n")
     put(ROOT/"protocols/v1.5.json",dict(spec_sha256=SPEC_SHA,matrix=SPECS,
         published_results_are_reference=True,official_test_allowlist_required=True))
 
