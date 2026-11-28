@@ -49,8 +49,14 @@ def checkpoint_proof(folder, spec, run_id):
             or proof.get("step") != 120*train.get("steps_per_epoch", -1)
             or digest({key: value for key, value in train.items() if key != "sha256"}) != train.get("sha256")
             or identity.get("manifest_sha") != train.get("sha256") or identity.get("id") != spec["id"]
+            or identity.get("run_id", run_id) != run_id
             or identity.get("spec_sha") != digest(spec) or sha(path) != proof.get("sha256")):
         raise Blocked("No verified E120 checkpoint for this run and spec")
+    payload = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+    required = {"model", "optimizer", "lr_sched", "warmup_sched", "grad_scaler", "random_state", "sampler_seed"}
+    if (not required <= payload.keys() or not payload.get("model") or payload.get("identity") != identity
+        or payload.get("epoch") != 120 or payload.get("step") != proof["step"]):
+        raise Blocked("E120 payload must contain the original complete training state")
     return path, dict(experiment_id=spec["id"], run_id=run_id, epoch=120, step=proof["step"],
                       weight_sha=proof["sha256"], evaluator_sha=evaluator_sha(), methods=list(METHODS),
                       protocols=spec["protocols"], spec_sha=digest(spec), identity=identity), train
@@ -147,6 +153,10 @@ def _evaluate(spec, folder, root, weight, lock, train, public, pulse):
     test = test_manifest(spec, root, train)
     if test["sha256"] != lock.get("test_split_sha"):
         raise Blocked("Official test manifest differs from the immutable evaluation lock")
+    put(folder/"test_summary.json", dict(split_sha=test["sha256"], protocols={
+        protocol: dict(n_query=len(rows["query"]), n_gallery=len(rows["gallery"]),
+                       n_valid_query=rows["valid_queries"])
+        for protocol, rows in test["protocols"].items()}))
     config_hash = lock["identity"]["resolved_config_sha"]
     identity = dict(experiment_id=spec["id"], model_id=spec["model_id"], run_id=lock["run_id"],
                     dataset=spec["dataset"], group_ids=[spec["group"]], epoch=120, split="official_test",

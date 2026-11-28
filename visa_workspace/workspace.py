@@ -8,11 +8,15 @@ import time
 from uuid import uuid4
 
 from .registry import Registry, initial, now, process, stale, target
+from .run_identity import import_verified_run, machine_id, source_tree, training_revision
 from .settings import Blocked, inputs, local_settings
 from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "efficiency", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
+
+def approval_for(key):
+    return read(AUDIT, {}).get(key, {})
 
 def folder_for(local, key, run_id):
     base = Path(local.get("artifact_workspace", ".local/runs"))
@@ -22,9 +26,13 @@ def folder_for(local, key, run_id):
     return directory / key / run_id
 
 def readiness(spec, local):
-    inventory = read(AUDIT, {}).get(spec["id"], {})
+    inventory = approval_for(spec["id"])
     if inventory.get("disposition") not in ("approved_new", "verified_reuse"):
         return inventory.get("blocker", "Existing-result inventory awaits sign-off")
+    if inventory["disposition"] == "verified_reuse":
+        if not inventory.get("run_id") or not inventory.get("checkpoint_sha"):
+            return "Verified reuse requires its approved original run ID and checkpoint hash"
+        return None
     try:
         inputs(spec, local)
     except Blocked as exc:
@@ -69,12 +77,17 @@ def claim(local, key=None):
         if key and candidate != key:
             continue
         reason = readiness(spec, local)
-        if reason or records[candidate]["status"] != "TODO":
+        row = records[candidate]
+        unavailable = (row["status"] != "TODO" or row["phase"] in ("blocked", "paused")
+                       or row.get("last_owner") not in (None, owner))
+        if reason or unavailable:
             if key:
-                raise Blocked(reason or f"{key} is not TODO")
+                raise Blocked(reason or f"{key} requires retry, handoff, or its current owner")
             continue
         try:
-            return registry.claim(candidate, owner)
+            approval = approval_for(candidate)
+            original = approval.get("run_id") if approval.get("disposition") == "verified_reuse" else None
+            return registry.claim(candidate, owner, approved_run=original)
         except Blocked:
             if key or registry.snapshot()[1][candidate]["status"] == "TODO":
                 raise
@@ -82,39 +95,68 @@ def claim(local, key=None):
 
 def heartbeat_fields(session, phase, epoch=None):
     fields = {"phase": phase}
+    if phase == "training":
+        fields["training_started"] = True
     if epoch is not None:
         fields["current_epoch"] = epoch
     session.pulse(force=True, **fields)
 
 def official_weight(session):
+    return locked_weight(session.spec, session.directory, session.row, session.local)
+
+def locked_weight(spec, directory, row, local):
     from .artifacts import download, WEIGHTS
     from .datasets import train_manifest
-    from .evaluation import evaluator_sha
-    directory = session.directory
+    from .evaluation import checkpoint_proof, evaluator_sha
+    from .settings import dataset_inputs
+    root, steps = dataset_inputs(spec, local)
     if (directory/"E120.pth").is_file():
-        path, lock, train = e120(session)
-        fixed = session.row.get("final_allowlist")
+        path, lock, train = checkpoint_proof(directory, spec, row["run_id"])
+        if train["sha256"] != train_manifest(spec, root, steps)["sha256"]:
+            raise Blocked("Local dataset differs from the original E120 training split")
+        fixed = row.get("final_allowlist")
         if fixed and {k:v for k,v in fixed.items() if k!="test_split_sha"} != lock:
             raise Blocked("Local E120 differs from the committed evaluation allowlist")
         lock = fixed or lock
         return path, lock, train, False
-    record = next((r for r in read(WEIGHTS, []) if r.get("experiment_id") == session.key
-                   and r.get("run_id") == session.row["run_id"]), None)
+    record = read(directory/"hf.json") or next((r for r in read(WEIGHTS, [])
+                   if r.get("experiment_id") == spec["id"] and r.get("run_id") == row["run_id"]), None)
+    if not record and row.get("final_allowlist"):
+        from .results import remote_bundle
+        bundled = remote_bundle(spec, row["final_allowlist"]).get("hf.json")
+        record = json.loads(bundled) if bundled else None
     if not record:
         raise Blocked("Missing local E120 and a verified, public HF artifact for this run")
     lock = record["lock"]
-    if lock != session.row.get("final_allowlist") or lock["evaluator_sha"] != evaluator_sha():
+    if lock != row.get("final_allowlist") or lock["evaluator_sha"] != evaluator_sha():
         raise Blocked("Public weight does not match the published E120 evaluation lock")
-    root, _, steps = inputs(session.spec, session.local)
-    train = train_manifest(session.spec, root, steps)
+    train = train_manifest(spec, root, steps)
     if train["sha256"] != lock["identity"]["manifest_sha"]:
         raise Blocked("Cross-machine training split fingerprint differs")
     return download(record), lock, train, True
+
+def prepare_reuse(session):
+    approval = approval_for(session.key)
+    if approval.get("disposition") != "verified_reuse":
+        return False
+    if session.row.get("final_allowlist") and not (session.directory/"E120.pth").is_file():
+        if not session.local.get("reuse_runs", {}).get(session.key):
+            official_weight(session)
+            return True
+    if not (session.directory/"E120.pth").is_file():
+        import_verified_run(session.spec, session.row["run_id"], approval, session.local, session.directory)
+    _, lock, _ = e120(session)
+    if lock["weight_sha"] != approval.get("checkpoint_sha") or lock["run_id"] != approval.get("run_id"):
+        raise Blocked("Local checkpoint is not the approved reuse artifact")
+    return True
 
 def run_stage(session, stage):
     spec, local, directory = session.spec, session.local, session.directory
     session.confirm()
     if stage in ("train", "resume", "preflight"):
+        if stage != "preflight" and (prepare_reuse(session) or session.row.get("final_allowlist")):
+            official_weight(session)
+            return
         if stage != "preflight" and readiness(spec, local):
             raise Blocked(readiness(spec, local))
         if stage == "resume" and not list(directory.glob("E[0-9][0-9][0-9].pth")):
@@ -123,7 +165,21 @@ def run_stage(session, stage):
             e120(session)
             return
         script = ROOT/"scripts/workspace.py"
-        session.update(phase="preflight")
+        if stage != "preflight":
+            head = process(ROOT, "rev-parse", "HEAD").stdout.strip()
+            pinned, _ = training_revision(directory, head)
+            previous = session.row.get("training_head")
+            if previous and source_tree(previous) != source_tree(head):
+                raise Blocked(f"Resume requires the original training snapshot {previous}")
+            machine = machine_id()
+            if session.row.get("training_machine") not in (None, machine):
+                raise Blocked("Incomplete training can resume only on the original machine")
+            if session.row.get("training_started") and not list(directory.glob("E[0-9][0-9][0-9].pth")):
+                if session.row.get("current_epoch", 0):
+                    raise Blocked("Previously started training has no local checkpoint; recover the original run")
+            session.update(phase="preflight", training_head=previous or pinned, training_machine=machine)
+        else:
+            session.update(phase="preflight")
         directory.mkdir(parents=True, exist_ok=True)
         command = [sys.executable, "-X", "utf8", "-u", str(script), "_train_worker", "--id", session.key,
                    *([] if stage != "preflight" else ["--smoke"])]
@@ -146,18 +202,32 @@ def run_stage(session, stage):
     if stage in ("verify", "finalize"):
         from .results import validate_run
         checkpoint, lock, train, public = official_weight(session)
-        checks = validate_run(spec, directory, lock, train, public=public)
+        if session.row.get("final_allowlist") != lock or not lock.get("test_split_sha"):
+            raise Blocked("Verification requires the committed official test allowlist")
+        from .datasets import test_manifest
+        from .settings import dataset_inputs
+        root, _ = dataset_inputs(spec, local)
+        official = test_manifest(spec, root, train)
+        if official["sha256"] != lock["test_split_sha"]:
+            raise Blocked("Official test parser produced a different split")
+        checks = validate_run(spec, directory, lock, train, public=public, official=official)
         if stage == "verify":
             put(directory/"verification.json", dict(checks=checks, timestamp=now(), lock=lock))
             session.update(phase="verifying", completion_checks=checks)
         elif all(checks.values()):
             session.update(status="COMPLETED", phase="verified", current_epoch=120,
                            completion_checks=checks, lease_id=None)
+            from .results import publish_snapshot
+            try:
+                print(publish_snapshot(session.registry), flush=True)
+            except (Blocked, OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                print(f"Snapshot publication pending; retry snapshot-publish: {exc}", file=sys.stderr)
         else:
             raise Blocked("Cannot finalize: " + ", ".join(k for k,v in checks.items() if not v))
         return
     checkpoint, lock, train, public = official_weight(session)
-    root, _, _ = inputs(spec, local)
+    from .settings import dataset_inputs
+    root, _ = dataset_inputs(spec, local)
     if stage == "final-eval":
         from .evaluation import evaluate
         if session.row.get("final_allowlist") is None and not public:
@@ -174,10 +244,12 @@ def run_stage(session, stage):
                  pulse=lambda: session.pulse(phase="retrieval"))
     elif stage == "efficiency":
         from .artifacts import benchmark
+        from .benchmarking import import_measurement
         existing = read(directory/"efficiency.json", {})
         if existing.get("weights_sha") != lock["weight_sha"]:
             session.update(phase="efficiency")
             benchmark(spec, directory, checkpoint, lock, lambda: session.pulse(phase="efficiency"),public=public)
+        import_measurement(spec, directory, lock)
     elif stage == "upload":
         if session.row.get("final_allowlist") != lock:
             raise Blocked("Publish only an E120 that matches the committed final evaluation lock")
@@ -196,12 +268,19 @@ def run_stage(session, stage):
 def run_pipeline(session, repair=False):
     has_e120 = (session.directory/"E120.pth").exists()
     has_locked_run = bool(session.row.get("final_allowlist"))
-    if repair and not (has_e120 or has_locked_run):
-        raise Blocked("Repair will not retrain an unlocated E120 checkpoint")
     failures = {}
+    try:
+        reused = prepare_reuse(session)
+        if repair and not (has_e120 or has_locked_run or reused):
+            raise Blocked("Repair will not retrain an unlocated E120 checkpoint")
+    except (Blocked, RuntimeError, OSError) as exc:
+        session.update(phase="blocked", blocked_reason=str(exc))
+        raise
     for stage in PIPELINE:
-        if stage == "train" and (repair or has_e120 or has_locked_run):
+        if stage == "train" and (repair or reused or has_e120 or has_locked_run):
             continue
+        if stage == "finalize" and failures:
+            break
         try:
             run_stage(session, stage)
         except (Blocked, RuntimeError, subprocess.CalledProcessError) as exc:
@@ -214,6 +293,48 @@ def run_pipeline(session, repair=False):
         put(session.directory/"blockers.json", dict(timestamp=now(), stages=failures))
         session.update(phase="blocked", blocked_reason="; ".join(f"{k}: {v}" for k,v in failures.items()))
         raise Blocked(f"{session.key} still has pending checks")
+
+def stopped(session=None):
+    if (ROOT/".local/gpu_writer.lock").exists():
+        raise Blocked("Wait until the local GPU writer exits before changing ownership or pausing")
+    if (session and not session.row.get("final_allowlist")
+        and session.row.get("training_machine") not in (None, machine_id())):
+        raise Blocked("Only the original training machine can change ownership of an incomplete run")
+
+def handoff(session, recipient):
+    import re
+    from .results import verified_remote
+    if recipient == session.owner or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", recipient):
+        raise Blocked("Handoff requires the other collaborator's GitHub login")
+    stopped(session)
+    lock = session.row.get("final_allowlist")
+    if not lock or not verified_remote(session.spec, lock, handoff=True):
+        raise Blocked("Merge the original run evidence and publish its immutable E120 before handoff")
+    session.update(status="TODO", phase="paused", owner=None, lease_id=None,
+                   last_owner=session.owner, handoff_to=recipient)
+
+def accept_handoff(local, key):
+    from .results import hydrate_remote
+    url, owner = target(local)
+    registry = Registry(url)
+    offer = registry.snapshot()[1][key]
+    if offer.get("handoff_to") != owner or offer["status"] != "TODO":
+        raise Blocked("No handoff offered to this operator")
+    folder = folder_for(local, key, offer["run_id"])
+    local_checkpoint = folder/"E120.pth"
+    if local_checkpoint.exists():
+        raise Blocked("Use an empty receiving workspace for the immutable public checkpoint")
+    hydrate_remote(SPECS[key], folder, offer["final_allowlist"])
+    from .evaluation import load_model
+    checkpoint, lock, _, public = locked_weight(SPECS[key], folder, offer, local)
+    load_model(SPECS[key], lock["identity"], checkpoint, public=public, device="cpu")
+    return registry.accept_handoff(key, owner, offer)
+
+def write_snapshot(root, registry):
+    head, rows = registry.snapshot()
+    timestamp = now()
+    put(root/"registry/snapshot.json", dict(commit=head, captured_at=timestamp,
+        states={key:dict(row, stale=stale(row,timestamp)) for key,row in rows.items()}))
 
 def reproduce(args):
     from .artifacts import download, locate_record
@@ -238,10 +359,11 @@ def reproduce(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="command", required=True)
-    ids = ("run", "repair", "resume", "heartbeat", "release-claim", "preflight", "train", "final-eval",
+    ids = ("run", "repair", "resume", "heartbeat", "release", "release-claim", "pause", "block", "retry",
+           "handoff-offer", "handoff-accept", "preflight", "train", "final-eval",
            "efficiency", "diagnostics", "upload", "download", "repro-check", "verify", "sync", "finalize",
            "reproduce", "_train_worker")
-    for command in (*ids, "claim", "run-next", "list", "collect", "report", "init-registry", "snapshot"):
+    for command in (*ids, "claim", "run-next", "list", "collect", "report", "init-registry", "snapshot", "snapshot-publish"):
         sub = commands.add_parser(command)
         sub.add_argument("--dry-run", action="store_true")
         if command in ids or command == "claim":
@@ -258,6 +380,10 @@ def main(argv=None):
         if command == "reproduce":
             sub.add_argument("--dataset-root", required=True)
             sub.add_argument("--output", required=True)
+        if command == "block":
+            sub.add_argument("--reason", required=True)
+        if command == "handoff-offer":
+            sub.add_argument("--to", required=True)
     args = ap.parse_args(argv)
     if args.dry_run:
         print(json.dumps(dict(action=args.command, model=SPECS.get(getattr(args,"id",None))), ensure_ascii=False, indent=2))
@@ -275,10 +401,10 @@ def main(argv=None):
             from .results import collect
             collect()
         elif command == "snapshot":
-            head, rows = Registry(target(local)[0]).snapshot()
-            timestamp = now()
-            put(ROOT/"registry/snapshot.json", dict(commit=head, captured_at=timestamp,
-                states={key:dict(row, stale=stale(row,timestamp)) for key,row in rows.items()}))
+            write_snapshot(ROOT, Registry(target(local)[0]))
+        elif command == "snapshot-publish":
+            from .results import publish_snapshot
+            print(publish_snapshot(Registry(target(local)[0])))
         elif command == "init-registry":
             Registry(target(local)[0]).initialize()
         elif command == "download":
@@ -287,6 +413,19 @@ def main(argv=None):
             print(download(locate_record(spec["dataset"], spec["model_id"])))
         elif command == "reproduce":
             reproduce(args)
+        elif command == "retry":
+            stopped()
+            url, owner = target(local)
+            row = Registry(url).snapshot()[1][args.id]
+            if row["status"] == "RUNNING":
+                session = Session(local, args.id)
+                if session.row["phase"] not in ("blocked", "paused"):
+                    raise Blocked("Owned retry requires a blocked or paused stage")
+                session.update(phase="retry_pending", blocked_reason=None)
+            else:
+                Registry(url).retry(args.id, owner)
+        elif command == "handoff-accept":
+            accept_handoff(local, args.id)
         elif command == "preflight" and args.local:
             from .train import execute
             revision = process(ROOT, "rev-parse", "HEAD").stdout.strip()
@@ -320,20 +459,35 @@ def main(argv=None):
                 if existing["status"] == "TODO":
                     claim(local, args.id)
             session = Session(local, args.id)
+            if session.row["phase"] in ("blocked", "paused") and command not in (
+                "heartbeat", "release", "release-claim", "block", "pause", "handoff-offer"
+            ):
+                raise Blocked("Use retry before running stages of a blocked or paused task")
             if command == "_train_worker":
-                if not args.smoke and readiness(session.spec, local):
-                    raise Blocked(readiness(session.spec, local))
+                if not args.smoke:
+                    if (approval_for(session.key).get("disposition") != "approved_new"
+                        or session.row.get("final_allowlist") or (session.directory/"E120.pth").exists()
+                        or not session.row.get("training_head")
+                        or session.row.get("training_machine") != machine_id()):
+                        raise Blocked("Formal worker requires a pinned, locally owned new training run")
                 from .train import execute
                 execute(session.spec, local, session.directory, smoke=args.smoke,
-                        heartbeat=lambda e,phase: heartbeat_fields(session, phase, e))
+                        heartbeat=lambda e,phase: heartbeat_fields(session, phase, e),
+                        training_head=session.row.get("training_head"), run_id=session.row["run_id"])
             elif command in ("run", "repair"):
                 run_pipeline(session, repair=command == "repair")
             elif command == "heartbeat":
                 session.pulse(force=True)
-            elif command == "release-claim":
-                if (ROOT/".local/gpu_writer.lock").exists():
-                    raise Blocked("Wait until the local GPU writer exits before releasing a lease")
-                session.update(status="TODO", phase="retry_pending", owner=None, lease_id=None)
+            elif command in ("release", "release-claim", "pause", "block"):
+                stopped(session)
+                if command in ("release", "release-claim"):
+                    phase = session.row["phase"] if session.row["phase"] in ("blocked", "paused") else "paused"
+                    session.update(status="TODO", phase=phase, owner=None, lease_id=None, last_owner=session.owner)
+                else:
+                    session.update(phase="paused" if command == "pause" else "blocked",
+                                   blocked_reason=None if command == "pause" else args.reason)
+            elif command == "handoff-offer":
+                handoff(session, args.to)
             else:
                 run_stage(session, command)
         return 0

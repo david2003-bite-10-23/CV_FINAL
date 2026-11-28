@@ -31,6 +31,7 @@ class ContractTests(unittest.TestCase):
     def test_metrics_reject_missing_duplicate_or_mutated_identity(self):
         spec=SPECS["C-F-FULL"]
         lock=dict(step=24000,run_id="one",weight_sha="a"*64,evaluator_sha="b"*64,
+                  test_split_sha="d"*64,
                   identity={"resolved_config_sha":"c"*64})
         rows=[dict(experiment_id=spec["id"],run_id="one",dataset="CARGO",split="official_test",protocol=proto,
                    epoch=120,global_step=24000,postproc="plain",checkpoint_sha=lock["weight_sha"],
@@ -47,7 +48,8 @@ class ContractTests(unittest.TestCase):
     def test_repair_never_trains_without_e120(self):
         from visa_workspace.workspace import run_pipeline
         with TemporaryDirectory() as target:
-            session=SimpleNamespace(directory=Path(target),row={})
+            from unittest.mock import Mock
+            session=SimpleNamespace(directory=Path(target),row={},key="C-F-FULL",update=Mock())
             with patch("visa_workspace.workspace.run_stage") as stage:
                 self.assertRaises(Blocked,run_pipeline,session,repair=True)
                 stage.assert_not_called()
@@ -57,7 +59,7 @@ class ContractTests(unittest.TestCase):
         with TemporaryDirectory() as target:
             directory=Path(target)
             (directory/"E120.pth").touch()
-            session=SimpleNamespace(directory=directory,row={})
+            session=SimpleNamespace(directory=directory,row={},key="C-F-FULL")
             with patch("visa_workspace.workspace.run_stage") as stage:
                 run_pipeline(session,repair=True)
                 names=[call.args[-1] for call in stage.call_args_list]
@@ -87,6 +89,102 @@ class ContractTests(unittest.TestCase):
                                         lease_id=None,phase="retry_pending")
             self.assertEqual(released["run_id"],winner["run_id"])
             self.assertEqual(released["status"],"TODO")
+
+    def test_paused_retry_and_handoff_preserve_run_and_evidence(self):
+        with TemporaryDirectory() as root:
+            remote=Path(root)/"test.git"
+            subprocess.run(["git","init","--bare","-q",str(remote)],check=True)
+            store=Registry(str(remote),branch="refs/heads/audit-cas")
+            store.initialize()
+            key="C-F-FULL"
+            before=store.claim(key,"first",approved_run="historic")
+            lock={"run_id":"historic","weight_sha":"a"*64}
+            checks=dict(before["completion_checks"],training=True)
+            store.owned_update(key,"first",before["lease_id"],phase="blocked",
+                               final_allowlist=lock, completion_checks=checks)
+            self.assertRaises(Blocked,store.claim,key,"second")
+            store.owned_update(key,"first",before["lease_id"],status="TODO",phase="blocked",
+                               owner=None,lease_id=None,last_owner="first")
+            self.assertRaises(Blocked,store.claim,key,"first")
+            self.assertRaises(Blocked,store.retry,key,"second")
+            store.retry(key,"first")
+            resumed=store.claim(key,"first")
+            self.assertEqual((resumed["run_id"],resumed["final_allowlist"],resumed["completion_checks"]),
+                             ("historic",lock,checks))
+            offered=store.owned_update(key,"first",resumed["lease_id"],status="TODO",phase="paused",
+                                       owner=None,lease_id=None,handoff_to="second")
+            self.assertRaises(Blocked,store.retry,key,"first")
+            self.assertRaises(Blocked,store.accept_handoff,key,"third",offered)
+            accepted=store.accept_handoff(key,"second",offered)
+            self.assertEqual((accepted["run_id"],accepted["final_allowlist"],accepted["completion_checks"]),
+                             ("historic",lock,checks))
+            self.assertRaises(Blocked,store.accept_handoff,key,"second",offered)
+
+    def test_resume_accepts_readme_commit_and_rejects_runtime_change(self):
+        from visa_workspace.registry import process
+        from visa_workspace.run_identity import training_revision
+        from visa_workspace.spec import put
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            process(root,"init","-q")
+            process(root,"config","user.name","Fixture")
+            process(root,"config","user.email","fixture@example.invalid")
+            (root/"visa_workspace").mkdir()
+            runtime=root/"visa_workspace/train.py"
+            runtime.write_text("pass")
+            process(root,"add",".")
+            process(root,"commit","-qm","initial code")
+            original=process(root,"rev-parse","HEAD").stdout.strip()
+            run=root/"run"
+            pinned,tree=training_revision(run,original,root)
+            put(run/"identity.json",dict(code_sha=pinned,training_tree=tree))
+            (root/"README.md").write_text("dashboard")
+            process(root,"add","README.md")
+            process(root,"commit","-qm","update dashboard")
+            self.assertEqual(training_revision(run,process(root,"rev-parse","HEAD").stdout.strip(),root),(pinned,tree))
+            runtime.write_text("raise RuntimeError")
+            process(root,"add",str(runtime))
+            process(root,"commit","-qm","change runtime")
+            self.assertRaises(Blocked,training_revision,run,process(root,"rev-parse","HEAD").stdout.strip(),root)
+
+    def test_approved_legacy_bundle_import_preserves_identity_and_avoids_retraining(self):
+        import torch
+        from visa_workspace.evaluation import checkpoint_proof
+        from visa_workspace.run_identity import import_verified_run
+        from visa_workspace.spec import digest, put
+        spec=SPECS["C-R0"]
+        run_id="existing-valid-run"
+        with TemporaryDirectory() as tmp:
+            source=Path(tmp)/"old"
+            source.mkdir()
+            manifest=dict(steps_per_epoch=200, dataset="CARGO", rows=[])
+            manifest["sha256"]=digest(manifest)
+            config="fixture: true\n"
+            identity=dict(id=spec["id"], run_id=run_id, manifest_sha=manifest["sha256"],
+                          resolved_config_sha=digest(config), spec_sha=digest(spec))
+            path=source/"E120.pth"
+            torch.save(dict(model=torch.nn.Linear(2,1).state_dict(), identity=identity,
+                epoch=120, step=24000, optimizer={}, lr_sched={}, warmup_sched={},
+                grad_scaler={}, random_state={}, sampler_seed=0),path)
+            put(source/"E120.manifest.json", dict(sha256=sha(path), epoch=120, step=24000, identity=identity))
+            put(source/"identity.json", identity)
+            put(source/"train_manifest.json", manifest)
+            put(source/"provenance.json", dict(identity=identity))
+            (source/"resolved.yaml").write_text(config, encoding="utf-8")
+            _, final, _ = checkpoint_proof(source,spec,run_id)
+            put(source/"artifact_manifest.json", dict(lock=final,sha256={
+                item.name:sha(item) for item in source.iterdir() if item != path}))
+            approval=dict(run_id=run_id, checkpoint_sha=final["weight_sha"])
+            copied=Path(tmp)/"copied"
+            local=dict(reuse_runs={spec["id"]:str(source)})
+            import_verified_run(spec,run_id,approval,local,copied)
+            self.assertEqual(sha(copied/"E120.pth"),sha(path))
+            self.assertEqual(read(copied/"identity.json"),identity)
+            self.assertRaises(Blocked,import_verified_run,spec,run_id,
+                              dict(approval,checkpoint_sha="0"*64),local,copied)
+            (copied/"resolved.yaml").write_text("different",encoding="utf-8")
+            self.assertRaises(Blocked,import_verified_run,spec,run_id,approval,local,copied)
+            self.assertEqual((copied/"resolved.yaml").read_text(encoding="utf-8"),"different")
 
     def test_stale_is_metadata_not_a_fourth_state(self):
         from visa_workspace.registry import stale
@@ -132,7 +230,38 @@ class ModelTests(unittest.TestCase):
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
                      if line[:2] in ("+ ","- ")}
-            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV"})
+            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV",
+                "- backbone.base.", "- backbone.base.patch_embed.", "- backbone.base.blocks.",
+                "- backbone.base.norm.", "- backbone.b1."})
+
+    def test_real_optimizer_and_training_components_for_all_configs(self):
+        import gc
+        import torch
+        from fastreid.solver.build import build_lr_scheduler, build_optimizer
+        from visa_workspace.model import VIEW_TOKENS, build, frozen_names, optimizer_evidence, resolved
+        from visa_workspace.settings import research_lock
+        previous = torch.get_num_threads()
+        torch.set_num_threads(min(previous, 2))
+        try:
+            for spec in SPECS.values():
+                with self.subTest(model=spec["id"]):
+                    cfg=resolved(spec, device="cpu", classes=4)
+                    model=build(spec,cfg)
+                    optimizer,wrapper=build_optimizer(cfg,model)
+                    groups=optimizer_evidence(cfg,model,optimizer,wrapper)
+                    rates={name: group["lr"] for group in groups for name in group["names"]}
+                    self.assertEqual(all(name in rates for name in VIEW_TOKENS),True)
+                    if spec["frozen"]:
+                        self.assertFalse(set(frozen_names(model)) & rates.keys())
+                        self.assertEqual({rates[name] for name in VIEW_TOKENS},{cfg.SOLVER.BASE_LR})
+                    steps=research_lock()["datasets"][spec["dataset"]]["steps_per_epoch"]
+                    self.assertTrue(build_lr_scheduler(cfg,optimizer,steps))
+                    self.assertEqual(cfg.DATALOADER.SAMPLER_TRAIN,"NaiveIdentitySampler")
+                    self.assertEqual(cfg.MODEL.LOSSES.NAME,("CrossEntropyLoss","TripletLoss"))
+                    del model,optimizer,wrapper
+                    gc.collect()
+        finally:
+            torch.set_num_threads(previous)
 
     def test_e6_native_zero_and_protected_on_both_grids(self):
         import torch
@@ -166,6 +295,57 @@ class ModelTests(unittest.TestCase):
         self.assertTrue(logits.grad.isfinite().all())
         self.assertGreater(float(logits.grad.abs().sum()),0.)
         self.assertIsNone(switch_balance(logits[:0],index[:0])[1])
+
+    def test_e6_e7_full_and_frozen_forward_backward_integration(self):
+        import gc
+        import torch
+        from fastreid.utils.events import EventStorage
+        from visa_workspace.model import VIEW_TOKENS, build, frozen_names, resolved, routers
+        previous = torch.get_num_threads()
+        torch.set_num_threads(min(previous, 2))
+        try:
+            for key in ("C-F-E6", "C-F-E7", "C-F-FULL", "L-Z-FULL"):
+                with self.subTest(model=key):
+                    spec = SPECS[key]
+                    torch.manual_seed(0)
+                    model = build(spec, resolved(spec, classes=2, device="cpu"))
+                    detached = []
+                    model.backbone.share_gcn.register_forward_pre_hook(
+                        lambda _, args: detached.append(not args[0].requires_grad and not args[1].requires_grad))
+                    model.train()
+                    with EventStorage():
+                        losses = model(dict(images=torch.rand(4,3,256,128)*255, camids=torch.tensor([0,1,0,1]),
+                                            viewids=["Aerial","Ground","Aerial","Ground"],
+                                            targets=torch.tensor([0,0,1,1])))
+                    self.assertTrue(losses and all(torch.isfinite(x) for x in losses.values()))
+                    sum(losses.values()).backward()
+                    self.assertTrue(detached and all(detached))
+                    if spec["e6"]:
+                        self.assertEqual(tuple(model.backbone.workspace_fallback.shape),(4,2))
+                    if spec["e7"]:
+                        for router in routers(model.backbone).values():
+                            self.assertTrue(torch.isfinite(router.gate[0].weight.grad).all())
+                    if spec["frozen"]:
+                        named = dict(model.named_parameters())
+                        self.assertTrue(all(named[name].grad is None for name in frozen_names(model)))
+                        self.assertTrue(all(named[name].grad.abs().sum() > 0 for name in VIEW_TOKENS))
+                    del model, losses
+                    gc.collect()
+        finally:
+            torch.set_num_threads(previous)
+
+    def test_tail_log_preserved_when_resuming_latest_checkpoint(self):
+        from visa_workspace.train import recover_log
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            path=root/"train.jsonl"
+            complete=b'{"epoch": 1}\n{"epoch": 2}\n'
+            interrupted=complete+b'{"epoch": 3}\n{"epoch": '
+            path.write_bytes(interrupted)
+            recover_log(root,2)
+            self.assertEqual(path.read_bytes(),complete)
+            self.assertEqual(next((root/"attempts").iterdir()).read_bytes(),interrupted)
+            self.assertRaises(Blocked,recover_log,root,4)
 
     def test_train_hooks_remove_final_eval(self):
         from visa_workspace.train import DefaultTrainer, Trainer, hooks

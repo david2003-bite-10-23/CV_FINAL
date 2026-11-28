@@ -7,11 +7,9 @@ workers: 0
 datasets:
   CARGO:
     root: ""
-    baseline_evidence: {path: "", sha256: "", batch: 256, instances: 4, steps_per_epoch: 200}
   LAGPeR:
     # Download from Moodle and extract manually. Point root to the LAGPeR folder.
     root: ""
-    baseline_evidence: {path: "", sha256: "", batch: 128, instances: 8, steps_per_epoch: null}
 initialization:
   JX: {path: "", sha256: ""}
   E240:
@@ -22,3 +20,5 @@ hf:
   repo_id: ""
   source_license: ""
   redistribution_approved: false
+# Only point to locally verified original formal runs approved in registry/inventory.json.
+reuse_runs: {}

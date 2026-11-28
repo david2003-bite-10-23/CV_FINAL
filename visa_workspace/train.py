@@ -22,8 +22,9 @@ from fastreid.utils.env import seed_all_rng
 from fastreid.utils.events import EventStorage
 
 from .datasets import train_manifest
-from .model import build, frozen_names, hash_parameters, resolved, routers
+from .model import build, frozen_names, hash_parameters, optimizer_evidence, resolved, routers
 from .registry import now, process
+from .run_identity import training_revision
 from .settings import Blocked, inputs
 from .spec import ROOT, digest, put, read, sha
 
@@ -106,6 +107,35 @@ def add_log(path, row):
     with path.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(row, allow_nan=False) + "\n")
 
+def recover_log(folder, epoch):
+    import json
+    path = folder/"train.jsonl"
+    if not path.exists():
+        if epoch:
+            raise Blocked("Checkpoint exists but the original training log is missing")
+        return
+    original = path.read_bytes()
+    lines = original.splitlines(keepends=True)
+    valid = []
+    for line in lines[:epoch]:
+        row = json.loads(line)
+        if row.get("epoch") != len(valid)+1:
+            raise Blocked("Training log does not match the checkpoint boundary")
+        valid.append(line)
+    if len(valid) != epoch:
+        raise Blocked("Training log ends before the checkpoint boundary")
+    if len(lines) == len(valid):
+        return
+    # Preserve epochs replayed after interruption, including a partial last line.
+    archived = folder/"attempts"/f"train-before-resume-{digest(original.hex())[:16]}.jsonl"
+    archived.parent.mkdir(parents=True, exist_ok=True)
+    if not archived.exists():
+        with archived.open("xb") as stream:
+            stream.write(original)
+    pending = path.with_suffix(".resume.tmp")
+    pending.write_bytes(b"".join(valid))
+    os.replace(pending, path)
+
 class Trainer(DefaultTrainer):
     def __init__(self, cfg, spec, data, root, folder, identity, heartbeat=None):
         self.spec, self.data, self.root = spec, data, root
@@ -115,8 +145,7 @@ class Trainer(DefaultTrainer):
             raise Blocked("Trainer steps differ from locked manifest")
         self.pinned = frozen_names(self.model) if spec["frozen"] else []
         self.pinned_hash = hash_parameters(self.model, self.pinned)
-        optimizer_ids = {id(p) for g in self.optimizer.param_groups for p in g["params"]}
-        if any(id(p) in optimizer_ids for name, p in self.model.named_parameters() if name in self.pinned):
+        if set(self.pinned) & {name for group in self.optimizer_groups for name in group["names"]}:
             raise Blocked("Frozen parameter appeared in the optimizer")
         self.frozen_evidence = dict(sha256=self.pinned_hash, parameters={
             name: list(p.shape) for name, p in self.model.named_parameters() if name in self.pinned},
@@ -124,6 +153,12 @@ class Trainer(DefaultTrainer):
 
     def build_model(self, cfg):
         return build(self.spec, cfg)
+
+    def build_optimizer(self, cfg, model):
+        optimizer, wrapper = super().build_optimizer(cfg, model)
+        self.optimizer_groups = optimizer_evidence(cfg, model, optimizer, wrapper)
+        put(self.folder / "optimizer_groups.json", self.optimizer_groups)
+        return optimizer, wrapper
 
     def build_train_loader(self, cfg):
         if cfg.DATASETS.TESTS or cfg.DATASETS.COMBINEALL:
@@ -243,7 +278,7 @@ def trial(trainer, folder):
     put(folder / "preflight.json", record)
     return record
 
-def execute(spec, local, folder, smoke=False, heartbeat=None):
+def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None):
     require_cuda()
     root, weight, steps = inputs(spec, local)
     if int(local.get("workers", 0)) != 0:
@@ -257,9 +292,14 @@ def execute(spec, local, folder, smoke=False, heartbeat=None):
     head = process(ROOT, "rev-parse", "HEAD").stdout.strip()
     if process(ROOT, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
         raise Blocked("Commit the exact code and resolved spec before running the train worker")
-    identity = training_identity(spec, manifest, weight, portable, head)
+    pinned, tree = training_revision(folder, head, expected=training_head)
+    identity = training_identity(spec, manifest, weight, portable, pinned)
     folder.mkdir(parents=True, exist_ok=True)
     saved = read(folder / "identity.json")
+    if run_id and (not saved or "run_id" in saved):
+        identity["run_id"] = run_id
+    if not saved or "training_tree" in saved:
+        identity["training_tree"] = tree
     if saved is not None and saved != identity:
         raise Blocked("Run folder belongs to a different training identity")
     put(folder / "identity.json", identity)
@@ -295,5 +335,8 @@ def execute(spec, local, folder, smoke=False, heartbeat=None):
             if sha(last) != committed.get("sha256"):
                 raise Blocked("Latest checkpoint checksum differs; inspect the preserved checkpoint")
             trainer.restore(last)
+        recover_log(folder, trainer.start_epoch)
         trainer.heartbeat_clock = time.monotonic()
+        if heartbeat:
+            heartbeat(trainer.start_epoch, "training")
         TrainerBase.train(trainer, trainer.start_epoch, spec["epochs"], steps)

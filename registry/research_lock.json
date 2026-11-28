@@ -1,0 +1,40 @@
+{
+  "datasets": {
+    "CARGO": {
+      "batch": 256,
+      "instances": 4,
+      "images": 51451,
+      "identities": 2500,
+      "steps_per_epoch": 200,
+      "rows_sha256": "b9249f4ef4609bc0e2a0ff8cf92456f66de87c7cb5b13045cecb2b089d3ab2fa"
+    },
+    "LAGPeR": {
+      "batch": 128,
+      "instances": 8,
+      "images": 40770,
+      "identities": 2708,
+      "steps_per_epoch": 318,
+      "rows_sha256": "3a586051d1118f676f18c697e760227e0fa0d311b0a6272b8d759ad42508fda1"
+    }
+  },
+  "initialization": {
+    "JX": {
+      "source": "https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-vitjx/jx_vit_base_p16_224-80ecf9dd.pth",
+      "revision": "v0.1-vitjx",
+      "sha256": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+      "tensor_sha256": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a"
+    },
+    "E240": {
+      "source": "https://huggingface.co/lakeAGI/PersonViT",
+      "revision": "db5f050e08e827aac0227394a317b6bd7175a471",
+      "file": "vitb.lup.256x128.wopt.csk.4-8.ar.375.n8/checkpoint0240.pth",
+      "sha256": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "CARGO": {
+        "tensor_sha256": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a"
+      },
+      "LAGPeR": {
+        "tensor_sha256": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d"
+      }
+    }
+  }
+}

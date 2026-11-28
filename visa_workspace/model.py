@@ -9,6 +9,10 @@ from torch import nn
 from .settings import Blocked
 from .spec import PROTOCOLS, ROOT
 
+ENCODER_MODULES = ("backbone.base.patch_embed.", "backbone.base.blocks.",
+                   "backbone.base.norm.", "backbone.b1.")
+VIEW_TOKENS = ("backbone.base.view_token_sky", "backbone.base.view_token_ground")
+
 def switch_balance(logits, selected):
     experts = logits.shape[-1]
     if not len(logits):
@@ -27,11 +31,28 @@ def routers(backbone):
     return dict(shared=backbone.share_router, aerial=backbone.sky_router, ground=backbone.ground_router)
 
 def frozen_names(model):
-    backbone = model.backbone
     return [name for name, _ in model.named_parameters()
-            if name.startswith(("backbone.base.patch_embed.", "backbone.base.blocks.",
-                                "backbone.base.norm.", "backbone.b1."))
+            if name.startswith(ENCODER_MODULES)
             or name in ("backbone.base.pos_embed", "backbone.base.cls_token")]
+
+def optimizer_evidence(cfg, model, optimizer, wrapper):
+    names = {id(parameter): name for name, parameter in model.named_parameters()}
+    groups = {}
+    for entry in wrapper.original():
+        key = (entry["freeze_status"], entry["lr"], entry["weight_decay"])
+        groups.setdefault(key, []).extend(names[id(p)] for p in entry["params"])
+    actual = []
+    for group in optimizer.param_groups:
+        key = (group["freeze_status"], group["lr"], group["weight_decay"])
+        actual.append(dict(freeze_status=key[0], lr=key[1], weight_decay=key[2], names=groups.pop(key)))
+    included = {name for group in actual for name in group["names"]}
+    if groups or included != {name for name, p in model.named_parameters() if p.requires_grad}:
+        raise Blocked("Actual optimizer groups do not match trainable parameters")
+    if cfg.SOLVER.PRETRAINED_LR_FACTOR == 0:
+        rates = {name: group["lr"] for group in actual for name in group["names"]}
+        if any(rates.get(name) != cfg.SOLVER.BASE_LR for name in VIEW_TOKENS):
+            raise Blocked("Trainable ViSA View Tokens must use the base learning rate")
+    return actual
 
 def train_frozen(self, mode=True):
     nn.Module.train(self, mode)
@@ -95,6 +116,8 @@ def resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=None
     cfg.DATALOADER.NUM_WORKERS = workers
     cfg.SOLVER.IMS_PER_BATCH = spec["batch"]
     cfg.SOLVER.PRETRAINED_LR_FACTOR = spec["pretrained_lr_factor"]
+    if spec["frozen"]:
+        cfg.SOLVER.PRETRAINED_PREFIXES = list(ENCODER_MODULES)
     cfg.SOLVER.CHECKPOINT_PERIOD = spec["checkpoint_period"]
     cfg.SOLVER.AMP.ENABLED = True
     cfg.TEST.IMS_PER_BATCH = spec["eval_batch"]

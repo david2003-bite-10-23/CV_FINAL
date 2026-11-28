@@ -3,7 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 import stat
 
-from .settings import Blocked
+from .settings import Blocked, research_lock
 from .spec import PROTOCOLS, digest
 
 def classes(dataset):
@@ -51,6 +51,11 @@ def train_manifest(spec, root, steps):
         raise Blocked("Actual train loader steps differ from the locked baseline")
     body = dict(dataset=spec["dataset"], split="official_train", rows=rows, steps_per_epoch=steps,
                 images=len(rows), identities=len({row[1] for row in rows}))
+    expected = research_lock()["datasets"][spec["dataset"]]
+    if any(body[key] != expected[key] for key in ("images", "identities", "steps_per_epoch")) or (
+        digest(rows) != expected["rows_sha256"]
+    ):
+        raise Blocked("Official train rows differ from the central research lock")
     return dict(body, sha256=digest(body))
 
 def test_manifest(spec, root, train):

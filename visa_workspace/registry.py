@@ -96,6 +96,8 @@ class Registry:
                 if old is None:
                     raise Blocked(f"Unknown canonical task: {key}")
                 updated = change(old)
+                if updated == old:
+                    return old
                 put(path, updated)
                 self.commit(directory, f"Registry {key} {updated['status']}/{updated['phase']}")
                 result = process(directory, "push", self.url, f"HEAD:{self.branch}", check=False)
@@ -110,12 +112,18 @@ class Registry:
                 return actual
         raise Blocked("Registry contention persisted; refresh and retry")
 
-    def claim(self, key, owner):
+    def claim(self, key, owner, approved_run=None):
         def change(old):
             if old["status"] != "TODO":
                 raise Blocked(f"{key} is already {old['status']}")
+            if old["phase"] in ("blocked", "paused") or old.get("handoff_to"):
+                raise Blocked(f"{key} needs an explicit retry before claiming")
+            if old.get("last_owner") not in (None, owner):
+                raise Blocked("Use the recorded handoff to change operators")
+            if approved_run and old["run_id"] not in (None, approved_run):
+                raise Blocked("Approved legacy run conflicts with the registered run")
             return dict(old, status="RUNNING", phase="preflight", owner=owner, lease_id=uuid4().hex,
-                        run_id=old["run_id"] or uuid4().hex, heartbeat_at=now(), blocked_reason=None)
+                        run_id=old["run_id"] or approved_run or uuid4().hex, heartbeat_at=now(), blocked_reason=None)
         return self.update(key, change, lambda a, b: a["lease_id"] == b["lease_id"] and a["owner"] == owner)
 
     def lease(self, key, owner, lease_id):
@@ -137,5 +145,30 @@ class Registry:
                     raise Blocked("Cannot complete an experiment with missing evidence")
             if old.get("final_allowlist") and "final_allowlist" in fields and fields["final_allowlist"] != old["final_allowlist"]:
                 raise Blocked("The committed E120 evaluation allowlist is immutable")
+            for field in ("run_id", "training_head", "training_machine"):
+                if old.get(field) and field in fields and fields[field] != old[field]:
+                    raise Blocked(f"The registered {field} is immutable")
+            if status == "TODO" and (fields.get("owner") is not None or fields.get("lease_id") is not None):
+                raise Blocked("Released states cannot retain an active lease")
             return dict(old, heartbeat_at=now(), **fields)
-        return self.update(key, change, lambda a, b: all(a.get(k) == b.get(k) for k in ("owner", "lease_id", "status", "phase")))
+        return self.update(key, change, lambda a, b: all(a.get(k) == b.get(k) for k in
+                           ("owner", "lease_id", "status", "phase", *fields)))
+
+    def retry(self, key, owner):
+        def change(old):
+            if old["status"] != "TODO" or old["phase"] not in ("blocked", "paused"):
+                raise Blocked("Only released blocked or paused runs can be retried")
+            if old.get("last_owner") != owner or old.get("handoff_to"):
+                raise Blocked("Only the prior owner may retry a released run")
+            return dict(old, phase="retry_pending", blocked_reason=None)
+        return self.update(key, change, lambda a, b: a["phase"] == b["phase"] and a["run_id"] == b["run_id"])
+
+    def accept_handoff(self, key, owner, offered):
+        def change(old):
+            if old != offered or old["status"] != "TODO" or old.get("handoff_to") != owner:
+                raise Blocked("Handoff offer changed or belongs to a different operator")
+            if not old.get("final_allowlist"):
+                raise Blocked("Handoff needs a committed E120 evaluation lock")
+            return dict(old, status="RUNNING", phase="verifying", owner=owner, lease_id=uuid4().hex,
+                        heartbeat_at=now(), handoff_to=None)
+        return self.update(key, change, lambda a, b: a["owner"] == owner and a["lease_id"] == b["lease_id"])

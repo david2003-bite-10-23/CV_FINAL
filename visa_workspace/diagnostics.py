@@ -112,8 +112,11 @@ def verify_export(spec,folder,root,lock,train,pulse):
     if not record:
         raise Blocked("No immutable HF record for reproducibility")
     proof=folder/"reproducibility.json"
-    if read(proof,{}).get("checkpoint_sha")==lock["weight_sha"]:
+    previous=read(proof,{})
+    if (previous.get("checkpoint_sha")==lock["weight_sha"] and previous.get("revision")==record["revision"]
+        and previous.get("export_sha256")==record["sha256"] and "recomputed_metrics" in previous):
         return
+    recomputed = {}
     with TemporaryDirectory() as cache:
         path=download(record,cache=cache)
         load_model(spec,lock["identity"],path,public=True,device="cpu")
@@ -126,6 +129,8 @@ def verify_export(spec,folder,root,lock,train,pulse):
                     if set(expected)!=set(observed) or any(
                         abs(row[k]-expected[p][k])>.01 for p,row in observed.items() for k in ("rank1_pct","map_pct")):
                         raise Blocked("Anonymous E120 recomputation differs by more than 0.01 pp")
+                    recomputed[method] = list(observed.values())
     put(proof,dict(checkpoint_sha=lock["weight_sha"],anonymous_download_verified=True,
                    strict_load_verified=True,all_protocols_recomputed=spec["model_id"] in ("M01","M03","M06"),
+                   recomputed_metrics=recomputed, test_split_sha=lock["test_split_sha"],
                    verification_timestamp=now(),export_sha256=record["sha256"],revision=record["revision"]))
