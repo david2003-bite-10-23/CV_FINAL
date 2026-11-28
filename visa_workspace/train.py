@@ -44,6 +44,12 @@ class SyncLoader(DataLoader):
     def __init__(self, local_rank, **kwargs):
         kwargs.update(num_workers=0, pin_memory=False, generator=torch.Generator().manual_seed(0))
         super().__init__(**kwargs)
+        self.device = torch.device("cuda", local_rank)
+
+    def __iter__(self):
+        for batch in super().__iter__():
+            yield {name: value.to(self.device) if torch.is_tensor(value) else value
+                   for name, value in batch.items()}
 
     def shutdown(self):
         pass

@@ -299,6 +299,62 @@
 | C-P-PV4 | peer | CARGO_VAL_GG | rerank k1=20 k2=6 l=0.3 | 96.80 | 95.62 | IMPORTED |
 | C-P-PV4 | peer | CARGO_VAL_GG | aqe -> rerank k1=20 k2=6 l=0.3 | 96.80 | 94.62 | IMPORTED |
 | C-P-PV4 | peer | CARGO_VAL_GG | aqe -> rerank k1=10 k2=6 l=0.3 | 96.80 | 95.44 | IMPORTED |
+| C-P-JX8 | peer | ALL | plain | 90.80 | 80.55 | REPORTED_ONLY |
+| C-P-JX8 | peer | AG | plain | 85.20 | 78.55 | REPORTED_ONLY |
+| C-P-JX8 | peer | AA | plain | 81.53 | 74.78 | REPORTED_ONLY |
+| C-P-JX8 | peer | GG | plain | 95.20 | 89.41 | REPORTED_ONLY |
+| C-P-JX8 | peer | ALL | plain | 90.80 | 81.55 | REPORTED_ONLY |
+| C-P-JX8 | peer | AG | plain | 86.40 | 79.91 | REPORTED_ONLY |
+| C-P-JX8 | peer | AA | plain | 82.73 | 76.16 | REPORTED_ONLY |
+| C-P-JX8 | peer | GG | plain | 95.60 | 89.84 | REPORTED_ONLY |
+| expert_input_fix | peer | ALL | plain | 92.00 | 82.42 | REPORTED_ONLY |
+| expert_input_fix | peer | AG | plain | 87.20 | 81.06 | REPORTED_ONLY |
+| expert_input_fix | peer | AA | plain | 85.14 | 77.57 | REPORTED_ONLY |
+| expert_input_fix | peer | GG | plain | 95.60 | 90.38 | REPORTED_ONLY |
+| expert_attn_v2 | peer | ALL | plain | 89.60 | 79.33 | REPORTED_ONLY |
+| expert_attn_v2 | peer | AG | plain | 84.40 | 77.56 | REPORTED_ONLY |
+| expert_attn_v2 | peer | AA | plain | 80.32 | 73.60 | REPORTED_ONLY |
+| expert_attn_v2 | peer | GG | plain | 94.80 | 88.83 | REPORTED_ONLY |
+| router_v3 | peer | ALL | plain | 91.40 | 81.66 | REPORTED_ONLY |
+| router_v3 | peer | AG | plain | 86.00 | 79.84 | REPORTED_ONLY |
+| router_v3 | peer | AA | plain | 83.13 | 75.94 | REPORTED_ONLY |
+| router_v3 | peer | GG | plain | 94.80 | 89.99 | REPORTED_ONLY |
+| pcl_p1 | peer | ALL | plain | 92.60 | 83.93 | REPORTED_ONLY |
+| pcl_p1 | peer | AG | plain | 87.60 | 82.77 | REPORTED_ONLY |
+| pcl_p1 | peer | AA | plain | 84.74 | 78.17 | REPORTED_ONLY |
+| pcl_p1 | peer | GG | plain | 95.60 | 91.05 | REPORTED_ONLY |
+| experts4_p3 | peer | ALL | plain | 92.00 | 82.87 | REPORTED_ONLY |
+| experts4_p3 | peer | AG | plain | 88.80 | 81.92 | REPORTED_ONLY |
+| experts4_p3 | peer | AA | plain | 83.13 | 77.30 | REPORTED_ONLY |
+| experts4_p3 | peer | GG | plain | 95.60 | 90.48 | REPORTED_ONLY |
+| C-P-JX8-LR02 | peer | ALL | plain | 77.20 | 61.17 | REPORTED_ONLY |
+| C-P-JX8-LR02 | peer | AG | plain | 69.20 | 57.93 | REPORTED_ONLY |
+| C-P-JX8-LR02 | peer | AA | plain | 64.26 | 54.27 | REPORTED_ONLY |
+| C-P-JX8-LR02 | peer | GG | plain | 86.40 | 77.21 | REPORTED_ONLY |
+| C-P-PV8 | peer | ALL | plain | 94.40 | 87.91 | REPORTED_ONLY |
+| C-P-PV8 | peer | AG | plain | 89.20 | 86.05 | REPORTED_ONLY |
+| C-P-PV8 | peer | AA | plain | 90.36 | 84.47 | REPORTED_ONLY |
+| C-P-PV8 | peer | GG | plain | 96.80 | 92.89 | REPORTED_ONLY |
+| personvit_v1 | peer | ALL | plain | 94.20 | 88.02 | REPORTED_ONLY |
+| personvit_v1 | peer | AG | plain | 89.20 | 86.00 | REPORTED_ONLY |
+| personvit_v1 | peer | AA | plain | 89.96 | 84.46 | REPORTED_ONLY |
+| personvit_v1 | peer | GG | plain | 96.80 | 93.09 | REPORTED_ONLY |
+| personvit_pcl | peer | ALL | plain | 94.20 | 87.99 | REPORTED_ONLY |
+| personvit_pcl | peer | AG | plain | 89.20 | 86.12 | REPORTED_ONLY |
+| personvit_pcl | peer | AA | plain | 90.76 | 84.34 | REPORTED_ONLY |
+| personvit_pcl | peer | GG | plain | 96.40 | 92.86 | REPORTED_ONLY |
+| light_l1 | peer | ALL | plain | 92.00 | 85.27 | REPORTED_ONLY |
+| light_l1 | peer | AG | plain | 91.60 | 83.92 | REPORTED_ONLY |
+| light_l1 | peer | AA | plain | 86.75 | 81.90 | REPORTED_ONLY |
+| light_l1 | peer | GG | plain | 95.60 | 91.27 | REPORTED_ONLY |
+| light_l2 | peer | ALL | plain | 93.40 | 87.62 | REPORTED_ONLY |
+| light_l2 | peer | AG | plain | 90.00 | 85.53 | REPORTED_ONLY |
+| light_l2 | peer | AA | plain | 88.35 | 84.22 | REPORTED_ONLY |
+| light_l2 | peer | GG | plain | 95.60 | 92.88 | REPORTED_ONLY |
+| light_l3 | peer | ALL | plain | 93.80 | 87.52 | REPORTED_ONLY |
+| light_l3 | peer | AG | plain | 89.20 | 85.67 | REPORTED_ONLY |
+| light_l3 | peer | AA | plain | 90.76 | 84.50 | REPORTED_ONLY |
+| light_l3 | peer | GG | plain | 96.40 | 92.72 | REPORTED_ONLY |
 
 ## Model Zoo
 

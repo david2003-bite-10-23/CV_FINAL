@@ -126,6 +126,28 @@ def peer_inventory():
                     metrics.append(dict(source="peer", experiment_id=label, split=split, protocol=protocol,
                                         postproc=method, rank1_pct=values["R1"], map_pct=values["mAP"],
                                         verification_level="IMPORTED", source_sha=sha(path), evidence=peerfile))
+    summary = "results/val/pilot_ep20_summary.md"
+    paper = ROOT/"history/peer"/summary
+    run_ids = {"baseline":"C-P-JX8","baseline_seed1":"C-P-JX8","jx_lr02":"C-P-JX8-LR02",
+               "personvit_baseline":"C-P-PV8","personvit_experts4":"C-P-PV4"}
+    seen_runs = set()
+    if paper.is_file():
+        for line in paper.read_text(encoding="utf-8").splitlines():
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if len(cells)!=6 or not cells[1].startswith("`"):
+                continue
+            run = cells[1].strip("`")
+            if run in seen_runs or (run=="personvit_experts4" and any(row.get("postproc")=="base" for row in metrics)):
+                continue
+            scores = [re.fullmatch(r"(\d+(?:\.\d+)?)\s*\((\d+(?:\.\d+)?)\)",cell) for cell in cells[2:]]
+            if not all(scores):
+                continue
+            seen_runs.add(run)
+            for protocol,match in zip(("ALL","AG","AA","GG"),scores,strict=True):
+                metrics.append(dict(source="peer",experiment_id=run_ids.get(run,run),run_id=run,
+                    split="train_validation",protocol=protocol,postproc="plain",epoch=20,
+                    map_pct=float(match[1]),rank1_pct=float(match[2]),verification_level="REPORTED_ONLY",
+                    source_sha=sha(paper),evidence=summary))
     return records, metrics
 
 def main():

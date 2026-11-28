@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC_SHA = "d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885"
@@ -64,4 +65,14 @@ def put(path, obj):
         stream.write("\n")
         stream.flush()
         os.fsync(stream.fileno())
-    os.replace(temporary, path)
+    try:
+        for attempt in range(6):
+            try:
+                os.replace(temporary, path)
+                break
+            except OSError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32) or attempt == 5:
+                    raise
+                time.sleep(.05 * (attempt+1))
+    finally:
+        temporary.unlink(missing_ok=True)
