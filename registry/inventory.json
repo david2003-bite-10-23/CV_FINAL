@@ -248,6 +248,12 @@
     "experiment_id": "L-F-PV8",
     "owner": null
   },
+  "L-R0-OFFICIAL": {
+    "blocker": "Pending additive registry registration and two-member inventory approval",
+    "disposition": "archive_pending",
+    "experiment_id": "L-R0-OFFICIAL",
+    "owner": null
+  },
   "L-R0": {
     "blocker": null,
     "decision": "Project requester confirmed that no reusable LAGPeR E120 exists and approved a new L-R0 run.",

@@ -7,7 +7,7 @@ import torch
 from torch import nn
 
 from .settings import Blocked
-from .spec import PROTOCOLS, ROOT
+from .spec import OFFICIAL_TOP3, PROTOCOLS, ROOT, SPECS
 
 ENCODER_MODULES = ("backbone.base.patch_embed.", "backbone.base.blocks.",
                    "backbone.base.norm.", "backbone.b1.")
@@ -61,9 +61,17 @@ def train_frozen(self, mode=True):
         module.eval()
     return self
 
+def formal_top_k(spec):
+    if spec != SPECS.get(spec.get("id")):
+        raise Blocked("Formal model spec differs from the locked matrix")
+    expected = 3 if spec["id"] == OFFICIAL_TOP3 else 2
+    if spec["expert_top_k"] != expected or (expected == 3 and spec["experts"] != 8):
+        raise Blocked("Formal Expert Top-K or count differs from the locked matrix")
+    return expected
+
 def configure(model, spec):
     backbone = model.backbone
-    if backbone.top_k != 2 or backbone.gtop_k != 64 or backbone.graph_per_query:
+    if backbone.top_k != formal_top_k(spec) or backbone.gtop_k != 64 or backbone.graph_per_query:
         raise Blocked("Base model does not have the locked graph and routing configuration")
     backbone.workspace_e6 = spec["e6"]
     if spec["e7"]:
@@ -105,7 +113,7 @@ def resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=None
             or cfg.SOLVER.WARMUP_ITERS != spec["warmup"] or cfg.SOLVER.BASE_LR != .008
             or cfg.SOLVER.OPT != "SGD"):
         raise Blocked("Resolved pinned defaults conflict with v1.5")
-    backbone.EXPERTS, backbone.TOP_K = spec["experts"], 2
+    backbone.EXPERTS, backbone.TOP_K = spec["experts"], formal_top_k(spec)
     backbone.WORKSPACE_PV = spec["initialization"] == "E240"
     backbone.ACTIVATION_CHECKPOINTING = True
     backbone.PRETRAIN = weight is not None

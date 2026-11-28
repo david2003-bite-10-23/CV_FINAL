@@ -14,7 +14,7 @@ from .artifacts import download
 from .evaluation import evaluate, load_model
 from .registry import now
 from .settings import Blocked
-from .spec import METHODS, ROOT, put, read, sha
+from .spec import METHODS, REPRO_MODELS, ROOT, put, read, sha
 from .srcps import grid_positions, kernel, ordered_indices, original_top64
 
 def patch_stats(raw, indices, features, coords):
@@ -120,7 +120,7 @@ def verify_export(spec,folder,root,lock,train,pulse):
     with TemporaryDirectory() as cache:
         path=download(record,cache=cache)
         load_model(spec,lock["identity"],path,public=True,device="cpu")
-        if spec["model_id"] in ("M01","M03","M06"):
+        if spec["model_id"] in REPRO_MODELS:
             with TemporaryDirectory() as output:
                 evaluate(spec,Path(output),root,path,lock,train,public=True,pulse=pulse)
                 for method in METHODS:
@@ -131,6 +131,6 @@ def verify_export(spec,folder,root,lock,train,pulse):
                         raise Blocked("Anonymous E120 recomputation differs by more than 0.01 pp")
                     recomputed[method] = list(observed.values())
     put(proof,dict(checkpoint_sha=lock["weight_sha"],anonymous_download_verified=True,
-                   strict_load_verified=True,all_protocols_recomputed=spec["model_id"] in ("M01","M03","M06"),
+                   strict_load_verified=True,all_protocols_recomputed=spec["model_id"] in REPRO_MODELS,
                    recomputed_metrics=recomputed, test_split_sha=lock["test_split_sha"],
                    verification_timestamp=now(),export_sha256=record["sha256"],revision=record["revision"]))

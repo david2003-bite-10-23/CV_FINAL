@@ -48,3 +48,8 @@ python scripts/verify_registry_remote.py
 既有 run 保留原始 revision 與訓練指紋。只有 `registry/training_console_compat.json` 中經核對的終端相容版本能沿用原身分，其餘程式變更須回到原始 revision。啟動過且仍未完成第一個 checkpoint 的 run 使用 `train` 從第 1 輪重跑。已有 checkpoint 時使用 `resume`。
 
 認領前會核對本機訓練資料路徑、官方訓練清單與步數。新訓練還會核對初始化權重及 CUDA。本機訓練前檢查在前景執行 `train` 時進行。
+## LAGPeR 官方 Top-3
+
+合併研究 PR 後，使用 `python scripts/workspace.py register-official-top3` 將新列加到既有 registry。命令只增加 `L-R0-OFFICIAL` 的未認領狀態，重跑會保留該列及既有狀態。兩位組員確認盤點後，沿用 `claim --id L-R0-OFFICIAL`、`train` 和 `resume`。Top-3 完訓後以 `upload --id L-R0-OFFICIAL` 固定 E120 allowlist 並發布權重，匿名驗證之後才執行 `final-eval`，後續同既有驗收流程。
+
+如已用舊 revision 開始 Top-2 run，續訓及處理既有 evaluator lock 時回到該 run 的原始相容版。對在 `808aaec` 建立、且已使用新版終端的 `L-R0`，相容版為 `eb96f98`。
