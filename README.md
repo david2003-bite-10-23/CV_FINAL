@@ -4,9 +4,9 @@
 
 [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/16（0%）**。TODO 16 · RUNNING 0 · COMPLETED 0。
+完成 **0/16（0%）**。TODO 15 · RUNNING 1 · COMPLETED 0。
 
-狀態來源 本機初始化盤點，同步時間 待首次遠端同步。
+狀態來源 eb3e91c421d1109129e99202c024ca10d876bb32，同步時間 2026-11-28T16:21:37+00:00。
 
 ## 模型架構
 
@@ -104,7 +104,7 @@
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M01 | JX8 | david2003-bite-10-23 | 4 | — | — | — | — | — | RUNNING | None |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
