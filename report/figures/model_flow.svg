@@ -1,6 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" font-family="Arial,sans-serif">
-<title>ViSA v1.5 Full method</title><rect width="760" height="180" rx="12" fill="#f3f7fa"/>
-<g fill="#dfeefa" stroke="#2674aa"><rect x="27" y="66" width="104" height="53" rx="8"/><rect x="164" y="66" width="126" height="53" rx="8"/><rect x="325" y="66" width="125" height="53" rx="8"/><rect x="486" y="66" width="119" height="53" rx="8"/><rect x="639" y="66" width="98" height="53" rx="8"/></g>
-<g fill="#182e3b" text-anchor="middle" font-size="14"><text x="79" y="98">RGB crop</text><text x="227" y="89">PersonViT / VAB</text><text x="227" y="108">INV / SPE / patches</text><text x="387" y="89">ETGM · E7</text><text x="387" y="108">Top-2 Router</text><text x="546" y="89">DLFM · E6</text><text x="546" y="108">SRCPS + GCN</text><text x="688" y="89">Embedding</text><text x="688" y="108">1536D</text></g>
-<path d="M132 92h28m-6 -5 6 5-6 5m137-5h29m-6-5 6 5-6 5m139-5h29m-6-5 6 5-6 5m127-5h29m-6-5 6 5-6 5" fill="none" stroke="#2674aa" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="886" viewBox="0 0 1120 886" role="img" aria-labelledby="title description">
+  <title id="title">M06 Full — ViSA model architecture</title>
+  <desc id="description">PersonViT produces global, view and patch features. E7 routes invariant and view-specific features to experts. E6 selects 64 patches per branch with an invariant-to-specific overlap penalty. Each branch combines its semantic tokens and patches through a shared GCN. The global and fused local features form the 1536-dimensional retrieval embedding.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#50637e"/>
+    </marker>
+    <marker id="orange-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#a6551a"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b47; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 20px; fill: #50637e; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .label { font-size: 20px; font-weight: 650; text-anchor: middle; }
+      .detail { font-size: 17px; fill: #425671; text-anchor: middle; }
+      .small { font-size: 15px; }
+      .card { fill: #fff; stroke: #b7c8db; stroke-width: 1.4; }
+      .teal-card { fill: #fff; stroke: #81b9ba; stroke-width: 1.4; }
+      .amber-card { fill: #fff; stroke: #d9a977; stroke-width: 1.4; }
+      .link { fill: none; stroke: #50637e; stroke-width: 1.8; marker-end: url(#arrow); stroke-linejoin: round; }
+      .split { fill: none; stroke: #50637e; stroke-width: 1.8; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1118" height="884" rx="22" fill="#f6f8fc" stroke="#d3dce9" stroke-width="2"/>
+  <text class="title" x="38" y="50">M06 Full</text>
+  <text class="subtitle" x="38" y="80">ViSA · Aerial–Ground Person Re-Identification</text>
+
+  <g>
+    <rect class="card" x="38" y="109" width="188" height="105" rx="12"/>
+    <text class="label" x="132" y="148">Person crop</text>
+    <text class="detail" x="132" y="177">RGB · 256 × 128</text>
+    <path class="link" d="M226 162H255"/>
+    <rect class="card" x="255" y="109" width="294" height="105" rx="12"/>
+    <text class="label" x="402" y="143">VAB · ViT-B/16</text>
+    <text class="detail" x="402" y="170">PersonViT Teacher E240 init</text>
+    <text class="detail" x="402" y="194">Feature width 768</text>
+    <path class="link" d="M549 162H578"/>
+    <rect class="card" x="578" y="109" width="485" height="105" rx="12"/>
+    <text class="label" x="820" y="143">Global, view and patch features</text>
+    <text class="detail" x="820" y="171">INV = global − view · SPE = view</text>
+    <text class="detail" x="820" y="194">Patch grid · CARGO 21 × 10 · LAGPeR 21 × 12</text>
+  </g>
+
+  <path class="link" d="M650 214V234H280V252"/>
+  <path class="link" d="M820 214V252"/>
+  <path class="link" d="M1063 162H1087V821H855"/>
+  <text class="detail small" x="966" y="808">Global feature · 768D</text>
+
+  <g aria-label="ETGM routing changes">
+    <rect x="38" y="252" width="484" height="357" rx="16" fill="#eaf7f6" stroke="#90c2c2" stroke-width="1.5"/>
+    <text class="heading" x="58" y="289">ETGM · Semantic tokens</text>
+    <rect x="456" y="270" width="46" height="26" rx="7" fill="#146b70"/>
+    <text x="479" y="289" text-anchor="middle" font-size="17" font-weight="700" style="fill:#fff">E7</text>
+
+    <rect class="teal-card" x="58" y="309" width="444" height="76" rx="9"/>
+    <text class="label" x="280" y="333">Three independent MLP routers</text>
+    <text class="detail" x="280" y="355">768 → 64 → 4 · GELU</text>
+    <text class="detail small" x="280" y="375">INV → Shared · SPE → Aerial or Ground</text>
+    <path class="link" d="M280 385V406"/>
+    <rect class="teal-card" x="58" y="406" width="444" height="75" rx="9"/>
+    <text class="label" x="280" y="436">Top-2 of 4 experts per group</text>
+    <text class="detail" x="280" y="460">Original expert processing and aggregation</text>
+    <path class="link" d="M280 481V502"/>
+    <rect class="teal-card" x="58" y="502" width="444" height="41" rx="9"/>
+    <text class="label" x="280" y="529">INV and SPE semantic tokens</text>
+    <rect x="58" y="556" width="444" height="38" rx="8" fill="#d9efed" stroke="#81b9ba" stroke-dasharray="5 4"/>
+    <text class="detail" x="280" y="580">Training only · Switch loss uses actual dispatch counts</text>
+  </g>
+
+  <g aria-label="DLFM patch selection changes">
+    <rect x="578" y="252" width="485" height="357" rx="16" fill="#fff4e6" stroke="#e4b989" stroke-width="1.5"/>
+    <text class="heading" x="598" y="289">DLFM · Patch selection</text>
+    <rect x="997" y="270" width="46" height="26" rx="7" fill="#995019"/>
+    <text x="1020" y="289" text-anchor="middle" font-size="17" font-weight="700" style="fill:#fff">E6</text>
+    <rect class="amber-card" x="598" y="309" width="445" height="76" rx="9"/>
+    <text class="label" x="820" y="338">Original cosine ranking</text>
+    <text class="detail" x="820" y="364">Score patches separately with INV and SPE</text>
+    <path class="split" d="M820 385V397H697M820 397H944"/>
+    <path class="link" d="M697 397V413"/>
+    <path class="link" d="M944 397V413"/>
+    <rect class="amber-card" x="598" y="413" width="198" height="109" rx="9"/>
+    <rect class="amber-card" x="845" y="413" width="198" height="109" rx="9"/>
+    <text class="label" x="697" y="443">INV</text>
+    <text class="detail" x="697" y="469">Keep top 48</text>
+    <text class="detail" x="697" y="493">Add 16 from ranks 49–96</text>
+    <text class="label" x="944" y="443">SPE</text>
+    <text class="detail" x="944" y="469">Keep top 48</text>
+    <text class="detail" x="944" y="493">Add 16 from ranks 49–96</text>
+    <path d="M796 473H845" fill="none" stroke="#a6551a" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#orange-arrow)"/>
+    <text class="detail small" x="697" y="513">Redundancy λ = 0.10</text>
+    <text class="detail small" x="944" y="513">Redundancy λ = 0.10</text>
+    <text class="detail small" x="820" y="546">SPE additions · INV overlap penalty β = 0.03</text>
+    <path class="link" d="M620 522V556"/>
+    <path class="link" d="M1021 522V556"/>
+    <rect class="amber-card" x="598" y="556" width="445" height="38" rx="8"/>
+    <text class="label" x="820" y="582">Gather 64 patches per branch</text>
+  </g>
+
+  <path class="link" d="M502 522H544V629H484V651"/>
+  <path class="link" d="M820 594V629H636V651"/>
+  <rect class="card" x="266" y="651" width="589" height="65" rx="12"/>
+  <text class="label" x="560" y="678">Shared GCN weights · INV and SPE graphs</text>
+  <text class="detail" x="560" y="702">Each graph combines semantic tokens with its selected patches</text>
+  <path class="link" d="M560 716V737"/>
+  <rect class="card" x="266" y="737" width="589" height="52" rx="12"/>
+  <text class="label" x="560" y="770">DLFM attention + FFN → local feature · 768D</text>
+  <path class="link" d="M560 789V802"/>
+  <rect x="266" y="802" width="589" height="51" rx="12" fill="#18324f"/>
+  <text class="label" x="560" y="834" style="fill:#fff">Global + local → 1536D retrieval embedding</text>
 </svg>

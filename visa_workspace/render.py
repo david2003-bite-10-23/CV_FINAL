@@ -13,6 +13,38 @@ def make(path, content):
 def section(title, content):
     return f"## {title}\n\n{content}\n"
 
+def pilot_summary(history):
+    from .results import markdown_table as table
+
+    comparisons = (
+        ("JX8（seed 0）", "C-P-JX8", "run_id", "baseline", "plain"),
+        ("PV8", "C-P-PV8", "run_id", "personvit_baseline", "plain"),
+        ("PV4", "C-P-PV4", "evidence", "results/val/posthoc_variants_personvit_experts4.json", "base"),
+        ("PV4 + E6", "C-P-E6", "source", "local", "plain"),
+        ("PV4 + E7", "C-P-E7", "source", "local", "plain"),
+    )
+    protocols = ("ALL", "AG", "AA", "GG")
+    peer_protocols = {"CARGO_VAL": "ALL", **{f"CARGO_VAL_{key}": key for key in protocols[1:]}}
+    output = []
+    for label, key, field, match, method in comparisons:
+        rows = {
+            peer_protocols.get(row["protocol"], row["protocol"]): row
+            for row in history
+            if row["experiment_id"] == key and row.get(field) == match and row.get("postproc") == method
+        }
+        reference = rows.get("ALL")
+        if not reference:
+            continue
+        prefix = f"history/local/{key}" if reference["source"] == "local" else "history/peer"
+        evidence = "上游摘要" if reference["verification_level"] == "REPORTED_ONLY" else "結果檔"
+        scores = []
+        for protocol in protocols:
+            row = rows.get(protocol, {})
+            r1, ap = row.get("rank1_pct"), row.get("map_pct")
+            scores.append(f"{r1:.2f} / {ap:.2f}" if r1 is not None and ap is not None else "—")
+        output.append([label, *scores, f"[{evidence}]({prefix}/{reference['evidence']})"])
+    return table(["模型", *protocols, "來源"], output or [["—"] * 6])
+
 def render(metrics, efficiency, training, weights, history):
     from .results import markdown_table as table
     snapshot = read(ROOT/"registry/snapshot.json", {})
@@ -107,10 +139,15 @@ def render(metrics, efficiency, training, weights, history):
     projects = read(ROOT/"registry/project_checks/checklist.json", {})
     completed = table(["項目","狀態"],projects.items())
     overview = (ROOT/"docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
+    overview = overview.replace("<!-- progress -->", progress)
+    overview = overview.replace("<!-- pilot -->", pilot_summary(history))
+    details = "\n".join([*status, section("實驗矩陣",experiment), *comparisons,
+                         section("後處理附表",post), section("效率",hardware),
+                         section("Model Zoo",zoo), section("專案完整性",completed)])
     overview = overview.replace("<!-- dashboard -->", "\n".join([
-        section("進度",progress), *status, *result, section("實驗矩陣",experiment), *comparisons,
-        section("後處理附表",post), section("效率",hardware),
-        section("歷史研究",historical), section("Model Zoo",zoo), section("專案完整性",completed)]))
+        *result,
+        "<details>\n<summary>展開進度、完整矩陣、消融、效率與下載</summary>\n\n" + details + "\n</details>\n",
+    ]))
     make(ROOT/"README.md",overview)
     report = ROOT/"report"
     notes = read(ROOT/"docs/report_sections.json", {})
