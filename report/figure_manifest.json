@@ -1,9 +1,30 @@
 [
   {
-    "caption": "ViSA v1.5 方法資料流",
+    "caption": "4 Experts 與 E7 視角路由",
+    "path": "figures/four-experts-flow.svg",
+    "rights": "Team-authored schematic",
+    "sha256": "92fe0931e21d318407437be1353f55759e266e2d67a9897078515150b29c4076",
+    "source_runs": []
+  },
+  {
+    "caption": "M06 Full 方法資料流",
     "path": "figures/model_flow.svg",
     "rights": "Team-authored schematic",
     "sha256": "c7b13e9161a5a3dc44fe03dbbd02a8ee36bdf5b5b887fccc2204d1867c7b25ea",
+    "source_runs": []
+  },
+  {
+    "caption": "PersonViT 初始化與 VAB 特徵輸出",
+    "path": "figures/personvit-flow.svg",
+    "rights": "Team-authored schematic",
+    "sha256": "4526163fa5d9b65e58c766a8b86ee3e3aa5a9e4b4136574593fa560154120ebd",
+    "source_runs": []
+  },
+  {
+    "caption": "Query、Gallery 與 Plain 檢索排名",
+    "path": "figures/retrieval-flow.svg",
+    "rights": "Team-authored schematic",
+    "sha256": "a15d70d3bdeea1ef11b0893ca5140e62ccca44251ffa6675f228c614ae20ce5a",
     "source_runs": []
   }
 ]

@@ -167,7 +167,13 @@ def render(metrics, efficiency, training, weights, history):
     head += "\n\n## 待補項目\n\n" + completed
     make(report/"REPORT_DATA.md",head)
     figures = report/"figures"
-    manifest = [dict(path=f"figures/{f.name}",sha256=sha(f),caption="ViSA v1.5 方法資料流",
+    captions = {
+        "model_flow.svg": "M06 Full 方法資料流",
+        "personvit-flow.svg": "PersonViT 初始化與 VAB 特徵輸出",
+        "four-experts-flow.svg": "4 Experts 與 E7 視角路由",
+        "retrieval-flow.svg": "Query、Gallery 與 Plain 檢索排名",
+    }
+    manifest = [dict(path=f"figures/{f.name}",sha256=sha(f),caption=captions.get(f.name, f.stem),
                      rights="Team-authored schematic",source_runs=[]) for f in sorted(figures.glob("*.svg"))]
     put(report/"figure_manifest.json",manifest)
     tables = sorted((ROOT/"results").glob("*MASTER*.csv"), key=lambda path: path.name)

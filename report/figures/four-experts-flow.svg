@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="354" viewBox="0 0 1000 354" role="img" aria-labelledby="title desc">
+  <title id="title">4 Experts · E7 routing</title>
+  <desc id="desc">Every group owns four experts. The Shared router and one view-specific router each pick two experts for the image.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#50637e"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b47; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 650; text-anchor: middle; }
+      .detail,.note { font-size: 16px; fill: #425671; }
+      .detail { text-anchor: middle; }
+      .card { fill: #fff; stroke: #b7c8db; stroke-width: 1.4; }
+      .blue { fill: #e7f1fc; stroke: #90b5db; }
+      .teal { fill: #eaf7f6; stroke: #81b9ba; }
+      .amber { fill: #fff4e6; stroke: #d9a977; }
+      .link { fill: none; stroke: #50637e; stroke-width: 1.8; marker-end: url(#arrow); stroke-linejoin: round; }
+      .dashed { stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="352" rx="18" fill="#f6f8fc" stroke="#d3dce9" stroke-width="2"/>
+  <text class="title" x="30" y="43">4 Experts · E7 routing</text>
+  <rect class="card " x="30" y="76" width="169" height="70" rx="11"/>
+  <text class="label" x="114.5" y="103">INV feature</text>
+  <text class="detail" x="114.5" y="127">View-invariant</text>
+  <rect class="card " x="30" y="189" width="169" height="70" rx="11"/>
+  <text class="label" x="114.5" y="216">SPE feature</text>
+  <text class="detail" x="114.5" y="240">View-specific</text>
+  <path class="link" d="M199 111H230"/>
+  <path class="link" d="M199 224H230"/>
+  <rect class="card teal" x="230" y="76" width="225" height="70" rx="11"/>
+  <text class="label" x="342.5" y="103">Shared MLP</text>
+  <text class="detail" x="342.5" y="127">Active for all views</text>
+  <rect class="card teal" x="230" y="176" width="225" height="96" rx="11"/>
+  <text class="label" x="342.5" y="203">Aerial or Ground MLP</text>
+  <text class="detail" x="342.5" y="227">Choose by camera view</text>
+  <text class="detail" x="342.5" y="247">Separate parameters</text>
+  <path class="link" d="M455 111H493"/>
+  <path class="link" d="M455 224H493"/>
+  <rect class="card " x="493" y="76" width="230" height="70" rx="11"/>
+  <text class="label" x="608" y="103">Shared expert bank</text>
+  <text class="detail" x="608" y="127">4 experts · pick top 2</text>
+  <rect class="card " x="493" y="176" width="230" height="96" rx="11"/>
+  <text class="label" x="608" y="203">Selected view bank</text>
+  <text class="detail" x="608" y="227">Aerial: 4 · Ground: 4</text>
+  <text class="detail" x="608" y="247">Pick 2 in one bank</text>
+  <path class="link" d="M723 111H756"/>
+  <path class="link" d="M723 224H756"/>
+  <rect class="card teal" x="756" y="76" width="214" height="70" rx="11"/>
+  <text class="label" x="863" y="103">INV semantic tokens</text>
+  <text class="detail" x="863" y="127">Weighted expert outputs</text>
+  <rect class="card teal" x="756" y="176" width="214" height="96" rx="11"/>
+  <text class="label" x="863" y="203">SPE semantic tokens</text>
+  <text class="detail" x="863" y="227">Weighted expert outputs</text>
+  <text class="detail" x="863" y="247">Inputs to shared GCN</text>
+  <text class="note" x="30" y="303">Full has 12 experts. Each image activates 2 Shared experts and 2 experts from its own view bank.</text>
+  <text class="note" x="30" y="328">E7 adds three MLP routers. Switch load balancing uses dispatch frequency during training.</text>
+</svg>

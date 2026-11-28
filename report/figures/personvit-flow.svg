@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="328" viewBox="0 0 1000 328" role="img" aria-labelledby="title desc">
+  <title id="title">PersonViT · Backbone initialization</title>
+  <desc id="desc">PersonViT teacher weights initialize the ViSA backbone. Images run through that backbone to produce global, view and patch features.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#50637e"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #172b47; }
+      .title { font-size: 28px; font-weight: 700; }
+      .label { font-size: 19px; font-weight: 650; text-anchor: middle; }
+      .detail,.note { font-size: 16px; fill: #425671; }
+      .detail { text-anchor: middle; }
+      .card { fill: #fff; stroke: #b7c8db; stroke-width: 1.4; }
+      .blue { fill: #e7f1fc; stroke: #90b5db; }
+      .teal { fill: #eaf7f6; stroke: #81b9ba; }
+      .amber { fill: #fff4e6; stroke: #d9a977; }
+      .link { fill: none; stroke: #50637e; stroke-width: 1.8; marker-end: url(#arrow); stroke-linejoin: round; }
+      .dashed { stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="998" height="326" rx="18" fill="#f6f8fc" stroke="#d3dce9" stroke-width="2"/>
+  <text class="title" x="30" y="43">PersonViT · Backbone initialization</text>
+  <rect class="card blue" x="30" y="72" width="248" height="70" rx="11"/>
+  <text class="label" x="154" y="99">PersonViT Teacher E240</text>
+  <text class="detail" x="154" y="123">Pretrained weights</text>
+  <rect class="card " x="316" y="72" width="320" height="70" rx="11"/>
+  <text class="label" x="476" y="99">Convert teacher weights</text>
+  <text class="detail" x="476" y="123">Resize position embeddings</text>
+  <path class="link dashed" d="M278 107H316"/>
+  <path class="link dashed" d="M476 142V179"/>
+  <rect class="card " x="30" y="179" width="248" height="84" rx="11"/>
+  <text class="label" x="154" y="206">RGB person crop</text>
+  <text class="detail" x="154" y="230">256 × 128 · 16 × 16 patches</text>
+  <path class="link" d="M278 221H316"/>
+  <rect class="card blue" x="316" y="179" width="320" height="84" rx="11"/>
+  <text class="label" x="476" y="206">ViSA VAB · ViT-B/16</text>
+  <text class="detail" x="476" y="230">Joint CLS, view and patch tokens</text>
+  <text class="detail" x="476" y="250">Feature width · 768</text>
+  <path class="link" d="M636 221H674"/>
+  <rect class="card " x="674" y="166" width="296" height="110" rx="11"/>
+  <text class="label" x="822" y="193">Features for E6 and E7</text>
+  <text class="detail" x="822" y="217">Global feature and view feature</text>
+  <text class="detail" x="822" y="237">Local patch features</text>
+  <text class="detail" x="822" y="257">INV = global − view</text>
+  <text class="note" x="30" y="306">Dashed arrows carry initialization weights. Solid arrows carry image features.</text>
+</svg>

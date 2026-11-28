@@ -18,6 +18,24 @@
 
 [完整實驗計畫](EXPERIMENT_PLAN.md) · [訓練與評估協議](EXPERIMENT_PROTOCOL.md) · [論文與程式來源](docs/SOURCES.md)
 
+### PersonViT 如何初始化 Backbone
+
+![PersonViT Teacher E240 權重轉換後初始化 ViSA 的 ViT-B/16。RGB 影像通過這個 Backbone，產生全域、視角和 Patch 特徵。](report/figures/personvit-flow.svg)
+
+先取 **PersonViT Teacher E240** 的 Backbone 權重，將位置編碼調整到 ViSA 在各資料集使用的 Patch 網格，再載入 ViT-B/16。每張 RGB 影像經同一個 Backbone 輸出全域特徵、視角特徵與局部 Patch 特徵。ViSA 用「全域減視角」得到 INV，用視角特徵作為 SPE。M06 Full 會微調 Backbone，M09 Frozen Full 則凍結指定的視覺編碼器參數。 [權重轉換程式](tools/convert_personvit.py)
+
+### 4 Experts 每組怎麼選
+
+![Shared、Aerial、Ground 各有四個 Experts。每張圖使用 Shared Top-2，並依空拍或地面視角從對應組再選 Top-2。](report/figures/four-experts-flow.svg)
+
+**4E 是每組 4 個 Experts**。Shared、Aerial、Ground 三組合計 12 個。每張圖的 INV 進 Shared，SPE 則依視角進 Aerial 或 Ground。兩條路各選 Top-2，各自依路由權重聚合為語意 tokens，接到總圖的共享 GCN。E7 將各組 Router 改成 MLP，訓練時加入 Switch 負載平衡。PV8 與 PV4 都採 Top-2，這組對照用來檢查 Expert 總數減少後，參數量和檢索表現如何變化。
+
+### Retrieval 如何產生排名
+
+![Query 和 Gallery 用相同模型抽取 1536 維特徵，再以 cosine 距離由近到遠排列候選影像。](report/figures/retrieval-flow.svg)
+
+**Query** 是要搜尋的行人影像，**Gallery** 是候選影像集合。每張圖獨立產生 1536 維向量。Plain 以 cosine 距離由小到大排序，再由對應協議排除不計分的候選。**Rank-1** 看第一名是否為同一人，**mAP** 則衡量有效的正確候選在整份排名中的位置。αQE 和 Re-ranking 的結果另列於後處理附表。 [評估程式](visa_workspace/evaluation.py)
+
 ## 相關 Pilot 驗證
 
 以下是 **CARGO E20 驗證集**的 Plain 結果，每格為 **Rank-1 / mAP（%）**。PV8 和 PV4 對應 Expert 數量比較。E6、E7 各自展示單一改動的早期結果。不同來源的步數與證據層級見歷史索引。M06 Full 的比較以正式 E120 結果為準。
