@@ -118,6 +118,14 @@ def sync_run(session):
                     pass
                 elif name == "postproc_cost.json" and all(read(old,{}).get(k)==v for k,v in read(new,{}).items()):
                     pass
+                elif name == "hf.json":
+                    prior, updated = read(new,{}), read(old,{})
+                    if any(prior.get(key)!=updated.get(key) for key in ("lock","sha256","bytes")):
+                        raise Blocked("HF storage migration must preserve model identity and export bytes")
+                    archived = ROOT/"weights/history"/spec["id"]/lock["run_id"]/f"{prior['revision']}.json"
+                    if archived.exists() and read(archived)!=prior:
+                        raise Blocked("Prior HF revision already has a conflicting record")
+                    put(archived,prior)
                 else:
                     raise Blocked(f"Refusing to replace a different artifact: {name}")
         if name != "verification.json":
@@ -125,7 +133,7 @@ def sync_run(session):
     put(dest/"artifact_manifest.json", dict(lock=lock, sha256={p.name:sha(p) for p in artifact_paths(spec, lock)}))
     collect()
     paths = [dest.relative_to(ROOT).as_posix(), "results/MASTER_RESULTS.csv", "results/MASTER_EFFICIENCY.csv",
-             "results/MASTER_TRAINING.csv", "results/PILOT_MASTER_RESULTS.csv", "weights/manifest.json",
+             "results/MASTER_TRAINING.csv", "results/PILOT_MASTER_RESULTS.csv", "weights",
              "README.md", "report"]
     if process(ROOT, "diff", "--cached", "--name-only").stdout.strip():
         raise Blocked("Finish unrelated staged changes before synchronization")

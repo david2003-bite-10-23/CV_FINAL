@@ -60,6 +60,8 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
         save_file({name: t.detach().contiguous().clone() for name,t in tensors.items()}, str(filename))
         del tensors
         expected = sha(filename)
+        if current and (current.get("lock") != lock or current.get("sha256") != expected):
+            raise Blocked("A storage move must preserve the verified run and inference bytes")
         result = embedding(spec, lock["identity"], filename, public=True)
         torch.testing.assert_close(previous, result, rtol=0, atol=0)
         target = f"{spec['dataset']}/{spec['model_id']}/{lock['run_id']}/model.safetensors"
@@ -84,6 +86,8 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
             restored = download(record, cache=anonymous)
             torch.testing.assert_close(previous, embedding(spec, lock["identity"], restored, public=True), rtol=0, atol=0)
         record.update(anonymous_download_verified=True, strict_load_verified=True, forward_equivalence_verified=True)
+        if current and current != record:
+            put(folder/"hf_history"/f"{current['revision']}.json", current)
         put(folder / "hf.json", record)
         pulse(force=True)
     return record
