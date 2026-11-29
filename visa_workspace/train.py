@@ -326,14 +326,23 @@ def trial(trainer, folder):
     put(folder / "preflight.json", record)
     return record
 
+def training_workers(spec, local):
+    workers = local.get("workers")
+    if workers is None:
+        from fastreid.config import get_cfg
+        cfg = get_cfg()
+        cfg.merge_from_file(str(ROOT/"configs"/spec["dataset"]/"visa.yml"))
+        workers = cfg.DATALOADER.NUM_WORKERS
+    if type(workers) is not int or workers < 0:
+        raise Blocked("Training DataLoader workers must be a nonnegative integer")
+    return workers
+
 def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None):
     require_cuda()
     if progress:
         progress("message", message="檢查訓練資料與初始化權重")
     root, weight, steps = inputs(spec, local)
-    workers = int(local.get("workers", 0))
-    if not 0 <= workers <= 32:
-        raise Blocked("DataLoader workers must be between 0 and 32")
+    workers = training_workers(spec, local)
     manifest = train_manifest(spec, root, steps)
     # The worker count is part of the resolved config, so a run cannot resume with a different one.
     portable = resolved(spec, workers=workers, classes=manifest["identities"])

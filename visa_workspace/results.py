@@ -102,7 +102,7 @@ def verified_remote(spec, lock, folder=None, handoff=False):
     if spec["frozen"]:
         needed.add("frozen_parameters.json")
     if not handoff:
-        needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency.json efficiency_canonical.json reproducibility.json".split())
+        needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency_canonical.json reproducibility.json".split())
         if spec["e6"] or spec["e7"]:
             needed.add("diagnostics.json")
     if not needed <= files.keys():
@@ -117,7 +117,9 @@ def timings(values, count):
     )
 
 def efficiency_valid(row, lock, canonical=False):
-    if (row.get("weights_sha") != lock["weight_sha"] or row.get("run_id") != lock["run_id"]
+    from .benchmarking import benchmark_workers_valid
+    if (not benchmark_workers_valid(row)
+        or row.get("weights_sha") != lock["weight_sha"] or row.get("run_id") != lock["run_id"]
         or set(row.get("view", {})) != {"Aerial", "Ground"} or row.get("batch") != 1
         or row.get("dtype") != "FP32" or row.get("resolution") != [256, 128]
         or row.get("warmup") != 50 or row.get("n_timed") != 200 or row.get("repeats") != 2
@@ -211,11 +213,13 @@ def validate_run(spec, folder, lock, train, public=False, official=None):
     diag = read(folder/"diagnostics.json", {})
     external = lock["identity"].get("source") == "external"
     deviations = read(folder/"provenance.json", {}).get("external", {}).get("config_deviations")
+    shared_efficiency = efficiency_valid(canonical, lock, canonical=True)
     checks = dict(code_config=lock["identity"]["spec_sha"] == digest(spec)
                   and (not external or isinstance(deviations, list)),
                   training=training_valid(spec, folder, lock, train), **methods,
-                  efficiency_local=efficiency_valid(efficiency, lock),
-                  efficiency_canonical=efficiency_valid(canonical, lock, canonical=True),
+                  # Preserve the legacy check key without requiring another GPU measurement.
+                  efficiency_local=efficiency_valid(efficiency, lock) or shared_efficiency,
+                  efficiency_canonical=shared_efficiency,
                   diagnostics_applicable=(not (spec["e6"] or spec["e7"])) or
                   (diag.get("checkpoint_sha") == lock["weight_sha"] and diagnostics_valid(spec, diag)),
                   hf_weights=hf_ok, reproducibility=repro.get("checkpoint_sha") == lock["weight_sha"]
@@ -282,6 +286,12 @@ def stage_artifacts(root, spec, folder, lock):
                     pass
                 elif name == "postproc_cost.json" and all(read(old,{}).get(k)==v for k,v in read(new,{}).items()):
                     pass
+                elif (name == "efficiency_canonical.json" and not efficiency_valid(read(new),lock,canonical=True)
+                      and efficiency_valid(read(old),lock,canonical=True)):
+                    archived = dest/"efficiency_history"/f"{sha(new)}.json"
+                    archived.parent.mkdir(exist_ok=True)
+                    if not archived.exists():
+                        archived.write_bytes(new.read_bytes())
                 elif name == "hf.json":
                     prior, updated = read(new,{}), read(old,{})
                     if any(prior.get(key)!=updated.get(key) for key in ("lock","sha256","bytes")):
@@ -310,7 +320,7 @@ def sync_run(session):
     spec, folder = session.spec, session.directory
     if not session.local.get("publication_approved"):
         raise Blocked("Public source and artifact redistribution has not been approved")
-    _, lock, _, _ = official_weight(session)
+    _, lock, _, _ = official_weight(session, verify_evaluator=False)
     if session.confirm().get("final_allowlist") != lock:
         raise Blocked("Synchronization requires a committed E120 evaluation lock")
     import_measurement(spec, folder, lock)

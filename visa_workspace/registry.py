@@ -7,9 +7,10 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .settings import Blocked
-from .spec import OFFICIAL_TOP3, ROOT, SPECS, put, read
+from .spec import OFFICIAL_TOP3, ROOT, SPECS, digest, put, read
 
 BRANCH = "refs/heads/registry-state"
+EFFICIENCY_TASK = "PROJECT-EFFICIENCY"
 TARGET_REPOSITORY = "https://github.com/david2003-bite-10-23/CV_FINAL"
 
 def now():
@@ -28,6 +29,26 @@ def initial(spec):
                 config_sha256=None, split_sha256=None, code_commit=None,
                 completion_checks={key: None if key == "diagnostics_applicable" else False
                                    for key in spec["required_checks"]})
+
+def initial_efficiency():
+    return dict(id=EFFICIENCY_TASK, status="TODO", owner=None, lease_id=None,
+                phase="awaiting_e120", heartbeat_at=None, measured=[])
+
+def efficiency_inputs(records):
+    """Only immutable E120s count. Model finalization can depend on this task."""
+    locks = {}
+    for key, spec in SPECS.items():
+        row = records.get(key, {})
+        lock = row.get("final_allowlist") or {}
+        identity = lock.get("identity") or {}
+        if (row.get("current_epoch") == spec["epochs"] == lock.get("epoch")
+            and row.get("run_id") and lock.get("run_id") == row["run_id"]
+            and lock.get("experiment_id") == identity.get("id") == key
+            and identity.get("spec_sha") == digest(spec)
+            and re.fullmatch(r"[0-9a-f]{64}", lock.get("weight_sha") or "")
+            and lock.get("test_split_sha")):
+            locks[key] = lock
+    return locks
 
 def process(directory, *args, check=True):
     result = subprocess.run(["git", *args], cwd=directory, capture_output=True, text=True, encoding="utf-8",
@@ -67,6 +88,7 @@ class Registry:
                 raise Blocked("Registry branch already exists")
             for key, spec in SPECS.items():
                 put(self.state(directory, key), initial(spec))
+            put(self.state(directory, EFFICIENCY_TASK), initial_efficiency())
             self.commit(directory, "Initialize v1.5 registry")
             process(directory, "push", self.url, f"HEAD:{self.branch}")
 
@@ -75,7 +97,7 @@ class Registry:
         process(directory, "-c", "user.name=ViSA registry", "-c", "user.email=visa-registry@users.noreply.github.com",
                 "commit", "-qm", message)
 
-    def snapshot(self):
+    def snapshot(self, include_project=False):
         with TemporaryDirectory() as directory:
             process(directory, "init", "-q")
             self.fetch(directory)
@@ -85,9 +107,11 @@ class Registry:
                 records[OFFICIAL_TOP3] = dict(initial(SPECS[OFFICIAL_TOP3]), registered=False)
             if any(value is None for value in records.values()):
                 raise Blocked("Incomplete canonical registry")
+            if include_project:
+                records[EFFICIENCY_TASK] = read(self.state(directory, EFFICIENCY_TASK), initial_efficiency())
             return head, records
 
-    def update(self, key, change, confirmed, create=False):
+    def update(self, key, change, confirmed, create=False, require=None):
         # Cherry picking or retrying the old mutation would bypass the CAS predicate.
         for _ in range(4):
             with TemporaryDirectory() as directory:
@@ -97,6 +121,8 @@ class Registry:
                 old = read(path)
                 if old is None and not create:
                     raise Blocked(f"Unknown canonical task: {key}")
+                if require:
+                    require(directory)
                 updated = change(old)
                 if updated == old:
                     return old
@@ -119,6 +145,46 @@ class Registry:
         return self.update(key, lambda old: initial(SPECS[key]) if old is None else old,
                            lambda actual, proposal: actual is not None and actual["id"] == proposal["id"],
                            create=True)
+
+    def register_efficiency(self):
+        return self.update(EFFICIENCY_TASK, lambda old: old or initial_efficiency(),
+                           lambda actual, _: actual and actual["id"] == EFFICIENCY_TASK, create=True)
+
+    def claim_efficiency(self, owner, locks, profile_sha):
+        def verify_inputs(directory):
+            records = {key: read(self.state(directory, key), {}) for key in SPECS}
+            if set(locks) != set(SPECS) or efficiency_inputs(records) != locks:
+                raise Blocked("All 17 E120 locks must exist and match before claiming shared efficiency")
+        def change(old):
+            if old["status"] != "TODO":
+                raise Blocked("Shared efficiency has already been claimed or finished")
+            if old.get("locks", locks) != locks or old.get("profile_sha256", profile_sha) != profile_sha:
+                raise Blocked("Resume shared efficiency with the original E120s on the same approved hardware")
+            return dict(old, status="RUNNING", phase="efficiency", owner=owner, lease_id=uuid4().hex,
+                        locks=locks, profile_sha256=profile_sha, heartbeat_at=now())
+        return self.update(EFFICIENCY_TASK, change, lambda a,b: a["lease_id"] == b["lease_id"],
+                           require=verify_inputs)
+
+    def release_efficiency(self, owner, lease):
+        def change(old):
+            if old["status"] != "RUNNING" or old["owner"] != owner or old["lease_id"] != lease:
+                raise Blocked("Shared efficiency lease no longer belongs to this operator")
+            return dict(old, status="TODO", phase="paused", owner=None, lease_id=None, heartbeat_at=now())
+        return self.update(EFFICIENCY_TASK, change, lambda a,b: a["status"] == b["status"] and not a["lease_id"])
+
+    def efficiency_update(self, owner, lease, measured):
+        def change(old):
+            if old["status"] != "RUNNING" or old["owner"] != owner or old["lease_id"] != lease:
+                raise Blocked("Shared efficiency lease no longer belongs to this operator")
+            measured_keys = set(measured)
+            if not set(old["measured"]) <= measured_keys <= set(old["locks"]):
+                raise Blocked("Shared efficiency evidence cannot be removed or assigned to another model")
+            done = measured_keys == set(old["locks"])
+            return dict(old, measured=sorted(measured_keys), heartbeat_at=now(),
+                        status="COMPLETED" if done else "RUNNING", phase="verified" if done else "efficiency",
+                        lease_id=None if done else lease)
+        return self.update(EFFICIENCY_TASK, change, lambda a,b: all(a[k] == b[k] for k in
+                           ("status", "owner", "lease_id", "measured")))
 
     def claim(self, key, owner, approved_run=None):
         def change(old):

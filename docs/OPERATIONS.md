@@ -36,7 +36,19 @@ python scripts/verify_registry_remote.py
 
 ## 共用效能與 GitHub 成果
 
-以 v1.5 優先指定的 RTX 5070 Ti 產生 `python scripts/benchmark.py --hardware-profile`。組員確認後將該設定放入 `registry/benchmark_hardware.json`。指定 GPU 的操作者執行 `python scripts/benchmark.py --run --id C-F-FULL --id L-F-FULL` 可測已鎖定的子集。相同硬體與固定工作條件下，每批正向及反向各一趟。測量證據由專用分支傳遞，各 run 的 `efficiency` 或 `sync` 匯入。
+新訓練的 `local.yaml` 可用 `workers: null` 沿用資料集 YAML（目前 CARGO 與 LAGPeR 均為 8），或設定所需的非負整數。訓練設定與來源紀錄會保存實際 worker 數，同一 run 續訓時須維持該值。使用多 worker 時，續訓可重播 sampler 的樣本順序，worker 的資料增強亂數會重新初始化。
+
+效能由第 18 個專案任務 `PROJECT-EFFICIENCY` 負責。逐模型流程停止發動新的效能測量。舊版已開始的測量可完成，既有檔案與結果保留。模型可以先做正式評估、發布 E120 權重及同步，finalize 等共用效能證據。
+
+1. 組員先用指定共同 GPU 執行 `python scripts/benchmark.py --hardware-profile`，核准後把 profile 設在 `registry/benchmark_hardware.json`。
+2. 執行 `python scripts/benchmark.py --status` 看 E120 條件和已量測數。17 組都有原始 E120 lock，且該電腦能核對全部權重後，從指定電腦執行 `python scripts/benchmark.py --claim`。
+3. 同一電腦執行 `python scripts/benchmark.py --run`。會沿用同機且證據完整的共用量測，其他項目按正向與反向各跑一趟。中斷後重跑 `--run`。確認工作停止後可用 `--release` 釋放任務，保留 GPU 身分、E120 證據及已完成量測。
+   共用量測固定 `NUM_WORKERS=0`，在主程序建立合成輸入，量測證據保存 `num_workers: 0`。
+4. 各 run 的 `sync`／`verify` 自動匯入共用證據，完成後沿用原驗收。既有獨立效能紀錄可查閱；只有符合核准共用硬體的量測能用於跨模型正式比較。
+
+`python scripts/benchmark.py --register` 只在首次部署時使用，合併後由授權操作者執行一次。
+
+原 run 的評分與重現仍使用原 evaluator。匯入或驗收共用效能可以讀取原有的 E120 lock；集中量測只跑合成推論，無需讀取 official test。
 
 `sync` 保留原始檔與衝突，從獨立 worktree 提交 result branch 和 PR，並重新產生 README、中央 CSV 與報告資料包。具寫入權限的組員自行決定何時合併。Agent 按已記錄的單次或常設授權及驗收條件代為合併。合併後運行 `verify`、`finalize`。Finalize 另提出 registry snapshot PR，可用 `snapshot-publish` 重試。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
 
