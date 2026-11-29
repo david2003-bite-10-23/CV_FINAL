@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `ae53d6f2f06b5f013797fa19fbd05b5922fe59c7`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `b594377956b7edc958c7c56d93b3b1f5b13d8225`。
 
 完成 **0/17（0%）**。TODO 12 · RUNNING 5 · COMPLETED 0。
 
-狀態來源 ae53d6f2f06b5f013797fa19fbd05b5922fe59c7，同步時間 2026-11-29T20:10:13+00:00。
+狀態來源 b594377956b7edc958c7c56d93b3b1f5b13d8225，同步時間 2026-11-29T23:21:31+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 3/17 | 0/17 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 4/17 | 0/17 |
 
 
 # 研究動機
@@ -65,7 +65,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M03 PV4 † | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 |
 | M04 E6 SRCPS | — | — | — | — |
 | M05 E7 MLP/Switch | — | — | — | — |
-| M06 Full | — | — | — | — |
+| M06 Full | 72.44 / 68.73 | 72.34 / 70.04 | 86.61 / 83.83 | 80.00 / 69.04 |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
 
@@ -168,9 +168,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-F-E7 | plain | ALL — · AG — · GG — · AA — |
 | C-F-E7 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-E7 | reranking | ALL — · AG — · GG — · AA — |
-| C-F-FULL | plain | ALL — · AG — · GG — · AA — |
-| C-F-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-F-FULL | reranking | ALL — · AG — · GG — · AA — |
+| C-F-FULL | plain | ALL 72.44 / 68.73 (Δ +0.00/+0.00 pp, 0.062s, Δ +0.000s) · AG 72.34 / 70.04 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · GG 86.61 / 83.83 (Δ +0.00/+0.00 pp, 0.034s, Δ +0.000s) · AA 80.00 / 69.04 (Δ +0.00/+0.00 pp, 0.016s, Δ +0.000s) |
+| C-F-FULL | alpha_qe | ALL 77.24 / 72.91 (Δ +4.81/+4.19 pp, 65.490s, Δ +65.428s) · AG 77.66 / 76.07 (Δ +5.32/+6.03 pp, 25.090s, Δ +25.059s) · GG 89.29 / 87.87 (Δ +2.68/+4.05 pp, 24.983s, Δ +24.949s) · AA 80.00 / 71.46 (Δ +0.00/+2.42 pp, 8.582s, Δ +8.566s) |
+| C-F-FULL | reranking | ALL 75.64 / 71.53 (Δ +3.21/+2.80 pp, 83.481s, Δ +83.419s) · AG 75.53 / 73.99 (Δ +3.19/+3.96 pp, 32.200s, Δ +32.169s) · GG 88.39 / 85.41 (Δ +1.79/+1.58 pp, 32.355s, Δ +32.321s) · AA 75.00 / 70.63 (Δ -5.00/+1.60 pp, 14.495s, Δ +14.479s) |
 | C-Z-PV8 | plain | ALL — · AG — · GG — · AA — |
 | C-Z-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-Z-PV8 | reranking | ALL — · AG — · GG — · AA — |
