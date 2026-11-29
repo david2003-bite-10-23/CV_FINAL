@@ -1,6 +1,6 @@
 {
   "blocked_reason": null,
-  "code_commit": null,
+  "code_commit": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
   "completion_checks": {
     "alpha_qe": false,
     "code_config": false,
@@ -15,17 +15,49 @@
     "training": false,
     "verified": false
   },
-  "config_sha256": null,
+  "config_sha256": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
   "current_epoch": 120,
-  "heartbeat_at": "2026-11-29T18:12:58+00:00",
+  "final_allowlist": {
+    "epoch": 120,
+    "evaluator_sha": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+    "experiment_id": "L-R0",
+    "identity": {
+      "code_sha": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
+      "id": "L-R0",
+      "init_tensor_sha": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a",
+      "init_weight_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
+      "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+      "spec_sha": "831c9ce8eeee1e0752c39f636ecefce546555e501e00ab61c9d43a0f0a2af351",
+      "training_tree": "222a1872379217e98c2c846dcba556fce2f42c2e7c2da81295a50c1ec1c3cc6d"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+    "spec_sha": "831c9ce8eeee1e0752c39f636ecefce546555e501e00ab61c9d43a0f0a2af351",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce"
+  },
+  "heartbeat_at": "2026-11-29T18:18:28+00:00",
   "id": "L-R0",
   "lease_id": "a5d772b8513f41f883c829c85b26cddc",
   "model_id": "M01",
   "owner": "david2003-bite-10-23",
-  "phase": "training",
+  "phase": "retrieval",
   "priority": 0,
   "run_id": "0bb3efb8470e4f3893131ef146e3a339",
-  "split_sha256": null,
+  "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
   "status": "RUNNING",
   "target_epoch": 120,
   "training_head": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
