@@ -2,11 +2,42 @@
 
 研究以空拍與地面影像進行行人重辨識。主模型 **M06 Full** 使用 PersonViT E240，在 ViSA 上改進 **Expert 路由（E7）**與 **Patch 選取（E6）**。正式比較涵蓋 CARGO 與 LAGPeR，主結果使用 E120 的 Plain Rank-1 和 mAP。
 
-[模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
+[正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/16（0%）**。TODO 16 · RUNNING 0 · COMPLETED 0。
+完成 **0/16（0%）**。TODO 14 · RUNNING 2 · COMPLETED 0。
 
-狀態來源 本機初始化盤點，同步時間 待首次遠端同步。
+狀態來源 917fd3231759fe7c88f73bc0d8bb3ea4d310dd21，同步時間 2026-11-29T08:54:36+00:00。
+
+## 正式訓練 Checklist
+
+進度以最近一次正式 registry 快照為準。☑ 完訓表示已回報 E120，正式驗收另列。
+
+### CARGO
+
+| 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
+|---|---|---|---|---|---|---|
+| M01 JX8（`C-R0`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M02 PV8（`C-F-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M03 PV4（`C-F-PV4`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M04 E6 SRCPS（`C-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M05 E7 MLP/Switch（`C-F-E7`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M06 Full（`C-F-FULL`） | 2 | wyw211 | 已認領・訓練前檢查 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`C-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M09 Frozen Full（`C-Z-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+
+### LAGPeR
+
+| 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
+|---|---|---|---|---|---|---|
+| M01 JX8（`L-R0`） | 2 | david2003-bite-10-23 | 訓練中 | 90/120 | ☐ | ☐ |
+| M02 PV8（`L-F-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M03 PV4（`L-F-PV4`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M04 E6 SRCPS（`L-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M05 E7 MLP/Switch（`L-F-E7`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M06 Full（`L-F-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`L-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M09 Frozen Full（`L-Z-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+
 
 ## 模型架構
 
@@ -92,19 +123,19 @@
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
-| M02 | PV8 | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
+| M02 | PV8 | — | — | — | — | — | — | — | TODO | None |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
-| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M06 | Full | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
+| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | None |
+| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | None |
+| M06 | Full | wyw211 | — | — | — | — | — | — | RUNNING | None |
+| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | None |
+| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | None |
 
 ## LAGPeR 進度
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M01 | JX8 | david2003-bite-10-23 | 90 | — | — | — | — | — | RUNNING | None |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |

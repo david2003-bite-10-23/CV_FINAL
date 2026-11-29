@@ -13,8 +13,9 @@ from .spec import ROOT, digest, read, sha
 SOURCE_PATHS = ("fastreid", "configs", "protocols", "visa_workspace", "scripts",
                 "registry/research_lock.json", "requirements-lock.txt",
                 "requirements-windows.txt", "requirements-workspace.txt", "tools/convert_personvit.py")
-CONSOLE_PATHS = {"visa_workspace/console.py", "visa_workspace/train.py",
-                 "visa_workspace/workspace.py", "visa_workspace/run_identity.py"}
+PRESENTATION_PATHS = {"visa_workspace/console.py", "visa_workspace/train.py",
+                      "visa_workspace/workspace.py", "visa_workspace/run_identity.py",
+                      "visa_workspace/render.py"}
 
 
 def source_tree(revision, root=ROOT):
@@ -36,7 +37,7 @@ def training_revision(folder, head, root=ROOT, expected=None):
         if tree in approved:
             changes = process(root, "diff", "--name-only", "--no-renames", pinned, head,
                               "--", *SOURCE_PATHS).stdout.splitlines()
-            compatible = bool(changes) and set(changes) <= CONSOLE_PATHS
+            compatible = bool(changes) and set(changes) <= PRESENTATION_PATHS
     if not compatible or saved.get("training_tree", pinned_tree) != pinned_tree:
         raise Blocked(f"Training sources changed; resume with the original training snapshot {pinned}")
     return pinned, pinned_tree
