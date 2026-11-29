@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 4,
-  "heartbeat_at": "2026-11-29T23:40:03+00:00",
+  "current_epoch": 6,
+  "heartbeat_at": "2026-11-29T23:48:17+00:00",
   "id": "C-Z-FULL",
   "lease_id": "4138c714578e48f69f7070b7b54ee57b",
   "model_id": "M09",
