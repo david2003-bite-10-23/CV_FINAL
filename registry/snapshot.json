@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-11-29T09:11:12+00:00",
-  "commit": "2d7635ea66d1f61746d511b83372b80a9283fab2",
+  "captured_at": "2026-11-29T09:16:43+00:00",
+  "commit": "3e8e58a8690fc068440a1a600e3e8734748b36e6",
   "states": {
     "C-F-E6": {
       "blocked_reason": null,
@@ -479,7 +479,6 @@
       "owner": null,
       "phase": "archive_pending",
       "priority": 0,
-      "registered": false,
       "run_id": null,
       "split_sha256": null,
       "stale": false,
