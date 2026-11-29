@@ -300,6 +300,85 @@ class ContractTests(unittest.TestCase):
             self.assertRaises(Blocked,import_verified_run,spec,run_id,approval,local,copied)
             self.assertEqual((copied/"resolved.yaml").read_text(encoding="utf-8"),"different")
 
+    def test_external_import_records_true_origin_and_passes_checkpoint_proof(self):
+        import json
+        import torch
+        import yaml
+        from visa_workspace import external
+        from visa_workspace.evaluation import checkpoint_proof
+        from visa_workspace.spec import digest
+        spec=SPECS["C-R0"]
+        steps=2
+        with TemporaryDirectory() as tmp:
+            code=Path(tmp)/"code"
+            source=code/"logs"/"run"
+            source.mkdir(parents=True)
+            (code/"datasets"/"CARGO").mkdir(parents=True)
+            weight=code/"init.pth"
+            weight.write_bytes(b"init")
+            config=yaml.safe_dump(dict(DATASETS=dict(NAMES=["CARGO"]),
+                                       MODEL=dict(BACKBONE=dict(PRETRAIN_PATH="init.pth"))))
+            (source/"config.yaml").write_text(config,encoding="utf-8")
+            (source/"metrics.json").write_text("".join(
+                json.dumps(dict(iteration=i,total_loss=1.0/(i+1),lr=.008))+"\n" for i in range(0,240)),encoding="utf-8")
+            (source/"train.stdout.log").write_text("log\n",encoding="utf-8")
+            checkpoint=source/"model_final.pth"
+            torch.save(dict(model=torch.nn.Linear(2,1).state_dict(),completed_epochs=120,
+                            completed_iterations=120*steps,optimizer={}),checkpoint)
+            manifest=dict(dataset="CARGO",rows=[],steps_per_epoch=steps,images=4,identities=2)
+            manifest["sha256"]=digest(manifest)
+            approval=dict(disposition="verified_external",checkpoint_sha=sha(checkpoint),
+                          external=dict(repository="owner/repo",commit="a"*40,notes=["fixture"]))
+            local=dict(reuse_runs={spec["id"]:dict(path=str(source),code_root=str(code))})
+            groups=[dict(freeze_status="normal",lr=.008,weight_decay=1e-4,names=["weight","bias"],numel=3,checkpoint_numel=3)]
+            destination=Path(tmp)/"run"
+            with patch("visa_workspace.external.dataset_inputs",return_value=((code/"datasets"/"CARGO").resolve(),steps)), \
+                 patch("visa_workspace.datasets.train_manifest",return_value=manifest), \
+                 patch("visa_workspace.external.inputs",return_value=(None,weight,steps)), \
+                 patch("visa_workspace.external.optimizer_groups",return_value=groups), \
+                 patch("visa_workspace.external.config_deviations",return_value=[dict(key="X",external=1,workspace=2)]):
+                self.assertRaises(Blocked,external.import_external_run,spec,"run-1",
+                                  dict(approval,checkpoint_sha="0"*64),local,destination)
+                self.assertRaises(Blocked,external.import_external_run,SPECS["C-Z-PV8"],"run-1",approval,local,destination)
+                external.import_external_run(spec,"run-1",approval,local,destination)
+            identity=read(destination/"identity.json")
+            self.assertEqual(identity["source"],"external")
+            self.assertEqual(identity["code_sha"],"owner/repo@"+"a"*40)
+            self.assertEqual(identity["source_checkpoint_sha256"],sha(checkpoint))
+            self.assertEqual((destination/"resolved.yaml").read_text(encoding="utf-8"),config)
+            provenance=read(destination/"provenance.json")
+            self.assertEqual(provenance["external"]["config_deviations"],[dict(key="X",external=1,workspace=2)])
+            self.assertEqual(provenance["total_steps"],120*steps)
+            rows=[json.loads(l) for l in (destination/"train.jsonl").read_text(encoding="utf-8").splitlines()]
+            self.assertEqual([r["epoch"] for r in rows],list(range(1,121)))
+            self.assertEqual(rows[0]["source_iteration"],steps-1)
+            _, lock, _ = checkpoint_proof(destination,spec,"run-1")
+            self.assertEqual(lock["identity"],identity)
+            (destination/"provenance.json").unlink()
+            self.assertRaises(Blocked,checkpoint_proof,destination,spec,"run-1")
+
+    def test_external_epoch_log_requires_every_epoch_end(self):
+        import json
+        from visa_workspace.external import epoch_log
+        with TemporaryDirectory() as tmp:
+            metrics=Path(tmp)/"metrics.json"
+            lines=[json.dumps(dict(iteration=i,total_loss=1.0,lr=.1))+"\n" for i in range(1,240,2)]
+            metrics.write_text("".join(lines),encoding="utf-8")
+            self.assertEqual(len(epoch_log(metrics,2)),120)
+            metrics.write_text("".join(l for i,l in zip(range(1,240,2),lines) if i != 41),encoding="utf-8")
+            self.assertRaises(Blocked,epoch_log,metrics,2)
+
+    def test_external_readiness_needs_origin_and_rejects_frozen(self):
+        from visa_workspace import workspace
+        entry=dict(disposition="verified_external",checkpoint_sha="a"*64,external=dict(repository="r"))
+        with patch("visa_workspace.workspace.approval_for",return_value=entry):
+            self.assertIn("repository and commit",workspace.readiness(SPECS["C-R0"],{}))
+        entry["external"]["commit"]="b"*40
+        with patch("visa_workspace.workspace.approval_for",return_value=entry):
+            self.assertIn("repository and commit",workspace.readiness(SPECS["C-Z-PV8"],{}))
+            with patch("visa_workspace.workspace.inputs",return_value=None):
+                self.assertIsNone(workspace.readiness(SPECS["C-R0"],{}))
+
     def test_results_bundle_hashes_raw_git_bytes_and_rejects_conflicts(self):
         from visa_workspace.registry import process
         from visa_workspace.results import remote_bundle, stage_artifacts

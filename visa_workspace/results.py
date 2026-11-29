@@ -209,7 +209,10 @@ def validate_run(spec, folder, lock, train, public=False, official=None):
     hf_ok = hf_valid(hf, lock)
     repro = read(folder/"reproducibility.json", {})
     diag = read(folder/"diagnostics.json", {})
-    checks = dict(code_config=lock["identity"]["spec_sha"] == digest(spec),
+    external = lock["identity"].get("source") == "external"
+    deviations = read(folder/"provenance.json", {}).get("external", {}).get("config_deviations")
+    checks = dict(code_config=lock["identity"]["spec_sha"] == digest(spec)
+                  and (not external or isinstance(deviations, list)),
                   training=training_valid(spec, folder, lock, train), **methods,
                   efficiency_local=efficiency_valid(efficiency, lock),
                   efficiency_canonical=efficiency_valid(canonical, lock, canonical=True),
