@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/17（0%）**。TODO 15 · RUNNING 2 · COMPLETED 0。
+完成 **0/17（0%）**。TODO 14 · RUNNING 3 · COMPLETED 0。
 
-狀態來源 3e8e58a8690fc068440a1a600e3e8734748b36e6，同步時間 2026-11-29T09:16:43+00:00。
+狀態來源 d5c182f5ed3af4fbf3a18a71bc0ba1e624cb622f，同步時間 2026-11-29T10:44:14+00:00。
 
 ## 正式訓練 Checklist
 
@@ -16,7 +16,7 @@
 
 | 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
 |---|---|---|---|---|---|---|
-| M01 JX8（`C-R0`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M01 JX8（`C-R0`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M02 PV8（`C-F-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M03 PV4（`C-F-PV4`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M04 E6 SRCPS（`C-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
@@ -29,7 +29,7 @@
 
 | 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
 |---|---|---|---|---|---|---|
-| M01 JX8（`L-R0`） | 2 | david2003-bite-10-23 | 訓練中 | 92/120 | ☐ | ☐ |
+| M01 JX8（`L-R0`） | 2 | david2003-bite-10-23 | 訓練中 | 93/120 | ☐ | ☐ |
 | M02 PV8（`L-F-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M03 PV4（`L-F-PV4`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M04 E6 SRCPS（`L-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
@@ -93,7 +93,7 @@
 | 模型 | ALL | AG | GG | AA |
 |---|---|---|---|---|
 | ViSA published（Table 1） | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
-| M01 JX8 † | — | — | — | — |
+| M01 JX8 † | 68.91 / 64.59 | 69.15 / 68.16 | 85.71 / 82.02 | 77.50 / 66.99 |
 | M02 PV8 | — | — | — | — |
 | M03 PV4 † | — | — | — | — |
 | M04 E6 SRCPS | — | — | — | — |
@@ -126,7 +126,7 @@
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | — | — | — | — | — | — | — | TODO | — |
+| M01 | JX8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | — |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | — |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | — |
@@ -139,7 +139,7 @@
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | david2003-bite-10-23 | 92 | — | — | — | — | — | RUNNING | — |
+| M01 | JX8 | david2003-bite-10-23 | 93 | — | — | — | — | — | RUNNING | — |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
@@ -206,9 +206,9 @@
 
 | 模型 | 方法 | 每協議 Rank-1 / mAP 與檢索時間 |
 |---|---|---|
-| C-R0 | plain | ALL — · AG — · GG — · AA — |
-| C-R0 | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-R0 | reranking | ALL — · AG — · GG — · AA — |
+| C-R0 | plain | ALL 68.91 / 64.59 (Δ +0.00/+0.00 pp, 0.107s, Δ +0.000s) · AG 69.15 / 68.16 (Δ +0.00/+0.00 pp, 0.038s, Δ +0.000s) · GG 85.71 / 82.02 (Δ +0.00/+0.00 pp, 0.042s, Δ +0.000s) · AA 77.50 / 66.99 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
+| C-R0 | alpha_qe | ALL 73.40 / 69.02 (Δ +4.49/+4.43 pp, 74.390s, Δ +74.283s) · AG 73.40 / 72.15 (Δ +4.26/+3.98 pp, 29.520s, Δ +29.483s) · GG 87.50 / 84.54 (Δ +1.79/+2.52 pp, 29.640s, Δ +29.599s) · AA 72.50 / 68.52 (Δ -5.00/+1.53 pp, 9.762s, Δ +9.742s) |
+| C-R0 | reranking | ALL 70.83 / 66.81 (Δ +1.92/+2.22 pp, 104.897s, Δ +104.790s) · AG 72.34 / 73.71 (Δ +3.19/+5.55 pp, 38.820s, Δ +38.783s) · GG 85.71 / 82.81 (Δ +0.00/+0.79 pp, 38.973s, Δ +38.932s) · AA 60.00 / 57.02 (Δ -17.50/-9.97 pp, 18.649s, Δ +18.629s) |
 | C-F-PV8 | plain | ALL — · AG — · GG — · AA — |
 | C-F-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-PV8 | reranking | ALL — · AG — · GG — · AA — |
@@ -262,7 +262,8 @@
 
 | 模型 | 共同硬體 | 視角 | Total | Trainable | GFLOPs | Latency (ms) | GPU |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — |
+| C-R0 | False | Aerial | 275618328 | 275616024 | 42.060 | 16.996 | NVIDIA GeForce RTX 5070 Ti |
+| C-R0 | False | Ground | 275618328 | 275616024 | 42.060 | 16.952 | NVIDIA GeForce RTX 5070 Ti |
 
 LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 
@@ -275,7 +276,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 
 | 模型 | 權重 | 大小 | SHA256 |
 |---|---|---|---|
-| C-R0 | Pending | — | — |
+| C-R0 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/030d9302434ea9aab1dad4126102c780331e6e57/CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors) | 1051.5 MiB | `79ed8d316757` |
 | C-F-PV8 | Pending | — | — |
 | C-F-PV4 | Pending | — | — |
 | C-F-E6 | Pending | — | — |

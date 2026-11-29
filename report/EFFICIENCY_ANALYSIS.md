@@ -4,7 +4,8 @@
 
 | 模型 | 共同硬體 | 視角 | Total | Trainable | GFLOPs | Latency (ms) | GPU |
 |---|---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — | — |
+| C-R0 | False | Aerial | 275618328 | 275616024 | 42.060 | 16.996 | NVIDIA GeForce RTX 5070 Ti |
+| C-R0 | False | Ground | 275618328 | 275616024 | 42.060 | 16.952 | NVIDIA GeForce RTX 5070 Ti |
 
 LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 
