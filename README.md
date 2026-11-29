@@ -214,7 +214,7 @@
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M00 | Official JX8 Top-3 | — | — | — | — | — | — | — | TODO | Pending additive registry registration and two-member inventory approval |
+| M00 | Official JX8 Top-3 | — | — | — | — | — | — | — | TODO | — |
 
 ## 實驗矩陣
 

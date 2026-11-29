@@ -170,7 +170,7 @@ def main():
         row = dict(experiment_id=key, disposition="archive_pending", owner=None,
                    evidence={name:None for name in ("code","config","train","E120","plain","alpha_qe","reranking",
                                                   "efficiency","diagnostics","hf","repro")},
-                   blocker="Verify both owners' inventory before starting a duplicate training run")
+                   blocker="Review existing E120 evidence before starting training")
         if key in candidates:
             run, data = candidates[key]
             root = f"history/peer/results/runs/{run}"
