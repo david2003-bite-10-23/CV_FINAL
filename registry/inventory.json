@@ -1,7 +1,7 @@
 {
   "C-F-E6": {
-    "blocker": "Verify both owners' inventory before starting a duplicate training run",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -16,11 +16,11 @@
       "train": null
     },
     "experiment_id": "C-F-E6",
-    "owner": null
+    "owner": "wyw211"
   },
   "C-F-E7": {
-    "blocker": "Verify both owners' inventory before starting a duplicate training run",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -35,11 +35,11 @@
       "train": null
     },
     "experiment_id": "C-F-E7",
-    "owner": null
+    "owner": "wyw211"
   },
   "C-F-FULL": {
-    "blocker": "Verify both owners' inventory before starting a duplicate training run",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -54,7 +54,7 @@
       "train": null
     },
     "experiment_id": "C-F-FULL",
-    "owner": null
+    "owner": "wyw211"
   },
   "C-F-PV4": {
     "blocker": "Peer E120 checkpoint and last training hook need verification",
@@ -77,8 +77,8 @@
     "owner": null
   },
   "C-F-PV8": {
-    "blocker": "Verify both owners' inventory before starting a duplicate training run",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -93,7 +93,7 @@
       "train": null
     },
     "experiment_id": "C-F-PV8",
-    "owner": null
+    "owner": "wyw211"
   },
   "C-R0": {
     "blocker": "Peer E120 checkpoint and last training hook need verification",
@@ -116,8 +116,8 @@
     "owner": null
   },
   "C-Z-FULL": {
-    "blocker": "Verify both owners' inventory before starting a duplicate training run",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -132,11 +132,11 @@
       "train": null
     },
     "experiment_id": "C-Z-FULL",
-    "owner": null
+    "owner": "wyw211"
   },
   "C-Z-PV8": {
-    "blocker": "Verify both owners' inventory before starting a duplicate training run",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -151,7 +151,7 @@
       "train": null
     },
     "experiment_id": "C-Z-PV8",
-    "owner": null
+    "owner": "wyw211"
   },
   "L-F-E6": {
     "blocker": "Local dataset and approved effective baseline evidence are absent",
