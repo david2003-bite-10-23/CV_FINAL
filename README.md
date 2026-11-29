@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/17（0%）**。TODO 13 · RUNNING 4 · COMPLETED 0。
+完成 **0/17（0%）**。TODO 12 · RUNNING 5 · COMPLETED 0。
 
-狀態來源 f4a20e402c882f5488436154628ba3d312eb7e0d，同步時間 2026-11-29T19:22:39+00:00。
+狀態來源 ae53d6f2f06b5f013797fa19fbd05b5922fe59c7，同步時間 2026-11-29T20:10:13+00:00。
 
 ## 正式訓練 Checklist
 
@@ -21,7 +21,7 @@
 | M03 PV4（`C-F-PV4`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M04 E6 SRCPS（`C-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M05 E7 MLP/Switch（`C-F-E7`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M06 Full（`C-F-FULL`） | 2 | wyw211 | 訓練中 | 80/120 | ☐ | ☐ |
+| M06 Full（`C-F-FULL`） | 2 | wyw211 | 訓練中 | 90/120 | ☐ | ☐ |
 | M07 Frozen PV8（`C-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`C-Z-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
@@ -37,7 +37,7 @@
 | M06 Full（`L-F-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`L-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | david2003-bite-10-23 | 已認領・訓練前檢查 | 0/120 | ☐ | ☐ |
 
 
 ## 共同效能 Checklist
@@ -198,7 +198,7 @@
 | M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | — |
 | M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | — |
-| M06 | Full | wyw211 | 80 | — | — | — | — | — | RUNNING | — |
+| M06 | Full | wyw211 | 90 | — | — | — | — | — | RUNNING | — |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | — |
 
@@ -214,7 +214,7 @@
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M00 | Official JX8 Top-3 | — | — | — | — | — | — | — | TODO | — |
+| M00 | Official JX8 Top-3 | david2003-bite-10-23 | — | — | — | — | — | — | RUNNING | — |
 
 ## 實驗矩陣
 
