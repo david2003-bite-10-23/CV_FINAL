@@ -92,19 +92,19 @@
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
-| M02 | PV8 | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
+| M02 | PV8 | — | — | — | — | — | — | — | TODO | None |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
-| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M06 | Full | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
-| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Verify both owners' inventory before starting a duplicate training run |
+| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | None |
+| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | None |
+| M06 | Full | — | — | — | — | — | — | — | TODO | None |
+| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | None |
+| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | None |
 
 ## LAGPeR 進度
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M01 | JX8 | — | — | — | — | — | — | — | TODO | None |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
