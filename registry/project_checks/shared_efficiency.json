@@ -1,0 +1,7 @@
+{
+  "id": "PROJECT-EFFICIENCY",
+  "label": "Shared GPU efficiency",
+  "depends_on": "all_locked_formal_e120s",
+  "hardware": "single_approved_profile",
+  "scope": "all_formal_models"
+}

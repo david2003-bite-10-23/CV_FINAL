@@ -11,3 +11,4 @@
 - 2026-11-29 倉庫負責人明確區分權限。具寫入權限的組員可按 GitHub 設定自行提交或合併，專案的 PR 與核准流程約束 Agent。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
 - 2026-11-29 倉庫負責人常設授權 Agent 合併本倉庫已授權工作範圍內的 PR。每次仍核對 GitHub 要求、最新提交與必要驗收。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
 - 2026-11-29 新增 inventory disposition `verified_external`，用於工作區外訓練、但要列為正式結果的 E120。匯入時保留原始 config、log、checkpoint SHA256 與外部 repository@commit，provenance.json 列出與鎖定規格的全部差異，README 主表以 † 標示。C-R0 與 C-F-PV4 以此登記，來源為 wyw211/cv-final-project（C-R0：官方 22ff906 加 run patch；C-F-PV4：a477b54 加 run patch）。兩者皆以 8 個 DataLoader worker、每 5 epochs 存檔訓練，第 120 epoch 由 FastReID EvalHook 評過一次官方 test，未用於選模。C-F-PV4 的 view tokens 以 0.2 倍 LR（0.0016）訓練，與規格 0.008 不同，涉及 M03 的消融比較包含此差異。
+- 2026-11-29 倉庫負責人核准把效能移出模型流程。第 18 個任務 `PROJECT-EFFICIENCY` 等 17 份 E120 可驗證、可取得後，由同一台核准電腦集中測量。已完成或已開始的個別量測保留，尚未開始的個別量測取消。

@@ -198,6 +198,16 @@ def render(metrics, efficiency, training, weights, history):
     overview = (ROOT/"docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
     overview = overview.replace("<!-- progress -->", progress)
     overview = overview.replace("<!-- training-checklist -->", training_checklist(states))
+    from .registry import EFFICIENCY_TASK, efficiency_inputs
+    task = snapshot.get("project_tasks", {}).get(EFFICIENCY_TASK, {})
+    ready = task.get("e120_ready", len(efficiency_inputs(states)))
+    phase = {"RUNNING": "已認領・集中測量", "COMPLETED": "已完成"}.get(task.get("status"),
+            "等待 E120" if ready < total else "未認領・待核對全部權重與共同硬體")
+    shared = section("共同效能 Checklist", table(
+        ["任務", "負責人", "狀態", "可用 E120 鎖", "驗證量測"],
+        [[EFFICIENCY_TASK, task.get("owner") or "—", phase, f"{ready}/{total}",
+          f"{len(task.get('measured', []))}/{total}"]]))
+    overview = overview.replace("<!-- shared-efficiency -->", shared)
     overview = overview.replace("<!-- pilot -->", pilot_summary(history))
     details = "\n".join([*status, section("實驗矩陣",experiment), *comparisons,
                          section("後處理附表",post), section("效率",hardware),
@@ -221,7 +231,7 @@ def render(metrics, efficiency, training, weights, history):
     head = "# ViSA 期末研究資料包\n\n" + (
            f"v1.5 SHA256 `{SPEC_SHA}`\n\n官方來源 `{OFFICIAL}`。團隊來源 `{PEER}`。"
            f"狀態快照 `{snapshot.get('commit','Pending')}`。\n\n")
-    head += progress + "\n\n" + "\n\n".join(notes[name]+"\n\n"+sections.get(name,"") for name in notes)
+    head += progress + "\n\n" + shared + "\n\n" + "\n\n".join(notes[name]+"\n\n"+sections.get(name,"") for name in notes)
     head += "\n\n## 待補項目\n\n" + completed
     make(report/"REPORT_DATA.md",head)
     figures = report/"figures"

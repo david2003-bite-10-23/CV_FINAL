@@ -8,6 +8,8 @@
 
 <!-- training-checklist -->
 
+<!-- shared-efficiency -->
+
 ## 模型架構
 
 ![M06 Full 結構圖。PersonViT 輸出全域、視角和 Patch 特徵；E7 路由產生語意 tokens，E6 選取局部 Patch；兩者進入共享 GCN，再與全域特徵串接成 1536 維向量。](report/figures/model_flow.svg)

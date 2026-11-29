@@ -40,6 +40,13 @@
 | M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
 
+## 共同效能 Checklist
+
+| 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
+|---|---|---|---|---|
+| PROJECT-EFFICIENCY | — | 等待 E120 | 2/17 | 0/17 |
+
+
 ## 模型架構
 
 ![M06 Full 結構圖。PersonViT 輸出全域、視角和 Patch 特徵；E7 路由產生語意 tokens，E6 選取局部 Patch；兩者進入共享 GCN，再與全域特徵串接成 1536 維向量。](report/figures/model_flow.svg)
@@ -303,7 +310,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | 正式資料稽核 | CARGO 已核對官方 train 51,451 張／2,500 ID／200 步。完整測試稽核和 LAGPeR 資料待補。 |
 | 四項跨模型診斷 | 待正式模型 |
 | 七協議檢索圖 | 待正式模型及圖片散布許可 |
-| 共同硬體 benchmark | 待 E120 及共同硬體 |
+| 共同硬體 benchmark | 由獨立任務 PROJECT-EFFICIENCY 管理，等待全部正式 E120 及共同硬體。 |
 | GitHub/HF 真實測試 | 本機 Git 雙客戶端和 HF 公開測試檔匿名驗證已通過。目標 repo 和權限待確認。 |
 | GPT 論文資料包 | 初始化版，正式數據待驗收 |
 | 乾淨 clone 與繳交 | 待發布與完整實驗 |

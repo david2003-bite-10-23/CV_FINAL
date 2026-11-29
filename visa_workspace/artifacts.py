@@ -93,12 +93,13 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
         pulse(force=True)
     return record
 
-def benchmark(spec, folder, checkpoint, lock, pulse=None, session=None, order=None, public=False):
+def benchmark(spec, folder, checkpoint, lock, pulse=None, session=None, order=None, public=False, lock_device=True):
+    from contextlib import nullcontext
     import torch
     from torch.utils.flop_counter import FlopCounterMode
     from .evaluation import device_info, load_model
     from .train import device_writer
-    with device_writer(), torch.inference_mode():
+    with (device_writer() if lock_device else nullcontext()), torch.inference_mode():
         model, _ = load_model(spec, lock["identity"], checkpoint, public=public)
         head_names = {name for name,_ in model.named_parameters() if "classifier" in name or ".cls_layer." in name}
         result = dict(run_id=lock["run_id"], weights_sha=lock["weight_sha"], hardware=device_info(),
