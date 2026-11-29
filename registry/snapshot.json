@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-11-29T23:17:11+00:00",
-  "commit": "5754d02154b21c2154bf0dbb7ff07f8c669abfb0",
+  "captured_at": "2026-11-29T23:21:31+00:00",
+  "commit": "b594377956b7edc958c7c56d93b3b1f5b13d8225",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 4,
@@ -128,12 +128,12 @@
         "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
         "weight_sha": "8c4612344b5a4f9b844a05e87e4b234b2e464a24b94c1a5d347b8cbdb0bc7a98"
       },
-      "heartbeat_at": "2026-11-29T23:16:58+00:00",
+      "heartbeat_at": "2026-11-29T23:20:54+00:00",
       "id": "C-F-FULL",
       "lease_id": "32950d34adc64c6d8eebe9a89db657f4",
       "model_id": "M06",
       "owner": "wyw211",
-      "phase": "verifying",
+      "phase": "retry_pending",
       "priority": 0,
       "run_id": "ed7015b6fb77429da5773b348e302271",
       "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",

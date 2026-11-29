@@ -35,6 +35,7 @@
   "sha256": {
     "alpha_qe.json": "762be180b978c00dd9330fb48e02b3e59e4849bc5ddce1c37c5cebcaab89c250",
     "commands.md": "1d9614ab619d6741f434beae8c376e5f8e4285fa02bdfda53875a4ef634254e4",
+    "diagnostics.json": "2e10c12e95e3344135927441a92168ff045c450bb6ffe978e61a56c695263634",
     "evaluation_identity.json": "a77dd502ea497b1b0a13548aa4364e54820aa106ed6ac1c19b6dbc6f41c2846e",
     "hf.json": "b7a006c90a619cbf9a8925eae2f21c099e8e3d0f6de6306937a8037d1320f0fd",
     "optimizer_groups.json": "18fe8e63ef904bb0caa285cb243c845b7d0887151e3fad6efff5e8a31f6cc3eb",
