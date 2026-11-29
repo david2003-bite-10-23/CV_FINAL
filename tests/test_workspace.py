@@ -357,6 +357,17 @@ class ContractTests(unittest.TestCase):
             (destination/"provenance.json").unlink()
             self.assertRaises(Blocked,checkpoint_proof,destination,spec,"run-1")
 
+    def test_sync_loader_keeps_requested_workers_with_fixed_seeding(self):
+        from visa_workspace.train import SyncLoader, seed_worker
+        serial=SyncLoader(0,dataset=list(range(4)),batch_size=2)
+        self.assertEqual(serial.num_workers,0)
+        self.assertFalse(serial.persistent_workers)
+        parallel=SyncLoader(0,dataset=list(range(4)),batch_size=2,num_workers=8)
+        self.assertEqual(parallel.num_workers,8)
+        self.assertTrue(parallel.persistent_workers)
+        self.assertIs(parallel.worker_init_fn,seed_worker)
+        self.assertEqual(parallel.generator.initial_seed(),0)
+
     def test_external_epoch_log_requires_every_epoch_end(self):
         import json
         from visa_workspace.external import epoch_log
