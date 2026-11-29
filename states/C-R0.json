@@ -1,6 +1,6 @@
 {
   "blocked_reason": null,
-  "code_commit": null,
+  "code_commit": "wyw211/cv-final-project@22ff906c28c63144d382c160d097b0de6f4f0510",
   "completion_checks": {
     "alpha_qe": false,
     "code_config": false,
@@ -15,17 +15,51 @@
     "training": false,
     "verified": false
   },
-  "config_sha256": null,
-  "current_epoch": null,
-  "heartbeat_at": "2026-11-29T09:40:24+00:00",
+  "config_sha256": "07e855937fe597871ffba60fdf869d0e9605f48556f8ba2bcc1ac735fa85d93c",
+  "current_epoch": 120,
+  "final_allowlist": {
+    "epoch": 120,
+    "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+    "experiment_id": "C-R0",
+    "identity": {
+      "code_sha": "wyw211/cv-final-project@22ff906c28c63144d382c160d097b0de6f4f0510",
+      "id": "C-R0",
+      "init_tensor_sha": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a",
+      "init_weight_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+      "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "num_classes": 2500,
+      "resolved_config_sha": "07e855937fe597871ffba60fdf869d0e9605f48556f8ba2bcc1ac735fa85d93c",
+      "run_id": "242b146640844582b79d845f8c9f98cd",
+      "source": "external",
+      "source_checkpoint_sha256": "95aae55bcf3f34eccb0bae38abc4cef2386ebaed2c4cbbe7e64b36998ee3b5f8",
+      "spec_sha": "0c1ca73017485213059f38c435504d357c4a79538050ad40fc417a325a8b7e98"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "ALL",
+      "AG",
+      "GG",
+      "AA"
+    ],
+    "run_id": "242b146640844582b79d845f8c9f98cd",
+    "spec_sha": "0c1ca73017485213059f38c435504d357c4a79538050ad40fc417a325a8b7e98",
+    "step": 24000,
+    "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+    "weight_sha": "f0d716c8556fa5e100bb5403d084fef4dead7309dbe8e446155437602999e1b2"
+  },
+  "heartbeat_at": "2026-11-29T09:41:11+00:00",
   "id": "C-R0",
   "lease_id": "4bff73daa55744bcb6b466b6f779cf06",
   "model_id": "M01",
   "owner": "wyw211",
-  "phase": "preflight",
+  "phase": "retrieval",
   "priority": 0,
   "run_id": "242b146640844582b79d845f8c9f98cd",
-  "split_sha256": null,
+  "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
   "status": "RUNNING",
   "target_epoch": 120
 }
