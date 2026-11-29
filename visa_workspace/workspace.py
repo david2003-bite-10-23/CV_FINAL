@@ -307,7 +307,7 @@ def run_stage(session, stage):
             raise Blocked("Official test allowlist is absent or differs")
 
     if stage == "final-eval":
-        from .evaluation import evaluate
+        from .evaluation_console import evaluate
         directory.mkdir(parents=True, exist_ok=True)
         evaluate(spec, directory, root, checkpoint, lock, train, public=public,
                  pulse=lambda: session.pulse(phase="retrieval"))
@@ -571,6 +571,18 @@ def main(argv=None):
                                    blocked_reason=None if command == "pause" else args.reason)
             elif command == "handoff-offer":
                 handoff(session, args.to)
+            elif command == "final-eval":
+                import warnings
+                from .evaluation_console import EvaluationConsole, quiet_known_warnings
+                console = EvaluationConsole()
+                console.message(f"{session.key} | 檢查 E120、評估鎖與資料切分")
+                try:
+                    with warnings.catch_warnings():
+                        quiet_known_warnings()
+                        run_stage(session, command)
+                except KeyboardInterrupt:
+                    console.message("已中止。可重跑同一指令，沿用已完成的評估成果。")
+                    return 130
             else:
                 run_stage(session, command)
         return 0

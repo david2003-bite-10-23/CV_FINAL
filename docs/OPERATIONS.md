@@ -65,3 +65,11 @@ python scripts/verify_registry_remote.py
 合併研究 PR 後，使用 `python scripts/workspace.py register-official-top3` 將新列加到既有 registry。命令只增加 `L-R0-OFFICIAL` 的未認領狀態，重跑會保留該列及既有狀態。兩位組員確認盤點後，沿用 `claim --id L-R0-OFFICIAL`、`train` 和 `resume`。Top-3 完訓後以 `upload --id L-R0-OFFICIAL` 固定 E120 allowlist 並發布權重，匿名驗證之後才執行 `final-eval`，後續同既有驗收流程。
 
 如已用舊 revision 開始 Top-2 run，續訓及處理既有 evaluator lock 時回到該 run 的原始相容版。對在 `808aaec` 建立、且已使用新版終端的 `L-R0`，相容版為 `eb96f98`。
+
+## 正式評估終端與中斷復原
+
+確認訓練退出且 E120 已提交後，在前景執行 `python -X utf8 -u scripts/workspace.py final-eval --id ID`。終端先顯示 E120 和切分檢查，再顯示影像特徵擷取的張數與 ETA，以及各協議 Plain、αQE、Re-ranking 距離計算的三次重複進度。後處理第一次進度更新以第一次距離計算完成為準。以 Conda 執行時使用 `run --no-capture-output`，或直接呼叫已配置環境的 `python.exe`。
+
+若指令尾端出現 `[D`，按 `Ctrl+C` 清掉目前的命令列後再貼上完整指令。`KeyboardInterrupt` 代表評估被中斷，若堆疊停在開圖或資料載入，不能單憑堆疊判定影像檔損壞。Cython rank 提示代表 Python 後端可用，`TypedStorage` 是 PyTorch 棄用提示。前景入口會隱藏這兩條已知提示，其他錯誤仍會顯示。
+
+用原本的 E120 和評估鎖重跑。完整且驗證通過的特徵快取、評分和成本紀錄會沿用。特徵快取若尚未寫完，該次擷取從第一張開始。進度顯示接在原 evaluator 外層，既有評估鎖與結果仍以原 evaluator 指紋驗證。
