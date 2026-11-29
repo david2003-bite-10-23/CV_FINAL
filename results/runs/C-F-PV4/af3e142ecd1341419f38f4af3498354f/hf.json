@@ -1,0 +1,58 @@
+{
+  "anonymous_download_verified": true,
+  "bytes": 761663136,
+  "checkpoint_sha": "866dc6170441a8a32ef2add414da61fd8dff9ee0facb7636893865bb39a07305",
+  "code_commit": "wyw211/cv-final-project@a477b54efb50a80d7a6927398c506cda7c8da2a9",
+  "dataset": "CARGO",
+  "epoch": 120,
+  "experiment_id": "C-F-PV4",
+  "format": "safetensors",
+  "forward_equivalence_verified": true,
+  "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+  "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+    "experiment_id": "C-F-PV4",
+    "identity": {
+      "code_sha": "wyw211/cv-final-project@a477b54efb50a80d7a6927398c506cda7c8da2a9",
+      "id": "C-F-PV4",
+      "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "num_classes": 2500,
+      "resolved_config_sha": "7538d95872e4324fe9bc6d25ce6a7702c7fbc52d404b30cb00c617528afc74bd",
+      "run_id": "af3e142ecd1341419f38f4af3498354f",
+      "source": "external",
+      "source_checkpoint_sha256": "5dcc4f36e8d8f01b90276101dbb186df7885d88a585f2e3fc85a837875801418",
+      "spec_sha": "25ec506abee9622a264a4472c21a860885dd1492173045cd6dfa660bc7474249"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "ALL",
+      "AG",
+      "GG",
+      "AA"
+    ],
+    "run_id": "af3e142ecd1341419f38f4af3498354f",
+    "spec_sha": "25ec506abee9622a264a4472c21a860885dd1492173045cd6dfa660bc7474249",
+    "step": 24000,
+    "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+    "weight_sha": "866dc6170441a8a32ef2add414da61fd8dff9ee0facb7636893865bb39a07305"
+  },
+  "model_id": "M03",
+  "path": "CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors",
+  "repo_id": "WYW211/visa-agreid",
+  "resolved_config_sha": "7538d95872e4324fe9bc6d25ce6a7702c7fbc52d404b30cb00c617528afc74bd",
+  "revision": "8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94",
+  "run_id": "af3e142ecd1341419f38f4af3498354f",
+  "sha256": "45d45db8033cf85d7cd33d92351da3f4f586f759e3d9faa793cd6baea35d92f7",
+  "source_license": "Fine-tuned on CARGO (dataset terms apply). Init: PersonViT teacher E240 from huggingface.co/lakeAGI/PersonViT (tagged cc, variant unspecified) or JX ViT-B/16 from timm. See docs/SOURCES.md.",
+  "split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+  "strict_load_verified": true,
+  "verification_timestamp": "2026-11-29T11:19:57+00:00"
+}

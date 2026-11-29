@@ -6,6 +6,8 @@
 |---|---|---|---|---|---|---|---|
 | C-R0 | False | Aerial | 275618328 | 275616024 | 42.060 | 16.996 | NVIDIA GeForce RTX 5070 Ti |
 | C-R0 | False | Ground | 275618328 | 275616024 | 42.060 | 16.952 | NVIDIA GeForce RTX 5070 Ti |
+| C-F-PV4 | False | Aerial | 190397964 | 190395660 | 42.060 | 18.347 | NVIDIA GeForce RTX 5070 Ti |
+| C-F-PV4 | False | Ground | 190397964 | 190395660 | 42.060 | 19.107 | NVIDIA GeForce RTX 5070 Ti |
 
 LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 

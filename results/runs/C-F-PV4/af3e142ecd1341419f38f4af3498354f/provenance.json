@@ -1,0 +1,173 @@
+{
+  "data_id_count": 2500,
+  "data_image_count": 51451,
+  "external": {
+    "commit": "a477b54efb50a80d7a6927398c506cda7c8da2a9",
+    "config_deviations": [
+      {
+        "external": 8,
+        "key": "DATALOADER.NUM_WORKERS",
+        "workspace": 0
+      },
+      {
+        "external": [
+          "CARGO",
+          "CARGO_AG",
+          "CARGO_AA",
+          "CARGO_GG"
+        ],
+        "key": "DATASETS.TESTS",
+        "workspace": []
+      },
+      {
+        "external": null,
+        "key": "INPUT.AUTOGAMMA.ENABLED",
+        "workspace": false
+      },
+      {
+        "external": null,
+        "key": "INPUT.AUTOGAMMA.MIN_GAMMA",
+        "workspace": 0.4
+      },
+      {
+        "external": null,
+        "key": "INPUT.AUTOGAMMA.TARGET",
+        "workspace": 0.45
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.BRIGHT_GAMMA",
+        "workspace": [
+          0.4,
+          0.75
+        ]
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.BRIGHT_THRESH",
+        "workspace": 0.38
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.CONTRAST",
+        "workspace": [
+          0.3,
+          0.7
+        ]
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.DARK_GAMMA",
+        "workspace": [
+          2.0,
+          4.0
+        ]
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.DARK_THRESH",
+        "workspace": 0.3
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.ENABLED",
+        "workspace": false
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.NOISE",
+        "workspace": 0.02
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.PROB",
+        "workspace": 0.5
+      },
+      {
+        "external": null,
+        "key": "INPUT.LOWLIGHT.SATURATION",
+        "workspace": [
+          0.3,
+          0.8
+        ]
+      },
+      {
+        "external": null,
+        "key": "MODEL.BACKBONE.WORKSPACE_PV",
+        "workspace": true
+      },
+      {
+        "external": null,
+        "key": "MODEL.LOSSES.ILLUM.ENABLED",
+        "workspace": false
+      },
+      {
+        "external": null,
+        "key": "MODEL.LOSSES.ILLUM.NUM",
+        "workspace": 64
+      },
+      {
+        "external": null,
+        "key": "MODEL.LOSSES.ILLUM.WEIGHT",
+        "workspace": 1.0
+      },
+      {
+        "external": 5,
+        "key": "SOLVER.CHECKPOINT_PERIOD",
+        "workspace": 2
+      },
+      {
+        "external": [
+          "backbone.base.",
+          "backbone.b1."
+        ],
+        "key": "SOLVER.PRETRAINED_PREFIXES",
+        "workspace": [
+          "backbone.base.patch_embed.",
+          "backbone.base.blocks.",
+          "backbone.base.norm.",
+          "backbone.b1.",
+          "backbone.base.pos_embed",
+          "backbone.base.cls_token"
+        ]
+      }
+    ],
+    "evidence_sha256": {
+      "config.yaml": "97e3cbe82d27f884e9c5a7a8711f8c1d2a125ea30a00ed7b9f075b3f2ebc2d7b",
+      "last_checkpoint": "246223e02009784cb866f1bcb454a5edce8768b8e753b2967c09cffdc7e887ae",
+      "metrics.json": "60303cf7ca151e9d146259c232ecd2674200be8ff8aacd6e3d451a7074669db8",
+      "pretrain_sha256.txt": "4f121a6b4c9bb4e22587197075b9a475d9d2c2b4c734e6da7e2930070ed58944",
+      "source_changes.patch": "53d1e3c001c3ad648f32b450582e66307c51d9734ba671d40f7e6d06f147afab",
+      "source_status.txt": "e7fba79acbf56f3edc10badb96fe1fe4a8c49ff165de897e735adcbbb777be1f",
+      "train.stderr.log": "612e029fff130ab559fd3b3cd52487c52d923990084183a55fe409093e932d4e",
+      "train.stdout.log": "d28116ea5b2607b78b24dc48e0b48a1ce1a1c4716c05fdaf79fce431e0a0da6a"
+    },
+    "notes": [
+      "Trained outside this workspace with 8 DataLoader workers and a checkpoint every 5 epochs.",
+      "FastReID's last EvalHook scored the official test once at epoch 120; the fixed model_final.pth was not selected with it.",
+      "Code at a477b54 plus the run's source_changes.patch.",
+      "PRETRAINED_PREFIXES was ['backbone.base.', 'backbone.b1.'], so the new view tokens trained at 0.2x LR (0.0016) instead of the spec's 0.008. Ablations against M03 include this difference."
+    ],
+    "original_checkpoint_sha256": "5dcc4f36e8d8f01b90276101dbb186df7885d88a585f2e3fc85a837875801418",
+    "repository": "wyw211/cv-final-project",
+    "run": "ViSA_personvit_experts4"
+  },
+  "identity": {
+    "code_sha": "wyw211/cv-final-project@a477b54efb50a80d7a6927398c506cda7c8da2a9",
+    "id": "C-F-PV4",
+    "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+    "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+    "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+    "num_classes": 2500,
+    "resolved_config_sha": "7538d95872e4324fe9bc6d25ce6a7702c7fbc52d404b30cb00c617528afc74bd",
+    "run_id": "af3e142ecd1341419f38f4af3498354f",
+    "source": "external",
+    "source_checkpoint_sha256": "5dcc4f36e8d8f01b90276101dbb186df7885d88a585f2e3fc85a837875801418",
+    "spec_sha": "25ec506abee9622a264a4472c21a860885dd1492173045cd6dfa660bc7474249"
+  },
+  "loaded_init_file_sha": "4f562d20a555d61e4677d940b8b49785c952226646a1a25d72595b4ddcd87a12",
+  "source": "external",
+  "steps_per_epoch": 200,
+  "timestamp": "2026-11-29T10:45:30+00:00",
+  "total_steps": 24000
+}
