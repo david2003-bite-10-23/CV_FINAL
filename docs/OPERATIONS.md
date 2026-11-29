@@ -38,7 +38,7 @@ python scripts/verify_registry_remote.py
 
 以 v1.5 優先指定的 RTX 5070 Ti 產生 `python scripts/benchmark.py --hardware-profile`。組員確認後將該設定放入 `registry/benchmark_hardware.json`。指定 GPU 的操作者執行 `python scripts/benchmark.py --run --id C-F-FULL --id L-F-FULL` 可測已鎖定的子集。相同硬體與固定工作條件下，每批正向及反向各一趟。測量證據由專用分支傳遞，各 run 的 `efficiency` 或 `sync` 匯入。
 
-`sync` 保留原始檔與衝突，從獨立 worktree 提交 result branch 和 PR，並重新產生 README、中央 CSV 與報告資料包。具寫入權限的組員自行決定何時合併。由 Agent 代為合併時，該 PR 須先得到具權限組員的明確核准。合併後運行 `verify`、`finalize`。Finalize 另提出 registry snapshot PR，可用 `snapshot-publish` 重試。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
+`sync` 保留原始檔與衝突，從獨立 worktree 提交 result branch 和 PR，並重新產生 README、中央 CSV 與報告資料包。具寫入權限的組員自行決定何時合併。Agent 按已記錄的單次或常設授權及驗收條件代為合併。合併後運行 `verify`、`finalize`。Finalize 另提出 registry snapshot PR，可用 `snapshot-publish` 重試。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
 
 正式訓練每兩個 epoch 儲存一次，只保留最新一份。完訓時保留 E120。斷線、crash 或關機後保留日誌及 local GPU lock 的 owner 資訊。先確認原程序和遠端 lease，再操作復原。
 ## 終端訓練輸出
