@@ -1,6 +1,16 @@
 {
-  "captured_at": "2026-11-29T11:59:27+00:00",
-  "commit": "682c7a0d2c79754b6e2b2a0436516bb67809e592",
+  "captured_at": "2026-11-29T19:22:39+00:00",
+  "commit": "f4a20e402c882f5488436154628ba3d312eb7e0d",
+  "project_tasks": {
+    "PROJECT-EFFICIENCY": {
+      "e120_ready": 3,
+      "id": "PROJECT-EFFICIENCY",
+      "measured": [],
+      "owner": null,
+      "phase": "awaiting_e120",
+      "status": "TODO"
+    }
+  },
   "states": {
     "C-F-E6": {
       "blocked_reason": null,
@@ -84,19 +94,22 @@
         "verified": false
       },
       "config_sha256": null,
-      "current_epoch": null,
-      "heartbeat_at": "2026-11-29T08:47:24+00:00",
+      "current_epoch": 80,
+      "heartbeat_at": "2026-11-29T19:14:42+00:00",
       "id": "C-F-FULL",
       "lease_id": "32950d34adc64c6d8eebe9a89db657f4",
       "model_id": "M06",
       "owner": "wyw211",
-      "phase": "preflight",
+      "phase": "training",
       "priority": 0,
       "run_id": "ed7015b6fb77429da5773b348e302271",
       "split_sha256": null,
       "stale": false,
       "status": "RUNNING",
-      "target_epoch": 120
+      "target_epoch": 120,
+      "training_head": "cc7c51cf8e9b5bd8efa00d10316713581b7f6085",
+      "training_machine": "95e316a90beb423d95e6483feae48ffc",
+      "training_started": true
     },
     "C-F-PV4": {
       "blocked_reason": null,
@@ -151,12 +164,12 @@
         "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
         "weight_sha": "866dc6170441a8a32ef2add414da61fd8dff9ee0facb7636893865bb39a07305"
       },
-      "heartbeat_at": "2026-11-29T11:59:08+00:00",
+      "heartbeat_at": "2026-11-29T12:36:31+00:00",
       "id": "C-F-PV4",
       "lease_id": "f372b037812d445aad3e0cc973f43bc4",
       "model_id": "M03",
       "owner": "wyw211",
-      "phase": "verifying",
+      "phase": "awaiting_efficiency",
       "priority": 0,
       "run_id": "af3e142ecd1341419f38f4af3498354f",
       "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
@@ -197,7 +210,7 @@
       "target_epoch": 120
     },
     "C-R0": {
-      "blocked_reason": "sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/7",
+      "blocked_reason": null,
       "code_commit": "wyw211/cv-final-project@22ff906c28c63144d382c160d097b0de6f4f0510",
       "completion_checks": {
         "alpha_qe": true,
@@ -249,12 +262,12 @@
         "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
         "weight_sha": "f0d716c8556fa5e100bb5403d084fef4dead7309dbe8e446155437602999e1b2"
       },
-      "heartbeat_at": "2026-11-29T10:44:23+00:00",
+      "heartbeat_at": "2026-11-29T12:35:35+00:00",
       "id": "C-R0",
       "lease_id": "4bff73daa55744bcb6b466b6f779cf06",
       "model_id": "M01",
       "owner": "wyw211",
-      "phase": "blocked",
+      "phase": "awaiting_efficiency",
       "priority": 0,
       "run_id": "242b146640844582b79d845f8c9f98cd",
       "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
@@ -488,32 +501,64 @@
     },
     "L-R0": {
       "blocked_reason": null,
-      "code_commit": null,
+      "code_commit": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
       "completion_checks": {
-        "alpha_qe": false,
-        "code_config": false,
-        "diagnostics_applicable": null,
+        "alpha_qe": true,
+        "code_config": true,
+        "diagnostics_applicable": true,
         "efficiency_canonical": false,
         "efficiency_local": false,
-        "hf_weights": false,
-        "plain": false,
+        "hf_weights": true,
+        "plain": true,
         "reproducibility": false,
-        "reranking": false,
+        "reranking": true,
         "synced": false,
-        "training": false,
+        "training": true,
         "verified": false
       },
-      "config_sha256": null,
-      "current_epoch": 97,
-      "heartbeat_at": "2026-11-29T11:54:05+00:00",
+      "config_sha256": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+        "experiment_id": "L-R0",
+        "identity": {
+          "code_sha": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
+          "id": "L-R0",
+          "init_tensor_sha": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a",
+          "init_weight_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+          "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+          "num_classes": 2708,
+          "resolved_config_sha": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
+          "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+          "spec_sha": "831c9ce8eeee1e0752c39f636ecefce546555e501e00ab61c9d43a0f0a2af351",
+          "training_tree": "222a1872379217e98c2c846dcba556fce2f42c2e7c2da81295a50c1ec1c3cc6d"
+        },
+        "methods": [
+          "plain",
+          "alpha_qe",
+          "reranking"
+        ],
+        "protocols": [
+          "AG",
+          "GA",
+          "GAG"
+        ],
+        "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+        "spec_sha": "831c9ce8eeee1e0752c39f636ecefce546555e501e00ab61c9d43a0f0a2af351",
+        "step": 38160,
+        "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+        "weight_sha": "afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce"
+      },
+      "heartbeat_at": "2026-11-29T19:21:49+00:00",
       "id": "L-R0",
       "lease_id": "a5d772b8513f41f883c829c85b26cddc",
       "model_id": "M01",
       "owner": "david2003-bite-10-23",
-      "phase": "training",
+      "phase": "verifying",
       "priority": 0,
       "run_id": "0bb3efb8470e4f3893131ef146e3a339",
-      "split_sha256": null,
+      "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
       "stale": false,
       "status": "RUNNING",
       "target_epoch": 120,
