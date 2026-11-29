@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/16（0%）**。TODO 14 · RUNNING 2 · COMPLETED 0。
+完成 **0/17（0%）**。TODO 15 · RUNNING 2 · COMPLETED 0。
 
-狀態來源 917fd3231759fe7c88f73bc0d8bb3ea4d310dd21，同步時間 2026-11-29T08:54:36+00:00。
+狀態來源 2d7635ea66d1f61746d511b83372b80a9283fab2，同步時間 2026-11-29T09:11:12+00:00。
 
 ## 正式訓練 Checklist
 
@@ -29,7 +29,7 @@
 
 | 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
 |---|---|---|---|---|---|---|
-| M01 JX8（`L-R0`） | 2 | david2003-bite-10-23 | 訓練中 | 90/120 | ☐ | ☐ |
+| M01 JX8（`L-R0`） | 2 | david2003-bite-10-23 | 訓練中 | 92/120 | ☐ | ☐ |
 | M02 PV8（`L-F-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M03 PV4（`L-F-PV4`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M04 E6 SRCPS（`L-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
@@ -37,6 +37,7 @@
 | M06 Full（`L-F-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`L-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
 
 ## 模型架構
@@ -114,6 +115,7 @@
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
+| M00 Official JX8 Top-3 | — | — | — |
 
 <details>
 <summary>展開進度、完整矩陣、消融、效率與下載</summary>
@@ -123,19 +125,19 @@
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
-| M02 | PV8 | — | — | — | — | — | — | — | TODO | None |
+| M02 | PV8 | — | — | — | — | — | — | — | TODO | — |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
-| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | None |
-| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | None |
-| M06 | Full | wyw211 | — | — | — | — | — | — | RUNNING | None |
-| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | None |
-| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | None |
+| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | — |
+| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | — |
+| M06 | Full | wyw211 | — | — | — | — | — | — | RUNNING | — |
+| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
+| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | — |
 
 ## LAGPeR 進度
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | david2003-bite-10-23 | 90 | — | — | — | — | — | RUNNING | None |
+| M01 | JX8 | david2003-bite-10-23 | 92 | — | — | — | — | — | RUNNING | — |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
@@ -143,27 +145,29 @@
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M00 | Official JX8 Top-3 | — | — | — | — | — | — | — | TODO | Pending additive registry registration and two-member inventory approval |
 
 ## 實驗矩陣
 
-| 資料集 | ID | 模型 | E6 | E7 | Frozen | 預訓練 | Experts／組 | LR 倍率 |
-|---|---|---|---|---|---|---|---|---|
-| CARGO | C-R0 | M01 JX8 | False | False | False | JX | 8 | 1 |
-| CARGO | C-F-PV8 | M02 PV8 | False | False | False | E240 | 8 | 0.2 |
-| CARGO | C-F-PV4 | M03 PV4 | False | False | False | E240 | 4 | 0.2 |
-| CARGO | C-F-E6 | M04 E6 SRCPS | True | False | False | E240 | 4 | 0.2 |
-| CARGO | C-F-E7 | M05 E7 MLP/Switch | False | True | False | E240 | 4 | 0.2 |
-| CARGO | C-F-FULL | M06 Full | True | True | False | E240 | 4 | 0.2 |
-| CARGO | C-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 0 |
-| CARGO | C-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 0 |
-| LAGPeR | L-R0 | M01 JX8 | False | False | False | JX | 8 | 1 |
-| LAGPeR | L-F-PV8 | M02 PV8 | False | False | False | E240 | 8 | 0.2 |
-| LAGPeR | L-F-PV4 | M03 PV4 | False | False | False | E240 | 4 | 0.2 |
-| LAGPeR | L-F-E6 | M04 E6 SRCPS | True | False | False | E240 | 4 | 0.2 |
-| LAGPeR | L-F-E7 | M05 E7 MLP/Switch | False | True | False | E240 | 4 | 0.2 |
-| LAGPeR | L-F-FULL | M06 Full | True | True | False | E240 | 4 | 0.2 |
-| LAGPeR | L-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 0 |
-| LAGPeR | L-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 0 |
+| 資料集 | ID | 模型 | E6 | E7 | Frozen | 預訓練 | Experts／組 | Expert Top-K | LR 倍率 |
+|---|---|---|---|---|---|---|---|---|---|
+| CARGO | C-R0 | M01 JX8 | False | False | False | JX | 8 | 2 | 1 |
+| CARGO | C-F-PV8 | M02 PV8 | False | False | False | E240 | 8 | 2 | 0.2 |
+| CARGO | C-F-PV4 | M03 PV4 | False | False | False | E240 | 4 | 2 | 0.2 |
+| CARGO | C-F-E6 | M04 E6 SRCPS | True | False | False | E240 | 4 | 2 | 0.2 |
+| CARGO | C-F-E7 | M05 E7 MLP/Switch | False | True | False | E240 | 4 | 2 | 0.2 |
+| CARGO | C-F-FULL | M06 Full | True | True | False | E240 | 4 | 2 | 0.2 |
+| CARGO | C-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 2 | 0 |
+| CARGO | C-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 2 | 0 |
+| LAGPeR | L-R0 | M01 JX8 | False | False | False | JX | 8 | 2 | 1 |
+| LAGPeR | L-F-PV8 | M02 PV8 | False | False | False | E240 | 8 | 2 | 0.2 |
+| LAGPeR | L-F-PV4 | M03 PV4 | False | False | False | E240 | 4 | 2 | 0.2 |
+| LAGPeR | L-F-E6 | M04 E6 SRCPS | True | False | False | E240 | 4 | 2 | 0.2 |
+| LAGPeR | L-F-E7 | M05 E7 MLP/Switch | False | True | False | E240 | 4 | 2 | 0.2 |
+| LAGPeR | L-F-FULL | M06 Full | True | True | False | E240 | 4 | 2 | 0.2 |
+| LAGPeR | L-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 2 | 0 |
+| LAGPeR | L-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 2 | 0 |
+| LAGPeR | L-R0-OFFICIAL | M00 Official JX8 Top-3 | False | False | False | JX | 8 | 3 | 1 |
 
 ## CARGO 消融差值（R1 / mAP 百分點）
 
@@ -184,6 +188,7 @@
 
 | 比較 | AG | GA | GAG |
 |---|---|---|---|
+| Top-2 − Top-3（L-R0 − L-R0-OFFICIAL） | — / — | — / — | — / — |
 | 預訓練組合與 LR | — / — | — / — | — / — |
 | 4 vs 8 Experts | — / — | — / — | — / — |
 | E6−PV4 | — / — | — / — | — / — |
@@ -247,12 +252,22 @@
 | L-Z-FULL | plain | AG — · GA — · GAG — |
 | L-Z-FULL | alpha_qe | AG — · GA — · GAG — |
 | L-Z-FULL | reranking | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | plain | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | alpha_qe | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | reranking | AG — · GA — · GAG — |
 
 ## 效率
 
 | 模型 | 共同硬體 | 視角 | Total | Trainable | GFLOPs | Latency (ms) | GPU |
 |---|---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — | — |
+
+LAGPeR 共用硬體效率差值（Top-2 − Top-3）
+
+| 視角 | 參數量差 | GFLOPs 差 | Latency 差 (ms) |
+|---|---|---|---|
+| Aerial | — | — | — |
+| Ground | — | — | — |
 
 ## Model Zoo
 
@@ -274,6 +289,7 @@
 | L-F-FULL | Pending | — | — |
 | L-Z-PV8 | Pending | — | — |
 | L-Z-FULL | Pending | — | — |
+| L-R0-OFFICIAL | Pending | — | — |
 
 ## 專案完整性
 
@@ -292,7 +308,7 @@
 
 ## 固定訓練條件
 
-CARGO 使用完整官方 train，B256、4 instances/ID、預期 200 steps/epoch、prompt 16。LAGPeR B128、8 instances/ID、prompt 8，實際步數待合法完整資料核對。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2、Graph Top-64、AMP、AC。PV pretrained LR 乘 0.2，Frozen encoder 排出 optimizer。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
+CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。PV pretrained LR 乘 0.2，Frozen encoder 排出 optimizer。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
 
 ## 重現 Quickstart
 

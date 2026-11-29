@@ -2,11 +2,11 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `917fd3231759fe7c88f73bc0d8bb3ea4d310dd21`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `2d7635ea66d1f61746d511b83372b80a9283fab2`。
 
-完成 **0/16（0%）**。TODO 14 · RUNNING 2 · COMPLETED 0。
+完成 **0/17（0%）**。TODO 15 · RUNNING 2 · COMPLETED 0。
 
-狀態來源 917fd3231759fe7c88f73bc0d8bb3ea4d310dd21，同步時間 2026-11-29T08:54:36+00:00。
+狀態來源 2d7635ea66d1f61746d511b83372b80a9283fab2，同步時間 2026-11-29T09:11:12+00:00。
 
 # 研究動機
 
@@ -16,7 +16,7 @@ v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
 # ViSA 原始架構
 
-RGB 256×128 送入 ViT-B/16，寬度 768。CARGO 以 stride 12×12 形成 210 個 patch，LAGPeR 以 12×10 形成 252 個。VAB 有 CLS、view 與 patch tokens。ETGM 以 INV 路由 Shared，SPE 依視角路由 Aerial 或 Ground，使用三個 Expert bank，選取 Top-2 並對選中的 logits 做 softmax。原版 expert 以學習到的 prompt 查詢其輸入，分支輸出送入 DLFM 的 shared GCN。DLFM 以兩組 cosine 分數各選 64，gather 原始特徵，拼接語意 token 並建圖，接 attention、FFN 與融合。檢索用 1536 維全域與局部合併特徵。Loss 有全域／局部 identity CE 和 triplet，另有 view CE、正交與原 MoE 負載平衡。程式保留官方共享 GCN 與原梯度路徑，完整設定須核對各 run 的 resolved config。
+RGB 256×128 送入 ViT-B/16，寬度 768。CARGO 以 stride 12×12 形成 210 個 patch，LAGPeR 以 12×10 形成 252 個。VAB 有 CLS、view 與 patch tokens。ETGM 以 INV 路由 Shared，SPE 依視角路由 Aerial 或 Ground，使用三個 Expert bank，按設定選取 Expert 並對選中的 logits 做 softmax。正式矩陣中只有 LAGPeR M00 採官方 Top-3。原版 expert 以學習到的 prompt 查詢其輸入，分支輸出送入 DLFM 的 shared GCN。DLFM 以兩組 cosine 分數各選 64，gather 原始特徵，拼接語意 token 並建圖，接 attention、FFN 與融合。檢索用 1536 維全域與局部合併特徵。Loss 有全域／局部 identity CE 和 triplet，另有 view CE、正交與原 MoE 負載平衡。程式保留官方共享 GCN 與原梯度路徑，完整設定須核對各 run 的 resolved config。
 
 
 
@@ -28,7 +28,7 @@ Full 使用 PersonViT Teacher E240、每組四個 experts、E6 和 E7。E6 保�
 
 # 實作細節
 
-CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。PV 預訓練 LR 為 0.2 倍，Frozen encoder 排除於 optimizer。測試 batch 128。LAGPeR 官方 Expert Top-3 在本研究覆寫為 Top-2。
+CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。PV 預訓練 LR 為 0.2 倍，Frozen encoder 排除於 optimizer。測試 batch 128。LAGPeR M00 復現官方 Expert Top-3，沿用團隊訓練協議。原 L-R0 及其他 15 組保留 Top-2。
 
 
 
@@ -75,6 +75,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
+| M00 Official JX8 Top-3 | — | — | — |
 
 
 # 消融
@@ -100,6 +101,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 
 | 比較 | AG | GA | GAG |
 |---|---|---|---|
+| Top-2 − Top-3（L-R0 − L-R0-OFFICIAL） | — / — | — / — | — / — |
 | 預訓練組合與 LR | — / — | — / — | — / — |
 | 4 vs 8 Experts | — / — | — / — | — / — |
 | E6−PV4 | — / — | — / — | — / — |
@@ -125,6 +127,13 @@ Freeze 包含 patch embedding、pos_embed、CLS、全 ViT blocks、base norm 與
 | 模型 | 共同硬體 | 視角 | Total | Trainable | GFLOPs | Latency (ms) | GPU |
 |---|---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — | — |
+
+LAGPeR 共用硬體效率差值（Top-2 − Top-3）
+
+| 視角 | 參數量差 | GFLOPs 差 | Latency 差 (ms) |
+|---|---|---|---|
+| Aerial | — | — | — |
+| Ground | — | — | — |
 
 # 後處理
 
@@ -180,6 +189,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | L-Z-FULL | plain | AG — · GA — · GAG — |
 | L-Z-FULL | alpha_qe | AG — · GA — · GAG — |
 | L-Z-FULL | reranking | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | plain | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | alpha_qe | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | reranking | AG — · GA — · GAG — |
 
 # 歷史研究
 

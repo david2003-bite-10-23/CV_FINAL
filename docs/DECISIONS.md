@@ -5,5 +5,7 @@
 - 本機同步讀取用於可重現 resume。新程式的資料與權重指紋由實際檔案生成。
 - 依使用者最新指示，正式模型每 2 epochs 保存 checkpoint，成功提交後只留最新，完訓時只留 E120。此決策更新 v1.5 的 checkpoint 頻率與保留規則。歷史實驗檔案原地保留。
 - LAGPeR 由使用者從課程 Moodle 手動下載及解壓。工作區只讀取設定的本機資料夾。
+- 2026-11-29 提交 LAGPeR Top-3 修訂供 PR 審核。新增 `L-R0-OFFICIAL`（M00），既有 16 組 Top-2 不重編、不重算。原 v1.5 原文保留。 [修訂規格](specs/LAGPeR_OFFICIAL_TOP3.md)
+
 - 2026-11-29 CARGO 正式 E120 經組員分派由 wyw211 負責。wyw211 確認 C-F-PV8、C-F-E6、C-F-E7、C-F-FULL、C-Z-PV8、C-Z-FULL 無既有 E120，登記為 approved_new，直接提交至 main，請組員確認；如有異議可回退此提交並 release 認領。C-R0、C-F-PV4 已有 wyw211 的 E120（checkpoint SHA256 分別為 95aae55b…b3b5f8、5dcc4f36…801418），verified_reuse 待另行登記。
 - 2026-11-29 倉庫負責人明確區分權限。具寫入權限的組員可按 GitHub 設定自行提交或合併，專案的 PR 與核准流程約束 Agent。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)

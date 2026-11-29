@@ -52,3 +52,6 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | L-Z-FULL | plain | AG — · GA — · GAG — |
 | L-Z-FULL | alpha_qe | AG — · GA — · GAG — |
 | L-Z-FULL | reranking | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | plain | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | alpha_qe | AG — · GA — · GAG — |
+| L-R0-OFFICIAL | reranking | AG — · GA — · GAG — |

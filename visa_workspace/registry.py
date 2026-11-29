@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .settings import Blocked
-from .spec import ROOT, SPECS, put, read
+from .spec import OFFICIAL_TOP3, ROOT, SPECS, put, read
 
 BRANCH = "refs/heads/registry-state"
 TARGET_REPOSITORY = "https://github.com/david2003-bite-10-23/CV_FINAL"
@@ -81,11 +81,13 @@ class Registry:
             self.fetch(directory)
             head = process(directory, "rev-parse", "HEAD").stdout.strip()
             records = {key: read(self.state(directory, key)) for key in SPECS}
+            if records[OFFICIAL_TOP3] is None:
+                records[OFFICIAL_TOP3] = dict(initial(SPECS[OFFICIAL_TOP3]), registered=False)
             if any(value is None for value in records.values()):
                 raise Blocked("Incomplete canonical registry")
             return head, records
 
-    def update(self, key, change, confirmed):
+    def update(self, key, change, confirmed, create=False):
         # Cherry picking or retrying the old mutation would bypass the CAS predicate.
         for _ in range(4):
             with TemporaryDirectory() as directory:
@@ -93,7 +95,7 @@ class Registry:
                 self.fetch(directory)
                 path = self.state(directory, key)
                 old = read(path)
-                if old is None:
+                if old is None and not create:
                     raise Blocked(f"Unknown canonical task: {key}")
                 updated = change(old)
                 if updated == old:
@@ -111,6 +113,12 @@ class Registry:
                     raise Blocked("Remote state changed before confirmation")
                 return actual
         raise Blocked("Registry contention persisted; refresh and retry")
+
+    def register_top3(self):
+        key = OFFICIAL_TOP3
+        return self.update(key, lambda old: initial(SPECS[key]) if old is None else old,
+                           lambda actual, proposal: actual is not None and actual["id"] == proposal["id"],
+                           create=True)
 
     def claim(self, key, owner, approved_run=None):
         def change(old):

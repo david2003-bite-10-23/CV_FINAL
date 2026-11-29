@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from .spec import METHODS, OFFICIAL, PEER, PROTOCOLS, ROOT, SPEC_SHA, SPECS, put, read, sha
+from .spec import METHODS, OFFICIAL, OFFICIAL_TOP3, PEER, PROTOCOLS, ROOT, SPEC_SHA, SPECS, put, read, sha
 
 def make(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -97,7 +97,8 @@ def render(metrics, efficiency, training, weights, history):
             costmap[(manifest.parent.parent.name, manifest.parent.name, name)] = value
     count = [sum(states.get(k,{}).get("status","TODO") == stage for k in SPECS)
              for stage in ("TODO","RUNNING","COMPLETED")]
-    progress = f"完成 **{count[2]}/16（{100*count[2]/16:.0f}%）**。TODO {count[0]} · RUNNING {count[1]} · COMPLETED {count[2]}。"
+    total = len(SPECS)
+    progress = f"完成 **{count[2]}/{total}（{100*count[2]/total:.0f}%）**。TODO {count[0]} · RUNNING {count[1]} · COMPLETED {count[2]}。"
     progress += f"\n\n狀態來源 {snapshot.get('commit', '本機初始化盤點')}，同步時間 {snapshot.get('captured_at', '待首次遠端同步')}。"
     def value(key, protocol, method="plain"):
         row = index.get((key,protocol,method))
@@ -120,7 +121,7 @@ def render(metrics, efficiency, training, weights, history):
                          *["✓" if checks.get(m) else "—" for m in (*METHODS,"efficiency_canonical","hf_weights")],
                          stage.get("status","TODO"),
                          "stale · "+ (stage.get("blocked_reason") or "等待原持有人確認") if stage.get("stale")
-                         else stage.get("blocked_reason") or candidates.get(key,{}).get("blocker","—")])
+                         else stage.get("blocked_reason") or candidates.get(key,{}).get("blocker") or "—"])
         status.append(section(dataset+" 進度", table(
             ["模型","方法","負責人","Epoch /120","Plain","QE","RR","效率","HF","狀態","缺口"],rows)))
         ref_rows = [r for r in refs if r["dataset"] == dataset]
@@ -136,12 +137,14 @@ def render(metrics, efficiency, training, weights, history):
                      ("Frozen Full−Frozen PV8",(("M09",1),("M07",-1))),
                      ("Frozen PV8−PV8",(("M07",1),("M02",-1))),
                      ("Frozen Full−Full",(("M09",1),("M06",-1))))
+        if OFFICIAL_TOP3 in {model["id"] for model in models}:
+            contrasts = (("Top-2 − Top-3（L-R0 − L-R0-OFFICIAL）", (("M01",1),("M00",-1))), *contrasts)
         comparisons.append(section(dataset+" 消融差值（R1 / mAP 百分點）",table(["比較",*protocols],
             [[label,*[" / ".join(delta(m,p,[(ids[k],s) for k,s in terms])
                                  for m in ("rank1_pct","map_pct")) for p in protocols]] for label,terms in contrasts])))
-    experiment = table(["資料集","ID","模型","E6","E7","Frozen","預訓練","Experts／組","LR 倍率"],
+    experiment = table(["資料集","ID","模型","E6","E7","Frozen","預訓練","Experts／組","Expert Top-K","LR 倍率"],
                        [[r["dataset"],r["id"],r["model_id"]+" "+r["label"],r["e6"],r["e7"],r["frozen"],
-                         r["initialization"],r["experts"],r["pretrained_lr_factor"]] for r in SPECS.values()])
+                         r["initialization"],r["experts"],r["expert_top_k"],r["pretrained_lr_factor"]] for r in SPECS.values()])
     def methods_cost(spec, method):
         vals = []
         for protocol in spec["protocols"]:
@@ -163,6 +166,15 @@ def render(metrics, efficiency, training, weights, history):
                      [[r["experiment_id"],r["canonical"],r["view"],r["params_total"],r["params_trainable"],
                        f"{r['gflops']:.3f}",f"{r['latency_median_ms']:.3f}",r["hardware"]["gpu"]] for r in efficiency]
                      or [["—"]*8])
+    measured = {(r["experiment_id"],r["view"]):r for r in efficiency if r["canonical"]}
+    differences = []
+    for view in ("Aerial", "Ground"):
+        two, three = measured.get(("L-R0",view)), measured.get((OFFICIAL_TOP3,view))
+        comparable = two and three and two["hardware"] == three["hardware"]
+        differences.append([view, *[f"{two[key]-three[key]:+.3f}" if comparable else "—"
+                                     for key in ("params_total", "gflops", "latency_median_ms")]])
+    hardware += "\n\nLAGPeR 共用硬體效率差值（Top-2 − Top-3）\n\n" + table(
+        ["視角","參數量差","GFLOPs 差","Latency 差 (ms)"], differences)
     historical = table(["模型","來源","協議","方法","R1","mAP","證據"],
         [[r["experiment_id"],r["source"],r.get("protocol","—"),r.get("postproc","—"),
           "—" if r.get("rank1_pct") is None else f"{r['rank1_pct']:.2f}",

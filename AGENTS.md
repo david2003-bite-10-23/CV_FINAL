@@ -1,8 +1,10 @@
 # ViSA 研究執行契約
 
+第一道檢查是 [PROJECT_RULES.md](PROJECT_RULES.md) 與 GitHub 目標分支的規則。修改 `main` 走分支和 PR，待組員審核及必跑 CI 通過後合併。平台尚未啟用保護時，仍照專案流程。認領新訓練之前，先記錄兩位組員的既有 E120 盤點確認，並核對本機資料、初始化權重和 CUDA。已知例外與防止再發步驟見 [流程檢討](docs/WORKSPACE_GUARDRAIL_REVIEW.md)。
+
 先讀 [PROJECT_RULES.md](PROJECT_RULES.md)、[EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md)、[EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) 和 [v1.5 原文](docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md)。依 v1.5、已核准的決策紀錄、鎖定配置、本機設定和遠端 registry 工作。先盤點現有成果，新任務取得 CAS lease 後才開始正式訓練。在已授權啟動的工作時段可依 P0/P1 接續，缺項 repair，保護舊 checkpoint。每 2 epochs 儲存最新 checkpoint 並回報 heartbeat，長階段約每 15 分鐘回報。逾時標記 stale，不搶占。續訓驗證模型、optimizer、scheduler、scaler、RNG、sampler、epoch 及 fingerprint。
 
-模型任務只有 16 組 E120。正式訓練隔離 test。訓練退出後提交 E120 allowlist，依序完成全部必要檢查後才 finalize。未確認的實驗或資產記 blocker。可自主修純工程問題，有科學語義差異時記錄並交研究者確認。公開前核對權限及散布條款。
+正式矩陣為 17 組 E120。既有 16 組保留 Top-2，只有新組 `L-R0-OFFICIAL` 可用 Top-3。正式訓練隔離 test。訓練退出後提交 E120 allowlist，依序完成全部必要檢查後才 finalize。未確認的實驗或資產記 blocker。可自主修純工程問題，有科學語義差異時記錄並交研究者確認。公開前核對權限及散布條款。見 [LAGPeR Top-3 修訂](docs/specs/LAGPeR_OFFICIAL_TOP3.md)。
 啟動前驗收與現行操作見 [PRE_LAUNCH_AUDIT.md](docs/PRE_LAUNCH_AUDIT.md) 及 [OPERATIONS.md](docs/OPERATIONS.md)。共用 GPU 的效能測量獨立於模型 Lease；每個模型仍須驗收 canonical efficiency。釋放 blocked 或 paused 保留原 Run ID，須明確 retry 或由接手者接受交接。README 由中央資料生成，研究規格以 v1.5 與已批准決策為準。
 
 Agent 開工前先核對 [GitHub 決策權](PROJECT_RULES.md#github-決策權) 與遠端分支規則。Agent 以分支和 PR 提交，只有具寫入權限的組員明確核准該 PR 後，才能依指示合併。組員本人可在 GitHub 權限允許的範圍內，直接決定是否提交或合併。

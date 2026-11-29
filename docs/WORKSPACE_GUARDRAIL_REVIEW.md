@@ -1,0 +1,24 @@
+# ViSA 工作區流程檢討
+
+## 2026-11-28 已發生的流程缺口
+
+| 事件 | 發生的問題 | 後續執行規則 |
+| --- | --- | --- |
+| 終端進度修正（`0024fbf`、`2c3a55e`、`eb96f98`） | 直接推到 `main`。公開 GitHub API 未回報生效的分支保護，專案的 PR 規則仍然適用。 | 先讀倉庫與目標分支規則。以獨立分支提交，開 PR 並等組員審核與必要 CI 通過。 |
+| LAGPeR Baseline `L-R0`（`808aaec`） | 盤點只記錄一位組員確認沒有可復用 E120，缺少 `docs/OPERATIONS.md` 要求的第二位確認紀錄。 | 認領前先保存兩位組員的實際確認。核對本機資料清單與步數，新訓練另核對初始化權重及 CUDA。缺確認時保留盤點狀態。 |
+| GitHub 驗收（`eb96f98`） | Unit tests 通過，`collect` 重建的 README 與已提交版本不一致，造成 `git diff --exit-code` 失敗。 | PR 前使用正式生成入口重建 README、CSV 與報告，確認生成結果已全部納入，乾淨 checkout 重建後應無 diff。 |
+
+本紀錄保留已發生的缺口與提交引用，現有 Lease、run、checkpoint 及 GitHub 分支設定由原流程管理。
+
+## 終端修正的科學設定核對
+
+將原訓練快照 `808aaec` 與終端相容版 `eb96f98` 的 16 組模型逐一解析，對每組實驗規格與 resolved YAML 計算 SHA256。兩類指紋均 16／16 一致。模型實作、預設設定、資料協定、中央研究設定和實驗矩陣在兩版間的 Git diff 為空。終端相容版的程式差異位於輸出、工作認領、本機前提檢查與訓練身分驗證。已核對的訓練步數來自中央資料指紋，README 反映鎖定結果。
+
+| 核對項目 | 正式設定 |
+| --- | --- |
+| 架構 | CARGO／LAGPeR 各 8 組。JX8、PersonViT PV8／PV4、E6、E7、Full 與 Frozen 按矩陣分組。 |
+| LAGPeR Baseline | `L-R0`／M01 JX8、8 experts、Expert Top-2、Graph Top-64、B128、8 instances/ID、318 steps／epoch。 |
+| 訓練 | 120 epochs、seed 0、SGD LR 0.008、momentum 0.9、weight decay 0.0001、warmup 2000、cosine、AMP 和 AC。未凍結 PersonViT encoder 使用 0.2 LR factor，新增 View Tokens 使用基礎 LR。 |
+| 資料與 checkpoint | 依中央鎖使用官方 train，固定 E120 才開放正式 test。每 2 epochs 保存最新完整 checkpoint，完訓保留 E120。 |
+
+[專案規則](../PROJECT_RULES.md) · [操作文件](OPERATIONS.md) · [中央研究設定](../registry/research_lock.json) · [原 CI 紀錄](https://github.com/david2003-bite-10-23/CV_FINAL/actions/runs/46157055296)

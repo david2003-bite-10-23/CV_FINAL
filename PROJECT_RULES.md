@@ -1,6 +1,6 @@
 # 研究與工程規則
 
-[規格原文](docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md) 鎖定資料、模型、超參數、評估與成果驗收。科學變更需要組員核准、決策紀錄、規格版本與 run 相容性評估。工程問題以最小等價修改、測試和 commit 證據處理。
+[規格原文](docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md) 與 [LAGPeR Top-3 修訂](docs/specs/LAGPeR_OFFICIAL_TOP3.md) 鎖定資料、模型、超參數、評估與成果驗收。科學變更需要組員核准、決策紀錄、規格版本與 run 相容性評估。工程問題以最小等價修改、測試和 commit 證據處理。
 
 ## GitHub 決策權
 

@@ -5,3 +5,10 @@
 | 模型 | 共同硬體 | 視角 | Total | Trainable | GFLOPs | Latency (ms) | GPU |
 |---|---|---|---|---|---|---|---|
 | — | — | — | — | — | — | — | — |
+
+LAGPeR 共用硬體效率差值（Top-2 − Top-3）
+
+| 視角 | 參數量差 | GFLOPs 差 | Latency 差 (ms) |
+|---|---|---|---|
+| Aerial | — | — | — |
+| Ground | — | — | — |

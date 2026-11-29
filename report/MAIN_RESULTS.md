@@ -29,3 +29,4 @@
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
+| M00 Official JX8 Top-3 | — | — | — |

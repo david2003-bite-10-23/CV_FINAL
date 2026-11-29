@@ -4,4 +4,4 @@
 
 > Never use test data for training, validation, hyperparameter tuning, or model selection.
 
-正式主表用 Plain。後處理附列計算成本。只用最終固定 E120。使用 CVPR 2027 submission template 的 camera-ready 格式，作者學號由組員提供，正文最多八頁，references 不計。16 組與 HF 是團隊研究交付規格。來源全文與日期見 [v1.5 原文](specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md)。
+正式主表用 Plain。後處理附列計算成本。只用最終固定 E120。使用 CVPR 2027 submission template 的 camera-ready 格式，作者學號由組員提供，正文最多八頁，references 不計。17 組與 HF 是團隊研究交付規格，增加 LAGPeR 官方 Top-3 對照。來源全文與日期見 [v1.5 原文](specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md)。

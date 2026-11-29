@@ -13,6 +13,71 @@ from visa_workspace.settings import Blocked
 from visa_workspace.spec import METHODS, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
+    def test_top3_registry_migration_is_additive_and_idempotent(self):
+        from visa_workspace.spec import OFFICIAL_TOP3
+        with TemporaryDirectory() as folder:
+            remote=Path(folder)/"isolated.git"
+            subprocess.run(["git","init","--bare","-q",str(remote)],check=True)
+            registry=Registry(str(remote))
+            with patch("visa_workspace.registry.SPECS", {k:s for k,s in SPECS.items() if k != OFFICIAL_TOP3}):
+                registry.initialize()
+            owned=registry.claim("L-R0","fixture")
+            head, before=registry.snapshot()
+            self.assertFalse(before[OFFICIAL_TOP3]["registered"])
+            with self.assertRaises(Blocked):
+                registry.claim(OFFICIAL_TOP3,"fixture")
+            added=registry.register_top3()
+            new_head, after=registry.snapshot()
+            self.assertNotEqual(new_head,head)
+            self.assertEqual(added["status"],"TODO")
+            self.assertIsNone(added["owner"])
+            self.assertEqual(after["L-R0"],owned)
+            self.assertEqual({k:s for k,s in after.items() if k != OFFICIAL_TOP3},
+                             {k:s for k,s in before.items() if k != OFFICIAL_TOP3})
+            self.assertEqual(registry.register_top3(),added)
+            self.assertEqual(registry.snapshot()[0],new_head)
+
+    def test_top3_pipeline_publishes_before_formal_evaluation(self):
+        from tempfile import TemporaryDirectory
+        from visa_workspace.workspace import run_pipeline
+        with TemporaryDirectory() as folder:
+            session=SimpleNamespace(key="L-R0-OFFICIAL",directory=Path(folder),row={})
+            with patch("visa_workspace.workspace.run_stage") as stage:
+                run_pipeline(session)
+        self.assertEqual([c.args[1] for c in stage.call_args_list[:3]],["train","upload","final-eval"])
+
+    def test_top3_evaluation_blocks_before_reading_test_without_public_weight(self):
+        from visa_workspace.workspace import run_stage
+        spec=SPECS["L-R0-OFFICIAL"]
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            session=SimpleNamespace(key=spec["id"],spec=spec,local={},directory=root,
+                                    row={},confirm=lambda: {})
+            with (patch("visa_workspace.workspace.official_weight",return_value=(root/"E120.pth",{}, {},False)),
+                  patch("visa_workspace.settings.dataset_inputs",return_value=(root,318)),
+                  patch("visa_workspace.datasets.test_manifest") as test):
+                with self.assertRaisesRegex(Blocked,"requires verified anonymous E120"):
+                    run_stage(session,"final-eval")
+                test.assert_not_called()
+
+    def test_top3_rejects_a_top2_checkpoint_before_loading_weights(self):
+        from visa_workspace.evaluation import checkpoint_proof
+        from visa_workspace.spec import digest, put
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            manifest={"steps_per_epoch":318}
+            manifest["sha256"]=digest(manifest)
+            identity=dict(id="L-R0",run_id="fixture",manifest_sha=manifest["sha256"],
+                          spec_sha=digest(SPECS["L-R0"]))
+            path=root/"E120.pth"
+            path.touch()
+            put(root/"identity.json",identity)
+            put(root/"train_manifest.json",manifest)
+            put(root/"E120.manifest.json",dict(epoch=120,step=38160,identity=identity,sha256=sha(path)))
+            with patch("visa_workspace.evaluation.torch.load") as load:
+                self.assertRaises(Blocked,checkpoint_proof,root,SPECS["L-R0-OFFICIAL"],"fixture")
+                load.assert_not_called()
+
     def test_readme_checklist_distinguishes_training_from_verification(self):
         from visa_workspace.render import training_checklist
         rows = training_checklist({
@@ -48,9 +113,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),16)
+        self.assertEqual(len(SPECS),17)
+        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),9)
+        self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),168)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),177)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -58,7 +125,7 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(read(ROOT/"experiments"/spec["dataset"]/spec["model_id"]/"experiment.yaml"),spec)
             self.assertNotEqual(spec["model_id"],"M08")
             self.assertTrue(spec["amp"] and spec["activation_checkpointing"])
-            self.assertEqual((spec["expert_top_k"],spec["graph_top_k"],spec["warmup"],spec["epochs"]),(2,64,2000,120))
+            self.assertEqual((spec["graph_top_k"],spec["warmup"],spec["epochs"]),(64,2000,120))
             self.assertEqual(spec["checkpoint_period"], 2)
             self.assertEqual((spec["batch"],spec["instances"]),(256,4) if key.startswith("C") else (128,8))
 
@@ -291,12 +358,59 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(archive.read(entry), table.read_bytes())
 
 class ModelTests(unittest.TestCase):
+    def test_top3_routes_three_distinct_experts_in_mixed_view_forward(self):
+        import gc
+        import torch
+        from visa_workspace.model import build, resolved, routers
+        old, new = SPECS["L-R0"], SPECS["L-R0-OFFICIAL"]
+        self.assertEqual({key for key in old if old[key] != new[key]},
+                         {"id","model_id","label","expert_top_k"})
+        a, b = [resolved(spec, device="cpu", classes=2) for spec in (old,new)]
+        self.assertEqual(a.dump().replace("TOP_K: 2", "TOP_K: 3"),b.dump())
+        for wrong in (dict(old,expert_top_k=3),dict(new,expert_top_k=2),dict(new,experts=4)):
+            self.assertRaises(Blocked,resolved,wrong)
+        threads=torch.get_num_threads()
+        torch.set_num_threads(min(threads,2))
+        try:
+            for spec, cfg in ((old,a),(new,b)):
+                model=build(spec,cfg).eval()
+                observed={}
+                dispatched={}
+                for group, router in routers(model.backbone).items():
+                    router.register_forward_hook(lambda _, args, result, tag=group: observed.update({tag:result}))
+                banks={"shared":model.backbone.share_experts,"aerial":model.backbone.sky_experts,
+                       "ground":model.backbone.ground_experts}
+                for group, bank in banks.items():
+                    counts=[0]*len(bank)
+                    dispatched[group]=counts
+                    def count_inputs(module, args, group_counts=counts):
+                        group_counts[module._fixture_expert_index] += len(args[0])
+                    for idx, expert in enumerate(bank):
+                        expert._fixture_expert_index=idx
+                        expert.register_forward_pre_hook(count_inputs)
+                with torch.inference_mode():
+                    output=model(dict(images=torch.rand(4,3,256,128)*255,
+                        camids=torch.tensor([0,1,0,1]),viewids=["Aerial","Ground","Aerial","Ground"]))
+                self.assertEqual(set(observed),{"shared","aerial","ground"})
+                for group,(weights,indices,_) in observed.items():
+                    k=spec["expert_top_k"]
+                    self.assertEqual(tuple(indices.shape),(4 if group=="shared" else 2,k))
+                    self.assertTrue(all(len(set(row))==k for row in indices.tolist()))
+                    self.assertEqual(dispatched[group],torch.bincount(indices.flatten(),minlength=8).tolist())
+                    torch.testing.assert_close(weights.sum(-1),torch.ones(len(weights)))
+                self.assertTrue(torch.isfinite(output).all())
+                self.assertEqual(tuple(output.shape),(4,1536))
+                del model
+                gc.collect()
+        finally:
+            torch.set_num_threads(threads)
+
     def test_effective_configs_and_allowed_differences(self):
         from visa_workspace.model import resolved
         for spec in SPECS.values():
             cfg=resolved(spec)
             self.assertEqual(cfg.MODEL.BACKBONE.EXPERTS,spec["experts"])
-            self.assertEqual(cfg.MODEL.BACKBONE.TOP_K,2)
+            self.assertEqual(cfg.MODEL.BACKBONE.TOP_K,spec["expert_top_k"])
             self.assertEqual(cfg.SOLVER.IMS_PER_BATCH,spec["batch"])
             self.assertEqual(cfg.DATALOADER.NUM_INSTANCE,spec["instances"])
             self.assertEqual(cfg.SOLVER.MAX_EPOCH,120)
@@ -308,7 +422,7 @@ class ModelTests(unittest.TestCase):
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
                      if line[:2] in ("+ ","- ")}
-            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV"})
+            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV","TOP_K"})
 
     def test_real_optimizer_and_training_components_for_all_configs(self):
         import gc

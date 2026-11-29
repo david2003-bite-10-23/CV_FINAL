@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 from .registry import process
 from .settings import Blocked
-from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
+from .spec import METHODS, REPRO_MODELS, ROOT, SPECS, digest, put, read, sha
 
 RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
@@ -225,7 +225,7 @@ def validate_run(spec, folder, lock, train, public=False, official=None):
     return checks
 
 def reproducibility_valid(spec, lock, repro, expected):
-    if spec["model_id"] not in ("M01", "M03", "M06"):
+    if spec["model_id"] not in REPRO_MODELS:
         return repro.get("recomputed_metrics") == {}
     for method in METHODS:
         rows = repro.get("recomputed_metrics", {}).get(method, [])

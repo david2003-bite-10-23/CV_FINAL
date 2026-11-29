@@ -10,7 +10,7 @@ from uuid import uuid4
 from .registry import Registry, initial, now, process, stale, target
 from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
-from .spec import METHODS, ROOT, SPECS, digest, put, read, sha
+from .spec import METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "efficiency", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
@@ -91,7 +91,7 @@ def claim(local, key=None):
             continue
         reason = readiness(spec, local)
         row = records[candidate]
-        unavailable = (row["status"] != "TODO" or row["phase"] in ("blocked", "paused")
+        unavailable = (row.get("registered") is False or row["status"] != "TODO" or row["phase"] in ("blocked", "paused")
                        or row.get("last_owner") not in (None, owner))
         if reason or unavailable:
             if key:
@@ -261,17 +261,28 @@ def run_stage(session, stage):
     checkpoint, lock, train, public = official_weight(session)
     from .settings import dataset_inputs
     root, _ = dataset_inputs(spec, local)
-    if stage == "final-eval":
-        from .evaluation import evaluate
+    if stage in ("final-eval", "upload") and (stage == "final-eval" or session.key == OFFICIAL_TOP3):
+        if stage == "final-eval" and session.key == OFFICIAL_TOP3:
+            from .results import hf_valid
+            record = read(directory/"hf.json", {})
+            if not record and public:
+                from .artifacts import locate_record
+                record = locate_record(spec["dataset"], spec["model_id"])
+            if not hf_valid(record, lock):
+                raise Blocked("Top-3 official evaluation requires verified anonymous E120 publication first")
         if session.row.get("final_allowlist") is None and not public:
             from .datasets import test_manifest
             lock["test_split_sha"] = test_manifest(spec, root, train)["sha256"]
-            session.update(phase="retrieval", final_allowlist=lock, current_epoch=120,
+            session.update(phase="uploading" if stage == "upload" else "retrieval",
+                           final_allowlist=lock, current_epoch=120,
                            code_commit=lock["identity"]["code_sha"],
                            config_sha256=lock["identity"]["resolved_config_sha"],
                            split_sha256=train["sha256"])
         if session.confirm().get("final_allowlist") != lock:
             raise Blocked("Official test allowlist is absent or differs")
+
+    if stage == "final-eval":
+        from .evaluation import evaluate
         directory.mkdir(parents=True, exist_ok=True)
         evaluate(spec, directory, root, checkpoint, lock, train, public=public,
                  pulse=lambda: session.pulse(phase="retrieval"))
@@ -309,7 +320,10 @@ def run_pipeline(session, repair=False):
     except (Blocked, RuntimeError, OSError) as exc:
         session.update(phase="blocked", blocked_reason=str(exc))
         raise
-    for stage in PIPELINE:
+    pipeline = PIPELINE
+    if session.key == OFFICIAL_TOP3:
+        pipeline = ("train", "upload", *(stage for stage in PIPELINE if stage not in ("train", "upload")))
+    for stage in pipeline:
         if stage == "train" and (repair or reused or has_e120 or has_locked_run):
             continue
         if stage == "finalize" and failures:
@@ -396,7 +410,8 @@ def main(argv=None):
            "handoff-offer", "handoff-accept", "preflight", "train", "final-eval",
            "efficiency", "diagnostics", "upload", "download", "repro-check", "verify", "sync", "finalize",
            "reproduce", "_train_worker")
-    for command in (*ids, "claim", "run-next", "list", "collect", "report", "init-registry", "snapshot", "snapshot-publish"):
+    for command in (*ids, "claim", "run-next", "list", "collect", "report", "init-registry", "snapshot",
+                    "snapshot-publish", "register-official-top3"):
         sub = commands.add_parser(command)
         sub.add_argument("--dry-run", action="store_true")
         if command in ids or command == "claim":
@@ -428,7 +443,7 @@ def main(argv=None):
                 key: initial(spec) for key,spec in SPECS.items()}
             for key, row in rows.items():
                 reason = readiness(SPECS[key], local)
-                if not args.ready or (not reason and row["status"] == "TODO"):
+                if not args.ready or (not reason and row["status"] == "TODO" and row.get("registered") is not False):
                     print(f"{key:10} {row['status']:10} {row['phase']:15} {reason or ''}")
         elif command in ("collect", "report"):
             from .results import collect
@@ -440,6 +455,13 @@ def main(argv=None):
             print(publish_snapshot(Registry(target(local)[0])))
         elif command == "init-registry":
             Registry(target(local)[0]).initialize()
+        elif command == "register-official-top3":
+            from .results import main_commit
+            main = main_commit()
+            official = process(ROOT, "show", f"{main}:registry/experiments/{OFFICIAL_TOP3}.json", check=False)
+            if official.returncode or json.loads(official.stdout) != SPECS[OFFICIAL_TOP3]:
+                raise Blocked("Merge the approved Top-3 specification before registering the task")
+            print(json.dumps(Registry(target(local)[0]).register_top3(), ensure_ascii=False))
         elif command == "download":
             from .artifacts import download, locate_record
             spec = SPECS[args.id]

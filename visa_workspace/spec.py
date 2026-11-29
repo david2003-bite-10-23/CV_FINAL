@@ -11,6 +11,7 @@ SPEC_SHA = "d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885"
 OFFICIAL = "22ff906c28c63144d382c160d097b0de6f4f0510"
 PEER = "768b863d0cbc96cc549d3a395083fea8bf78299e"
 METHODS = ("plain", "alpha_qe", "reranking")
+OFFICIAL_TOP3 = "L-R0-OFFICIAL"
 PROTOCOLS = {"CARGO": {"ALL": "CARGO", "AG": "CARGO_AG", "GG": "CARGO_GG", "AA": "CARGO_AA"},
              "LAGPeR": {"AG": "LAGPeR_A2G", "GA": "LAGPeR_G2A", "GAG": "LAGPeR_G2AG"}}
 MODELS = (
@@ -44,6 +45,9 @@ def matrix():
                        "reranking":{"k1":20,"k2":6,"lambda":.3}}, required_checks=list(CHECKS))
 
 SPECS = {item["id"]: item for item in matrix()}
+SPECS[OFFICIAL_TOP3] = dict(SPECS["L-R0"], id=OFFICIAL_TOP3, model_id="M00",
+                            label="Official JX8 Top-3", expert_top_k=3)
+REPRO_MODELS = {"M00", "M01", "M03", "M06"}
 
 def sha(path):
     with Path(path).open("rb") as stream:
