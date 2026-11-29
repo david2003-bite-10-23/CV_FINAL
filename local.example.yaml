@@ -3,7 +3,8 @@ owner: ""
 github_target: ""
 publication_approved: false
 artifact_workspace: .local/runs
-workers: 0
+# null inherits the dataset config; set a nonnegative integer for a new training run.
+workers: null
 datasets:
   CARGO:
     root: ""

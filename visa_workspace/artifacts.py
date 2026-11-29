@@ -97,13 +97,17 @@ def benchmark(spec, folder, checkpoint, lock, pulse=None, session=None, order=No
     from contextlib import nullcontext
     import torch
     from torch.utils.flop_counter import FlopCounterMode
+    from .benchmarking import BENCHMARK_WORKERS
     from .evaluation import device_info, load_model
     from .train import device_writer
     with (device_writer() if lock_device else nullcontext()), torch.inference_mode():
-        model, _ = load_model(spec, lock["identity"], checkpoint, public=public)
+        model, cfg = load_model(spec, lock["identity"], checkpoint, public=public)
+        if cfg.TEST.NUM_WORKERS != BENCHMARK_WORKERS:
+            raise Blocked("Efficiency measurements require NUM_WORKERS=0")
         head_names = {name for name,_ in model.named_parameters() if "classifier" in name or ".cls_layer." in name}
         result = dict(run_id=lock["run_id"], weights_sha=lock["weight_sha"], hardware=device_info(),
                       measurement_code_sha=sha(__file__), dtype="FP32", batch=1, resolution=[256,128],
+                      num_workers=BENCHMARK_WORKERS,
                       warmup=50, n_timed=200, repeats=1 if session else 2, session=session, order=order,
                       params_total=sum(x.numel() for x in model.parameters()),
                       params_trainable=sum(x.numel() for x in model.parameters() if x.requires_grad),

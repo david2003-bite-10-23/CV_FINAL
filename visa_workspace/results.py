@@ -117,7 +117,9 @@ def timings(values, count):
     )
 
 def efficiency_valid(row, lock, canonical=False):
-    if (row.get("weights_sha") != lock["weight_sha"] or row.get("run_id") != lock["run_id"]
+    from .benchmarking import benchmark_workers_valid
+    if (not benchmark_workers_valid(row)
+        or row.get("weights_sha") != lock["weight_sha"] or row.get("run_id") != lock["run_id"]
         or set(row.get("view", {})) != {"Aerial", "Ground"} or row.get("batch") != 1
         or row.get("dtype") != "FP32" or row.get("resolution") != [256, 128]
         or row.get("warmup") != 50 or row.get("n_timed") != 200 or row.get("repeats") != 2

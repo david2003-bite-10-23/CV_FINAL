@@ -6,6 +6,14 @@ from .registry import process
 from .settings import Blocked
 from .spec import ROOT, digest, put, read
 
+BENCHMARK_WORKERS = 0
+
+def benchmark_workers_valid(row):
+    workers = row.get("num_workers")
+    if "num_workers" not in row and not row.get("project_task"):
+        # Legacy workspace measurements also constructed their inputs in the main process.
+        return True
+    return type(workers) is int and workers == BENCHMARK_WORKERS
 
 def hardware_lock():
     return read(ROOT/"registry/benchmark_hardware.json")

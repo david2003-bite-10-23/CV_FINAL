@@ -73,9 +73,22 @@ class ReplaySampler(NaiveIdentitySampler):
                 np.random.set_state(numpy)
         yield from sampler
 
+def seed_worker(worker_id):
+    # Each worker's augmentation RNG derives from the loader's fixed generator and its worker id.
+    seed = torch.initial_seed() % 2**32
+    np.random.seed(seed)
+    import random
+    random.seed(seed)
+
 class SyncLoader(DataLoader):
     def __init__(self, local_rank, **kwargs):
-        kwargs.update(num_workers=0, pin_memory=False, generator=torch.Generator().manual_seed(0))
+        # num_workers=0 keeps augmentation RNG in the checkpointed main process (bit-exact resume).
+        # With workers, the sampler index stream is still replayed exactly, but the workers'
+        # augmentation RNG restarts from the fixed generator after a resume.
+        workers = int(kwargs.get("num_workers", 0))
+        kwargs.update(num_workers=workers, pin_memory=False, generator=torch.Generator().manual_seed(0))
+        if workers:
+            kwargs.update(persistent_workers=True, worker_init_fn=seed_worker)
         super().__init__(**kwargs)
         self.device = torch.device("cuda", local_rank)
 
@@ -313,15 +326,26 @@ def trial(trainer, folder):
     put(folder / "preflight.json", record)
     return record
 
+def training_workers(spec, local):
+    workers = local.get("workers")
+    if workers is None:
+        from fastreid.config import get_cfg
+        cfg = get_cfg()
+        cfg.merge_from_file(str(ROOT/"configs"/spec["dataset"]/"visa.yml"))
+        workers = cfg.DATALOADER.NUM_WORKERS
+    if type(workers) is not int or workers < 0:
+        raise Blocked("Training DataLoader workers must be a nonnegative integer")
+    return workers
+
 def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None):
     require_cuda()
     if progress:
         progress("message", message="檢查訓練資料與初始化權重")
     root, weight, steps = inputs(spec, local)
-    if int(local.get("workers", 0)) != 0:
-        raise Blocked("Verified resumable worker profile uses synchronous image loading")
+    workers = training_workers(spec, local)
     manifest = train_manifest(spec, root, steps)
-    portable = resolved(spec, classes=manifest["identities"])
+    # The worker count is part of the resolved config, so a run cannot resume with a different one.
+    portable = resolved(spec, workers=workers, classes=manifest["identities"])
     portable.defrost()
     portable.MODEL.BACKBONE.PRETRAIN = True
     portable.MODEL.BACKBONE.PRETRAIN_PATH = f"@initialization/{spec['initialization']}"
@@ -352,7 +376,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     if not provenance.exists():
         put(provenance, dict(identity=identity, hardware=device_info(),
                             data_image_count=manifest["images"], data_id_count=manifest["identities"],
-                            loaded_init_file_sha=sha(weight), steps_per_epoch=steps, total_steps=120*steps,
+                            loaded_init_file_sha=sha(weight), steps_per_epoch=steps, total_steps=120*steps, dataloader_workers=workers,
                             timestamp=now()))
     (folder / "commands.md").write_text(
         f"# {spec['id']}\n\n`python scripts/workspace.py run --id {spec['id']}`\n", encoding="utf-8")
@@ -363,7 +387,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
             if progress:
                 progress("message", message=f"執行 B{spec['batch']} 訓練前檢查")
             seed_all_rng(spec["seed"])
-            cfg = resolved(spec, weight, classes=manifest["identities"], output=folder)
+            cfg = resolved(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
             trainer = Trainer(cfg, spec, manifest, root, folder, identity)
             trial(trainer, folder)
             del trainer
@@ -376,7 +400,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
         if checkpoints and checkpoints[-1].name == "E120.pth":
             raise Blocked("Existing E120 requires repair or evaluation, never retraining")
         seed_all_rng(spec["seed"])
-        cfg = resolved(spec, weight, classes=manifest["identities"], output=folder)
+        cfg = resolved(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
         trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat, progress)
         if checkpoints:
             last = checkpoints[-1]

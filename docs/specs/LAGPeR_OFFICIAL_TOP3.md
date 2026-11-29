@@ -8,7 +8,7 @@
 
 | 條件 | 官方 YAML | 團隊有效設定 |
 | --- | --- | --- |
-| 訓練資料載入 workers | 8 | 0 |
+| 訓練資料載入 workers | 8 | 預設沿用 YAML 的 8，可由本機覆寫。既有 run 維持已鎖定的 worker 數。 |
 | Checkpoint 間隔 | 5 epochs | 每 2 epochs 保存最新完整檔 |
 | 評估 batch／workers | 384／4 | 128／0 |
 | 訓練內 EvalHook | 評估週期 50，官方 hook 也可於最後執行 | 正式訓練停用，固定 E120 後才允許評估 |
