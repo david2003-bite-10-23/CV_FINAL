@@ -75,9 +75,12 @@ def select_diagnostics(spec, root, checkpoint, lock, train, public):
         two=patch_stats(spe.float(),b,features.float(),coordinates)
         captured.append((one,two,reason.tolist()))
     model.backbone.workspace_selector_observer=observe
+    device=next(model.parameters()).device
     for start in range(0,len(items),8):
         stop=min(start+8,len(items))
-        model(fast_batch_collator([dataset[i] for i in range(start,stop)]))
+        batch=fast_batch_collator([dataset[i] for i in range(start,stop)])
+        # The collator returns CPU tensors; the evaluation model lives on the GPU.
+        model({k:v.to(device) if torch.is_tensor(v) else v for k,v in batch.items()})
         one,two,flags=captured.pop()
         for i,row in enumerate(sample[start:stop]):
             patches=[{name:([v[i] for v in values] if name in ("baseline","improved") else values[i])
