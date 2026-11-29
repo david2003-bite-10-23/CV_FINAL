@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha": "f0d716c8556fa5e100bb5403d084fef4dead7309dbe8e446155437602999e1b2",
+  "code_sha": "wyw211/cv-final-project@22ff906c28c63144d382c160d097b0de6f4f0510",
+  "dataset": "CARGO",
+  "epoch": 120,
+  "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+  "experiment_id": "C-R0",
+  "global_step": 24000,
+  "group_ids": [
+    "C-OFFICIAL"
+  ],
+  "model_id": "M01",
+  "resolved_config_sha": "07e855937fe597871ffba60fdf869d0e9605f48556f8ba2bcc1ac735fa85d93c",
+  "run_id": "242b146640844582b79d845f8c9f98cd",
+  "seed": 0,
+  "source_kind": "official",
+  "split": "official_test",
+  "split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+  "test_manifest_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+  "verification_level": "raw"
+}
