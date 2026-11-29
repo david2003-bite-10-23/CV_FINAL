@@ -13,6 +13,45 @@ def make(path, content):
 def section(title, content):
     return f"## {title}\n\n{content}\n"
 
+def training_checklist(states):
+    from .results import markdown_table as table
+
+    output = ["進度以最近一次正式 registry 快照為準。☑ 完訓表示已回報 E120，正式驗收另列。"]
+    for dataset in PROTOCOLS:
+        rows = []
+        for spec in SPECS.values():
+            if spec["dataset"] != dataset:
+                continue
+            state = states.get(spec["id"], {})
+            epoch, total = state.get("current_epoch"), spec["epochs"]
+            status, phase = state.get("status", "TODO"), state.get("phase")
+            owner = state.get("owner") if status == "RUNNING" else None
+            verified = status == "COMPLETED"
+            finished = verified or epoch == total
+            if verified:
+                label = "已驗收"
+            elif finished:
+                label = "已完訓・待驗收"
+            elif phase in ("paused", "blocked"):
+                label = "已暫停" if phase == "paused" else "受阻"
+            elif status == "RUNNING" and state.get("stale"):
+                label = "心跳逾時"
+            elif status == "RUNNING" and phase == "training":
+                label = "訓練中"
+            elif status == "RUNNING":
+                label = "已認領・訓練前檢查" if phase == "preflight" else "已認領"
+            elif state.get("training_started") or epoch:
+                label = "未認領・待續訓"
+            else:
+                label = "未認領・未開始"
+            rows.append([f"{spec['model_id']} {spec['label']}（`{spec['id']}`）", spec["expert_top_k"],
+                         owner or (state.get("owner") if verified else None) or "—", label,
+                         f"{total if finished else epoch or 0}/{total}",
+                         "☑" if finished else "☐", "☑" if verified else "☐"])
+        output.append(f"### {dataset}\n\n" + table(
+            ["模型／任務", "Expert Top-K", "負責人", "訓練狀態", "已回報 Epoch", "完訓", "驗收"], rows))
+    return section("正式訓練 Checklist", "\n\n".join(output))
+
 def pilot_summary(history):
     from .results import markdown_table as table
 
@@ -140,6 +179,7 @@ def render(metrics, efficiency, training, weights, history):
     completed = table(["項目","狀態"],projects.items())
     overview = (ROOT/"docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
     overview = overview.replace("<!-- progress -->", progress)
+    overview = overview.replace("<!-- training-checklist -->", training_checklist(states))
     overview = overview.replace("<!-- pilot -->", pilot_summary(history))
     details = "\n".join([*status, section("實驗矩陣",experiment), *comparisons,
                          section("後處理附表",post), section("效率",hardware),
