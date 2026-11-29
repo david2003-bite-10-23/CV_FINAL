@@ -53,14 +53,16 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | 模型 | ALL | AG | GG | AA |
 |---|---|---|---|---|
 | ViSA published（Table 1） | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
-| M01 JX8 | — | — | — | — |
+| M01 JX8 † | — | — | — | — |
 | M02 PV8 | — | — | — | — |
-| M03 PV4 | — | — | — | — |
+| M03 PV4 † | — | — | — | — |
 | M04 E6 SRCPS | — | — | — | — |
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
+
+† 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
 
 ## LAGPeR 正式 Plain 主表
 

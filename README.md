@@ -93,14 +93,16 @@
 | 模型 | ALL | AG | GG | AA |
 |---|---|---|---|---|
 | ViSA published（Table 1） | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
-| M01 JX8 | — | — | — | — |
+| M01 JX8 † | — | — | — | — |
 | M02 PV8 | — | — | — | — |
-| M03 PV4 | — | — | — | — |
+| M03 PV4 † | — | — | — | — |
 | M04 E6 SRCPS | — | — | — | — |
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
+
+† 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
 
 ## LAGPeR 正式 Plain 主表
 
@@ -124,9 +126,9 @@
 
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| M01 | JX8 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
+| M01 | JX8 | — | — | — | — | — | — | — | TODO | — |
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | — |
-| M03 | PV4 | — | — | — | — | — | — | — | TODO | Peer E120 checkpoint and last training hook need verification |
+| M03 | PV4 | — | — | — | — | — | — | — | TODO | — |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | — |
 | M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | — |
 | M06 | Full | wyw211 | — | — | — | — | — | — | RUNNING | — |
