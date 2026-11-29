@@ -125,10 +125,16 @@ def render(metrics, efficiency, training, weights, history):
         status.append(section(dataset+" 進度", table(
             ["模型","方法","負責人","Epoch /120","Plain","QE","RR","效率","HF","狀態","缺口"],rows)))
         ref_rows = [r for r in refs if r["dataset"] == dataset]
+        external = [m for m in models if candidates.get(m["id"],{}).get("disposition") == "verified_external"]
+        note = "" if not external else "\n\n† 外部訓練：" + "；".join(
+            f"{m['model_id']} 來自 `{candidates[m['id']]['external']['repository']}@"
+            f"{candidates[m['id']]['external']['commit'][:7]}`，與鎖定規格的差異見該 run 的 provenance.json"
+            for m in external) + "。"
         result.append(section(dataset+" 正式 Plain 主表",table(
             ["模型",*protocols],[
             *[[r["label"],*[r["values"].get(p,"—") for p in protocols]] for r in ref_rows],
-            *[[m["model_id"]+" "+m["label"],*[value(m["id"],p) for p in protocols]] for m in models]])))
+            *[[m["model_id"]+" "+m["label"]+(" †" if m in external else ""),
+               *[value(m["id"],p) for p in protocols]] for m in models]]) + note))
         ids = {r["model_id"]:r["id"] for r in models}
         contrasts = (("預訓練組合與 LR",(("M02",1),("M01",-1))),("4 vs 8 Experts",(("M03",1),("M02",-1))),
                      ("E6−PV4",(("M04",1),("M03",-1))),("E7−PV4",(("M05",1),("M03",-1))),

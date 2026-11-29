@@ -10,3 +10,4 @@
 - 2026-11-29 CARGO 正式 E120 經組員分派由 wyw211 負責。wyw211 確認 C-F-PV8、C-F-E6、C-F-E7、C-F-FULL、C-Z-PV8、C-Z-FULL 無既有 E120，登記為 approved_new，直接提交至 main，請組員確認；如有異議可回退此提交並 release 認領。C-R0、C-F-PV4 已有 wyw211 的 E120（checkpoint SHA256 分別為 95aae55b…b3b5f8、5dcc4f36…801418），verified_reuse 待另行登記。
 - 2026-11-29 倉庫負責人明確區分權限。具寫入權限的組員可按 GitHub 設定自行提交或合併，專案的 PR 與核准流程約束 Agent。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
 - 2026-11-29 倉庫負責人常設授權 Agent 合併本倉庫已授權工作範圍內的 PR。每次仍核對 GitHub 要求、最新提交與必要驗收。 [GitHub 決策權](../PROJECT_RULES.md#github-決策權)
+- 2026-11-29 新增 inventory disposition `verified_external`，用於工作區外訓練、但要列為正式結果的 E120。匯入時保留原始 config、log、checkpoint SHA256 與外部 repository@commit，provenance.json 列出與鎖定規格的全部差異，README 主表以 † 標示。C-R0 與 C-F-PV4 以此登記，來源為 wyw211/cv-final-project（C-R0：官方 22ff906 加 run patch；C-F-PV4：a477b54 加 run patch）。兩者皆以 8 個 DataLoader worker、每 5 epochs 存檔訓練，第 120 epoch 由 FastReID EvalHook 評過一次官方 test，未用於選模。C-F-PV4 的 view tokens 以 0.2 倍 LR（0.0016）訓練，與規格 0.008 不同，涉及 M03 的消融比較包含此差異。

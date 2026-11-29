@@ -59,7 +59,15 @@ def checkpoint_proof(folder, spec, run_id, checkpoint_name="E120.pth", proof_nam
             or identity.get("spec_sha") != digest(spec) or sha(path) != proof.get("sha256")):
         raise Blocked("No verified E120 checkpoint for this run and spec")
     payload = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
-    required = {"model", "optimizer", "lr_sched", "warmup_sched", "grad_scaler", "random_state", "sampler_seed"}
+    if identity.get("source") == "external":
+        # An external E120 carries its model and a link to the original checkpoint, not this
+        # workspace's resumable trainer state (see visa_workspace/external.py).
+        required = {"model", "source_checkpoint_sha256"}
+        if (spec["frozen"] or payload.get("source_checkpoint_sha256") != identity.get("source_checkpoint_sha256")
+                or not read(folder/"provenance.json", {}).get("external")):
+            raise Blocked("External E120 lacks its original checkpoint link or provenance")
+    else:
+        required = {"model", "optimizer", "lr_sched", "warmup_sched", "grad_scaler", "random_state", "sampler_seed"}
     if (not required <= payload.keys() or not payload.get("model") or payload.get("identity") != identity
         or payload.get("epoch") != 120 or payload.get("step") != proof["step"]):
         raise Blocked("E120 payload must contain the original complete training state")

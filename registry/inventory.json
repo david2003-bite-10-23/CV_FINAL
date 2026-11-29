@@ -57,8 +57,9 @@
     "owner": "wyw211"
   },
   "C-F-PV4": {
-    "blocker": "Peer E120 checkpoint and last training hook need verification",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "checkpoint_sha": "5dcc4f36e8d8f01b90276101dbb186df7885d88a585f2e3fc85a837875801418",
+    "disposition": "verified_external",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -74,7 +75,17 @@
       "train": null
     },
     "experiment_id": "C-F-PV4",
-    "owner": null
+    "external": {
+      "commit": "a477b54efb50a80d7a6927398c506cda7c8da2a9",
+      "notes": [
+        "Trained outside this workspace with 8 DataLoader workers and a checkpoint every 5 epochs.",
+        "FastReID's last EvalHook scored the official test once at epoch 120; the fixed model_final.pth was not selected with it.",
+        "Code at a477b54 plus the run's source_changes.patch.",
+        "PRETRAINED_PREFIXES was ['backbone.base.', 'backbone.b1.'], so the new view tokens trained at 0.2x LR (0.0016) instead of the spec's 0.008. Ablations against M03 include this difference."
+      ],
+      "repository": "wyw211/cv-final-project"
+    },
+    "owner": "wyw211"
   },
   "C-F-PV8": {
     "blocker": null,
@@ -96,8 +107,9 @@
     "owner": "wyw211"
   },
   "C-R0": {
-    "blocker": "Peer E120 checkpoint and last training hook need verification",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "checkpoint_sha": "95aae55bcf3f34eccb0bae38abc4cef2386ebaed2c4cbbe7e64b36998ee3b5f8",
+    "disposition": "verified_external",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -113,7 +125,16 @@
       "train": null
     },
     "experiment_id": "C-R0",
-    "owner": null
+    "external": {
+      "commit": "22ff906c28c63144d382c160d097b0de6f4f0510",
+      "notes": [
+        "Trained outside this workspace with 8 DataLoader workers and a checkpoint every 5 epochs.",
+        "FastReID's last EvalHook scored the official test once at epoch 120; the fixed model_final.pth was not selected with it.",
+        "Official ViSA code at 22ff906 plus the run's source_changes.patch; seed 0 is fixed in code (seed_all_rng(0)), not in the config."
+      ],
+      "repository": "wyw211/cv-final-project"
+    },
+    "owner": "wyw211"
   },
   "C-Z-FULL": {
     "blocker": null,

@@ -27,12 +27,17 @@ def folder_for(local, key, run_id):
 
 def readiness(spec, local):
     inventory = approval_for(spec["id"])
-    if inventory.get("disposition") not in ("approved_new", "verified_reuse"):
+    if inventory.get("disposition") not in ("approved_new", "verified_reuse", "verified_external"):
         return inventory.get("blocker", "Existing-result inventory awaits sign-off")
     if inventory["disposition"] == "verified_reuse":
         if not inventory.get("run_id") or not inventory.get("checkpoint_sha"):
             return "Verified reuse requires its approved original run ID and checkpoint hash"
         return None
+    if inventory["disposition"] == "verified_external":
+        external = inventory.get("external", {})
+        if spec["frozen"] or not inventory.get("checkpoint_sha") or not external.get("repository") \
+                or not external.get("commit"):
+            return "Verified external run requires its checkpoint hash, repository and commit"
     try:
         inputs(spec, local)
     except Blocked as exc:
@@ -164,16 +169,24 @@ def locked_weight(spec, directory, row, local, verify_train_split=True):
 
 def prepare_reuse(session):
     approval = approval_for(session.key)
-    if approval.get("disposition") != "verified_reuse":
+    disposition = approval.get("disposition")
+    if disposition not in ("verified_reuse", "verified_external"):
         return False
     if session.row.get("final_allowlist") and not (session.directory/"E120.pth").is_file():
         if not session.local.get("reuse_runs", {}).get(session.key):
             official_weight(session)
             return True
     if not (session.directory/"E120.pth").is_file():
-        import_verified_run(session.spec, session.row["run_id"], approval, session.local, session.directory)
+        if disposition == "verified_external":
+            from .external import import_external_run
+            import_external_run(session.spec, session.row["run_id"], approval, session.local, session.directory)
+        else:
+            import_verified_run(session.spec, session.row["run_id"], approval, session.local, session.directory)
     _, lock, _ = e120(session)
-    if lock["weight_sha"] != approval.get("checkpoint_sha") or lock["run_id"] != approval.get("run_id"):
+    if disposition == "verified_external":
+        if lock["identity"].get("source_checkpoint_sha256") != approval.get("checkpoint_sha"):
+            raise Blocked("Local E120 is not derived from the approved external checkpoint")
+    elif lock["weight_sha"] != approval.get("checkpoint_sha") or lock["run_id"] != approval.get("run_id"):
         raise Blocked("Local checkpoint is not the approved reuse artifact")
     return True
 
