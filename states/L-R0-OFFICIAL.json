@@ -17,7 +17,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-11-29T20:09:44+00:00",
+  "heartbeat_at": "2026-11-29T20:24:36+00:00",
   "id": "L-R0-OFFICIAL",
   "lease_id": "5eaca765ee844bbb99295daefa9dd151",
   "model_id": "M00",
@@ -27,5 +27,7 @@
   "run_id": "0a3872dd32a54ac78743f45b9bed361b",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
+  "training_machine": "45d9f9daae6d4aa7833fa73ae12749c6"
 }
