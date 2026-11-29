@@ -1,8 +1,8 @@
 {
-  "generated_at": null,
+  "generated_at": "2026-11-29T09:11:12+00:00",
   "official": "22ff906c28c63144d382c160d097b0de6f4f0510",
   "peer": "768b863d0cbc96cc549d3a395083fea8bf78299e",
-  "registry": null,
+  "registry": "2d7635ea66d1f61746d511b83372b80a9283fab2",
   "sources": [
     {
       "file": "results/MASTER_EFFICIENCY.csv",

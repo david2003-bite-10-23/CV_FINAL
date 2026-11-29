@@ -78,6 +78,20 @@ class ContractTests(unittest.TestCase):
                 self.assertRaises(Blocked,checkpoint_proof,root,SPECS["L-R0-OFFICIAL"],"fixture")
                 load.assert_not_called()
 
+    def test_readme_checklist_distinguishes_training_from_verification(self):
+        from visa_workspace.render import training_checklist
+        rows = training_checklist({
+            "L-R0": dict(status="RUNNING", phase="training", owner="member", current_epoch=12),
+            "C-R0": dict(status="RUNNING", phase="retrieval", owner="peer", current_epoch=120),
+            "L-F-PV8": dict(status="RUNNING", phase="training", stale=True, owner="other", current_epoch=8),
+            "C-F-PV8": dict(status="COMPLETED", owner="peer", current_epoch=120),
+        })
+        self.assertIn("M01 JX8（`L-R0`） | 2 | member | 訓練中 | 12/120 | ☐ | ☐", rows)
+        self.assertIn("已完訓・待驗收 | 120/120 | ☑ | ☐", rows)
+        self.assertIn("心跳逾時 | 8/120 | ☐ | ☐", rows)
+        self.assertIn("已驗收 | 120/120 | ☑ | ☑", rows)
+        self.assertIn("未認領・未開始 | 0/120 | ☐ | ☐", rows)
+
     def test_training_console_renders_events_without_logging_every_batch(self):
         import io
         import json
