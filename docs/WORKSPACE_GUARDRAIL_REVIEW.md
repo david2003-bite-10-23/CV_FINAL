@@ -22,3 +22,7 @@
 | 資料與 checkpoint | 依中央鎖使用官方 train，固定 E120 才開放正式 test。每 2 epochs 保存最新完整 checkpoint，完訓保留 E120。 |
 
 [專案規則](../PROJECT_RULES.md) · [操作文件](OPERATIONS.md) · [中央研究設定](../registry/research_lock.json) · [原 CI 紀錄](https://github.com/david2003-bite-10-23/CV_FINAL/actions/runs/46157055296)
+
+## 2026-11-30 E120 評估終端
+
+LAGPeR M01 `L-R0` 的 E120 已提交。第一次評估因命令尾端混入 `[D` 被參數解析器拒絕，第二次已進入官方測試影像讀取，但終端在擷取期間沒有進度，最後由 `Ctrl+C` 中斷。後續評估入口應在第一個 batch 前顯示階段、時間戳和總張數，並在擷取與檢索期間回報已完成量。中止後沿用原 E120 與鎖定的 evaluator，按快取和評分已提交的範圍續作。 [評估操作](OPERATIONS.md#正式評估終端與中斷復原)
