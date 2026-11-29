@@ -2,11 +2,11 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `d5c182f5ed3af4fbf3a18a71bc0ba1e624cb622f`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `682c7a0d2c79754b6e2b2a0436516bb67809e592`。
 
-完成 **0/17（0%）**。TODO 14 · RUNNING 3 · COMPLETED 0。
+完成 **0/17（0%）**。TODO 13 · RUNNING 4 · COMPLETED 0。
 
-狀態來源 d5c182f5ed3af4fbf3a18a71bc0ba1e624cb622f，同步時間 2026-11-29T10:44:14+00:00。
+狀態來源 682c7a0d2c79754b6e2b2a0436516bb67809e592，同步時間 2026-11-29T11:59:27+00:00。
 
 # 研究動機
 
@@ -55,7 +55,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | ViSA published（Table 1） | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
 | M01 JX8 † | 68.91 / 64.59 | 69.15 / 68.16 | 85.71 / 82.02 | 77.50 / 66.99 |
 | M02 PV8 | — | — | — | — |
-| M03 PV4 † | — | — | — | — |
+| M03 PV4 † | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 |
 | M04 E6 SRCPS | — | — | — | — |
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | — | — | — | — |
@@ -130,6 +130,8 @@ Freeze 包含 patch embedding、pos_embed、CLS、全 ViT blocks、base norm 與
 |---|---|---|---|---|---|---|---|
 | C-R0 | False | Aerial | 275618328 | 275616024 | 42.060 | 16.996 | NVIDIA GeForce RTX 5070 Ti |
 | C-R0 | False | Ground | 275618328 | 275616024 | 42.060 | 16.952 | NVIDIA GeForce RTX 5070 Ti |
+| C-F-PV4 | False | Aerial | 190397964 | 190395660 | 42.060 | 18.347 | NVIDIA GeForce RTX 5070 Ti |
+| C-F-PV4 | False | Ground | 190397964 | 190395660 | 42.060 | 19.107 | NVIDIA GeForce RTX 5070 Ti |
 
 LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 
@@ -150,9 +152,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-F-PV8 | plain | ALL — · AG — · GG — · AA — |
 | C-F-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-PV8 | reranking | ALL — · AG — · GG — · AA — |
-| C-F-PV4 | plain | ALL — · AG — · GG — · AA — |
-| C-F-PV4 | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-F-PV4 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-PV4 | plain | ALL 74.04 / 69.90 (Δ +0.00/+0.00 pp, 0.108s, Δ +0.000s) · AG 73.40 / 72.24 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 86.61 / 84.13 (Δ +0.00/+0.00 pp, 0.044s, Δ +0.000s) · AA 80.00 / 69.70 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
+| C-F-PV4 | alpha_qe | ALL 77.88 / 73.38 (Δ +3.85/+3.48 pp, 92.183s, Δ +92.075s) · AG 74.47 / 75.79 (Δ +1.06/+3.55 pp, 36.380s, Δ +36.342s) · GG 91.07 / 89.03 (Δ +4.46/+4.90 pp, 35.619s, Δ +35.575s) · AA 80.00 / 73.12 (Δ +0.00/+3.42 pp, 11.925s, Δ +11.906s) |
+| C-F-PV4 | reranking | ALL 79.81 / 74.32 (Δ +5.77/+4.42 pp, 139.797s, Δ +139.689s) · AG 73.40 / 73.72 (Δ +0.00/+1.48 pp, 37.893s, Δ +37.856s) · GG 92.86 / 87.19 (Δ +6.25/+3.06 pp, 39.211s, Δ +39.168s) · AA 72.50 / 66.60 (Δ -7.50/-3.10 pp, 22.650s, Δ +22.631s) |
 | C-F-E6 | plain | ALL — · AG — · GG — · AA — |
 | C-F-E6 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-E6 | reranking | ALL — · AG — · GG — · AA — |
