@@ -1,5 +1,5 @@
 {
-  "blocked_reason": null,
+  "blocked_reason": "diagnostics: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!; sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/17",
   "code_commit": "cc7c51cf8e9b5bd8efa00d10316713581b7f6085",
   "completion_checks": {
     "alpha_qe": true,
@@ -50,12 +50,12 @@
     "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
     "weight_sha": "8c4612344b5a4f9b844a05e87e4b234b2e464a24b94c1a5d347b8cbdb0bc7a98"
   },
-  "heartbeat_at": "2026-11-29T23:16:58+00:00",
+  "heartbeat_at": "2026-11-29T23:17:22+00:00",
   "id": "C-F-FULL",
   "lease_id": "32950d34adc64c6d8eebe9a89db657f4",
   "model_id": "M06",
   "owner": "wyw211",
-  "phase": "verifying",
+  "phase": "blocked",
   "priority": 0,
   "run_id": "ed7015b6fb77429da5773b348e302271",
   "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
