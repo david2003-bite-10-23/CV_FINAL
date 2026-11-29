@@ -270,8 +270,9 @@
     "owner": null
   },
   "L-R0-OFFICIAL": {
-    "blocker": "Pending additive registry registration and two-member inventory approval",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "decision": "The project owner requested the registered Top-3 task. The workspace, result branches and public weight index contain no reusable LAGPeR M00 E120. Authorized to start a new run after local preflight.",
+    "disposition": "approved_new",
     "experiment_id": "L-R0-OFFICIAL",
     "owner": null
   },

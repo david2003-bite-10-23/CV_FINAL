@@ -186,9 +186,9 @@ class Registry:
         return self.update(EFFICIENCY_TASK, change, lambda a,b: all(a[k] == b[k] for k in
                            ("status", "owner", "lease_id", "measured")))
 
-    def claim(self, key, owner, approved_run=None):
+    def claim(self, key, owner, approved_run=None, *, defer_run=False):
         def change(old):
-            if old["status"] != "TODO":
+            if old["status"] != "TODO" or old.get("owner") is not None:
                 raise Blocked(f"{key} is already {old['status']}")
             if old["phase"] in ("blocked", "paused") or old.get("handoff_to"):
                 raise Blocked(f"{key} needs an explicit retry before claiming")
@@ -196,8 +196,11 @@ class Registry:
                 raise Blocked("Use the recorded handoff to change operators")
             if approved_run and old["run_id"] not in (None, approved_run):
                 raise Blocked("Approved legacy run conflicts with the registered run")
-            return dict(old, status="RUNNING", phase="preflight", owner=owner, lease_id=uuid4().hex,
-                        run_id=old["run_id"] or approved_run or uuid4().hex, heartbeat_at=now(), blocked_reason=None)
+            run_id = old["run_id"] or approved_run
+            if not run_id and not defer_run:
+                run_id = uuid4().hex
+            return dict(old, status="RUNNING", phase="preflight" if run_id else "archive_pending",
+                        owner=owner, lease_id=uuid4().hex, run_id=run_id, heartbeat_at=now(), blocked_reason=None)
         return self.update(key, change, lambda a, b: a["lease_id"] == b["lease_id"] and a["owner"] == owner)
 
     def lease(self, key, owner, lease_id):

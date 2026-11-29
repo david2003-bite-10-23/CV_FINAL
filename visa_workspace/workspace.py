@@ -14,6 +14,7 @@ from .spec import METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
+READY_DISPOSITIONS = ("approved_new", "verified_reuse", "verified_external")
 
 def approval_for(key):
     return read(AUDIT, {}).get(key, {})
@@ -27,8 +28,8 @@ def folder_for(local, key, run_id):
 
 def readiness(spec, local):
     inventory = approval_for(spec["id"])
-    if inventory.get("disposition") not in ("approved_new", "verified_reuse", "verified_external"):
-        return inventory.get("blocker", "Existing-result inventory awaits sign-off")
+    if inventory.get("disposition") not in READY_DISPOSITIONS:
+        return inventory.get("blocker") or "Review existing E120 evidence before starting training"
     if inventory["disposition"] == "verified_reuse":
         if not inventory.get("run_id") or not inventory.get("checkpoint_sha"):
             return "Verified reuse requires its approved original run ID and checkpoint hash"
@@ -66,8 +67,13 @@ class Session:
         if self.row["status"] != "RUNNING" or self.row["owner"] != self.owner:
             raise Blocked("This operation requires the confirmed lease")
         self.token = self.row["lease_id"]
-        self.directory = folder_for(local, key, self.row["run_id"])
         self.next_pulse = 0
+
+    @property
+    def directory(self):
+        if not self.row.get("run_id"):
+            raise Blocked("Task is reserved. Complete the existing-result inventory before starting a run.")
+        return folder_for(self.local, self.key, self.row["run_id"])
 
     def update(self, **fields):
         self.row = self.registry.owned_update(self.key, self.owner, self.token, **fields)
@@ -86,6 +92,11 @@ def e120(session):
     from .evaluation import checkpoint_proof
     return checkpoint_proof(session.directory, session.spec, session.row["run_id"])
 
+def claimable(row, owner):
+    return (row.get("registered") is not False and row["status"] == "TODO" and row.get("owner") is None
+            and row["phase"] not in ("blocked", "paused") and not row.get("handoff_to")
+            and row.get("last_owner") in (None, owner))
+
 def claim(local, key=None):
     url, owner = target(local)
     registry = Registry(url)
@@ -94,28 +105,23 @@ def claim(local, key=None):
         candidate = spec["id"]
         if key and candidate != key:
             continue
-        reason = readiness(spec, local)
-        row = records[candidate]
-        unavailable = (row.get("registered") is False or row["status"] != "TODO" or row["phase"] in ("blocked", "paused")
-                       or row.get("last_owner") not in (None, owner))
-        if reason or unavailable:
+        if not claimable(records[candidate], owner):
             if key:
-                raise Blocked(reason or f"{key} requires retry, handoff, or its current owner")
+                raise Blocked(f"{key} requires registration, retry, handoff, or its current owner")
             continue
+        approval = approval_for(candidate)
+        disposition = approval.get("disposition")
+        if not key:
+            try:
+                if readiness(spec, local):
+                    continue
+                check_claim_local(spec, local, disposition)
+            except (Blocked, OSError, RuntimeError) as exc:
+                print(f"{candidate} 本機檢查未通過：{exc}", file=sys.stderr)
+                continue
         try:
-            approval = approval_for(candidate)
-            manifest = check_claim_local(spec, local, approval["disposition"])
-        except (Blocked, OSError, RuntimeError) as exc:
-            if key:
-                raise
-            print(f"{candidate} 本機檢查未通過：{exc}", file=sys.stderr)
-            continue
-        try:
-            original = approval.get("run_id") if approval.get("disposition") == "verified_reuse" else None
-            row = registry.claim(candidate, owner, approved_run=original)
-            print(f"{candidate} 本機檢查通過，{manifest['images']} 張訓練圖，"
-                  f"{manifest['steps_per_epoch']} batches／epoch", file=sys.stderr)
-            return row
+            original = approval.get("run_id") if disposition == "verified_reuse" else None
+            return registry.claim(candidate, owner, approved_run=original, defer_run=disposition not in READY_DISPOSITIONS)
         except Blocked:
             if key or registry.snapshot()[1][candidate]["status"] == "TODO":
                 raise
@@ -465,7 +471,7 @@ def main(argv=None):
             shared = rows.pop(EFFICIENCY_TASK, None)
             for key, row in rows.items():
                 reason = readiness(SPECS[key], local)
-                if not args.ready or (not reason and row["status"] == "TODO" and row.get("registered") is not False):
+                if not args.ready or (not reason and claimable(row, local.get("owner"))):
                     print(f"{key:10} {row['status']:10} {row['phase']:15} {reason or ''}")
             if shared:
                 ready = len(efficiency_inputs(rows))
@@ -545,6 +551,15 @@ def main(argv=None):
                 "heartbeat", "release", "release-claim", "block", "pause", "handoff-offer"
             ):
                 raise Blocked("Use retry before running stages of a blocked or paused task")
+            if not session.row.get("run_id") and command in ("train", "preflight", "run", "repair"):
+                reason = readiness(session.spec, local)
+                if reason:
+                    raise Blocked(reason)
+                approval = approval_for(session.key)
+                if command == "repair" and approval["disposition"] == "approved_new":
+                    raise Blocked("Repair requires an existing run")
+                original = approval.get("run_id") if approval["disposition"] == "verified_reuse" else None
+                session.update(run_id=original or uuid4().hex, phase="preflight")
             if command == "_train_worker":
                 if not args.smoke:
                     if (approval_for(session.key).get("disposition") != "approved_new"
@@ -565,7 +580,10 @@ def main(argv=None):
                 stopped(session)
                 if command in ("release", "release-claim"):
                     phase = session.row["phase"] if session.row["phase"] in ("blocked", "paused") else "paused"
-                    session.update(status="TODO", phase=phase, owner=None, lease_id=None, last_owner=session.owner)
+                    if not session.row.get("run_id") and session.row["phase"] == "archive_pending":
+                        session.update(status="TODO", phase="archive_pending", owner=None, lease_id=None, last_owner=None)
+                    else:
+                        session.update(status="TODO", phase=phase, owner=None, lease_id=None, last_owner=session.owner)
                 else:
                     session.update(phase="paused" if command == "pause" else "blocked",
                                    blocked_reason=None if command == "pause" else args.reason)

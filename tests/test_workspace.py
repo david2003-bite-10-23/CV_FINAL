@@ -13,6 +13,35 @@ from visa_workspace.settings import Blocked
 from visa_workspace.spec import METHODS, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
+    def test_explicit_claim_reserves_unowned_task_before_inventory_and_keeps_reuse_identity(self):
+        from visa_workspace import workspace
+
+        key = "L-R0-OFFICIAL"
+        todo = dict(status="TODO", phase="archive_pending", owner=None, run_id=None)
+        reserved = dict(status="RUNNING", phase="archive_pending", owner="member", run_id=None, lease_id="lease")
+        registry = SimpleNamespace(snapshot=lambda: ("fixture", {key: todo}))
+        with (patch.object(workspace, "target", return_value=("fixture", "member")),
+              patch.object(workspace, "Registry", return_value=registry),
+              patch.object(workspace, "approval_for", return_value={"disposition": "archive_pending", "blocker": None}),
+              patch.object(workspace, "check_claim_local") as local_check,
+              patch.object(Registry, "claim", return_value=reserved) as claim):
+            registry.claim = claim
+            self.assertEqual(workspace.claim({}, key), reserved)
+            claim.assert_called_once_with(key, "member", approved_run=None, defer_run=True)
+            local_check.assert_not_called()
+
+        registry = Registry("fixture")
+        with patch.object(registry, "update", side_effect=lambda key, change, verify: change(todo)):
+            row = registry.claim(key, "member", defer_run=True)
+        self.assertIsNone(row["run_id"])
+        self.assertEqual(row["phase"], "archive_pending")
+        with patch.object(registry, "update", side_effect=lambda key, change, verify: change(row)):
+            bound = registry.owned_update(key, "member", row["lease_id"], run_id="source-run", phase="preflight")
+        self.assertEqual(bound["run_id"], "source-run")
+        with patch.object(registry, "update", side_effect=lambda key, change, verify: change(bound)):
+            with self.assertRaisesRegex(Blocked, "run_id is immutable"):
+                registry.owned_update(key, "member", row["lease_id"], run_id="other-run")
+
     def test_shared_efficiency_gate_exclusive_claim_and_resume(self):
         from visa_workspace.registry import EFFICIENCY_TASK, efficiency_inputs, process
         from visa_workspace.spec import digest, put

@@ -5,6 +5,7 @@ python scripts/workspace.py list
 python scripts/workspace.py list --ready
 python scripts/workspace.py run --id C-F-FULL --dry-run
 python scripts/workspace.py preflight --local --id C-F-FULL
+python scripts/workspace.py claim --id C-F-FULL
 python scripts/workspace.py claim --auto
 python scripts/workspace.py run-next
 python scripts/workspace.py resume --id C-F-FULL
@@ -15,7 +16,7 @@ python scripts/workspace.py collect
 python scripts/verify_registry_remote.py
 ```
 
-正式命令需已確認的新 GitHub remote、受控 registry-state 和本機 YAML。Init-registry 一次建立 canonical state。先核對兩組員證據再設定 inventory disposition。編輯須留下 provenance 與兩組員核對結果。補結果提交 results 分支，合併 PR 後重新驗收。發布前核對散布權，執行內容掃描。HF token 由個人登入工具保管。更多 CLI 用各子命令 --help。
+正式命令需已確認的新 GitHub remote、受控 registry-state 和本機 YAML。Init-registry 一次建立 canonical state。已登記且可分派的未認領任務可用 `claim --id ID` 取得 Lease。盤點待完成時先保留 Lease，之後依證據綁定 Run ID。`list --ready`、`claim --auto` 和 `run-next` 用於已具備執行條件的工作。設定 inventory disposition 時記錄可取得的原始證據與盤點結論。補結果提交 results 分支，合併 PR 後重新驗收。發布前核對散布權，執行內容掃描。HF token 由個人登入工具保管。更多 CLI 用各子命令 --help。
 
 ## 暫停、阻礙與接手
 
@@ -30,7 +31,7 @@ python scripts/verify_registry_remote.py
 
 以上子命令使用 `python scripts/workspace.py`。Stale 供狀態顯示。未完訓的 run 在原機、原始程式快照續訓。Dashboard、結果表及文件更新可共用同一訓練快照，程式變更時回到原始 Git revision。正式 checkpoint 每兩個 epoch 保留最新完整檔，完訓保留 E120。舊實驗仍留在原處。
 
-兩位組員批准可重用模型後，在 `registry/inventory.json` 登記 `verified_reuse`、原始 `run_id`、`checkpoint_sha`，並在本機 `local.yaml` 的 `reuse_runs` 設定原始目錄。匯入須提供原始 E120、身份、訓練清單、resolved config、provenance 與 SHA256 manifest。已發布的正式 run 可以公開 HF 固定 revision 與已合併證據接續。找不到已批准的權重或證據會保留 blocker。
+確認可重用模型後，在 `registry/inventory.json` 登記 `verified_reuse`、原始 `run_id`、`checkpoint_sha`，並在本機 `local.yaml` 的 `reuse_runs` 設定原始目錄。匯入須提供原始 E120、身份、訓練清單、resolved config、provenance 與 SHA256 manifest。已發布的正式 run 可以公開 HF 固定 revision 與已合併證據接續。找不到已批准的權重或證據會保留 blocker。
 
 舊檔名可在 `reuse_runs` 以 `{path: "...", checkpoint: "model_final.pth", manifest: "original.manifest.json"}` 指定。已核對的 bytes 會複製到原 Run ID 的新目錄，舊檔保留。
 
@@ -59,10 +60,10 @@ python scripts/verify_registry_remote.py
 
 既有 run 保留原始 revision 與訓練指紋。只有 `registry/training_console_compat.json` 中經核對的終端相容版本能沿用原身分，其餘程式變更須回到原始 revision。啟動過且仍未完成第一個 checkpoint 的 run 使用 `train` 從第 1 輪重跑。已有 checkpoint 時使用 `resume`。
 
-認領前會核對本機訓練資料路徑、官方訓練清單與步數。新訓練還會核對初始化權重及 CUDA。本機訓練前檢查在前景執行 `train` 時進行。
+前景執行 `train` 時會先核對本機訓練資料路徑、官方訓練清單與步數，以及初始化權重及 CUDA。自動排程會先檢查本機是否具備執行條件。
 ## LAGPeR 官方 Top-3
 
-合併研究 PR 後，使用 `python scripts/workspace.py register-official-top3` 將新列加到既有 registry。命令只增加 `L-R0-OFFICIAL` 的未認領狀態，重跑會保留該列及既有狀態。兩位組員確認盤點後，沿用 `claim --id L-R0-OFFICIAL`、`train` 和 `resume`。Top-3 完訓後以 `upload --id L-R0-OFFICIAL` 固定 E120 allowlist 並發布權重，匿名驗證之後才執行 `final-eval`，後續同既有驗收流程。
+合併研究 PR 後，使用 `python scripts/workspace.py register-official-top3` 將新列加到既有 registry。命令只增加 `L-R0-OFFICIAL` 的未認領狀態，重跑會保留該列及既有狀態。已登記的未認領 Top-3 可用 `claim --id L-R0-OFFICIAL` 取得 Lease。具備執行條件後沿用 `train` 和 `resume`。Top-3 完訓後以 `upload --id L-R0-OFFICIAL` 固定 E120 allowlist 並發布權重，匿名驗證之後才執行 `final-eval`，後續同既有驗收流程。
 
 如已用舊 revision 開始 Top-2 run，續訓及處理既有 evaluator lock 時回到該 run 的原始相容版。對在 `808aaec` 建立、且已使用新版終端的 `L-R0`，相容版為 `eb96f98`。
 
