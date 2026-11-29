@@ -13,6 +13,69 @@ from visa_workspace.settings import Blocked
 from visa_workspace.spec import METHODS, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
+    def test_shared_efficiency_gate_exclusive_claim_and_resume(self):
+        from visa_workspace.registry import EFFICIENCY_TASK, efficiency_inputs, process
+        from visa_workspace.spec import digest, put
+        with TemporaryDirectory() as directory, TemporaryDirectory() as edit:
+            remote=Path(directory)/"registry.git"
+            subprocess.run(["git","init","--bare","-q",str(remote)],check=True)
+            reg=Registry(str(remote))
+            reg.initialize()
+            _, original=reg.snapshot(include_project=True)
+            self.assertEqual(len(original),len(SPECS)+1)
+            with self.assertRaises(Blocked):
+                reg.claim_efficiency("first",{},"machine")
+            process(edit,"init","-q")
+            reg.fetch(edit)
+            for key,spec in SPECS.items():
+                row=original[key]
+                ident=dict(id=key,spec_sha=digest(spec))
+                row.update(status="RUNNING",current_epoch=120,run_id=key,final_allowlist=dict(
+                    experiment_id=key,epoch=120,run_id=key,identity=ident,weight_sha="a"*64,test_split_sha="b"*64))
+                put(reg.state(edit,key),row)
+            reg.commit(edit,"Fixture locked E120s")
+            process(edit,"push",str(remote),f"HEAD:{reg.branch}")
+            _, before=reg.snapshot()
+            locks=efficiency_inputs(before)
+            self.assertEqual(len(locks),17)
+            def try_claim(owner):
+                try:
+                    return reg.claim_efficiency(owner,locks,"machine")
+                except Blocked:
+                    return None
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                claims=[row for row in executor.map(try_claim,("first","second")) if row]
+            self.assertEqual(len(claims),1)
+            owner,lease=claims[0]["owner"],claims[0]["lease_id"]
+            with self.assertRaises(Blocked):
+                reg.efficiency_update("other",lease,[])
+            reg.efficiency_update(owner,lease,["C-R0"])
+            reg.release_efficiency(owner,lease)
+            with self.assertRaises(Blocked):
+                reg.claim_efficiency(owner,locks,"other-machine")
+            resumed=reg.claim_efficiency(owner,locks,"machine")
+            self.assertEqual(resumed["measured"],["C-R0"])
+            final=reg.efficiency_update(owner,resumed["lease_id"],list(locks))
+            self.assertEqual((final["id"],final["status"]),(EFFICIENCY_TASK,"COMPLETED"))
+            self.assertEqual(reg.snapshot()[1],before)
+
+    def test_incomplete_shared_task_and_individual_measurement_are_blocked(self):
+        from scripts.benchmark import cli
+        from visa_workspace.registry import EFFICIENCY_TASK, initial_efficiency
+        from visa_workspace.workspace import run_stage
+        args=SimpleNamespace(register=False,status=False,missing=False,claim=True)
+        registry=SimpleNamespace(snapshot=lambda **_:("fixture",{EFFICIENCY_TASK:initial_efficiency()}))
+        with (patch("scripts.benchmark.hardware_profile") as gpu,
+              patch("scripts.benchmark.locked_weight") as weight):
+            with self.assertRaisesRegex(Blocked,"waits for locked E120s"):
+                cli(registry,"member",{},args)
+            gpu.assert_not_called()
+            weight.assert_not_called()
+        session=SimpleNamespace(spec=SPECS["C-R0"],local={},directory=Path("."),confirm=lambda:None)
+        with patch("visa_workspace.artifacts.benchmark") as original:
+            self.assertRaisesRegex(Blocked,"Per-model GPU measurements are closed",run_stage,session,"efficiency")
+            original.assert_not_called()
+
     def test_top3_registry_migration_is_additive_and_idempotent(self):
         from visa_workspace.spec import OFFICIAL_TOP3
         with TemporaryDirectory() as folder:
@@ -168,7 +231,8 @@ class ContractTests(unittest.TestCase):
                 run_pipeline(session,repair=True)
                 names=[call.args[-1] for call in stage.call_args_list]
                 self.assertNotIn("train",names)
-                self.assertEqual(names[:2],["final-eval","efficiency"])
+                self.assertEqual(names[:2],["final-eval","diagnostics"])
+                self.assertNotIn("efficiency",names)
 
     def test_actual_git_cas_race_one_winner(self):
         with TemporaryDirectory() as root:

@@ -7,13 +7,13 @@ import sys
 import time
 from uuid import uuid4
 
-from .registry import Registry, initial, now, process, stale, target
+from .registry import EFFICIENCY_TASK, Registry, efficiency_inputs, initial, now, process, stale, target
 from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
 from .spec import METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
-PIPELINE = ("train", "final-eval", "efficiency", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
+PIPELINE = ("train", "final-eval", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
 
 def approval_for(key):
     return read(AUDIT, {}).get(key, {})
@@ -129,10 +129,11 @@ def heartbeat_fields(session, phase, epoch=None):
         fields["current_epoch"] = epoch
     session.pulse(force=True, **fields)
 
-def official_weight(session):
-    return locked_weight(session.spec, session.directory, session.row, session.local)
+def official_weight(session, verify_evaluator=True):
+    return locked_weight(session.spec, session.directory, session.row, session.local,
+                         verify_evaluator=verify_evaluator)
 
-def locked_weight(spec, directory, row, local, verify_train_split=True):
+def locked_weight(spec, directory, row, local, verify_train_split=True, verify_evaluator=True):
     from .artifacts import download, WEIGHTS
     from .datasets import train_manifest
     from .evaluation import checkpoint_proof, evaluator_sha
@@ -148,8 +149,12 @@ def locked_weight(spec, directory, row, local, verify_train_split=True):
         if current_train and train["sha256"] != current_train["sha256"]:
             raise Blocked("Local dataset differs from the original E120 training split")
         fixed = row.get("final_allowlist")
-        if fixed and {k:v for k,v in fixed.items() if k!="test_split_sha"} != lock:
-            raise Blocked("Local E120 differs from the committed evaluation allowlist")
+        if fixed:
+            ignored = {"test_split_sha"}
+            if not verify_evaluator:
+                ignored.add("evaluator_sha")
+            if {k:v for k,v in fixed.items() if k not in ignored} != {k:v for k,v in lock.items() if k not in ignored}:
+                raise Blocked("Local E120 differs from the committed evaluation allowlist")
         lock = fixed or lock
         return path, lock, train, False
     record = read(directory/"hf.json") or next((r for r in read(WEIGHTS, [])
@@ -161,7 +166,7 @@ def locked_weight(spec, directory, row, local, verify_train_split=True):
     if not record:
         raise Blocked("Missing local E120 and a verified, public HF artifact for this run")
     lock = record["lock"]
-    if lock != row.get("final_allowlist") or lock["evaluator_sha"] != evaluator_sha():
+    if lock != row.get("final_allowlist") or (verify_evaluator and lock["evaluator_sha"] != evaluator_sha()):
         raise Blocked("Public weight does not match the published E120 evaluation lock")
     if current_train and current_train["sha256"] != lock["identity"]["manifest_sha"]:
         raise Blocked("Cross-machine training split fingerprint differs")
@@ -193,6 +198,8 @@ def prepare_reuse(session):
 def run_stage(session, stage):
     spec, local, directory = session.spec, session.local, session.directory
     session.confirm()
+    if stage == "efficiency":
+        raise Blocked("Per-model GPU measurements are closed; use the PROJECT-EFFICIENCY lease")
     if stage in ("train", "resume", "preflight"):
         if stage != "preflight" and (prepare_reuse(session) or session.row.get("final_allowlist")):
             official_weight(session)
@@ -246,10 +253,12 @@ def run_stage(session, stage):
         sync_run(session)
         return
     if stage in ("verify", "finalize"):
+        from .benchmarking import import_measurement
         from .results import validate_run
-        checkpoint, lock, train, public = official_weight(session)
+        checkpoint, lock, train, public = official_weight(session, verify_evaluator=False)
         if session.row.get("final_allowlist") != lock or not lock.get("test_split_sha"):
             raise Blocked("Verification requires the committed official test allowlist")
+        import_measurement(spec, directory, lock)
         from .datasets import test_manifest
         from .settings import dataset_inputs
         root, _ = dataset_inputs(spec, local)
@@ -268,6 +277,9 @@ def run_stage(session, stage):
                 print(publish_snapshot(session.registry), flush=True)
             except (Blocked, OSError, RuntimeError, subprocess.SubprocessError) as exc:
                 print(f"Snapshot publication pending; retry snapshot-publish: {exc}", file=sys.stderr)
+        elif not checks["efficiency_canonical"]:
+            session.update(phase="awaiting_efficiency", completion_checks=checks, blocked_reason=None)
+            print(f"{session.key}: E120 saved; waiting for PROJECT-EFFICIENCY", flush=True)
         else:
             raise Blocked("Cannot finalize: " + ", ".join(k for k,v in checks.items() if not v))
         return
@@ -299,14 +311,6 @@ def run_stage(session, stage):
         directory.mkdir(parents=True, exist_ok=True)
         evaluate(spec, directory, root, checkpoint, lock, train, public=public,
                  pulse=lambda: session.pulse(phase="retrieval"))
-    elif stage == "efficiency":
-        from .artifacts import benchmark
-        from .benchmarking import import_measurement
-        existing = read(directory/"efficiency.json", {})
-        if existing.get("weights_sha") != lock["weight_sha"]:
-            session.update(phase="efficiency")
-            benchmark(spec, directory, checkpoint, lock, lambda: session.pulse(phase="efficiency"),public=public)
-        import_measurement(spec, directory, lock)
     elif stage == "upload":
         if session.row.get("final_allowlist") != lock:
             raise Blocked("Publish only an E120 that matches the committed final evaluation lock")
@@ -391,10 +395,14 @@ def accept_handoff(local, key):
     return registry.accept_handoff(key, owner, offer)
 
 def write_snapshot(root, registry):
-    head, rows = registry.snapshot()
+    head, rows = registry.snapshot(include_project=True)
+    project = rows.pop(EFFICIENCY_TASK)
+    project_summary = {key: project[key] for key in ("id", "status", "owner", "phase", "measured")}
+    project_summary["e120_ready"] = len(efficiency_inputs(rows))
     timestamp = now()
     put(root/"registry/snapshot.json", dict(commit=head, captured_at=timestamp,
-        states={key:dict(row, stale=stale(row,timestamp)) for key,row in rows.items()}))
+        states={key:dict(row, stale=stale(row,timestamp)) for key,row in rows.items()},
+        project_tasks={EFFICIENCY_TASK:project_summary}))
 
 def reproduce(args):
     from .artifacts import download, locate_record
@@ -452,12 +460,18 @@ def main(argv=None):
     local, command = local_settings(), args.command
     try:
         if command == "list":
-            rows = Registry(target(local)[0]).snapshot()[1] if args.remote else {
+            rows = Registry(target(local)[0]).snapshot(include_project=True)[1] if args.remote else {
                 key: initial(spec) for key,spec in SPECS.items()}
+            shared = rows.pop(EFFICIENCY_TASK, None)
             for key, row in rows.items():
                 reason = readiness(SPECS[key], local)
                 if not args.ready or (not reason and row["status"] == "TODO" and row.get("registered") is not False):
                     print(f"{key:10} {row['status']:10} {row['phase']:15} {reason or ''}")
+            if shared:
+                ready = len(efficiency_inputs(rows))
+                if not args.ready or (shared["status"] == "TODO" and ready == len(SPECS)):
+                    print(f"{EFFICIENCY_TASK} {shared['status']} {shared['owner'] or '—'} "
+                          f"E120 {ready}/{len(SPECS)}")
         elif command in ("collect", "report"):
             from .results import collect
             collect()

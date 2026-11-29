@@ -8,3 +8,4 @@
 啟動前驗收與現行操作見 [PRE_LAUNCH_AUDIT.md](docs/PRE_LAUNCH_AUDIT.md) 及 [OPERATIONS.md](docs/OPERATIONS.md)。共用 GPU 的效能測量獨立於模型 Lease；每個模型仍須驗收 canonical efficiency。釋放 blocked 或 paused 保留原 Run ID，須明確 retry 或由接手者接受交接。README 由中央資料生成，研究規格以 v1.5 與已批准決策為準。
 
 Agent 依 [GitHub 決策權](PROJECT_RULES.md#github-決策權) 執行單次或常設合併授權。倉庫負責人的常設授權涵蓋已授權工作範圍內的 PR。組員本人可在 GitHub 權限允許的範圍內，直接決定是否提交或合併。
+第 18 個專案任務 `PROJECT-EFFICIENCY` 採獨立 Lease。等全部 17 組 E120 固定且核准電腦可取得全部權重才可認領。模型流程不得啟動新的個別量測；保留既有證據及正在進行的工作。
