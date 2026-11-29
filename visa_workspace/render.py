@@ -109,6 +109,7 @@ def render(metrics, efficiency, training, weights, history):
             return "—"
         return f"{sum(row[metric]*sign for row,sign in values):+.2f}"
     result, status, comparisons = [], [], []
+    post_scores = {"alpha_qe": [], "reranking": []}
     for dataset, protocols in PROTOCOLS.items():
         models = [r for r in SPECS.values() if r["dataset"] == dataset]
         rows = []
@@ -130,11 +131,16 @@ def render(metrics, efficiency, training, weights, history):
             f"{m['model_id']} 來自 `{candidates[m['id']]['external']['repository']}@"
             f"{candidates[m['id']]['external']['commit'][:7]}`，與鎖定規格的差異見該 run 的 provenance.json"
             for m in external) + "。"
+        model_labels = [m["model_id"]+" "+m["label"]+(" †" if m in external else "") for m in models]
         result.append(section(dataset+" 正式 Plain 主表",table(
             ["模型",*protocols],[
             *[[r["label"],*[r["values"].get(p,"—") for p in protocols]] for r in ref_rows],
-            *[[m["model_id"]+" "+m["label"]+(" †" if m in external else ""),
-               *[value(m["id"],p) for p in protocols]] for m in models]]) + note))
+            *[[label, *[value(m["id"],p) for p in protocols]]
+              for m, label in zip(models, model_labels)]]) + note))
+        for method, tables in post_scores.items():
+            scores = [[label, *[value(m["id"], p, method) for p in protocols]]
+                      for m, label in zip(models, model_labels)]
+            tables.append(f"### {dataset}\n\n" + table(["模型", *protocols], scores))
         ids = {r["model_id"]:r["id"] for r in models}
         contrasts = (("預訓練組合與 LR",(("M02",1),("M01",-1))),("4 vs 8 Experts",(("M03",1),("M02",-1))),
                      ("E6−PV4",(("M04",1),("M03",-1))),("E7−PV4",(("M05",1),("M03",-1))),
@@ -210,10 +216,12 @@ def render(metrics, efficiency, training, weights, history):
     overview = overview.replace("<!-- shared-efficiency -->", shared)
     overview = overview.replace("<!-- pilot -->", pilot_summary(history))
     details = "\n".join([*status, section("實驗矩陣",experiment), *comparisons,
-                         section("後處理附表",post), section("效率",hardware),
+                         section("檢索時間與相對 Plain 差值",post), section("效率",hardware),
                          section("Model Zoo",zoo), section("專案完整性",completed)])
     overview = overview.replace("<!-- dashboard -->", "\n".join([
         *result,
+        section("αQE 結果", "\n\n".join(post_scores["alpha_qe"])),
+        section("Re-ranking 結果", "\n\n".join(post_scores["reranking"])),
         "<details>\n<summary>展開進度、完整矩陣、消融、效率與下載</summary>\n\n" + details + "\n</details>\n",
     ]))
     make(ROOT/"README.md",overview)
