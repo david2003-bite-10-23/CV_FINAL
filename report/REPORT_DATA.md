@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `682c7a0d2c79754b6e2b2a0436516bb67809e592`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `f4a20e402c882f5488436154628ba3d312eb7e0d`。
 
 完成 **0/17（0%）**。TODO 13 · RUNNING 4 · COMPLETED 0。
 
-狀態來源 682c7a0d2c79754b6e2b2a0436516bb67809e592，同步時間 2026-11-29T11:59:27+00:00。
+狀態來源 f4a20e402c882f5488436154628ba3d312eb7e0d，同步時間 2026-11-29T19:22:39+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 2/17 | 0/17 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 3/17 | 0/17 |
 
 
 # 研究動機
@@ -76,7 +76,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | 模型 | AG | GA | GAG |
 |---|---|---|---|
 | ViSA published（Table 4） | 41.37 / 30.42 | 35.06 / 33.59 | 25.61 / 20.31 |
-| M01 JX8 | — | — | — |
+| M01 JX8 | 39.63 / 29.05 | 34.01 / 32.42 | 22.72 / 18.30 |
 | M02 PV8 | — | — | — |
 | M03 PV4 | — | — | — |
 | M04 E6 SRCPS | — | — | — |
@@ -177,9 +177,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-Z-FULL | plain | ALL — · AG — · GG — · AA — |
 | C-Z-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-Z-FULL | reranking | ALL — · AG — · GG — · AA — |
-| L-R0 | plain | AG — · GA — · GAG — |
-| L-R0 | alpha_qe | AG — · GA — · GAG — |
-| L-R0 | reranking | AG — · GA — · GAG — |
+| L-R0 | plain | AG 39.63 / 29.05 (Δ +0.00/+0.00 pp, 0.703s, Δ +0.000s) · GA 34.01 / 32.42 (Δ +0.00/+0.00 pp, 0.219s, Δ +0.000s) · GAG 22.72 / 18.30 (Δ +0.00/+0.00 pp, 0.516s, Δ +0.000s) |
+| L-R0 | alpha_qe | AG 40.41 / 33.91 (Δ +0.79/+4.86 pp, 25.813s, Δ +25.110s) · GA 34.60 / 38.53 (Δ +0.59/+6.11 pp, 6.766s, Δ +6.547s) · GAG 23.83 / 21.87 (Δ +1.12/+3.57 pp, 42.000s, Δ +41.484s) |
+| L-R0 | reranking | AG 37.59 / 31.89 (Δ -2.04/+2.83 pp, 31.188s, Δ +30.485s) · GA 31.88 / 35.23 (Δ -2.13/+2.82 pp, 17.172s, Δ +16.953s) · GAG 25.08 / 23.30 (Δ +2.36/+5.00 pp, 46.344s, Δ +45.828s) |
 | L-F-PV8 | plain | AG — · GA — · GAG — |
 | L-F-PV8 | alpha_qe | AG — · GA — · GAG — |
 | L-F-PV8 | reranking | AG — · GA — · GAG — |

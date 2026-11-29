@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha": "afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce",
+  "code_sha": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
+  "dataset": "LAGPeR",
+  "epoch": 120,
+  "evaluator_sha": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+  "experiment_id": "L-R0",
+  "global_step": 38160,
+  "group_ids": [
+    "L-OFFICIAL"
+  ],
+  "model_id": "M01",
+  "resolved_config_sha": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
+  "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+  "seed": 0,
+  "source_kind": "official",
+  "split": "official_test",
+  "split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+  "test_manifest_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+  "verification_level": "raw"
+}

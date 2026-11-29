@@ -1,0 +1,49 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+    "experiment_id": "L-R0",
+    "identity": {
+      "code_sha": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
+      "id": "L-R0",
+      "init_tensor_sha": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a",
+      "init_weight_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
+      "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+      "spec_sha": "831c9ce8eeee1e0752c39f636ecefce546555e501e00ab61c9d43a0f0a2af351",
+      "training_tree": "222a1872379217e98c2c846dcba556fce2f42c2e7c2da81295a50c1ec1c3cc6d"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+    "spec_sha": "831c9ce8eeee1e0752c39f636ecefce546555e501e00ab61c9d43a0f0a2af351",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce"
+  },
+  "sha256": {
+    "alpha_qe.json": "433ac2d75aa6341cb6d83d6aa3fdd333987932b7d2490e3dc9cb6d89e8045548",
+    "commands.md": "fa25d4c74f963dd8af8ec1815fda4a8afbd7f6dd7d8e44a7534b06a255f1e824",
+    "evaluation_identity.json": "d7ace8fc0fe40a4bcca56915a6fc8b016e7042ae2dd423488cdb2d1a0b119d83",
+    "hf.json": "9342451caa8f2f59c047566318b5fb4fd11c6c05caf687b76484ceb3458de94d",
+    "optimizer_groups.json": "907a9d091b38768cc8d04eff2b059499aec6d9b1e78a5cb5a54c79b7923dc4e6",
+    "plain.json": "81d98d38e519faad7a6b913157c9dc6a5bc512ffcd0ec4db085105897a1fdb62",
+    "postproc_cost.json": "7d8935aed9a33ae91696015113066df061576f7d781f63ed5d72ff8872a1d22e",
+    "provenance.json": "c8213f1a68e1e41e56cc5bec023349c5bd900e71a86d367e2b2a757d107bb3c2",
+    "reranking.json": "4e5835831bf9fbcac09cbd1a312eb2f996ef95aaf74d4245e69b77fad5dc5048",
+    "resolved.yaml": "06aa653a21eeae4abf1924bce5d3b9ba69f3b706583c0cb30e34ffab21b93b9f",
+    "test_summary.json": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7",
+    "train.jsonl": "4d028d88cdd862f84df29a273ac13fc5717399b887f29a75ce6543a354fbced8",
+    "train.log": "2f864764d491c81c50e4cbf3057a0de1f1a9d0a7336f5167a83db9ed03cfa623"
+  }
+}
