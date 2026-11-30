@@ -14,7 +14,7 @@
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | 72.44 / 68.73 | 72.34 / 70.04 | 86.61 / 83.83 | 80.00 / 69.04 |
 | M07 Frozen PV8 | — | — | — | — |
-| M09 Frozen Full | — | — | — | — |
+| M09 Frozen Full | 0.00 / 0.26 | 0.00 / 0.10 | 0.00 / 0.46 | 0.00 / 0.59 |
 
 † 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
 

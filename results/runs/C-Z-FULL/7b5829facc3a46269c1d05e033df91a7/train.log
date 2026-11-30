@@ -1,0 +1,358 @@
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:22:09 +0800", "message": "檢查訓練資料與初始化權重"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:22:14 +0800", "message": "執行 B256 訓練前檢查"}
+[11/30 07:22:15 fastreid.modeling.backbones.vision_transformer_multiview_ViSA]: Loading pretrained model from <private-path>
+[11/30 07:22:15 fastreid.modeling.backbones.vision_transformer_multiview_ViSA]: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+<private-path>'cuda', args...)` instead.
+  grad_scaler = GradScaler()
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>'cuda', args...)` instead.
+  with autocast():
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+Preflight C-Z-FULL step 1, finite update False
+Preflight C-Z-FULL step 2, finite update False
+Preflight C-Z-FULL step 3, finite update True
+Preflight C-Z-FULL step 4, finite update False
+Preflight C-Z-FULL step 5, finite update True
+Preflight C-Z-FULL step 6, finite update True
+Preflight C-Z-FULL step 7, finite update True
+Preflight C-Z-FULL step 8, finite update True
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:22:53 +0800", "message": "訓練前檢查通過"}
+[11/30 07:22:54 fastreid.modeling.backbones.vision_transformer_multiview_ViSA]: Loading pretrained model from <private-path>
+[11/30 07:22:54 fastreid.modeling.backbones.vision_transformer_multiview_ViSA]: Some model parameters or buffers are not found in the checkpoint:
+  view_token_sky
+  view_token_ground
+[11/30 07:22:59 fastreid.engine.train_loop]: Starting training from epoch 0
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+<private-path>
+  img = torch.ByteTensor(torch.ByteStorage.from_buffer(pic.tobytes()))
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:27:38 +0800", "message": "C-Z-FULL E001/120 完成 | 平均 loss 48.2543 | 279.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:31:44 +0800", "message": "C-Z-FULL E002/120 完成 | 平均 loss 32.4854 | 245.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:31:44 +0800", "message": "正在儲存 E002 checkpoint"}
+[11/30 07:31:44 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:31:46 +0800", "message": "已儲存 E002 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:35:53 +0800", "message": "C-Z-FULL E003/120 完成 | 平均 loss 27.7770 | 243.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:40:00 +0800", "message": "C-Z-FULL E004/120 完成 | 平均 loss 27.4435 | 246.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:40:00 +0800", "message": "正在儲存 E004 checkpoint"}
+[11/30 07:40:00 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:40:02 +0800", "message": "已儲存 E004 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:44:12 +0800", "message": "C-Z-FULL E005/120 完成 | 平均 loss 27.1752 | 245.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:48:14 +0800", "message": "C-Z-FULL E006/120 完成 | 平均 loss 27.0904 | 242.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:48:14 +0800", "message": "正在儲存 E006 checkpoint"}
+[11/30 07:48:14 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:48:16 +0800", "message": "已儲存 E006 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:52:27 +0800", "message": "C-Z-FULL E007/120 完成 | 平均 loss 26.8617 | 246.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:56:35 +0800", "message": "C-Z-FULL E008/120 完成 | 平均 loss 26.5943 | 248.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:56:35 +0800", "message": "正在儲存 E008 checkpoint"}
+[11/30 07:56:36 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 07:56:37 +0800", "message": "已儲存 E008 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:00:44 +0800", "message": "C-Z-FULL E009/120 完成 | 平均 loss 26.1104 | 242.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:04:53 +0800", "message": "C-Z-FULL E010/120 完成 | 平均 loss 25.4065 | 248.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:04:53 +0800", "message": "正在儲存 E010 checkpoint"}
+[11/30 08:04:53 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:04:55 +0800", "message": "已儲存 E010 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:09:08 +0800", "message": "C-Z-FULL E011/120 完成 | 平均 loss 24.1858 | 248.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:13:12 +0800", "message": "C-Z-FULL E012/120 完成 | 平均 loss 23.6691 | 244.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:13:12 +0800", "message": "正在儲存 E012 checkpoint"}
+[11/30 08:13:13 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:13:14 +0800", "message": "已儲存 E012 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:17:24 +0800", "message": "C-Z-FULL E013/120 完成 | 平均 loss 23.4338 | 244.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:21:36 +0800", "message": "C-Z-FULL E014/120 完成 | 平均 loss 23.1564 | 252.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:21:36 +0800", "message": "正在儲存 E014 checkpoint"}
+[11/30 08:21:36 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:21:38 +0800", "message": "已儲存 E014 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:25:49 +0800", "message": "C-Z-FULL E015/120 完成 | 平均 loss 22.9586 | 246.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:29:53 +0800", "message": "C-Z-FULL E016/120 完成 | 平均 loss 22.8143 | 244.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:29:53 +0800", "message": "正在儲存 E016 checkpoint"}
+[11/30 08:29:53 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:29:55 +0800", "message": "已儲存 E016 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:34:07 +0800", "message": "C-Z-FULL E017/120 完成 | 平均 loss 22.6775 | 247.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:38:14 +0800", "message": "C-Z-FULL E018/120 完成 | 平均 loss 22.5765 | 247.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:38:14 +0800", "message": "正在儲存 E018 checkpoint"}
+[11/30 08:38:14 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:38:16 +0800", "message": "已儲存 E018 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:42:23 +0800", "message": "C-Z-FULL E019/120 完成 | 平均 loss 22.4105 | 242.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:46:30 +0800", "message": "C-Z-FULL E020/120 完成 | 平均 loss 22.3200 | 247.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:46:30 +0800", "message": "正在儲存 E020 checkpoint"}
+[11/30 08:46:31 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:46:32 +0800", "message": "已儲存 E020 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:50:43 +0800", "message": "C-Z-FULL E021/120 完成 | 平均 loss 22.2068 | 246.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:54:44 +0800", "message": "C-Z-FULL E022/120 完成 | 平均 loss 22.1005 | 240.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:54:44 +0800", "message": "正在儲存 E022 checkpoint"}
+[11/30 08:54:44 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:54:46 +0800", "message": "已儲存 E022 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 08:58:54 +0800", "message": "C-Z-FULL E023/120 完成 | 平均 loss 21.9522 | 244.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:03:01 +0800", "message": "C-Z-FULL E024/120 完成 | 平均 loss 21.9610 | 246.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:03:01 +0800", "message": "正在儲存 E024 checkpoint"}
+[11/30 09:03:01 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:03:03 +0800", "message": "已儲存 E024 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:07:11 +0800", "message": "C-Z-FULL E025/120 完成 | 平均 loss 21.8111 | 244.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:11:16 +0800", "message": "C-Z-FULL E026/120 完成 | 平均 loss 21.7169 | 244.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:11:16 +0800", "message": "正在儲存 E026 checkpoint"}
+[11/30 09:11:16 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:11:18 +0800", "message": "已儲存 E026 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:15:28 +0800", "message": "C-Z-FULL E027/120 完成 | 平均 loss 21.6358 | 245.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:19:32 +0800", "message": "C-Z-FULL E028/120 完成 | 平均 loss 21.5547 | 244.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:19:32 +0800", "message": "正在儲存 E028 checkpoint"}
+[11/30 09:19:33 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:19:34 +0800", "message": "已儲存 E028 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:23:43 +0800", "message": "C-Z-FULL E029/120 完成 | 平均 loss 21.4399 | 243.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:27:48 +0800", "message": "C-Z-FULL E030/120 完成 | 平均 loss 21.3915 | 245.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:27:48 +0800", "message": "正在儲存 E030 checkpoint"}
+[11/30 09:27:48 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:27:50 +0800", "message": "已儲存 E030 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:32:00 +0800", "message": "C-Z-FULL E031/120 完成 | 平均 loss 21.2214 | 245.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:36:02 +0800", "message": "C-Z-FULL E032/120 完成 | 平均 loss 21.1407 | 241.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:36:02 +0800", "message": "正在儲存 E032 checkpoint"}
+[11/30 09:36:02 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:36:04 +0800", "message": "已儲存 E032 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:40:13 +0800", "message": "C-Z-FULL E033/120 完成 | 平均 loss 21.0927 | 245.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:44:21 +0800", "message": "C-Z-FULL E034/120 完成 | 平均 loss 21.0128 | 248.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:44:21 +0800", "message": "正在儲存 E034 checkpoint"}
+[11/30 09:44:22 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:44:23 +0800", "message": "已儲存 E034 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:48:29 +0800", "message": "C-Z-FULL E035/120 完成 | 平均 loss 20.9767 | 241.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:52:35 +0800", "message": "C-Z-FULL E036/120 完成 | 平均 loss 20.9571 | 246.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:52:35 +0800", "message": "正在儲存 E036 checkpoint"}
+[11/30 09:52:36 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:52:37 +0800", "message": "已儲存 E036 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 09:56:49 +0800", "message": "C-Z-FULL E037/120 完成 | 平均 loss 20.8566 | 247.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:00:53 +0800", "message": "C-Z-FULL E038/120 完成 | 平均 loss 20.8125 | 243.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:00:53 +0800", "message": "正在儲存 E038 checkpoint"}
+[11/30 10:00:53 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:00:55 +0800", "message": "已儲存 E038 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:05:06 +0800", "message": "C-Z-FULL E039/120 完成 | 平均 loss 20.7817 | 247.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:09:13 +0800", "message": "C-Z-FULL E040/120 完成 | 平均 loss 20.7145 | 247.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:09:13 +0800", "message": "正在儲存 E040 checkpoint"}
+[11/30 10:09:14 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:09:15 +0800", "message": "已儲存 E040 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:13:26 +0800", "message": "C-Z-FULL E041/120 完成 | 平均 loss 20.6498 | 246.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:17:31 +0800", "message": "C-Z-FULL E042/120 完成 | 平均 loss 20.6161 | 245.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:17:31 +0800", "message": "正在儲存 E042 checkpoint"}
+[11/30 10:17:31 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:17:33 +0800", "message": "已儲存 E042 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:21:46 +0800", "message": "C-Z-FULL E043/120 完成 | 平均 loss 20.5932 | 248.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:25:53 +0800", "message": "C-Z-FULL E044/120 完成 | 平均 loss 20.5253 | 247.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:25:53 +0800", "message": "正在儲存 E044 checkpoint"}
+[11/30 10:25:53 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:25:55 +0800", "message": "已儲存 E044 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:30:05 +0800", "message": "C-Z-FULL E045/120 完成 | 平均 loss 20.5382 | 244.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:34:17 +0800", "message": "C-Z-FULL E046/120 完成 | 平均 loss 20.4428 | 252.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:34:17 +0800", "message": "正在儲存 E046 checkpoint"}
+[11/30 10:34:17 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:34:19 +0800", "message": "已儲存 E046 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:38:33 +0800", "message": "C-Z-FULL E047/120 完成 | 平均 loss 20.4325 | 250.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:42:39 +0800", "message": "C-Z-FULL E048/120 完成 | 平均 loss 20.4239 | 246.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:42:39 +0800", "message": "正在儲存 E048 checkpoint"}
+[11/30 10:42:40 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:42:42 +0800", "message": "已儲存 E048 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:46:56 +0800", "message": "C-Z-FULL E049/120 完成 | 平均 loss 20.3646 | 250.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:51:05 +0800", "message": "C-Z-FULL E050/120 完成 | 平均 loss 20.3272 | 249.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:51:05 +0800", "message": "正在儲存 E050 checkpoint"}
+[11/30 10:51:06 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:51:07 +0800", "message": "已儲存 E050 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:55:19 +0800", "message": "C-Z-FULL E051/120 完成 | 平均 loss 20.2583 | 247.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:59:28 +0800", "message": "C-Z-FULL E052/120 完成 | 平均 loss 20.2045 | 249.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:59:28 +0800", "message": "正在儲存 E052 checkpoint"}
+[11/30 10:59:28 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 10:59:30 +0800", "message": "已儲存 E052 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:03:43 +0800", "message": "C-Z-FULL E053/120 完成 | 平均 loss 20.2166 | 249.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:07:53 +0800", "message": "C-Z-FULL E054/120 完成 | 平均 loss 20.1288 | 249.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:07:53 +0800", "message": "正在儲存 E054 checkpoint"}
+[11/30 11:07:53 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:07:55 +0800", "message": "已儲存 E054 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:12:08 +0800", "message": "C-Z-FULL E055/120 完成 | 平均 loss 20.1057 | 248.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:16:18 +0800", "message": "C-Z-FULL E056/120 完成 | 平均 loss 20.0586 | 250.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:16:18 +0800", "message": "正在儲存 E056 checkpoint"}
+[11/30 11:16:19 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:16:20 +0800", "message": "已儲存 E056 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:20:33 +0800", "message": "C-Z-FULL E057/120 完成 | 平均 loss 20.0450 | 248.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:24:38 +0800", "message": "C-Z-FULL E058/120 完成 | 平均 loss 19.9961 | 245.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:24:38 +0800", "message": "正在儲存 E058 checkpoint"}
+[11/30 11:24:39 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:24:40 +0800", "message": "已儲存 E058 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:28:53 +0800", "message": "C-Z-FULL E059/120 完成 | 平均 loss 19.9653 | 248.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:33:01 +0800", "message": "C-Z-FULL E060/120 完成 | 平均 loss 19.9185 | 247.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:33:01 +0800", "message": "正在儲存 E060 checkpoint"}
+[11/30 11:33:01 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:33:03 +0800", "message": "已儲存 E060 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:37:14 +0800", "message": "C-Z-FULL E061/120 完成 | 平均 loss 19.8867 | 246.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:41:22 +0800", "message": "C-Z-FULL E062/120 完成 | 平均 loss 19.8606 | 247.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:41:22 +0800", "message": "正在儲存 E062 checkpoint"}
+[11/30 11:41:22 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:41:24 +0800", "message": "已儲存 E062 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:45:36 +0800", "message": "C-Z-FULL E063/120 完成 | 平均 loss 19.8285 | 248.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:49:44 +0800", "message": "C-Z-FULL E064/120 完成 | 平均 loss 19.8369 | 247.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:49:44 +0800", "message": "正在儲存 E064 checkpoint"}
+[11/30 11:49:44 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:49:46 +0800", "message": "已儲存 E064 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:53:56 +0800", "message": "C-Z-FULL E065/120 完成 | 平均 loss 19.7664 | 245.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:58:04 +0800", "message": "C-Z-FULL E066/120 完成 | 平均 loss 19.7400 | 248.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:58:04 +0800", "message": "正在儲存 E066 checkpoint"}
+[11/30 11:58:04 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 11:58:06 +0800", "message": "已儲存 E066 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:02:19 +0800", "message": "C-Z-FULL E067/120 完成 | 平均 loss 19.6921 | 248.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:06:25 +0800", "message": "C-Z-FULL E068/120 完成 | 平均 loss 19.6800 | 246.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:06:25 +0800", "message": "正在儲存 E068 checkpoint"}
+[11/30 12:06:25 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:06:27 +0800", "message": "已儲存 E068 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:10:40 +0800", "message": "C-Z-FULL E069/120 完成 | 平均 loss 19.6083 | 248.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:14:51 +0800", "message": "C-Z-FULL E070/120 完成 | 平均 loss 19.6300 | 250.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:14:51 +0800", "message": "正在儲存 E070 checkpoint"}
+[11/30 12:14:51 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:14:53 +0800", "message": "已儲存 E070 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:19:05 +0800", "message": "C-Z-FULL E071/120 完成 | 平均 loss 19.6024 | 247.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:23:13 +0800", "message": "C-Z-FULL E072/120 完成 | 平均 loss 19.5727 | 248.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:23:13 +0800", "message": "正在儲存 E072 checkpoint"}
+[11/30 12:23:14 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:23:16 +0800", "message": "已儲存 E072 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:27:29 +0800", "message": "C-Z-FULL E073/120 完成 | 平均 loss 19.5413 | 249.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:31:37 +0800", "message": "C-Z-FULL E074/120 完成 | 平均 loss 19.4752 | 247.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:31:37 +0800", "message": "正在儲存 E074 checkpoint"}
+[11/30 12:31:37 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:31:39 +0800", "message": "已儲存 E074 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:35:52 +0800", "message": "C-Z-FULL E075/120 完成 | 平均 loss 19.4793 | 249.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:40:03 +0800", "message": "C-Z-FULL E076/120 完成 | 平均 loss 19.4628 | 250.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:40:03 +0800", "message": "正在儲存 E076 checkpoint"}
+[11/30 12:40:03 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:40:05 +0800", "message": "已儲存 E076 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:44:19 +0800", "message": "C-Z-FULL E077/120 完成 | 平均 loss 19.4707 | 250.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:48:26 +0800", "message": "C-Z-FULL E078/120 完成 | 平均 loss 19.4060 | 246.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:48:26 +0800", "message": "正在儲存 E078 checkpoint"}
+[11/30 12:48:26 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:48:28 +0800", "message": "已儲存 E078 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:52:41 +0800", "message": "C-Z-FULL E079/120 完成 | 平均 loss 19.4272 | 249.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:56:53 +0800", "message": "C-Z-FULL E080/120 完成 | 平均 loss 19.3540 | 251.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:56:53 +0800", "message": "正在儲存 E080 checkpoint"}
+[11/30 12:56:53 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 12:56:55 +0800", "message": "已儲存 E080 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:01:06 +0800", "message": "C-Z-FULL E081/120 完成 | 平均 loss 19.3297 | 247.5s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:05:16 +0800", "message": "C-Z-FULL E082/120 完成 | 平均 loss 19.3477 | 249.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:05:16 +0800", "message": "正在儲存 E082 checkpoint"}
+[11/30 13:05:16 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:05:18 +0800", "message": "已儲存 E082 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:09:34 +0800", "message": "C-Z-FULL E083/120 完成 | 平均 loss 19.2998 | 251.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:13:44 +0800", "message": "C-Z-FULL E084/120 完成 | 平均 loss 19.2730 | 250.1s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:13:44 +0800", "message": "正在儲存 E084 checkpoint"}
+[11/30 13:13:44 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:13:46 +0800", "message": "已儲存 E084 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:17:59 +0800", "message": "C-Z-FULL E085/120 完成 | 平均 loss 19.2555 | 249.1s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:22:09 +0800", "message": "C-Z-FULL E086/120 完成 | 平均 loss 19.2638 | 250.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:22:09 +0800", "message": "正在儲存 E086 checkpoint"}
+[11/30 13:22:09 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:22:11 +0800", "message": "已儲存 E086 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:26:25 +0800", "message": "C-Z-FULL E087/120 完成 | 平均 loss 19.1785 | 249.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:30:31 +0800", "message": "C-Z-FULL E088/120 完成 | 平均 loss 19.1969 | 246.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:30:31 +0800", "message": "正在儲存 E088 checkpoint"}
+[11/30 13:30:31 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:30:33 +0800", "message": "已儲存 E088 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:34:48 +0800", "message": "C-Z-FULL E089/120 完成 | 平均 loss 19.1745 | 250.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:38:58 +0800", "message": "C-Z-FULL E090/120 完成 | 平均 loss 19.1323 | 250.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:38:58 +0800", "message": "正在儲存 E090 checkpoint"}
+[11/30 13:38:58 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:39:00 +0800", "message": "已儲存 E090 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:43:14 +0800", "message": "C-Z-FULL E091/120 完成 | 平均 loss 19.1916 | 249.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:47:23 +0800", "message": "C-Z-FULL E092/120 完成 | 平均 loss 19.1387 | 249.1s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:47:23 +0800", "message": "正在儲存 E092 checkpoint"}
+[11/30 13:47:24 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:47:25 +0800", "message": "已儲存 E092 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:51:39 +0800", "message": "C-Z-FULL E093/120 完成 | 平均 loss 19.0982 | 249.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:55:49 +0800", "message": "C-Z-FULL E094/120 完成 | 平均 loss 19.0868 | 249.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:55:49 +0800", "message": "正在儲存 E094 checkpoint"}
+[11/30 13:55:49 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 13:55:51 +0800", "message": "已儲存 E094 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:00:03 +0800", "message": "C-Z-FULL E095/120 完成 | 平均 loss 19.0833 | 248.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:04:13 +0800", "message": "C-Z-FULL E096/120 完成 | 平均 loss 19.0879 | 250.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:04:13 +0800", "message": "正在儲存 E096 checkpoint"}
+[11/30 14:04:13 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:04:15 +0800", "message": "已儲存 E096 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:08:31 +0800", "message": "C-Z-FULL E097/120 完成 | 平均 loss 19.0561 | 251.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:12:40 +0800", "message": "C-Z-FULL E098/120 完成 | 平均 loss 19.0353 | 249.1s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:12:40 +0800", "message": "正在儲存 E098 checkpoint"}
+[11/30 14:12:40 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:12:42 +0800", "message": "已儲存 E098 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:16:59 +0800", "message": "C-Z-FULL E099/120 完成 | 平均 loss 19.0538 | 252.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:21:10 +0800", "message": "C-Z-FULL E100/120 完成 | 平均 loss 18.9971 | 251.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:21:10 +0800", "message": "正在儲存 E100 checkpoint"}
+[11/30 14:21:10 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:21:12 +0800", "message": "已儲存 E100 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:25:25 +0800", "message": "C-Z-FULL E101/120 完成 | 平均 loss 18.9986 | 248.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:29:34 +0800", "message": "C-Z-FULL E102/120 完成 | 平均 loss 18.9861 | 248.9s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:29:34 +0800", "message": "正在儲存 E102 checkpoint"}
+[11/30 14:29:34 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:29:36 +0800", "message": "已儲存 E102 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:33:50 +0800", "message": "C-Z-FULL E103/120 完成 | 平均 loss 19.0369 | 249.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:38:00 +0800", "message": "C-Z-FULL E104/120 完成 | 平均 loss 18.9207 | 250.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:38:00 +0800", "message": "正在儲存 E104 checkpoint"}
+[11/30 14:38:01 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:38:03 +0800", "message": "已儲存 E104 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:42:15 +0800", "message": "C-Z-FULL E105/120 完成 | 平均 loss 18.9701 | 247.8s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:46:27 +0800", "message": "C-Z-FULL E106/120 完成 | 平均 loss 18.9641 | 252.1s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:46:27 +0800", "message": "正在儲存 E106 checkpoint"}
+[11/30 14:46:27 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:46:29 +0800", "message": "已儲存 E106 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:50:44 +0800", "message": "C-Z-FULL E107/120 完成 | 平均 loss 18.9426 | 250.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:54:52 +0800", "message": "C-Z-FULL E108/120 完成 | 平均 loss 18.9096 | 248.0s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:54:52 +0800", "message": "正在儲存 E108 checkpoint"}
+[11/30 14:54:52 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:54:54 +0800", "message": "已儲存 E108 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 14:59:08 +0800", "message": "C-Z-FULL E109/120 完成 | 平均 loss 18.8962 | 250.1s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:03:18 +0800", "message": "C-Z-FULL E110/120 完成 | 平均 loss 18.9255 | 250.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:03:18 +0800", "message": "正在儲存 E110 checkpoint"}
+[11/30 15:03:19 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:03:20 +0800", "message": "已儲存 E110 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:07:35 +0800", "message": "C-Z-FULL E111/120 完成 | 平均 loss 18.8808 | 250.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:11:44 +0800", "message": "C-Z-FULL E112/120 完成 | 平均 loss 18.8585 | 249.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:11:44 +0800", "message": "正在儲存 E112 checkpoint"}
+[11/30 15:11:44 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:11:46 +0800", "message": "已儲存 E112 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:16:02 +0800", "message": "C-Z-FULL E113/120 完成 | 平均 loss 18.9199 | 251.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:20:13 +0800", "message": "C-Z-FULL E114/120 完成 | 平均 loss 18.8993 | 250.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:20:13 +0800", "message": "正在儲存 E114 checkpoint"}
+[11/30 15:20:13 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:20:15 +0800", "message": "已儲存 E114 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:24:26 +0800", "message": "C-Z-FULL E115/120 完成 | 平均 loss 18.8563 | 246.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:28:37 +0800", "message": "C-Z-FULL E116/120 完成 | 平均 loss 18.8837 | 251.4s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:28:37 +0800", "message": "正在儲存 E116 checkpoint"}
+[11/30 15:28:38 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:28:39 +0800", "message": "已儲存 E116 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:32:55 +0800", "message": "C-Z-FULL E117/120 完成 | 平均 loss 18.8666 | 251.6s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:37:04 +0800", "message": "C-Z-FULL E118/120 完成 | 平均 loss 18.8887 | 248.3s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:37:04 +0800", "message": "正在儲存 E118 checkpoint"}
+[11/30 15:37:04 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:37:06 +0800", "message": "已儲存 E118 checkpoint"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:41:20 +0800", "message": "C-Z-FULL E119/120 完成 | 平均 loss 18.8877 | 249.7s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:45:32 +0800", "message": "C-Z-FULL E120/120 完成 | 平均 loss 18.8865 | 252.2s"}
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:45:32 +0800", "message": "正在儲存 E120 checkpoint"}
+[11/30 15:45:32 fastreid.utils.checkpoint]: Saving checkpoint to <private-path>
+@VISA_TRAIN {"kind": "message", "timestamp": "2026-11-30 15:45:34 +0800", "message": "已儲存 E120 checkpoint"}
+[11/30 15:45:38 fastreid.engine.hooks]: Overall training speed: 23998 iterations in 8:13:22 (1.2335 s / it)
+[11/30 15:45:38 fastreid.engine.hooks]: Total training time: 8:22:12 (0:08:50 on hooks)

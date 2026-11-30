@@ -1,0 +1,28 @@
+{
+  "data_id_count": 2500,
+  "data_image_count": 51451,
+  "dataloader_workers": 8,
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "os": "Windows-11-10.0.26200-SP0",
+    "torch": "2.7.1+cu128"
+  },
+  "identity": {
+    "code_sha": "dc7bb9c7b026553e9291a65da22a18a457f20216",
+    "id": "C-Z-FULL",
+    "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+    "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+    "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+    "num_classes": 2500,
+    "resolved_config_sha": "621f2c4a7b968b28b6bcf3ab325c43783853377d87171907616d305b849744a4",
+    "run_id": "7b5829facc3a46269c1d05e033df91a7",
+    "spec_sha": "71e126a6ee0fd802e322513bce3fc5746d51297fce1ee4c5bdded84559e0bbe5",
+    "training_tree": "7015e5ac65441ce378f4cf55c36abfcf863a01c7ce6f234e1ce7a1ab756a668b"
+  },
+  "loaded_init_file_sha": "4f562d20a555d61e4677d940b8b49785c952226646a1a25d72595b4ddcd87a12",
+  "steps_per_epoch": 200,
+  "timestamp": "2026-11-29T23:22:14+00:00",
+  "total_steps": 24000
+}
