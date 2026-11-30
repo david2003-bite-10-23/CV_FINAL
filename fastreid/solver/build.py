@@ -189,6 +189,7 @@ def build_optimizer(cfg, model, contiguous=True):
         pretrained_lr_factor=cfg.SOLVER.PRETRAINED_LR_FACTOR,
         pretrained_prefixes=tuple(cfg.SOLVER.PRETRAINED_PREFIXES),
         freeze_layers=cfg.MODEL.FREEZE_LAYERS if cfg.SOLVER.FREEZE_ITERS > 0 else [],
+        view_token_lr_factor=cfg.SOLVER.VIEW_TOKEN_LR_FACTOR,
     )
 
     if contiguous:
@@ -222,6 +223,7 @@ def get_default_optimizer_params(
         freeze_layers: Optional[list] = [],
         pretrained_lr_factor: Optional[float] = 1.0,
         pretrained_prefixes: tuple = (),
+        view_token_lr_factor: float = 1.0,
 ):
     """
     Get default param list for optimizer, with support for a few types of
@@ -239,6 +241,7 @@ def get_default_optimizer_params(
             ``{"embedding": {"lr": 0.01, "weight_decay": 0.1}}`` will set the LR and
             weight decay values for all module parameters named `embedding`.
         freeze_layers: layer names for freezing.
+        view_token_lr_factor: multiplier of the base LR for the ViSA sky and ground view tokens.
     For common detection models, ``weight_decay_norm`` is the only option
     needed to be set. ``bias_lr_factor,weight_decay_bias`` are legacy settings
     from Detectron1 that are not found useful.
@@ -307,6 +310,9 @@ def get_default_optimizer_params(
             if pretrained_lr_factor != 1.0 and any(
                     name.startswith(p) for p in pretrained_prefixes):
                 hyperparams["lr"] = hyperparams.get("lr", base_lr) * pretrained_lr_factor
+            if view_token_lr_factor != 1.0 and name in (
+                    "backbone.base.view_token_sky", "backbone.base.view_token_ground"):
+                hyperparams["lr"] = base_lr * view_token_lr_factor
             freeze_status = "normal"
             # Search freeze layer names, it must match from beginning, so use `match` not `search`
             for pattern in layer_names_pattern:
