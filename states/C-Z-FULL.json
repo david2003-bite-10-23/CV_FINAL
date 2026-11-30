@@ -1,5 +1,5 @@
 {
-  "blocked_reason": null,
+  "blocked_reason": "sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19",
   "code_commit": "dc7bb9c7b026553e9291a65da22a18a457f20216",
   "completion_checks": {
     "alpha_qe": true,
@@ -50,12 +50,12 @@
     "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
     "weight_sha": "6c14359525a0a5ff0f493ac1866127153f2c692ef85aad2c21fafd3468096ba6"
   },
-  "heartbeat_at": "2026-11-30T08:12:17+00:00",
+  "heartbeat_at": "2026-11-30T08:12:40+00:00",
   "id": "C-Z-FULL",
   "lease_id": "4138c714578e48f69f7070b7b54ee57b",
   "model_id": "M09",
   "owner": "wyw211",
-  "phase": "verifying",
+  "phase": "blocked",
   "priority": 0,
   "run_id": "7b5829facc3a46269c1d05e033df91a7",
   "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
