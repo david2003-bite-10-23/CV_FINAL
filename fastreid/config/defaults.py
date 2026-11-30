@@ -330,6 +330,7 @@ _C.SOLVER.HEADS_LR_FACTOR = 1.
 # LR multiplier for parameters under these module-name prefixes (pretrained ViT and
 # its copied last block). 1.0 = official. Used by the PersonViT (P2) pilots.
 _C.SOLVER.PRETRAINED_LR_FACTOR = 1.0
+_C.SOLVER.VIEW_TOKEN_LR_FACTOR = 1.0
 _C.SOLVER.PRETRAINED_PREFIXES = ["backbone.base.", "backbone.b1."]
 
 _C.SOLVER.MOMENTUM = 0.9

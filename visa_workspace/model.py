@@ -50,8 +50,9 @@ def optimizer_evidence(cfg, model, optimizer, wrapper):
     if groups or included != {name for name, p in model.named_parameters() if p.requires_grad}:
         raise Blocked("Actual optimizer groups do not match trainable parameters")
     rates = {name: group["lr"] for group in actual for name in group["names"]}
-    if any(rates.get(name) != cfg.SOLVER.BASE_LR for name in VIEW_TOKENS):
-        raise Blocked("Trainable ViSA View Tokens must use the base learning rate")
+    view_token_lr = cfg.SOLVER.BASE_LR * cfg.SOLVER.VIEW_TOKEN_LR_FACTOR
+    if any(rates.get(name) != view_token_lr for name in VIEW_TOKENS):
+        raise Blocked("Trainable ViSA View Tokens must use the locked learning rate")
     return actual
 
 def train_frozen(self, mode=True):
@@ -124,6 +125,7 @@ def resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=None
     cfg.DATALOADER.NUM_WORKERS = workers
     cfg.SOLVER.IMS_PER_BATCH = spec["batch"]
     cfg.SOLVER.PRETRAINED_LR_FACTOR = spec["pretrained_lr_factor"]
+    cfg.SOLVER.VIEW_TOKEN_LR_FACTOR = 0.2 if backbone.WORKSPACE_PV else 1.0
     cfg.SOLVER.PRETRAINED_PREFIXES = [*ENCODER_MODULES, *ENCODER_TOKENS]
     cfg.SOLVER.CHECKPOINT_PERIOD = spec["checkpoint_period"]
     cfg.SOLVER.AMP.ENABLED = True

@@ -1,5 +1,7 @@
 # ViSA 正式實驗啟動前工程驗收
 
+下方為原始稽核紀錄。2026-11-30 的 View Token LR 修訂見 [決策紀錄](DECISIONS.md)。
+
 基準為 [v1.5](specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md)、[已批准決策](DECISIONS.md) 與本次驗收要求。正式矩陣仍是 CARGO、LAGPeR 各八組，沿用官方底座與已定案的超參數。本次沒有正式 E120、Pilot、測試集評分或正式效率結果。
 
 | 項目 | 原始問題與位置 | 修正及已核對內容 | 仍需取得的真實證據 |

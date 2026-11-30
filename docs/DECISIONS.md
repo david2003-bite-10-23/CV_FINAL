@@ -1,5 +1,7 @@
 # 決策紀錄
 
+- 2026-11-30 倉庫負責人核准新版 PersonViT（E240）run 的兩個 View Tokens 採 0.0016（base LR 0.008 × 0.2），適用 CARGO、LAGPeR 的全部 PersonViT 組，含 Frozen。JX View Tokens 使用 0.008。既有 run 的實際配置與程式版本按原始證據追溯。已完訓的 C-F-FULL（`ed7015b6fb77429da5773b348e302271`）兩個 View Tokens 均為 0.008，C-F-PV4 已匯入 run 的兩個 View Tokens 為 0.0016。比較兩組時須記錄此差異。
+
 - 2026-11-30 倉庫負責人取消模型任務認領的雙人盤點簽核。已登記、可分派且無持有者的任務可直接指定 ID 認領。開訓前仍盤點並優先復用既有 E120。LAGPeR `L-R0-OFFICIAL` 經本機與遠端盤點，目前無可復用 Top-3 E120，登記為 `approved_new`。
 - 2026-11-28 採 v1.5 為唯一施工規格。正式訓練固定兩資料集各八組。歷史 CARGO Pilot 181 steps 保留於歷史。
 - 先施工於獨立本機工作區。新公開 GitHub 專案的目標與帳號待核實。HF namespace 可由組員後續核准切換。

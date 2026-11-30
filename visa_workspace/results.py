@@ -150,6 +150,8 @@ def efficiency_valid(row, lock, canonical=False):
     return True
 
 def training_valid(spec, folder, lock, train):
+    import yaml
+
     cfg = folder/"resolved.yaml"
     identity = lock["identity"]
     provenance = read(folder/"provenance.json", {})
@@ -162,17 +164,31 @@ def training_valid(spec, folder, lock, train):
         type(group.get("lr")) not in (float, int) or group["lr"] <= 0 for group in groups
     ):
         return False
+    resolved_config = cfg.read_text(encoding="utf-8")
+    try:
+        config = yaml.safe_load(resolved_config)
+    except yaml.YAMLError:
+        return False
+    if not isinstance(config, dict) or not isinstance(config.get("SOLVER", {}), dict):
+        return False
+    solver = config.get("SOLVER", {})
+    recorded_factor = "VIEW_TOKEN_LR_FACTOR" in solver
+    if spec["frozen"] or recorded_factor:
+        from .model import VIEW_TOKENS
+        factor = 0.2 if recorded_factor and spec["initialization"] == "E240" else 1.0
+        if solver.get("VIEW_TOKEN_LR_FACTOR", 1.0) != factor:
+            return False
+        rates = {name: group["lr"] for group in groups for name in group["names"]}
+        if any(rates.get(name) != .008 * factor for name in VIEW_TOKENS):
+            return False
     if spec["frozen"]:
         frozen = read(folder/"frozen_parameters.json", {})
         parameters = frozen.get("parameters", {})
-        from .model import VIEW_TOKENS
-        rates = {name: group["lr"] for group in groups for name in group["names"]}
         if (not parameters or set(parameters) & rates.keys()
             or not re.fullmatch(r"[0-9a-f]{64}", frozen.get("sha256", ""))
-            or frozen.get("excluded_from_optimizer") is not True
-            or any(rates.get(name) != .008 for name in VIEW_TOKENS)):
+            or frozen.get("excluded_from_optimizer") is not True):
             return False
-    if (digest(cfg.read_text(encoding="utf-8")) != identity["resolved_config_sha"]
+    if (digest(resolved_config) != identity["resolved_config_sha"]
         or provenance.get("identity") != identity or train.get("sha256") != identity["manifest_sha"]
         or provenance.get("total_steps") != lock["step"] or lock["step"] != 120*train["steps_per_epoch"]):
         return False

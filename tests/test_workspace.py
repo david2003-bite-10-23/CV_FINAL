@@ -634,7 +634,7 @@ class ModelTests(unittest.TestCase):
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
                      if line[:2] in ("+ ","- ")}
-            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","WORKSPACE_PV","TOP_K"})
+            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"})
 
     def test_real_optimizer_and_training_components_for_all_configs(self):
         import gc
@@ -652,7 +652,8 @@ class ModelTests(unittest.TestCase):
                     optimizer,wrapper=build_optimizer(cfg,model)
                     groups=optimizer_evidence(cfg,model,optimizer,wrapper)
                     rates={name: group["lr"] for group in groups for name in group["names"]}
-                    self.assertEqual({rates[name] for name in VIEW_TOKENS},{cfg.SOLVER.BASE_LR})
+                    expected_view_lr = 0.0016 if spec["initialization"] == "E240" else 0.008
+                    self.assertEqual({rates[name] for name in VIEW_TOKENS}, {expected_view_lr})
                     if spec["frozen"]:
                         self.assertFalse(set(frozen_names(model)) & rates.keys())
                     else:
