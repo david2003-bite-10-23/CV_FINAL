@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 40,
-  "heartbeat_at": "2026-11-30T06:48:55+00:00",
+  "current_epoch": 41,
+  "heartbeat_at": "2026-11-30T07:04:04+00:00",
   "id": "L-R0-OFFICIAL",
   "lease_id": "5eaca765ee844bbb99295daefa9dd151",
   "model_id": "M00",
