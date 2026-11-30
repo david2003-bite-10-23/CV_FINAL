@@ -16,18 +16,19 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": null,
-  "heartbeat_at": "2026-11-30T09:12:16+00:00",
+  "current_epoch": 0,
+  "heartbeat_at": "2026-11-30T09:13:14+00:00",
   "id": "C-F-PV8",
   "lease_id": "a6c03a221e8e4a9384c94b2da230a46a",
   "model_id": "M02",
   "owner": "wyw211",
-  "phase": "preflight",
+  "phase": "training",
   "priority": 1,
   "run_id": "bad79572a548401095817dfabb5c347d",
   "split_sha256": null,
   "status": "RUNNING",
   "target_epoch": 120,
   "training_head": "857bf2b0ab6d559d01a4bc9adc796c0ddbdcccf4",
-  "training_machine": "95e316a90beb423d95e6483feae48ffc"
+  "training_machine": "95e316a90beb423d95e6483feae48ffc",
+  "training_started": true
 }
