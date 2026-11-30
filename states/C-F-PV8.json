@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 58,
-  "heartbeat_at": "2026-11-30T14:18:39+00:00",
+  "current_epoch": 60,
+  "heartbeat_at": "2026-11-30T14:28:31+00:00",
   "id": "C-F-PV8",
   "lease_id": "a6c03a221e8e4a9384c94b2da230a46a",
   "model_id": "M02",
