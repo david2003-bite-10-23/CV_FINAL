@@ -1,0 +1,55 @@
+{
+  "aggregate_lines": [
+    734,
+    753,
+    789,
+    790,
+    794,
+    796,
+    800,
+    802
+  ],
+  "cache_key": "230f8d64caa3e7e2f3361c8342fa8973483cb3e88063ff227acbfda890da8845",
+  "cache_source": "verified full Router cache reused by v4.1",
+  "coefficients": "Router and Aggregate use same coefficients because the model passes Router weights directly into _compute_expert_output and broadcasts them over tokens/channels.",
+  "counts": {
+    "aerial": 22338,
+    "ground": 29113,
+    "shared": 51451
+  },
+  "files": {
+    "aerial": "a7698dae8cfea087926fb8afeaee06f53ea1983bcd6e58bd22925f7c07a4e28e",
+    "ground": "aeaaa49e0d4d1a35620a15051fe76b0b9dc1854a6f4b5ef9413fc2e6a853c016",
+    "shared": "d3bfc8fa7b1efbf17ef86a7792392da848fe7d2707767d0668c3a79f5b1b02a0"
+  },
+  "router_lines": [
+    235,
+    246,
+    249,
+    254,
+    255,
+    266,
+    278
+  ],
+  "rows_sha": "89bbf2724fd6fdd24bf5bdc73b27e29a7bbb4de81cd437cf427ed42a604a77ae",
+  "source": "fastreid/modeling/backbones/vision_transformer_multiview_ViSA.py",
+  "source_sha": "04f5bdb91af743bdae5c6fcd431ba8d37d2f47cc470c1a52f026f39e7b225fab",
+  "split": {
+    "counts": {
+      "fit": {
+        "Aerial": 20108,
+        "Ground": 26259
+      },
+      "held": {
+        "Aerial": 2230,
+        "Ground": 2854
+      }
+    },
+    "fit_ids": 2250,
+    "formal_train_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+    "held_ids": 250,
+    "rows_sha": "89bbf2724fd6fdd24bf5bdc73b27e29a7bbb4de81cd437cf427ed42a604a77ae",
+    "split_sha": "7a23f70a7c00ad0c405fe31749fb258153ed6ffbbc3193f645a302689ce67822"
+  },
+  "tensor": "Router [N,2] scalar coefficients, broadcast [N,1,1] over expert tokens/channels"
+}

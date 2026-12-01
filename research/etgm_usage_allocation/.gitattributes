@@ -1,0 +1,4 @@
+reports/** -text
+reports/**/report.md whitespace=-blank-at-eof,cr-at-eol
+configs/** -text
+versions/** -text
