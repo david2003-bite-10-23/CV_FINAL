@@ -1,0 +1,37 @@
+{
+  "cache_run": "4f5b20597a961c6c",
+  "checkpoint": "C-R0",
+  "checkpoint_sha256": "79ed8d316757aa1e1cca3f21cd7b920d0001ffb6e11b18d685bc9a1176af39d0",
+  "code": {
+    "jx_baseline.py": "1db1d5059d4dbf4cc6fb9bef1c38123d21e935a888145343f2268f3264d3806b",
+    "run_weights.py": "180239c6c0d32bd161b248935afa8495af86a00cc93b382847ca7c4d8a497d31",
+    "stats_rank.py": "9bdbf501be60d4f7e52d35002f26e2b4f625ad1497701d4ba2c9eef8c1cb8858",
+    "test_synthetic.py": "4f1f769fd305605f8327c9329a2b603214cee83c529eb4c3eb90d1ba5b032f16",
+    "weight_report.py": "f5b9b091151191edb37cffcc42574815cb271017c220cd4d45adea8c2dd092ea"
+  },
+  "config_sha": "bb7fa3266948749de079a7cd22f529845211f758cf2c90861a8b494fea997dd3",
+  "extract_settings": {
+    "batch_size": 32,
+    "device": "cuda",
+    "workers": 0
+  },
+  "finished_at": "2026-12-01T20:24:09+0800",
+  "groups": {
+    "aerial": "DONE",
+    "ground": "DONE",
+    "shared": "DONE"
+  },
+  "numpy": "1.26.4",
+  "previous_run": null,
+  "ratio": 1.0,
+  "reused_code": {
+    "entry.py": "283f8b129883465d2c5da58c1a929aa49aa0a09b694bbd56678abfe34a963032",
+    "inputs.py": "9a15cbda22ba97a55c214eb44daaf3a82c2c12b582c56548e105bcf7558468fe",
+    "numerics.py": "a85421fa6cec0e89a6fadebdead29fbeaf46ffd352c54487ba541ee6483533a3"
+  },
+  "seed": 42,
+  "source_sha": "04f5bdb91af743bdae5c6fcd431ba8d37d2f47cc470c1a52f026f39e7b225fab",
+  "status": "DONE",
+  "top_k": 2,
+  "torch": "2.11.0+cu126"
+}

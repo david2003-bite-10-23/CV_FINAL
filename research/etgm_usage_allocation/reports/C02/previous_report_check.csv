@@ -1,0 +1,6 @@
+﻿group,expert,old_first,actual_first,old_second,actual_second,old_weight,actual_weight,difference,tolerance,shared_rank_identity,source,status
+shared,2,5084,5084,0,0,0.92101,0.9210128533082759,2.8533082758741557e-06,5.1e-06,True,v4.1 specification transcription,MATCH
+aerial,1,1332,1332,894,894,0.52296,0.5229595414259408,-4.585740591700471e-07,5.1e-06,,v4.1 specification transcription,MATCH
+aerial,3,898,898,1324,1324,0.4757,0.47569835046454095,-1.6495354590584377e-06,5.1e-06,,v4.1 specification transcription,MATCH
+ground,1,2037,2037,785,785,0.58402,0.5840179304826716,-2.0695173283957757e-06,5.1e-06,,v4.1 specification transcription,MATCH
+ground,6,817,817,1932,1932,0.40574,0.40574422537411237,4.2253741123765565e-06,5.1e-06,,v4.1 specification transcription,MATCH
