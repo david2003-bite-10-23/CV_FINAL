@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/17（0%）**。TODO 10 · RUNNING 7 · COMPLETED 0。
+完成 **0/17（0%）**。TODO 9 · RUNNING 8 · COMPLETED 0。
 
-狀態來源 8238768303ce827cc0a02f85862485ca3fddf0fe，同步時間 2026-12-01T00:16:20+00:00。
+狀態來源 c74880ecf43198044ee7564c702cfb0ff4b7b2a5，同步時間 2026-12-01T13:24:51+00:00。
 
 ## 正式訓練 Checklist
 
@@ -19,7 +19,7 @@
 | M01 JX8（`C-R0`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M02 PV8（`C-F-PV8`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M03 PV4（`C-F-PV4`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M04 E6 SRCPS（`C-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M04 E6 SRCPS（`C-F-E6`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M05 E7 MLP/Switch（`C-F-E7`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M06 Full（`C-F-FULL`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M07 Frozen PV8（`C-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
@@ -44,7 +44,7 @@
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 6/17 | 0/17 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 7/17 | 0/17 |
 
 
 ## 模型架構
@@ -105,7 +105,7 @@
 | M01 JX8 † | 68.91 / 64.59 | 69.15 / 68.16 | 85.71 / 82.02 | 77.50 / 66.99 |
 | M02 PV8 | 73.08 / 69.31 | 72.34 / 71.02 | 87.50 / 84.43 | 82.50 / 69.76 |
 | M03 PV4 † | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 |
-| M04 E6 SRCPS | — | — | — | — |
+| M04 E6 SRCPS | 72.76 / 68.55 | 74.47 / 71.74 | 87.50 / 83.85 | 82.50 / 69.22 |
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | 72.44 / 68.73 | 72.34 / 70.04 | 86.61 / 83.83 | 80.00 / 69.04 |
 | M07 Frozen PV8 | — | — | — | — |
@@ -137,7 +137,7 @@
 | M01 JX8 † | 73.40 / 69.02 | 73.40 / 72.15 | 87.50 / 84.54 | 72.50 / 68.52 |
 | M02 PV8 | 78.53 / 73.61 | 77.66 / 75.86 | 90.18 / 88.57 | 85.00 / 73.38 |
 | M03 PV4 † | 77.88 / 73.38 | 74.47 / 75.79 | 91.07 / 89.03 | 80.00 / 73.12 |
-| M04 E6 SRCPS | — | — | — | — |
+| M04 E6 SRCPS | 76.92 / 72.66 | 75.53 / 75.70 | 90.18 / 88.74 | 82.50 / 71.34 |
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | 77.24 / 72.91 | 77.66 / 76.07 | 89.29 / 87.87 | 80.00 / 71.46 |
 | M07 Frozen PV8 | — | — | — | — |
@@ -166,7 +166,7 @@
 | M01 JX8 † | 70.83 / 66.81 | 72.34 / 73.71 | 85.71 / 82.81 | 60.00 / 57.02 |
 | M02 PV8 | 79.81 / 72.94 | 73.40 / 72.25 | 85.71 / 84.08 | 77.50 / 70.05 |
 | M03 PV4 † | 79.81 / 74.32 | 73.40 / 73.72 | 92.86 / 87.19 | 72.50 / 66.60 |
-| M04 E6 SRCPS | — | — | — | — |
+| M04 E6 SRCPS | 76.92 / 71.38 | 72.34 / 72.34 | 85.71 / 84.38 | 72.50 / 66.98 |
 | M05 E7 MLP/Switch | — | — | — | — |
 | M06 Full | 75.64 / 71.53 | 75.53 / 73.99 | 88.39 / 85.41 | 75.00 / 70.63 |
 | M07 Frozen PV8 | — | — | — | — |
@@ -194,13 +194,13 @@
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
+| M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | final-eval: Local E120 differs from the committed evaluation allowlist; diagnostics: Local E120 differs from the committed evaluation allowlist; upload: Local E120 differs from the committed evaluation allowlist; repro-check: Local E120 differs from the committed evaluation allowlist |
 | M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | — |
+| M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | — |
 | M06 | Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
-| M09 | Frozen Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19 |
+| M09 | Frozen Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19 |
 
 ## LAGPeR 進度
 
@@ -244,10 +244,10 @@
 |---|---|---|---|---|
 | 預訓練組合與 LR | +4.17 / +4.73 | +3.19 / +2.86 | +1.79 / +2.41 | +5.00 / +2.77 |
 | 4 vs 8 Experts | +0.96 / +0.59 | +1.06 / +1.22 | -0.89 / -0.30 | -2.50 / -0.06 |
-| E6−PV4 | — / — | — / — | — / — | — / — |
+| E6−PV4 | -1.28 / -1.35 | +1.06 / -0.50 | +0.89 / -0.28 | +2.50 / -0.48 |
 | E7−PV4 | — / — | — / — | — / — | — / — |
 | Full−E7 | — / — | — / — | — / — | — / — |
-| Full−E6 | — / — | — / — | — / — | — / — |
+| Full−E6 | -0.32 / +0.17 | -2.13 / -1.70 | -0.89 / -0.03 | -2.50 / -0.18 |
 | 交互作用 | — / — | — / — | — / — | — / — |
 | Frozen Full−Frozen PV8 | — / — | — / — | — / — | — / — |
 | Frozen PV8−PV8 | — / — | — / — | — / — | — / — |
@@ -282,9 +282,9 @@
 | C-F-PV4 | plain | ALL 74.04 / 69.90 (Δ +0.00/+0.00 pp, 0.108s, Δ +0.000s) · AG 73.40 / 72.24 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 86.61 / 84.13 (Δ +0.00/+0.00 pp, 0.044s, Δ +0.000s) · AA 80.00 / 69.70 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
 | C-F-PV4 | alpha_qe | ALL 77.88 / 73.38 (Δ +3.85/+3.48 pp, 92.183s, Δ +92.075s) · AG 74.47 / 75.79 (Δ +1.06/+3.55 pp, 36.380s, Δ +36.342s) · GG 91.07 / 89.03 (Δ +4.46/+4.90 pp, 35.619s, Δ +35.575s) · AA 80.00 / 73.12 (Δ +0.00/+3.42 pp, 11.925s, Δ +11.906s) |
 | C-F-PV4 | reranking | ALL 79.81 / 74.32 (Δ +5.77/+4.42 pp, 139.797s, Δ +139.689s) · AG 73.40 / 73.72 (Δ +0.00/+1.48 pp, 37.893s, Δ +37.856s) · GG 92.86 / 87.19 (Δ +6.25/+3.06 pp, 39.211s, Δ +39.168s) · AA 72.50 / 66.60 (Δ -7.50/-3.10 pp, 22.650s, Δ +22.631s) |
-| C-F-E6 | plain | ALL — · AG — · GG — · AA — |
-| C-F-E6 | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-F-E6 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-E6 | plain | ALL 72.76 / 68.55 (Δ +0.00/+0.00 pp, 0.066s, Δ +0.000s) · AG 74.47 / 71.74 (Δ +0.00/+0.00 pp, 0.040s, Δ +0.000s) · GG 87.50 / 83.85 (Δ +0.00/+0.00 pp, 0.040s, Δ +0.000s) · AA 82.50 / 69.22 (Δ +0.00/+0.00 pp, 0.018s, Δ +0.000s) |
+| C-F-E6 | alpha_qe | ALL 76.92 / 72.66 (Δ +4.17/+4.11 pp, 73.583s, Δ +73.517s) · AG 75.53 / 75.70 (Δ +1.06/+3.96 pp, 27.059s, Δ +27.018s) · GG 90.18 / 88.74 (Δ +2.68/+4.89 pp, 27.138s, Δ +27.098s) · AA 82.50 / 71.34 (Δ +0.00/+2.13 pp, 9.116s, Δ +9.098s) |
+| C-F-E6 | reranking | ALL 76.92 / 71.38 (Δ +4.17/+2.83 pp, 83.361s, Δ +83.295s) · AG 72.34 / 72.34 (Δ -2.13/+0.60 pp, 31.195s, Δ +31.155s) · GG 85.71 / 84.38 (Δ -1.79/+0.53 pp, 31.446s, Δ +31.407s) · AA 72.50 / 66.98 (Δ -10.00/-2.24 pp, 13.897s, Δ +13.878s) |
 | C-F-E7 | plain | ALL — · AG — · GG — · AA — |
 | C-F-E7 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-E7 | reranking | ALL — · AG — · GG — · AA — |
@@ -348,7 +348,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | C-R0 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/030d9302434ea9aab1dad4126102c780331e6e57/CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors) | 1051.5 MiB | `79ed8d316757` |
 | C-F-PV8 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/056b23e9591158dbe3b7d727130b43efe5c36916/CARGO/M02/bad79572a548401095817dfabb5c347d/model.safetensors) | 1051.5 MiB | `33826c685321` |
 | C-F-PV4 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94/CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors) | 726.4 MiB | `45d45db8033c` |
-| C-F-E6 | Pending | — | — |
+| C-F-E6 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/087d8f023f6a9dd9afab76151b117158959af1e6/CARGO/M04/2fe616a54f354f3887fe6779fe800c1a/model.safetensors) | 726.4 MiB | `5298982553e7` |
 | C-F-E7 | Pending | — | — |
 | C-F-FULL | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/0e3a2f747159a5a76b3f637a730e936f012977ce/CARGO/M06/ed7015b6fb77429da5773b348e302271/model.safetensors) | 726.9 MiB | `e906e9a37191` |
 | C-Z-PV8 | Pending | — | — |
