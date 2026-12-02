@@ -41,10 +41,10 @@ def evaluator_sha():
     from . import model, srcps
     from fastreid.modeling.backbones import vision_transformer_multiview_ViSA as backbone
     from fastreid.modeling.meta_arch import baseline_multi_view_ViSA as architecture
-    return digest([sha(path) for path in (
-        __file__, rank.__file__, compute_dist.__file__, model.__file__, srcps.__file__,
-        backbone.__file__, architecture.__file__
-    )])
+    sources = [__file__, rank.__file__, compute_dist.__file__, model.__file__, srcps.__file__,
+               backbone.__file__, architecture.__file__]
+    sources.extend(Path(__file__).with_name(name) for name in ("dmgf_v2.py", "dmgf_depth.py"))
+    return digest([sha(path) for path in sources])
 
 def checkpoint_proof(folder, spec, run_id, checkpoint_name="E120.pth", proof_name="E120.manifest.json"):
     path = folder/checkpoint_name
@@ -114,7 +114,12 @@ def extract(model, cfg, root, test, cache, key, pulse=None):
             if str(arrays["key"]) == key and arrays["paths"].tolist() == list(unique):
                 return dict(zip(unique, arrays["features"], strict=True)), float(arrays["seconds"])
         raise Blocked("Feature cache provenance differs")
-    data = CommDataset(list(unique.values()), build_transforms(cfg, is_train=False), relabel=False)
+    transform = build_transforms(cfg, is_train=False)
+    if hasattr(model.backbone, "dmgf"):
+        from .dmgf_depth import DepthDataset
+        data = DepthDataset(list(unique.values()), transform, model.workspace_depth_db, root, relabel=False)
+    else:
+        data = CommDataset(list(unique.values()), transform, relabel=False)
     loader, _ = build_reid_test_loader(data, cfg.TEST.IMS_PER_BATCH, 0, num_workers=0)
     features = []
     start = time.monotonic()
@@ -181,9 +186,28 @@ def _evaluate(spec, folder, root, weight, lock, train, public, pulse):
                     global_step=lock["step"], seed=spec["seed"], code_sha=lock["identity"]["code_sha"],
                     resolved_config_sha=config_hash, split_sha=test["sha256"], checkpoint_sha=lock["weight_sha"],
                     evaluator_sha=lock["evaluator_sha"], source_kind="official", verification_level="raw")
+    cache_inputs = []
+    if spec.get("dmgf"):
+        from .dmgf_depth import prepare_cache
+        keys = {row[0] for split in test["protocols"].values() for row in (*split["query"], *split["gallery"])}
+        def announce(msg):
+            print(f"[{now()}] {msg}", flush=True)
+            if pulse:
+                pulse()
+        depth_db, depth_sha = prepare_cache(spec["dataset"], root, "official_test", test["sha256"],
+                                            keys, notify=announce)
+        cache_inputs.append(depth_sha)
+        proof = dict(sha256=depth_sha, split_sha=test["sha256"])
+        proof_path = folder/"test_depth_cache.json"
+        if proof_path.is_file() and read(proof_path) != proof:
+            raise Blocked("DMGF test depth differs from the original evaluation inputs")
+        put(proof_path, proof)
+        identity["test_depth_sha"] = depth_sha
     model, cfg = load_model(spec, lock["identity"], weight, public=public)
+    if spec.get("dmgf"):
+        model.workspace_depth_db = depth_db
     features, seconds = extract(model, cfg, root, test, folder/"features.npz",
-                                digest([identity, cfg.dump(), sha(weight)]), pulse)
+                                digest([identity, cfg.dump(), sha(weight), *cache_inputs]), pulse)
     hardware = device_info()
     costs = read(folder / "postproc_cost.json", {})
     for method in METHODS:

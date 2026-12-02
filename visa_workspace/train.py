@@ -150,10 +150,11 @@ def recover_log(folder, epoch):
     os.replace(pending, path)
 
 class Trainer(DefaultTrainer):
-    def __init__(self, cfg, spec, data, root, folder, identity, heartbeat=None, progress=None):
+    def __init__(self, cfg, spec, data, root, folder, identity, heartbeat=None, progress=None, depth_db=None):
         self.spec, self.data, self.root = spec, data, root
         self.folder, self.identity, self.heartbeat = folder, identity, heartbeat
         self.progress = progress
+        self.depth_db = depth_db
         super().__init__(cfg)
         if self.iters_per_epoch != data["steps_per_epoch"]:
             raise Blocked("Trainer steps differ from locked manifest")
@@ -188,7 +189,12 @@ class Trainer(DefaultTrainer):
         if cfg.DATASETS.TESTS or cfg.DATASETS.COMBINEALL:
             raise Blocked("Training config enables official test data")
         tensors = [(str(self.root / file), pid, cam, view) for file, pid, cam, view in self.data["rows"]]
-        data = CommDataset(tensors, build_transforms(cfg, is_train=True), relabel=True)
+        transform = build_transforms(cfg, is_train=True)
+        if self.spec.get("dmgf"):
+            from .dmgf_depth import DepthDataset
+            data = DepthDataset(tensors, transform, self.depth_db, self.root, relabel=True)
+        else:
+            data = CommDataset(tensors, transform, relabel=True)
         self.sampler = ReplaySampler(data.img_items, self.spec["batch"], self.spec["instances"], seed=self.spec["seed"])
         return data_build.build_reid_train_loader(data, sampler=self.sampler, total_batch_size=self.spec["batch"],
                                                  num_workers=cfg.DATALOADER.NUM_WORKERS)
@@ -355,6 +361,15 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
         raise Blocked("Commit the exact code and resolved spec before running the train worker")
     pinned, tree = training_revision(folder, head, expected=training_head)
     identity = training_identity(spec, manifest, portable, pinned)
+    depth_db = None
+    if spec.get("dmgf"):
+        from .dmgf_depth import prepare_cache
+        notify = (lambda msg: progress("message", message=msg)) if progress else print
+        with device_writer():
+            depth_db, depth_sha = prepare_cache(spec["dataset"], root, "official_train",
+                                                manifest["sha256"], [row[0] for row in manifest["rows"]],
+                                                local, notify)
+        identity["train_depth_sha"] = depth_sha
     folder.mkdir(parents=True, exist_ok=True)
     saved = read(folder / "identity.json")
     if saved and "init_tensor_sha" not in saved:
@@ -388,7 +403,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
                 progress("message", message=f"執行 B{spec['batch']} 訓練前檢查")
             seed_all_rng(spec["seed"])
             cfg = resolved(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
-            trainer = Trainer(cfg, spec, manifest, root, folder, identity)
+            trainer = Trainer(cfg, spec, manifest, root, folder, identity, depth_db=depth_db)
             trial(trainer, folder)
             del trainer
             gc.collect()
@@ -401,7 +416,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
             raise Blocked("Existing E120 requires repair or evaluation, never retraining")
         seed_all_rng(spec["seed"])
         cfg = resolved(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
-        trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat, progress)
+        trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat, progress, depth_db=depth_db)
         if checkpoints:
             last = checkpoints[-1]
             committed = read(last.with_suffix(".manifest.json"), {})

@@ -64,7 +64,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M02 PV8 | — | — | — | — |
 | M03 PV4 † | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 |
 | M04 E6 SRCPS | 72.76 / 68.55 | 74.47 / 71.74 | 87.50 / 83.85 | 82.50 / 69.22 |
-| M05 E7 MLP/Switch | — | — | — | — |
+| M05 P04 DMGF V2 | — | — | — | — |
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
@@ -81,7 +81,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M02 PV8 | — | — | — |
 | M03 PV4 | — | — | — |
 | M04 E6 SRCPS | — | — | — |
-| M05 E7 MLP/Switch | — | — | — |
+| M05 P04 DMGF V2 | — | — | — |
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |

@@ -17,7 +17,7 @@ RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
 FILES = (*TRAIN_FILES, "frozen_parameters.json", "train.log", "plain.json", "alpha_qe.json", "test_summary.json",
          "reranking.json", "efficiency.json", "efficiency_canonical.json", "postproc_cost.json", "hf.json",
-         "verification.json", "evaluation_identity.json", "reproducibility.json", "diagnostics.json")
+         "verification.json", "evaluation_identity.json", "reproducibility.json", "diagnostics.json", "test_depth_cache.json")
 
 def destination(spec, lock):
     return RESULTS/"runs"/spec["id"]/lock["run_id"]
@@ -215,6 +215,13 @@ def validate_run(spec, folder, lock, train, public=False, official=None):
     official_counts = {protocol: dict(n_query=len(rows["query"]), n_gallery=len(rows["gallery"]),
                         n_valid_query=rows["valid_queries"])
                        for protocol, rows in (official or {}).get("protocols", {}).items()}
+    if spec.get("dmgf"):
+        depth = read(folder/"test_depth_cache.json", {})
+        if (not re.fullmatch(r"[0-9a-f]{64}", depth.get("sha256", ""))
+            or depth.get("sha256") != evaluation.get("test_depth_sha")
+            or depth.get("split_sha") != lock["test_split_sha"]
+            or not re.fullmatch(r"[0-9a-f]{64}", lock["identity"].get("train_depth_sha", ""))):
+            methods = dict.fromkeys(METHODS, False)
     if (not official_counts or official["sha256"] != lock["test_split_sha"]
         or official_counts != summary.get("protocols")):
         methods = dict.fromkeys(METHODS, False)

@@ -75,6 +75,12 @@ def configure(model, spec):
     if backbone.top_k != formal_top_k(spec) or backbone.gtop_k != 64 or backbone.graph_per_query:
         raise Blocked("Base model does not have the locked graph and routing configuration")
     backbone.workspace_e6 = spec["e6"]
+    if spec.get("dmgf"):
+        from .dmgf_v2 import DMGFV2
+        grid = backbone.base.patch_embed
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(spec["seed"])
+            backbone.dmgf = DMGFV2(spec["stride"], (grid.num_y, grid.num_x)).to(next(backbone.parameters()).device)
     if spec["e7"]:
         with torch.random.fork_rng(devices=[]):
             torch.random.default_generator.manual_seed(spec["seed"])

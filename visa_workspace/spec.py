@@ -45,6 +45,8 @@ def matrix():
                        "reranking":{"k1":20,"k2":6,"lambda":.3}}, required_checks=list(CHECKS))
 
 SPECS = {item["id"]: item for item in matrix()}
+for key in ("C-F-E7", "L-F-E7"):
+    SPECS[key].update(label="P04 DMGF V2", e7=False, dmgf="p04-v2")
 SPECS[OFFICIAL_TOP3] = dict(SPECS["L-R0"], id=OFFICIAL_TOP3, model_id="M00",
                             label="Official JX8 Top-3", expert_top_k=3)
 PV622 = "C-F-PV622"
