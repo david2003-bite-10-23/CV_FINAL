@@ -15,3 +15,5 @@
 # Preserve the byte-identical retrieval profile used by the committed evaluation lock.
 /protocols/lagper-retrieval-e20-v1.json -text -eol
 /results/retrieval/** -text -eol
+# Retain exact analysis sources used for the SGPS result fingerprints.
+/research/sgps_offline/*.py -text -eol

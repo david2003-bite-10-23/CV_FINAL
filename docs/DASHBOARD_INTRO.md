@@ -83,6 +83,12 @@ C-R0 Shared 的 5E 在歷史 held-out 自排序為 89.9685%，在 fitting 固定
 
 <!-- etgm-usage:end -->
 
+## SGPS 離線分析
+
+CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。INV／SPE 原生 Top-64 平均共選 29.86 個 patch（46.66%），加入 CLIP-DINOiser 語意分數後為 27.88 個（43.56%）。
+
+[分析程式與重現方式](research/sgps_offline/README.md) · [報告、分視角統計與圖表](research/sgps_offline/results/REPORT.md)
+
 ## 正式結果
 
 [αQE 結果](#αqe-結果) · [Re-ranking 結果](#re-ranking-結果)
