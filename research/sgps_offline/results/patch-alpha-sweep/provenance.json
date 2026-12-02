@@ -1,0 +1,32 @@
+{
+  "checkpoint_sha": "45d45db8033cf85d7cd33d92351da3f4f586f759e3d9faa793cd6baea35d92f7",
+  "split_sha": "7a23f70a7c00ad0c405fe31749fb258153ed6ffbbc3193f645a302689ce67822",
+  "split_file_sha": "1bbe90d317c53aab2fa5fbca6f92857c4171d7fb67d232b1ef0f6b98503506e7",
+  "evaluator_sha": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+  "source_sha": {
+    "evaluate_sgps_training_free.py": "26050c944ed93bc98bbbdb9e7dd67d68296127dfd940c8e60d53f5a6bf739f8d",
+    "analyze_sgps_e120.py": "baf7a6b20444789654ce0606b2ef424bc53b1f25bdce4f6a074d0b96069c73db",
+    "models.py": "78162e126c8c04f86752381b453754af6b35c26b21f8575d049849ff3d028511",
+    "numerics.py": "414423289c3d69bf226347cf71aadd05d7eb51700df87cf7e00bc4fdae93eb73"
+  },
+  "evidence": {
+    "status": "TRAIN_SEEN_IN_SAMPLE",
+    "images": 5084,
+    "ids": 250,
+    "n_training_images": 51451,
+    "n_training_ids": 2500,
+    "training_source": "CARGO official train",
+    "train_manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42"
+  },
+  "commit": "ad95c3a3a0c48b4c1ba720dd8f6e9a91206fc2ac",
+  "cache_sha": "7a0e93f93ee3f3b0446040624a2d5697f81ec3f0a585ed13c40bb891f4969523",
+  "batch_size": 8,
+  "device": "cuda",
+  "torch": "2.11.0+cu126",
+  "run_fingerprint": "231e3cff4bc841a9d4684ee97cbba5069d06701054985f91a6283c602af753aa",
+  "published_sha256": {
+    "REPORT.md": "ab4a80732d5a44b313fed6b0095c1de60e41a4cce8729689629134de0206806c",
+    "metrics.csv": "c8990f49f3ab8c37f33275ce4dcee98ca5bb84cc9df46aab0cad11ab932c703b",
+    "selection_stats.csv": "8fcb2421db4959ab6ed42aed847a2ef6d19933e9eccc975e31d01faa7a9e7584"
+  }
+}

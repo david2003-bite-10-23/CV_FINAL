@@ -1,0 +1,51 @@
+{
+  "split": "CARGO official train camera sample",
+  "checkpoint_sha": "589a599d0af7ba127701cbfb76940ca1ee15c2b268d59f860ee7d818b54cfa88",
+  "all_top48_preserved": true,
+  "groups": {
+    "ALL": {
+      "n": 260,
+      "intersection_native": 32.488461538461536,
+      "intersection_srcps": 28.49230769230769,
+      "INV": {
+        "baseline": 0.534100850728842,
+        "improved": 0.5141034122843009
+      },
+      "SPE": {
+        "baseline": 0.5364616137284499,
+        "improved": 0.5148214266850398
+      }
+    },
+    "Aerial": {
+      "n": 100,
+      "intersection_native": 31.96,
+      "intersection_srcps": 27.66,
+      "INV": {
+        "baseline": 0.5347752445936202,
+        "improved": 0.5137372928857803
+      },
+      "SPE": {
+        "baseline": 0.535940571129322,
+        "improved": 0.5121580427885055
+      }
+    },
+    "Ground": {
+      "n": 160,
+      "intersection_native": 32.81875,
+      "intersection_srcps": 29.0125,
+      "INV": {
+        "baseline": 0.5336793545633555,
+        "improved": 0.5143322369083763
+      },
+      "SPE": {
+        "baseline": 0.5367872653529048,
+        "improved": 0.5164860416203737
+      }
+    }
+  },
+  "sources": {
+    "results/runs/C-F-E6/2fe616a54f354f3887fe6779fe800c1a/diagnostics.json": "ead9c8f3bc30e43bcc7a59b6ff42a4308903ef92e94bb0ef458190f3df2b7dcd",
+    "results/runs/C-F-E6/2fe616a54f354f3887fe6779fe800c1a/plain.json": "630521bf5cf8b0afedd3838c786c921376de98e863553ca41202b6c19bc691b3",
+    "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/plain.json": "2718f153efa8e05d5add286ef0141c6e376913b33659ba7a28edf8723ccb3824"
+  }
+}
