@@ -54,7 +54,7 @@
       "train": null
     },
     "experiment_id": "C-F-FULL",
-    "owner": "wyw211"
+    "owner": null
   },
   "C-F-PV4": {
     "blocker": null,
@@ -87,6 +87,25 @@
     },
     "owner": "wyw211"
   },
+  "C-F-PV622": {
+    "blocker": null,
+    "disposition": "approved_new",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-PV622",
+    "owner": null
+  },
   "C-F-PV8": {
     "blocker": null,
     "disposition": "approved_new",
@@ -104,7 +123,7 @@
       "train": null
     },
     "experiment_id": "C-F-PV8",
-    "owner": "wyw211"
+    "owner": null
   },
   "C-R0": {
     "blocker": null,
@@ -269,13 +288,6 @@
     "experiment_id": "L-F-PV8",
     "owner": null
   },
-  "L-R0-OFFICIAL": {
-    "blocker": null,
-    "decision": "The project owner requested the registered Top-3 task. The workspace, result branches and public weight index contain no reusable LAGPeR M00 E120. Authorized to start a new run after local preflight.",
-    "disposition": "approved_new",
-    "experiment_id": "L-R0-OFFICIAL",
-    "owner": null
-  },
   "L-R0": {
     "blocker": null,
     "decision": "Project requester confirmed that no reusable LAGPeR E120 exists and approved a new L-R0 run.",
@@ -294,6 +306,13 @@
       "train": null
     },
     "experiment_id": "L-R0",
+    "owner": null
+  },
+  "L-R0-OFFICIAL": {
+    "blocker": null,
+    "decision": "The project owner requested the registered Top-3 task. The workspace, result branches and public weight index contain no reusable LAGPeR M00 E120. Authorized to start a new run after local preflight.",
+    "disposition": "approved_new",
+    "experiment_id": "L-R0-OFFICIAL",
     "owner": null
   },
   "L-Z-FULL": {

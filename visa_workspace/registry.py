@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .settings import Blocked
-from .spec import OFFICIAL_TOP3, ROOT, SPECS, digest, put, read
+from .spec import EFFICIENCY_MODELS, OFFICIAL_TOP3, PV622, ROOT, SPECS, UNCLAIMABLE, digest, put, read
 
 BRANCH = "refs/heads/registry-state"
 EFFICIENCY_TASK = "PROJECT-EFFICIENCY"
@@ -23,7 +23,7 @@ def stale(row, observed_at):
     return datetime.fromisoformat(observed_at) - datetime.fromisoformat(heartbeat) >= timedelta(hours=24)
 
 def initial(spec):
-    return dict(id=spec["id"], model_id=spec["model_id"], status="TODO", phase="archive_pending",
+    return dict(id=spec["id"], model_id=spec["model_id"], status="TODO", phase="paused" if spec["id"] in UNCLAIMABLE else "archive_pending",
                 priority=spec["priority"], owner=None, lease_id=None, run_id=None, heartbeat_at=None,
                 current_epoch=None, target_epoch=120, blocked_reason=None,
                 config_sha256=None, split_sha256=None, code_commit=None,
@@ -37,7 +37,8 @@ def initial_efficiency():
 def efficiency_inputs(records):
     """Only immutable E120s count. Model finalization can depend on this task."""
     locks = {}
-    for key, spec in SPECS.items():
+    for key in sorted(EFFICIENCY_MODELS):
+        spec = SPECS[key]
         row = records.get(key, {})
         lock = row.get("final_allowlist") or {}
         identity = lock.get("identity") or {}
@@ -103,8 +104,9 @@ class Registry:
             self.fetch(directory)
             head = process(directory, "rev-parse", "HEAD").stdout.strip()
             records = {key: read(self.state(directory, key)) for key in SPECS}
-            if records[OFFICIAL_TOP3] is None:
-                records[OFFICIAL_TOP3] = dict(initial(SPECS[OFFICIAL_TOP3]), registered=False)
+            for key in (OFFICIAL_TOP3, PV622):
+                if records[key] is None:
+                    records[key] = dict(initial(SPECS[key]), registered=False)
             if any(value is None for value in records.values()):
                 raise Blocked("Incomplete canonical registry")
             if include_project:
@@ -153,8 +155,8 @@ class Registry:
     def claim_efficiency(self, owner, locks, profile_sha):
         def verify_inputs(directory):
             records = {key: read(self.state(directory, key), {}) for key in SPECS}
-            if set(locks) != set(SPECS) or efficiency_inputs(records) != locks:
-                raise Blocked("All 17 E120 locks must exist and match before claiming shared efficiency")
+            if set(locks) != EFFICIENCY_MODELS or efficiency_inputs(records) != locks:
+                raise Blocked("Every enabled model must have a matching E120 lock before claiming shared efficiency")
         def change(old):
             if old["status"] != "TODO":
                 raise Blocked("Shared efficiency has already been claimed or finished")
@@ -187,6 +189,7 @@ class Registry:
                            ("status", "owner", "lease_id", "measured")))
 
     def claim(self, key, owner, approved_run=None, *, defer_run=False):
+        self.require_claim_enabled(key)
         def change(old):
             if old["status"] != "TODO" or old.get("owner") is not None:
                 raise Blocked(f"{key} is already {old['status']}")
@@ -231,7 +234,13 @@ class Registry:
         return self.update(key, change, lambda a, b: all(a.get(k) == b.get(k) for k in
                            ("owner", "lease_id", "status", "phase", *fields)))
 
+    @staticmethod
+    def require_claim_enabled(key):
+        if key in UNCLAIMABLE:
+            raise Blocked(f"{key} is disabled for new claims")
+
     def retry(self, key, owner):
+        self.require_claim_enabled(key)
         def change(old):
             if old["status"] != "TODO" or old["phase"] not in ("blocked", "paused"):
                 raise Blocked("Only released blocked or paused runs can be retried")
@@ -241,6 +250,7 @@ class Registry:
         return self.update(key, change, lambda a, b: a["phase"] == b["phase"] and a["run_id"] == b["run_id"])
 
     def accept_handoff(self, key, owner, offered):
+        self.require_claim_enabled(key)
         def change(old):
             if old != offered or old["status"] != "TODO" or old.get("handoff_to") != owner:
                 raise Blocked("Handoff offer changed or belongs to a different operator")

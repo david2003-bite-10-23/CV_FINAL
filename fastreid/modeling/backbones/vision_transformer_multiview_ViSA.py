@@ -232,6 +232,19 @@ class PromptRecapBlock(nn.Module):
         #     return queries[:, :-k_len]
         return queries
 
+def etgm_capacities(cfg):
+    """Resolve Shared, Aerial, Ground sizes without overriding a legacy scalar."""
+    count, top_k = cfg.EXPERTS, cfg.TOP_K
+    groups = tuple(cfg.get("EXPERTS_PER_GROUP", ()))
+    if groups and count != 0:
+        raise ValueError("Set EXPERTS=0 when specifying EXPERTS_PER_GROUP")
+    sizes = groups or (count,) * 3
+    if (type(top_k) is not int or top_k < 1 or len(sizes) != 3
+            or any(type(n) is not int or n < top_k for n in sizes)):
+        raise ValueError("Provide three integer Expert capacities >= TOP_K")
+    return sizes
+
+
 class Router(nn.Module):
     def __init__(self, dim, num_experts, top_k=2, noise_std=0.0, balance='official'):
         super().__init__()
@@ -693,7 +706,7 @@ class Vision_Transformer_ViSA(nn.Module):
         self.out_token = nn.Parameter(torch.zeros(1, self.in_planes))
         trunc_normal_(self.out_token, std=.02)
 
-        self.num_experts_per_type = cfg.MODEL.BACKBONE.EXPERTS
+        shared_count, sky_count, ground_count = etgm_capacities(cfg.MODEL.BACKBONE)
         self.top_k = cfg.MODEL.BACKBONE.TOP_K
         self.gtop_k = cfg.MODEL.BACKBONE.GRAPH_TOP_K
         self.expert_kv = cfg.MODEL.BACKBONE.EXPERT_KV
@@ -705,19 +718,19 @@ class Vision_Transformer_ViSA(nn.Module):
                              qk_scale_init=cfg.MODEL.BACKBONE.EXPERT_QK_SCALE_INIT)
         shared_rng = torch.get_rng_state() if cfg.MODEL.BACKBONE.get("WORKSPACE_PV", False) else None
         self.share_experts = nn.ModuleList([
-            MoEBlock(num_heads, self.in_planes, self.prompt_len, **expert_kwargs) for _ in range(self.num_experts_per_type)
+            MoEBlock(num_heads, self.in_planes, self.prompt_len, **expert_kwargs) for _ in range(shared_count)
         ])
         self.sky_experts = nn.ModuleList([
-            MoEBlock(num_heads, self.in_planes, self.prompt_len, **expert_kwargs) for _ in range(self.num_experts_per_type)
+            MoEBlock(num_heads, self.in_planes, self.prompt_len, **expert_kwargs) for _ in range(sky_count)
         ])
         self.ground_experts = nn.ModuleList([
-            MoEBlock(num_heads, self.in_planes, self.prompt_len, **expert_kwargs) for _ in range(self.num_experts_per_type)
+            MoEBlock(num_heads, self.in_planes, self.prompt_len, **expert_kwargs) for _ in range(ground_count)
         ])
         router_kwargs = dict(noise_std=cfg.MODEL.BACKBONE.ROUTER_NOISE_STD,
                              balance=cfg.MODEL.BACKBONE.MOE_BALANCE_LOSS)
-        self.share_router = Router(self.in_planes, self.num_experts_per_type, self.top_k, **router_kwargs)
-        self.sky_router = Router(self.in_planes, self.num_experts_per_type, self.top_k, **router_kwargs)
-        self.ground_router = Router(self.in_planes, self.num_experts_per_type, self.top_k, **router_kwargs)
+        self.share_router = Router(self.in_planes, shared_count, self.top_k, **router_kwargs)
+        self.sky_router = Router(self.in_planes, sky_count, self.top_k, **router_kwargs)
+        self.ground_router = Router(self.in_planes, ground_count, self.top_k, **router_kwargs)
         if shared_rng is not None:
             torch.set_rng_state(shared_rng)
         self.router_input = cfg.MODEL.BACKBONE.ROUTER_INPUT
@@ -738,7 +751,7 @@ class Vision_Transformer_ViSA(nn.Module):
             expert_indices = indices[:, k]  # [B]
             expert_weights = weights[:, k]  # [B]
 
-            for expert_idx in range(self.num_experts_per_type):
+            for expert_idx in range(len(experts)):
                 mask = (expert_indices == expert_idx)  # [B]
                 if mask.any():
                     selected_x = x[mask]  # [B_sel, 1, D]

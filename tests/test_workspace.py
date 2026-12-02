@@ -10,9 +10,30 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import METHODS, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import EFFICIENCY_MODELS, METHODS, PV622, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
+    def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
+        from visa_workspace.registry import initial
+        from visa_workspace.workspace import claimable
+
+        registry = Registry("fixture")
+        self.assertEqual(UNCLAIMABLE, {"C-F-FULL", "C-Z-FULL", "L-F-FULL", "L-Z-FULL"})
+        for key in UNCLAIMABLE:
+            row = initial(SPECS[key])
+            self.assertEqual(row["phase"], "paused")
+            self.assertFalse(claimable(row, "member"))
+            with self.assertRaisesRegex(Blocked, "disabled"):
+                registry.claim(key, "member")
+            with self.assertRaisesRegex(Blocked, "disabled"):
+                registry.retry(key, "member")
+            with self.assertRaisesRegex(Blocked, "disabled"):
+                registry.accept_handoff(key, "member", row)
+        self.assertTrue(claimable(initial(SPECS[PV622]), "member"))
+        self.assertEqual(SPECS[PV622]["experts_per_group"], [6, 2, 2])
+        self.assertEqual(SPECS[PV622]["expert_top_k"], 2)
+
+
     def test_explicit_claim_reserves_unowned_task_before_inventory_and_keeps_reuse_identity(self):
         from visa_workspace import workspace
 
@@ -66,7 +87,8 @@ class ContractTests(unittest.TestCase):
             process(edit,"push",str(remote),f"HEAD:{reg.branch}")
             _, before=reg.snapshot()
             locks=efficiency_inputs(before)
-            self.assertEqual(len(locks),17)
+            self.assertEqual(set(locks), EFFICIENCY_MODELS)
+            self.assertEqual(len(locks),14)
             def try_claim(owner):
                 try:
                     return reg.claim_efficiency(owner,locks,"machine")
@@ -178,7 +200,7 @@ class ContractTests(unittest.TestCase):
             "L-F-PV8": dict(status="RUNNING", phase="training", stale=True, owner="other", current_epoch=8),
             "C-F-PV8": dict(status="COMPLETED", owner="peer", current_epoch=120),
         })
-        self.assertIn("M01 JX8（`L-R0`） | 2 | member | 訓練中 | 12/120 | ☐ | ☐", rows)
+        self.assertIn("M01 JX8（`L-R0`） | 2 | 否 | member | 訓練中 | 12/120 | ☐ | ☐", rows)
         self.assertIn("已完訓・待驗收 | 120/120 | ☑ | ☐", rows)
         self.assertIn("心跳逾時 | 8/120 | ☐ | ☐", rows)
         self.assertIn("已驗收 | 120/120 | ☑ | ☑", rows)
@@ -205,11 +227,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),17)
+        self.assertEqual(len(SPECS),18)
         self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),9)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),177)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),189)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -293,7 +315,7 @@ class ContractTests(unittest.TestCase):
             subprocess.run(["git","init","--bare","-q",str(remote)],check=True)
             store=Registry(str(remote),branch="refs/heads/audit-cas")
             store.initialize()
-            key="C-F-FULL"
+            key="C-F-E6"
             before=store.claim(key,"first",approved_run="historic")
             lock={"run_id":"historic","weight_sha":"a"*64}
             checks=dict(before["completion_checks"],training=True)
@@ -570,7 +592,7 @@ class ContractTests(unittest.TestCase):
                 self.assertEqual(archive.read(entry), table.read_bytes())
 
 class ModelTests(unittest.TestCase):
-    def test_top3_routes_three_distinct_experts_in_mixed_view_forward(self):
+    def test_top_k_and_group_capacities_in_mixed_view_forward(self):
         import gc
         import torch
         from visa_workspace.model import build, resolved, routers
@@ -584,7 +606,8 @@ class ModelTests(unittest.TestCase):
         threads=torch.get_num_threads()
         torch.set_num_threads(min(threads,2))
         try:
-            for spec, cfg in ((old,a),(new,b)):
+            asym = SPECS[PV622]
+            for spec, cfg in ((old,a),(new,b),(asym,resolved(asym,device="cpu",classes=2))):
                 model=build(spec,cfg).eval()
                 observed={}
                 dispatched={}
@@ -592,6 +615,9 @@ class ModelTests(unittest.TestCase):
                     router.register_forward_hook(lambda _, args, result, tag=group: observed.update({tag:result}))
                 banks={"shared":model.backbone.share_experts,"aerial":model.backbone.sky_experts,
                        "ground":model.backbone.ground_experts}
+                sizes = spec.get("experts_per_group", [spec["experts"]] * 3)
+                self.assertEqual([len(bank) for bank in banks.values()], sizes)
+                self.assertEqual([r.num_experts for r in routers(model.backbone).values()], sizes)
                 for group, bank in banks.items():
                     counts=[0]*len(bank)
                     dispatched[group]=counts
@@ -608,7 +634,7 @@ class ModelTests(unittest.TestCase):
                     k=spec["expert_top_k"]
                     self.assertEqual(tuple(indices.shape),(4 if group=="shared" else 2,k))
                     self.assertTrue(all(len(set(row))==k for row in indices.tolist()))
-                    self.assertEqual(dispatched[group],torch.bincount(indices.flatten(),minlength=8).tolist())
+                    self.assertEqual(dispatched[group],torch.bincount(indices.flatten(),minlength=len(banks[group])).tolist())
                     torch.testing.assert_close(weights.sum(-1),torch.ones(len(weights)))
                 self.assertTrue(torch.isfinite(output).all())
                 self.assertEqual(tuple(output.shape),(4,1536))
@@ -633,8 +659,8 @@ class ModelTests(unittest.TestCase):
             candidate=cfg.dump().splitlines()
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
-                     if line[:2] in ("+ ","- ")}
-            self.assertLessEqual(changed,{"EXPERTS","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"})
+                     if line[:2] in ("+ ","- ") and not line[2:].lstrip().startswith("- ")}
+            self.assertLessEqual(changed,{"EXPERTS","EXPERTS_PER_GROUP","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"})
 
     def test_real_optimizer_and_training_components_for_all_configs(self):
         import gc

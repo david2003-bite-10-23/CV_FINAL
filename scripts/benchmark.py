@@ -12,7 +12,7 @@ from visa_workspace.benchmarking import (conditions, hardware_lock, hardware_pro
                                          published_measurement, publish_measurement)
 from visa_workspace.registry import EFFICIENCY_TASK, Registry, efficiency_inputs, process, target
 from visa_workspace.settings import Blocked, local_settings
-from visa_workspace.spec import ROOT, SPECS, digest, put, read
+from visa_workspace.spec import EFFICIENCY_MODELS, ROOT, SPECS, digest, put, read
 from visa_workspace.workspace import folder_for, locked_weight
 
 
@@ -32,15 +32,15 @@ def cli(registry, owner, local, args):
     locks = efficiency_inputs(records)
     if args.status:
         print(json.dumps(dict(id=EFFICIENCY_TASK, status=task["status"], owner=task["owner"],
-                              measured=len(task["measured"]), total=len(SPECS),
-                              missing_e120=sorted(set(SPECS)-locks.keys())), indent=2))
+                              measured=len(task["measured"]), total=len(EFFICIENCY_MODELS),
+                              missing_e120=sorted(EFFICIENCY_MODELS-locks.keys())), indent=2))
         return 0
     if args.missing:
-        for key in sorted(set(SPECS)-set(task["measured"])):
+        for key in sorted(EFFICIENCY_MODELS-set(task["measured"])):
             print(key)
         return 0
-    if args.claim and set(locks) != set(SPECS):
-        missing = ", ".join(sorted(set(SPECS)-locks.keys()))
+    if args.claim and set(locks) != EFFICIENCY_MODELS:
+        missing = ", ".join(sorted(EFFICIENCY_MODELS-locks.keys()))
         raise Blocked(f"Shared efficiency waits for locked E120s: {missing}")
 
     profile = hardware_profile()
@@ -60,10 +60,10 @@ def cli(registry, owner, local, args):
             registry.release_efficiency(owner, task["lease_id"])
         return 0
 
-    folders = {key: folder_for(local, key, records[key]["run_id"]) for key in SPECS}
+    folders = {key: folder_for(local, key, records[key]["run_id"]) for key in sorted(locks)}
     weights = {key: locked_weight(SPECS[key], folders[key], records[key], local, verify_train_split=False,
                                   verify_evaluator=False)
-               for key in SPECS}
+               for key in sorted(locks)}
     if args.claim:
         row = registry.claim_efficiency(owner, locks, profile_sha)
         print(json.dumps(dict(id=EFFICIENCY_TASK, owner=row["owner"], status=row["status"])))
