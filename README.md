@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/17（0%）**。TODO 9 · RUNNING 8 · COMPLETED 0。
+完成 **0/18（0%）**。TODO 12 · RUNNING 6 · COMPLETED 0。
 
-狀態來源 c74880ecf43198044ee7564c702cfb0ff4b7b2a5，同步時間 2026-12-01T13:24:51+00:00。
+狀態來源 e5e49d4c537bce57252626f1a524ae4ba36aa645，同步時間 2026-12-02T08:19:59+00:00。
 
 ## 正式訓練 Checklist
 
@@ -14,37 +14,38 @@
 
 ### CARGO
 
-| 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
-|---|---|---|---|---|---|---|
-| M01 JX8（`C-R0`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M02 PV8（`C-F-PV8`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M03 PV4（`C-F-PV4`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M04 E6 SRCPS（`C-F-E6`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M05 E7 MLP/Switch（`C-F-E7`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M06 Full（`C-F-FULL`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M07 Frozen PV8（`C-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M09 Frozen Full（`C-Z-FULL`） | 2 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| 模型／任務 | Expert Top-K | 是否可以認領 | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
+|---|---|---|---|---|---|---|---|
+| M01 JX8（`C-R0`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M02 PV8（`C-F-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M03 PV4（`C-F-PV4`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M04 E6 SRCPS（`C-F-E6`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M05 E7 MLP/Switch（`C-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M06 Full（`C-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`C-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M10 PV4 Asym 6/2/2（`C-F-PV622`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
 ### LAGPeR
 
-| 模型／任務 | Expert Top-K | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
-|---|---|---|---|---|---|---|
-| M01 JX8（`L-R0`） | 2 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M02 PV8（`L-F-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M03 PV4（`L-F-PV4`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M04 E6 SRCPS（`L-F-E6`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M05 E7 MLP/Switch（`L-F-E7`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M06 Full（`L-F-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M07 Frozen PV8（`L-Z-PV8`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M09 Frozen Full（`L-Z-FULL`） | 2 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | david2003-bite-10-23 | 訓練中 | 54/120 | ☐ | ☐ |
+| 模型／任務 | Expert Top-K | 是否可以認領 | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |
+|---|---|---|---|---|---|---|---|
+| M01 JX8（`L-R0`） | 2 | 否 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M02 PV8（`L-F-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M03 PV4（`L-F-PV4`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M04 E6 SRCPS（`L-F-E6`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M05 E7 MLP/Switch（`L-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M06 Full（`L-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`L-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M09 Frozen Full（`L-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
+| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 訓練中 | 54/120 | ☐ | ☐ |
 
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 7/17 | 0/17 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 4/14 | 0/14 |
 
 
 ## 模型架構
@@ -144,13 +145,14 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 |---|---|---|---|---|
 | ViSA published（Table 1） | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
 | M01 JX8 † | 68.91 / 64.59 | 69.15 / 68.16 | 85.71 / 82.02 | 77.50 / 66.99 |
-| M02 PV8 | 73.08 / 69.31 | 72.34 / 71.02 | 87.50 / 84.43 | 82.50 / 69.76 |
+| M02 PV8 | — | — | — | — |
 | M03 PV4 † | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 |
 | M04 E6 SRCPS | 72.76 / 68.55 | 74.47 / 71.74 | 87.50 / 83.85 | 82.50 / 69.22 |
 | M05 E7 MLP/Switch | — | — | — | — |
-| M06 Full | 72.44 / 68.73 | 72.34 / 70.04 | 86.61 / 83.83 | 80.00 / 69.04 |
+| M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
+| M10 PV4 Asym 6/2/2 | — | — | — | — |
 
 † 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
 
@@ -176,13 +178,14 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | 模型 | ALL | AG | GG | AA |
 |---|---|---|---|---|
 | M01 JX8 † | 73.40 / 69.02 | 73.40 / 72.15 | 87.50 / 84.54 | 72.50 / 68.52 |
-| M02 PV8 | 78.53 / 73.61 | 77.66 / 75.86 | 90.18 / 88.57 | 85.00 / 73.38 |
+| M02 PV8 | — | — | — | — |
 | M03 PV4 † | 77.88 / 73.38 | 74.47 / 75.79 | 91.07 / 89.03 | 80.00 / 73.12 |
 | M04 E6 SRCPS | 76.92 / 72.66 | 75.53 / 75.70 | 90.18 / 88.74 | 82.50 / 71.34 |
 | M05 E7 MLP/Switch | — | — | — | — |
-| M06 Full | 77.24 / 72.91 | 77.66 / 76.07 | 89.29 / 87.87 | 80.00 / 71.46 |
+| M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
+| M10 PV4 Asym 6/2/2 | — | — | — | — |
 
 ### LAGPeR
 
@@ -205,13 +208,14 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | 模型 | ALL | AG | GG | AA |
 |---|---|---|---|---|
 | M01 JX8 † | 70.83 / 66.81 | 72.34 / 73.71 | 85.71 / 82.81 | 60.00 / 57.02 |
-| M02 PV8 | 79.81 / 72.94 | 73.40 / 72.25 | 85.71 / 84.08 | 77.50 / 70.05 |
+| M02 PV8 | — | — | — | — |
 | M03 PV4 † | 79.81 / 74.32 | 73.40 / 73.72 | 92.86 / 87.19 | 72.50 / 66.60 |
 | M04 E6 SRCPS | 76.92 / 71.38 | 72.34 / 72.34 | 85.71 / 84.38 | 72.50 / 66.98 |
 | M05 E7 MLP/Switch | — | — | — | — |
-| M06 Full | 75.64 / 71.53 | 75.53 / 73.99 | 88.39 / 85.41 | 75.00 / 70.63 |
+| M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
+| M10 PV4 Asym 6/2/2 | — | — | — | — |
 
 ### LAGPeR
 
@@ -248,13 +252,14 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | final-eval: Local E120 differs from the committed evaluation allowlist; diagnostics: Local E120 differs from the committed evaluation allowlist; upload: Local E120 differs from the committed evaluation allowlist; repro-check: Local E120 differs from the committed evaluation allowlist |
+| M02 | PV8 | — | — | — | — | — | — | — | TODO | — |
 | M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | — |
-| M06 | Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
+| M06 | Full | — | — | — | — | — | — | — | TODO | — |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
 | M09 | Frozen Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19 |
+| M10 | PV4 Asym 6/2/2 | — | — | — | — | — | — | — | TODO | — |
 
 ## LAGPeR 進度
 
@@ -291,17 +296,18 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | LAGPeR | L-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 2 | 0 |
 | LAGPeR | L-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 2 | 0 |
 | LAGPeR | L-R0-OFFICIAL | M00 Official JX8 Top-3 | False | False | False | JX | 8 | 3 | 1 |
+| CARGO | C-F-PV622 | M10 PV4 Asym 6/2/2 | False | False | False | E240 | 6/2/2 | 2 | 0.2 |
 
 ## CARGO 消融差值（R1 / mAP 百分點）
 
 | 比較 | ALL | AG | GG | AA |
 |---|---|---|---|---|
-| 預訓練組合與 LR | +4.17 / +4.73 | +3.19 / +2.86 | +1.79 / +2.41 | +5.00 / +2.77 |
-| 4 vs 8 Experts | +0.96 / +0.59 | +1.06 / +1.22 | -0.89 / -0.30 | -2.50 / -0.06 |
+| 預訓練組合與 LR | — / — | — / — | — / — | — / — |
+| 4 vs 8 Experts | — / — | — / — | — / — | — / — |
 | E6−PV4 | -1.28 / -1.35 | +1.06 / -0.50 | +0.89 / -0.28 | +2.50 / -0.48 |
 | E7−PV4 | — / — | — / — | — / — | — / — |
 | Full−E7 | — / — | — / — | — / — | — / — |
-| Full−E6 | -0.32 / +0.17 | -2.13 / -1.70 | -0.89 / -0.03 | -2.50 / -0.18 |
+| Full−E6 | — / — | — / — | — / — | — / — |
 | 交互作用 | — / — | — / — | — / — | — / — |
 | Frozen Full−Frozen PV8 | — / — | — / — | — / — | — / — |
 | Frozen PV8−PV8 | — / — | — / — | — / — | — / — |
@@ -330,9 +336,9 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | C-R0 | plain | ALL 68.91 / 64.59 (Δ +0.00/+0.00 pp, 0.107s, Δ +0.000s) · AG 69.15 / 68.16 (Δ +0.00/+0.00 pp, 0.038s, Δ +0.000s) · GG 85.71 / 82.02 (Δ +0.00/+0.00 pp, 0.042s, Δ +0.000s) · AA 77.50 / 66.99 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
 | C-R0 | alpha_qe | ALL 73.40 / 69.02 (Δ +4.49/+4.43 pp, 74.390s, Δ +74.283s) · AG 73.40 / 72.15 (Δ +4.26/+3.98 pp, 29.520s, Δ +29.483s) · GG 87.50 / 84.54 (Δ +1.79/+2.52 pp, 29.640s, Δ +29.599s) · AA 72.50 / 68.52 (Δ -5.00/+1.53 pp, 9.762s, Δ +9.742s) |
 | C-R0 | reranking | ALL 70.83 / 66.81 (Δ +1.92/+2.22 pp, 104.897s, Δ +104.790s) · AG 72.34 / 73.71 (Δ +3.19/+5.55 pp, 38.820s, Δ +38.783s) · GG 85.71 / 82.81 (Δ +0.00/+0.79 pp, 38.973s, Δ +38.932s) · AA 60.00 / 57.02 (Δ -17.50/-9.97 pp, 18.649s, Δ +18.629s) |
-| C-F-PV8 | plain | ALL 73.08 / 69.31 (Δ +0.00/+0.00 pp, 0.078s, Δ +0.000s) · AG 72.34 / 71.02 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · GG 87.50 / 84.43 (Δ +0.00/+0.00 pp, 0.036s, Δ +0.000s) · AA 82.50 / 69.76 (Δ +0.00/+0.00 pp, 0.020s, Δ +0.000s) |
-| C-F-PV8 | alpha_qe | ALL 78.53 / 73.61 (Δ +5.45/+4.30 pp, 66.936s, Δ +66.858s) · AG 77.66 / 75.86 (Δ +5.32/+4.84 pp, 25.661s, Δ +25.630s) · GG 90.18 / 88.57 (Δ +2.68/+4.15 pp, 25.661s, Δ +25.625s) · AA 85.00 / 73.38 (Δ +2.50/+3.62 pp, 8.644s, Δ +8.623s) |
-| C-F-PV8 | reranking | ALL 79.81 / 72.94 (Δ +6.73/+3.62 pp, 84.867s, Δ +84.788s) · AG 73.40 / 72.25 (Δ +1.06/+1.23 pp, 31.873s, Δ +31.842s) · GG 85.71 / 84.08 (Δ -1.79/-0.35 pp, 31.934s, Δ +31.899s) · AA 77.50 / 70.05 (Δ -5.00/+0.29 pp, 14.323s, Δ +14.303s) |
+| C-F-PV8 | plain | ALL — · AG — · GG — · AA — |
+| C-F-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-PV8 | reranking | ALL — · AG — · GG — · AA — |
 | C-F-PV4 | plain | ALL 74.04 / 69.90 (Δ +0.00/+0.00 pp, 0.108s, Δ +0.000s) · AG 73.40 / 72.24 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 86.61 / 84.13 (Δ +0.00/+0.00 pp, 0.044s, Δ +0.000s) · AA 80.00 / 69.70 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
 | C-F-PV4 | alpha_qe | ALL 77.88 / 73.38 (Δ +3.85/+3.48 pp, 92.183s, Δ +92.075s) · AG 74.47 / 75.79 (Δ +1.06/+3.55 pp, 36.380s, Δ +36.342s) · GG 91.07 / 89.03 (Δ +4.46/+4.90 pp, 35.619s, Δ +35.575s) · AA 80.00 / 73.12 (Δ +0.00/+3.42 pp, 11.925s, Δ +11.906s) |
 | C-F-PV4 | reranking | ALL 79.81 / 74.32 (Δ +5.77/+4.42 pp, 139.797s, Δ +139.689s) · AG 73.40 / 73.72 (Δ +0.00/+1.48 pp, 37.893s, Δ +37.856s) · GG 92.86 / 87.19 (Δ +6.25/+3.06 pp, 39.211s, Δ +39.168s) · AA 72.50 / 66.60 (Δ -7.50/-3.10 pp, 22.650s, Δ +22.631s) |
@@ -342,9 +348,9 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | C-F-E7 | plain | ALL — · AG — · GG — · AA — |
 | C-F-E7 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-E7 | reranking | ALL — · AG — · GG — · AA — |
-| C-F-FULL | plain | ALL 72.44 / 68.73 (Δ +0.00/+0.00 pp, 0.062s, Δ +0.000s) · AG 72.34 / 70.04 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · GG 86.61 / 83.83 (Δ +0.00/+0.00 pp, 0.034s, Δ +0.000s) · AA 80.00 / 69.04 (Δ +0.00/+0.00 pp, 0.016s, Δ +0.000s) |
-| C-F-FULL | alpha_qe | ALL 77.24 / 72.91 (Δ +4.81/+4.19 pp, 65.490s, Δ +65.428s) · AG 77.66 / 76.07 (Δ +5.32/+6.03 pp, 25.090s, Δ +25.059s) · GG 89.29 / 87.87 (Δ +2.68/+4.05 pp, 24.983s, Δ +24.949s) · AA 80.00 / 71.46 (Δ +0.00/+2.42 pp, 8.582s, Δ +8.566s) |
-| C-F-FULL | reranking | ALL 75.64 / 71.53 (Δ +3.21/+2.80 pp, 83.481s, Δ +83.419s) · AG 75.53 / 73.99 (Δ +3.19/+3.96 pp, 32.200s, Δ +32.169s) · GG 88.39 / 85.41 (Δ +1.79/+1.58 pp, 32.355s, Δ +32.321s) · AA 75.00 / 70.63 (Δ -5.00/+1.60 pp, 14.495s, Δ +14.479s) |
+| C-F-FULL | plain | ALL — · AG — · GG — · AA — |
+| C-F-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-FULL | reranking | ALL — · AG — · GG — · AA — |
 | C-Z-PV8 | plain | ALL — · AG — · GG — · AA — |
 | C-Z-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-Z-PV8 | reranking | ALL — · AG — · GG — · AA — |
@@ -378,6 +384,9 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | L-R0-OFFICIAL | plain | AG — · GA — · GAG — |
 | L-R0-OFFICIAL | alpha_qe | AG — · GA — · GAG — |
 | L-R0-OFFICIAL | reranking | AG — · GA — · GAG — |
+| C-F-PV622 | plain | ALL — · AG — · GG — · AA — |
+| C-F-PV622 | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-PV622 | reranking | ALL — · AG — · GG — · AA — |
 
 ## 效率
 
@@ -400,11 +409,11 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | 模型 | 權重 | 大小 | SHA256 |
 |---|---|---|---|
 | C-R0 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/030d9302434ea9aab1dad4126102c780331e6e57/CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors) | 1051.5 MiB | `79ed8d316757` |
-| C-F-PV8 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/056b23e9591158dbe3b7d727130b43efe5c36916/CARGO/M02/bad79572a548401095817dfabb5c347d/model.safetensors) | 1051.5 MiB | `33826c685321` |
+| C-F-PV8 | Pending | — | — |
 | C-F-PV4 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94/CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors) | 726.4 MiB | `45d45db8033c` |
 | C-F-E6 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/087d8f023f6a9dd9afab76151b117158959af1e6/CARGO/M04/2fe616a54f354f3887fe6779fe800c1a/model.safetensors) | 726.4 MiB | `5298982553e7` |
 | C-F-E7 | Pending | — | — |
-| C-F-FULL | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/0e3a2f747159a5a76b3f637a730e936f012977ce/CARGO/M06/ed7015b6fb77429da5773b348e302271/model.safetensors) | 726.9 MiB | `e906e9a37191` |
+| C-F-FULL | Pending | — | — |
 | C-Z-PV8 | Pending | — | — |
 | C-Z-FULL | Pending | — | — |
 | L-R0 | [E120](https://huggingface.co/david012555/visa-agreid/resolve/a9151d591d065f13535a3d6964a49abd8d7bd47f/LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors) | 1052.4 MiB | `1188cab45a55` |
@@ -416,6 +425,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | L-Z-PV8 | Pending | — | — |
 | L-Z-FULL | Pending | — | — |
 | L-R0-OFFICIAL | Pending | — | — |
+| C-F-PV622 | Pending | — | — |
 
 ## 專案完整性
 
@@ -434,7 +444,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 
 ## 固定訓練條件
 
-CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。新版 PersonViT run 的 pretrained encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排出 optimizer，View Tokens 仍以 0.0016 訓練。JX View Tokens 使用 0.008。既有 C-F-FULL 的 View Tokens 使用 0.008，數據依各 run 原始配置解讀。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
+CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。新版 PersonViT run 的 pretrained encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排出 optimizer，View Tokens 仍以 0.0016 訓練。JX View Tokens 使用 0.008。CARGO M02 與 M06 的舊 E120 使用 0.008，已移入 [退役紀錄](docs/specs/CARGO_PV622_AND_CLAIMS.md)。M04 的原始 optimizer 紀錄為 0.0016。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
 
 ## 重現 Quickstart
 
@@ -465,7 +475,7 @@ python scripts/workspace.py reproduce --id C-F-FULL --dataset-root <CARGO> --out
 ### 檢查能否重現已有的模型結果
 
 ```text
-我想重現 C-F-FULL（CARGO M06 Full）的 E120 評估。
+我想重現 C-F-E6（CARGO M04 E6 SRCPS）的 E120 評估。
 請先檢查 weights/manifest.json 是否有已驗證的權重與固定 revision，並確認本機資料和環境是否齊全。
 給我可直接貼到 PowerShell 的下載和評估指令，以及預期輸出的協議和指標。
 如果缺權重或資料，列出缺項。LAGPeR 由我從 Moodle 手動下載。
@@ -475,7 +485,7 @@ python scripts/workspace.py reproduce --id C-F-FULL --dataset-root <CARGO> --out
 
 ```text
 請讀 AGENTS.md、EXPERIMENT_PROTOCOL.md 和 docs/OPERATIONS.md，再查遠端 registry-state。
-我要接手 C-F-FULL。先列出目前持有人、訓練階段及可用的 checkpoint／E120 成果。
+我要接手 C-F-PV622。先列出目前持有人、訓練階段及可用的 checkpoint／E120 成果。
 根據查到的狀態，給我一套適用於續訓、補驗證或正式認領的前景指令。
 先做唯讀檢查，我會自己啟動。沿用鎖定的研究設定及資料切分。
 ```

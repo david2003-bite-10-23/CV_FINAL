@@ -47,6 +47,11 @@ def matrix():
 SPECS = {item["id"]: item for item in matrix()}
 SPECS[OFFICIAL_TOP3] = dict(SPECS["L-R0"], id=OFFICIAL_TOP3, model_id="M00",
                             label="Official JX8 Top-3", expert_top_k=3)
+PV622 = "C-F-PV622"
+SPECS[PV622] = dict(SPECS["C-F-PV4"], id=PV622, model_id="M10",
+                   label="PV4 Asym 6/2/2", experts=0, experts_per_group=[6, 2, 2])
+UNCLAIMABLE = frozenset(key for key in SPECS if key.endswith("-FULL"))
+EFFICIENCY_MODELS = SPECS.keys() - UNCLAIMABLE
 REPRO_MODELS = {"M00", "M01", "M03", "M06"}
 
 def sha(path):

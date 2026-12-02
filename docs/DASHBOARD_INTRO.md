@@ -99,7 +99,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 
 ## 固定訓練條件
 
-CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。新版 PersonViT run 的 pretrained encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排出 optimizer，View Tokens 仍以 0.0016 訓練。JX View Tokens 使用 0.008。既有 C-F-FULL 的 View Tokens 使用 0.008，數據依各 run 原始配置解讀。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
+CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。新版 PersonViT run 的 pretrained encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排出 optimizer，View Tokens 仍以 0.0016 訓練。JX View Tokens 使用 0.008。CARGO M02 與 M06 的舊 E120 使用 0.008，已移入 [退役紀錄](docs/specs/CARGO_PV622_AND_CLAIMS.md)。M04 的原始 optimizer 紀錄為 0.0016。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
 
 ## 重現 Quickstart
 
@@ -130,7 +130,7 @@ python scripts/workspace.py reproduce --id C-F-FULL --dataset-root <CARGO> --out
 ### 檢查能否重現已有的模型結果
 
 ```text
-我想重現 C-F-FULL（CARGO M06 Full）的 E120 評估。
+我想重現 C-F-E6（CARGO M04 E6 SRCPS）的 E120 評估。
 請先檢查 weights/manifest.json 是否有已驗證的權重與固定 revision，並確認本機資料和環境是否齊全。
 給我可直接貼到 PowerShell 的下載和評估指令，以及預期輸出的協議和指標。
 如果缺權重或資料，列出缺項。LAGPeR 由我從 Moodle 手動下載。
@@ -140,7 +140,7 @@ python scripts/workspace.py reproduce --id C-F-FULL --dataset-root <CARGO> --out
 
 ```text
 請讀 AGENTS.md、EXPERIMENT_PROTOCOL.md 和 docs/OPERATIONS.md，再查遠端 registry-state。
-我要接手 C-F-FULL。先列出目前持有人、訓練階段及可用的 checkpoint／E120 成果。
+我要接手 C-F-PV622。先列出目前持有人、訓練階段及可用的 checkpoint／E120 成果。
 根據查到的狀態，給我一套適用於續訓、補驗證或正式認領的前景指令。
 先做唯讀檢查，我會自己啟動。沿用鎖定的研究設定及資料切分。
 ```

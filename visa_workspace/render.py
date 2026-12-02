@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from .spec import METHODS, OFFICIAL, OFFICIAL_TOP3, PEER, PROTOCOLS, ROOT, SPEC_SHA, SPECS, put, read, sha
+from .spec import EFFICIENCY_MODELS, UNCLAIMABLE, METHODS, OFFICIAL, OFFICIAL_TOP3, PEER, PROTOCOLS, ROOT, SPEC_SHA, SPECS, put, read, sha
 
 def make(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -15,6 +15,7 @@ def section(title, content):
 
 def training_checklist(states):
     from .results import markdown_table as table
+    from .workspace import claimable
 
     output = ["進度以最近一次正式 registry 快照為準。☑ 完訓表示已回報 E120，正式驗收另列。"]
     for dataset in PROTOCOLS:
@@ -44,12 +45,14 @@ def training_checklist(states):
                 label = "未認領・待續訓"
             else:
                 label = "未認領・未開始"
-            rows.append([f"{spec['model_id']} {spec['label']}（`{spec['id']}`）", spec["expert_top_k"],
+            available = claimable(dict(state, id=spec["id"]), state.get("last_owner")) if state else False
+            claim_status = "否・停用" if spec["id"] in UNCLAIMABLE else ("是" if available else "否")
+            rows.append([f"{spec['model_id']} {spec['label']}（`{spec['id']}`）", spec["expert_top_k"], claim_status,
                          owner or (state.get("owner") if verified else None) or "—", label,
                          f"{total if finished else epoch or 0}/{total}",
                          "☑" if finished else "☐", "☑" if verified else "☐"])
         output.append(f"### {dataset}\n\n" + table(
-            ["模型／任務", "Expert Top-K", "負責人", "訓練狀態", "已回報 Epoch", "完訓", "驗收"], rows))
+            ["模型／任務", "Expert Top-K", "是否可以認領", "負責人", "訓練狀態", "已回報 Epoch", "完訓", "驗收"], rows))
     return section("正式訓練 Checklist", "\n\n".join(output))
 
 def pilot_summary(history):
@@ -179,7 +182,7 @@ def render(metrics, efficiency, training, weights, history):
                                  for m in ("rank1_pct","map_pct")) for p in protocols]] for label,terms in contrasts])))
     experiment = table(["資料集","ID","模型","E6","E7","Frozen","預訓練","Experts／組","Expert Top-K","LR 倍率"],
                        [[r["dataset"],r["id"],r["model_id"]+" "+r["label"],r["e6"],r["e7"],r["frozen"],
-                         r["initialization"],r["experts"],r["expert_top_k"],r["pretrained_lr_factor"]] for r in SPECS.values()])
+                         r["initialization"],"/".join(map(str,r["experts_per_group"])) if "experts_per_group" in r else r["experts"],r["expert_top_k"],r["pretrained_lr_factor"]] for r in SPECS.values()])
     def methods_cost(spec, method):
         vals = []
         for protocol in spec["protocols"]:
@@ -230,12 +233,13 @@ def render(metrics, efficiency, training, weights, history):
     from .registry import EFFICIENCY_TASK, efficiency_inputs
     task = snapshot.get("project_tasks", {}).get(EFFICIENCY_TASK, {})
     ready = task.get("e120_ready", len(efficiency_inputs(states)))
+    scope_total = len(EFFICIENCY_MODELS)
     phase = {"RUNNING": "已認領・集中測量", "COMPLETED": "已完成"}.get(task.get("status"),
-            "等待 E120" if ready < total else "未認領・待核對全部權重與共同硬體")
+            "等待 E120" if ready < scope_total else "未認領・待核對全部權重與共同硬體")
     shared = section("共同效能 Checklist", table(
         ["任務", "負責人", "狀態", "可用 E120 鎖", "驗證量測"],
-        [[EFFICIENCY_TASK, task.get("owner") or "—", phase, f"{ready}/{total}",
-          f"{len(task.get('measured', []))}/{total}"]]))
+        [[EFFICIENCY_TASK, task.get("owner") or "—", phase, f"{ready}/{scope_total}",
+          f"{len(task.get('measured', []))}/{scope_total}"]]))
     overview = overview.replace("<!-- shared-efficiency -->", shared)
     overview = overview.replace("<!-- pilot -->", pilot_summary(history))
     details = "\n".join([*status, section("實驗矩陣",experiment), *comparisons,

@@ -115,6 +115,8 @@ def resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=None
             or cfg.SOLVER.OPT != "SGD"):
         raise Blocked("Resolved pinned defaults conflict with v1.5")
     backbone.EXPERTS, backbone.TOP_K = spec["experts"], formal_top_k(spec)
+    if "experts_per_group" in spec:
+        backbone.EXPERTS_PER_GROUP = list(spec["experts_per_group"])
     backbone.WORKSPACE_PV = spec["initialization"] == "E240"
     backbone.ACTIVATION_CHECKPOINTING = True
     backbone.PRETRAIN = weight is not None

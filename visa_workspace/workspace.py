@@ -10,7 +10,7 @@ from uuid import uuid4
 from .registry import EFFICIENCY_TASK, Registry, efficiency_inputs, initial, now, process, stale, target
 from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
-from .spec import METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
+from .spec import EFFICIENCY_MODELS, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
@@ -93,7 +93,8 @@ def e120(session):
     return checkpoint_proof(session.directory, session.spec, session.row["run_id"])
 
 def claimable(row, owner):
-    return (row.get("registered") is not False and row["status"] == "TODO" and row.get("owner") is None
+    return (row.get("id") not in UNCLAIMABLE and row.get("registered") is not False
+            and row["status"] == "TODO" and row.get("owner") is None
             and row["phase"] not in ("blocked", "paused") and not row.get("handoff_to")
             and row.get("last_owner") in (None, owner))
 
@@ -107,6 +108,7 @@ def claim(local, key=None):
             continue
         if not claimable(records[candidate], owner):
             if key:
+                registry.require_claim_enabled(key)
                 raise Blocked(f"{key} requires registration, retry, handoff, or its current owner")
             continue
         approval = approval_for(candidate)
@@ -475,9 +477,9 @@ def main(argv=None):
                     print(f"{key:10} {row['status']:10} {row['phase']:15} {reason or ''}")
             if shared:
                 ready = len(efficiency_inputs(rows))
-                if not args.ready or (shared["status"] == "TODO" and ready == len(SPECS)):
+                if not args.ready or (shared["status"] == "TODO" and ready == len(EFFICIENCY_MODELS)):
                     print(f"{EFFICIENCY_TASK} {shared['status']} {shared['owner'] or '—'} "
-                          f"E120 {ready}/{len(SPECS)}")
+                          f"E120 {ready}/{len(EFFICIENCY_MODELS)}")
         elif command in ("collect", "report"):
             from .results import collect
             collect()
