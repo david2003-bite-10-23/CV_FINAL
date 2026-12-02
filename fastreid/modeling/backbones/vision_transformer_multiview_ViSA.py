@@ -766,7 +766,7 @@ class Vision_Transformer_ViSA(nn.Module):
                     output[mask] += expert_out * expert_weights[mask].view(-1, 1, 1)
         return output
 
-    def forward(self, x, camera_id, view_id):
+    def forward(self, x, camera_id, view_id, aligned_depth=None):
         B = x.shape[0]
         # VDT
         local_features = self.base(x, camera_id, view_id)
@@ -870,6 +870,21 @@ class Vision_Transformer_ViSA(nn.Module):
             input_tokens_view = moe_output.unsqueeze(dim=-2)
             feat_vp = torch.cat([input_tokens_view, node_cluster_local_view], dim=2)
             edge_vp = cal_edge_emb(feat_vp).detach()
+
+        if hasattr(self, "dmgf"):
+            if aligned_depth is None:
+                raise ValueError("DMGF V2 requires aligned raw depth and its validity mask")
+            depth, mask = aligned_depth
+            table, accepted, info = self.dmgf.encode(depth, mask, (topk_share, topk_view), False)
+
+            def enhance(rgb, indices, token, branch):
+                nodes = self.dmgf.fuse(rgb[:, 0], table, accepted, info, indices, branch)
+                nodes = nodes.unsqueeze(1).expand(-1, token.shape[1], -1, -1)
+                return torch.cat((token.detach(), nodes), dim=2)
+
+            del feat_sp, feat_vp
+            feat_sp = enhance(node_cluster_local_share, topk_share, input_tokens_share, "INV")
+            feat_vp = enhance(node_cluster_local_view, topk_view, input_tokens_view, "SPE")
 
         graph_o_share = self.norm_share(self.share_gcn(feat_sp, edge_sp)) + share_output
         view_gcn = self.view_gcn if self.separate_view_gcn else self.share_gcn

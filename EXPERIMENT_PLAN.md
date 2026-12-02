@@ -9,10 +9,11 @@
 | M02 PV8 | C-F-PV8／2 | L-F-PV8／2 |
 | M03 PV4 | C-F-PV4／2 | L-F-PV4／2 |
 | M04 E6 | C-F-E6／2 | L-F-E6／2 |
-| M05 E7 | C-F-E7／2 | L-F-E7／2 |
+| M05 P04 DMGF V2 | C-F-E7／2 | L-F-E7／2 |
 | M06 Full | C-F-FULL／2 | L-F-FULL／2 |
 | M07 Frozen PV8 | C-Z-PV8／2 | L-Z-PV8／2 |
 | M09 Frozen Full | C-Z-FULL／2 | L-Z-FULL／2 |
+| M10 PV4 Asym 6/2/2 | C-F-PV622／2 | — |
 
 `L-R0-OFFICIAL` 沿用團隊協議，比較 `L-R0` 時只改 ETGM Expert Top-K。Top-K 消融固定以 Top-2 減 Top-3。原預訓練對照繼續使用 Top-2 的 `L-R0`。 [修訂規格](docs/specs/LAGPeR_OFFICIAL_TOP3.md)
 

@@ -735,7 +735,7 @@ class ModelTests(unittest.TestCase):
         previous = torch.get_num_threads()
         torch.set_num_threads(min(previous, 2))
         try:
-            for key in ("C-F-E6", "C-F-E7", "C-F-FULL", "L-Z-FULL"):
+            for key in ("C-F-E6", "C-F-E7", "L-F-E7", "C-F-FULL", "L-Z-FULL"):
                 with self.subTest(model=key):
                     spec = SPECS[key]
                     torch.manual_seed(0)
@@ -744,13 +744,32 @@ class ModelTests(unittest.TestCase):
                     model.backbone.share_gcn.register_forward_pre_hook(
                         lambda _, args: detached.append(not args[0].requires_grad and not args[1].requires_grad))
                     model.train()
+                    batch = dict(images=torch.rand(4,3,256,128)*255, camids=torch.tensor([0,1,0,1]),
+                                 viewids=["Aerial","Ground","Aerial","Ground"], targets=torch.tensor([0,0,1,1]))
+                    if spec.get("dmgf"):
+                        depth = torch.rand(4,1,256,128)
+                        mask = torch.ones((4,5,256,128),dtype=torch.bool)
+                        batch.update(pilot_depth=depth, pilot_mask=mask)
                     with EventStorage():
-                        losses = model(dict(images=torch.rand(4,3,256,128)*255, camids=torch.tensor([0,1,0,1]),
-                                            viewids=["Aerial","Ground","Aerial","Ground"],
-                                            targets=torch.tensor([0,0,1,1])))
+                        losses = model(batch)
                     self.assertTrue(losses and all(torch.isfinite(x) for x in losses.values()))
                     sum(losses.values()).backward()
-                    self.assertTrue(detached and all(detached))
+                    self.assertTrue(detached)
+                    self.assertEqual(any(detached), not bool(spec.get("dmgf")))
+                    if spec.get("dmgf"):
+                        module = model.backbone.dmgf
+                        self.assertEqual(module.depth_graph.rpb.shape[-1], 19 if key.startswith("C") else 23)
+                        for parameter in (module.rgb_down.weight, module.depth_encoder[0].weight,
+                                          module.depth_graph.q.weight, module.gates["INV"].fc2.weight):
+                            self.assertTrue(torch.isfinite(parameter.grad).all())
+                            self.assertGreater(parameter.grad.abs().sum().item(), 0)
+                        for router in routers(model.backbone).values():
+                            self.assertIsInstance(router.gate, torch.nn.Linear)
+                        model.eval()
+                        with torch.inference_mode():
+                            features = model(dict(batch, images=batch["images"].clone()))
+                        self.assertEqual(features.shape, (4,1536))
+                        self.assertTrue(torch.isfinite(features).all())
                     if spec["e6"]:
                         self.assertEqual(tuple(model.backbone.workspace_fallback.shape),(4,2))
                     if spec["e7"]:

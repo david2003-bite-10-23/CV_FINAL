@@ -21,5 +21,10 @@ hf:
   repo_id: ""
   source_license: ""
   redistribution_approved: false
+# Optional, for M05 DMGF V2 only. Use the existing offline teacher files.
+dmgf:
+  teacher_snapshot: ""
+  cache_root: ""
+  cargo_pilot_cache: ""
 # Only point to locally verified original formal runs approved in registry/inventory.json.
 reuse_runs: {}

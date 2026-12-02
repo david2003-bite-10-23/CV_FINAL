@@ -24,18 +24,24 @@ def download(record, cache=None):
         raise Blocked("Anonymous weight download has a wrong checksum or size")
     return path
 
-def sample_input():
+def sample_input(spec=None):
     import torch
     data = torch.arange(3*256*128, dtype=torch.int32).remainder(256).float()
-    return dict(images=data.reshape(1, 3, 256, 128).repeat(2, 1, 1, 1),
-                camids=torch.tensor([0, 1]), viewids=["Aerial", "Ground"])
+    batch = dict(images=data.reshape(1, 3, 256, 128).repeat(2, 1, 1, 1),
+                 camids=torch.tensor([0, 1]), viewids=["Aerial", "Ground"])
+    if spec and spec.get("dmgf"):
+        depth = torch.linspace(0., 1., 256*128).reshape(1,1,256,128).repeat(2,1,1,1)
+        mask = torch.zeros((2,5,256,128),dtype=torch.bool)
+        mask[:, [0,2,3]] = True
+        batch.update(pilot_depth=depth, pilot_mask=mask)
+    return batch
 
 def embedding(spec, identity, checkpoint, public=False):
     import torch
     from .evaluation import load_model
     model, _ = load_model(spec, identity, checkpoint, public=public, device="cpu")
     with torch.inference_mode():
-        return model(sample_input()).detach()
+        return model(sample_input(spec)).detach()
 
 def upload(spec, local, folder, checkpoint, lock, pulse):
     import torch
@@ -115,10 +121,13 @@ def benchmark(spec, folder, checkpoint, lock, pulse=None, session=None, order=No
                       flops_definition="PyTorch flop_counter supported operators, FLOPs count multiply and add",
                       unsupported_ops=["indexing/selection", "some graph, normalization and attention operators"],
                       view={}, canonical=False, timestamp=now())
-        sample = sample_input()
+        sample = sample_input(spec)
         for view_index, view in enumerate(sample["viewids"]):
             example = dict(images=sample["images"][view_index:view_index+1].cuda(),
                            camids=sample["camids"][view_index:view_index+1].cuda(), viewids=[view])
+            if spec.get("dmgf"):
+                for key in ("pilot_depth", "pilot_mask"):
+                    example[key] = sample[key][view_index:view_index+1].cuda()
             model_input = lambda: dict(example, images=example["images"].clone())
             # Clone outside the timers: model normalizes input in-place.
             with FlopCounterMode(display=False) as counter:

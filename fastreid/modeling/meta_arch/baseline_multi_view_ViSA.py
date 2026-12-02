@@ -238,7 +238,12 @@ class Baseline_multiview_ViSA(nn.Module):
             view2_index = [index for index, content in enumerate(view) if content == 'Ground']
             view_id = torch.tensor([0 if content == 'Aerial' else 1 for content in view]).to(device=camids.device)
 
-        global_feats, local_feats, view_feats, prompt, load_balance_loss_s = self.backbone(images, camids, view_id)
+        if hasattr(self.backbone, "dmgf"):
+            aligned = tuple(batched_inputs[key].to(images.device) for key in ("pilot_depth", "pilot_mask"))
+            output = self.backbone(images, camids, view_id, aligned)
+        else:
+            output = self.backbone(images, camids, view_id)
+        global_feats, local_feats, view_feats, prompt, load_balance_loss_s = output
         
         features = global_feats - view_feats
         # features = query_feats

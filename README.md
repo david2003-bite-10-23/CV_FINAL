@@ -1,6 +1,6 @@
 # ViSA 空地行人重辨識
 
-研究以空拍與地面影像進行行人重辨識。主模型 **M06 Full** 使用 PersonViT E240，在 ViSA 上改進 **Expert 路由（E7）**與 **Patch 選取（E6）**。正式比較涵蓋 CARGO 與 LAGPeR，主結果使用 E120 的 Plain Rank-1 和 mAP。
+研究以空拍與地面影像進行行人重辨識。目前 M05 採用 **P04 DMGF V2**，在 ViSA 的局部圖加入 Pilot 的 RGB 與深度雙圖增強。舊 MLP/Switch 屬 Full 歷史架構，Full 已暫停認領。正式比較涵蓋 CARGO 與 LAGPeR，主結果使用 E120 的 Plain Rank-1 和 mAP。
 
 [正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
@@ -20,7 +20,7 @@
 | M02 PV8（`C-F-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M03 PV4（`C-F-PV4`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M04 E6 SRCPS（`C-F-E6`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M05 E7 MLP/Switch（`C-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M05 P04 DMGF V2（`C-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M06 Full（`C-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`C-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
@@ -34,7 +34,7 @@
 | M02 PV8（`L-F-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M03 PV4（`L-F-PV4`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M04 E6 SRCPS（`L-F-E6`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
-| M05 E7 MLP/Switch（`L-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M05 P04 DMGF V2（`L-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M06 Full（`L-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`L-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
@@ -70,7 +70,7 @@
 
 ![Shared、Aerial、Ground 各有四個 Experts。每張圖使用 Shared Top-2，並依空拍或地面視角從對應組再選 Top-2。](report/figures/four-experts-flow.svg)
 
-**4E 是每組 4 個 Experts**。Shared、Aerial、Ground 三組合計 12 個。每張圖的 INV 進 Shared，SPE 則依視角進 Aerial 或 Ground。兩條路各選 Top-2，各自依路由權重聚合為語意 tokens，接到總圖的共享 GCN。E7 將各組 Router 改成 MLP，訓練時加入 Switch 負載平衡。PV8 與 PV4 都採 Top-2，這組對照用來檢查 Expert 總數減少後，參數量和檢索表現如何變化。
+**4E 是每組 4 個 Experts**。Shared、Aerial、Ground 三組合計 12 個。每張圖的 INV 進 Shared，SPE 則依視角進 Aerial 或 Ground。兩條路各選 Top-2，各自依路由權重聚合為語意 tokens，接到總圖的共享 GCN。原 MLP/Switch 路由保留在 Full 歷史架構。新版 M05 使用 ViSA 原版 Router、Aggregate 和 balance loss。PV8 與 PV4 都採 Top-2，這組對照用來檢查 Expert 總數減少後，參數量和檢索表現如何變化。
 
 ### Retrieval 如何產生排名
 
@@ -148,7 +148,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 PV8 | — | — | — | — |
 | M03 PV4 † | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 |
 | M04 E6 SRCPS | 72.76 / 68.55 | 74.47 / 71.74 | 87.50 / 83.85 | 82.50 / 69.22 |
-| M05 E7 MLP/Switch | — | — | — | — |
+| M05 P04 DMGF V2 | — | — | — | — |
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
@@ -165,7 +165,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 PV8 | — | — | — |
 | M03 PV4 | — | — | — |
 | M04 E6 SRCPS | — | — | — |
-| M05 E7 MLP/Switch | — | — | — |
+| M05 P04 DMGF V2 | — | — | — |
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
@@ -181,7 +181,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 PV8 | — | — | — | — |
 | M03 PV4 † | 77.88 / 73.38 | 74.47 / 75.79 | 91.07 / 89.03 | 80.00 / 73.12 |
 | M04 E6 SRCPS | 76.92 / 72.66 | 75.53 / 75.70 | 90.18 / 88.74 | 82.50 / 71.34 |
-| M05 E7 MLP/Switch | — | — | — | — |
+| M05 P04 DMGF V2 | — | — | — | — |
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
@@ -195,7 +195,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 PV8 | — | — | — |
 | M03 PV4 | — | — | — |
 | M04 E6 SRCPS | — | — | — |
-| M05 E7 MLP/Switch | — | — | — |
+| M05 P04 DMGF V2 | — | — | — |
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
@@ -211,7 +211,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 PV8 | — | — | — | — |
 | M03 PV4 † | 79.81 / 74.32 | 73.40 / 73.72 | 92.86 / 87.19 | 72.50 / 66.60 |
 | M04 E6 SRCPS | 76.92 / 71.38 | 72.34 / 72.34 | 85.71 / 84.38 | 72.50 / 66.98 |
-| M05 E7 MLP/Switch | — | — | — | — |
+| M05 P04 DMGF V2 | — | — | — | — |
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
@@ -225,7 +225,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 PV8 | — | — | — |
 | M03 PV4 | — | — | — |
 | M04 E6 SRCPS | — | — | — |
-| M05 E7 MLP/Switch | — | — | — |
+| M05 P04 DMGF V2 | — | — | — |
 | M06 Full | — | — | — |
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
@@ -255,7 +255,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | — |
 | M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
-| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | — |
+| M05 | P04 DMGF V2 | — | — | — | — | — | — | — | TODO | — |
 | M06 | Full | — | — | — | — | — | — | — | TODO | — |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
 | M09 | Frozen Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19 |
@@ -269,7 +269,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M05 | E7 MLP/Switch | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M05 | P04 DMGF V2 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
@@ -283,7 +283,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | CARGO | C-F-PV8 | M02 PV8 | False | False | False | E240 | 8 | 2 | 0.2 |
 | CARGO | C-F-PV4 | M03 PV4 | False | False | False | E240 | 4 | 2 | 0.2 |
 | CARGO | C-F-E6 | M04 E6 SRCPS | True | False | False | E240 | 4 | 2 | 0.2 |
-| CARGO | C-F-E7 | M05 E7 MLP/Switch | False | True | False | E240 | 4 | 2 | 0.2 |
+| CARGO | C-F-E7 | M05 P04 DMGF V2 | False | False | False | E240 | 4 | 2 | 0.2 |
 | CARGO | C-F-FULL | M06 Full | True | True | False | E240 | 4 | 2 | 0.2 |
 | CARGO | C-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 2 | 0 |
 | CARGO | C-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 2 | 0 |
@@ -291,7 +291,7 @@ CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。
 | LAGPeR | L-F-PV8 | M02 PV8 | False | False | False | E240 | 8 | 2 | 0.2 |
 | LAGPeR | L-F-PV4 | M03 PV4 | False | False | False | E240 | 4 | 2 | 0.2 |
 | LAGPeR | L-F-E6 | M04 E6 SRCPS | True | False | False | E240 | 4 | 2 | 0.2 |
-| LAGPeR | L-F-E7 | M05 E7 MLP/Switch | False | True | False | E240 | 4 | 2 | 0.2 |
+| LAGPeR | L-F-E7 | M05 P04 DMGF V2 | False | False | False | E240 | 4 | 2 | 0.2 |
 | LAGPeR | L-F-FULL | M06 Full | True | True | False | E240 | 4 | 2 | 0.2 |
 | LAGPeR | L-Z-PV8 | M07 Frozen PV8 | False | False | True | E240 | 8 | 2 | 0 |
 | LAGPeR | L-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 2 | 0 |
@@ -444,7 +444,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 
 ## 固定訓練條件
 
-CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。新版 PersonViT run 的 pretrained encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排出 optimizer，View Tokens 仍以 0.0016 訓練。JX View Tokens 使用 0.008。CARGO M02 與 M06 的舊 E120 使用 0.008，已移入 [退役紀錄](docs/specs/CARGO_PV622_AND_CLAIMS.md)。M04 的原始 optimizer 紀錄為 0.0016。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型 E6/E7 開關與全部固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。
+CARGO 使用完整官方 train，B256、4 instances/ID、200 steps/epoch、prompt 16。LAGPeR 使用完整官方 train，B128、8 instances/ID、318 steps/epoch、prompt 8。兩個步數均已核對並記入 [中央研究設定](registry/research_lock.json)。兩資料集均為 120 epochs、seed0、SGD LR 0.008、momentum 0.9、warmup 2000、cosine、weight decay 0.0001、Expert Top-2（僅 LAGPeR 的 M00 採官方 Top-3）、Graph Top-64、AMP、AC。新版 PersonViT run 的 pretrained encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排出 optimizer，View Tokens 仍以 0.0016 訓練。JX View Tokens 使用 0.008。CARGO M02 與 M06 的舊 E120 使用 0.008，已移入 [退役紀錄](docs/specs/CARGO_PV622_AND_CLAIMS.md)。M04 的原始 optimizer 紀錄為 0.0016。正式訓練每 2 epochs 儲存，僅保留最新 checkpoint，完訓保留 E120。LAGPeR 的 L-R0-OFFICIAL 沿用團隊協議，與 L-R0 只有 Expert Top-K 不同。模型開關及固定參數見 [實驗計畫](EXPERIMENT_PLAN.md)。新版 M05 的雙圖、快取與續訓方式見 [DMGF V2](docs/specs/DMGF_V2_FORMAL.md)。
 
 ## 重現 Quickstart
 
