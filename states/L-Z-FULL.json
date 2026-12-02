@@ -22,7 +22,7 @@
   "lease_id": null,
   "model_id": "M09",
   "owner": null,
-  "phase": "archive_pending",
+  "phase": "paused",
   "priority": 0,
   "run_id": null,
   "split_sha256": null,

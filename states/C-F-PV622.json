@@ -1,0 +1,31 @@
+{
+  "blocked_reason": null,
+  "code_commit": null,
+  "completion_checks": {
+    "alpha_qe": false,
+    "code_config": false,
+    "diagnostics_applicable": null,
+    "efficiency_canonical": false,
+    "efficiency_local": false,
+    "hf_weights": false,
+    "plain": false,
+    "reproducibility": false,
+    "reranking": false,
+    "synced": false,
+    "training": false,
+    "verified": false
+  },
+  "config_sha256": null,
+  "current_epoch": null,
+  "heartbeat_at": null,
+  "id": "C-F-PV622",
+  "lease_id": null,
+  "model_id": "M10",
+  "owner": null,
+  "phase": "archive_pending",
+  "priority": 0,
+  "run_id": null,
+  "split_sha256": null,
+  "status": "TODO",
+  "target_epoch": 120
+}
