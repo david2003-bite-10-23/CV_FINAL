@@ -200,7 +200,7 @@ class ContractTests(unittest.TestCase):
             "L-F-PV8": dict(status="RUNNING", phase="training", stale=True, owner="other", current_epoch=8),
             "C-F-PV8": dict(status="COMPLETED", owner="peer", current_epoch=120),
         })
-        self.assertIn("M01 JX8（`L-R0`） | 2 | member | 訓練中 | 12/120 | ☐ | ☐", rows)
+        self.assertIn("M01 JX8（`L-R0`） | 2 | 否 | member | 訓練中 | 12/120 | ☐ | ☐", rows)
         self.assertIn("已完訓・待驗收 | 120/120 | ☑ | ☐", rows)
         self.assertIn("心跳逾時 | 8/120 | ☐ | ☐", rows)
         self.assertIn("已驗收 | 120/120 | ☑ | ☑", rows)
@@ -315,7 +315,7 @@ class ContractTests(unittest.TestCase):
             subprocess.run(["git","init","--bare","-q",str(remote)],check=True)
             store=Registry(str(remote),branch="refs/heads/audit-cas")
             store.initialize()
-            key="C-F-FULL"
+            key="C-F-E6"
             before=store.claim(key,"first",approved_run="historic")
             lock={"run_id":"historic","weight_sha":"a"*64}
             checks=dict(before["completion_checks"],training=True)
