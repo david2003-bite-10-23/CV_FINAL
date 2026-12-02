@@ -1,7 +1,11 @@
 ﻿"""Summarize SGPS evidence without opening images or loading either model."""
+from contextlib import contextmanager, suppress
 import csv
 import json
+import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+import time
 
 import numpy as np
 
@@ -37,19 +41,42 @@ def jsonable(value):
     return value
 
 
+@contextmanager
+def atomic_text(path, *, encoding):
+    """Publish complete files, retrying transient Windows sharing failures."""
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding=encoding, newline="", dir=path.parent,
+                                prefix=f".{path.name}.", suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            yield stream
+        delay = 0.05
+        for attempt in range(9):
+            try:
+                os.replace(temporary, path)
+                return
+            except PermissionError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 8:
+                    raise
+                time.sleep(delay)
+                delay = min(delay * 2, 1)
+    finally:
+        if temporary is not None:
+            with suppress(OSError):
+                temporary.unlink(missing_ok=True)
+
+
 def dump(path, obj):
-    temporary = path.with_suffix(path.suffix+".tmp")
-    temporary.write_text(json.dumps(jsonable(obj), ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
-    temporary.replace(path)
+    payload = json.dumps(jsonable(obj), ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    with atomic_text(path, encoding="utf-8") as stream:
+        stream.write(payload)
 
 
 def csv_write(path, cols, rows):
-    temporary = path.with_suffix(path.suffix+".tmp")
-    with temporary.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=cols)
+    with atomic_text(path, encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(stream, fieldnames=cols)
         writer.writeheader()
         writer.writerows(rows)
-    temporary.replace(path)
 
 
 def audit_raw(rows, raw):

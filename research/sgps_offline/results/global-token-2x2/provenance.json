@@ -1,0 +1,64 @@
+{
+  "checkpoint": "45d45db8033cf85d7cd33d92351da3f4f586f759e3d9faa793cd6baea35d92f7",
+  "config": "97e3cbe82d27f884e9c5a7a8711f8c1d2a125ea30a00ed7b9f075b3f2ebc2d7b",
+  "split_sha": "7a23f70a7c00ad0c405fe31749fb258153ed6ffbbc3193f645a302689ce67822",
+  "split_file_sha": "1bbe90d317c53aab2fa5fbca6f92857c4171d7fb67d232b1ef0f6b98503506e7",
+  "evaluator": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+  "model_sources": {
+    "sgps_global_token_ablation.py": "85c6ac0853013e27f03030761d52330f748b688f48dfc337528f56dbd483fcb2",
+    "sgps_ablation_storage.py": "3cab03e45db5d0164b2dae8ef0c7b4e7db0f7dfad69882fb83922f5d7f19e2fb",
+    "sgps_selection_ablation.py": "1276a757b47299b016b2a456914b7ce1ed85248fc1f8c0cd9da43b7e5011ba75",
+    "report.py": "850ecc156ff5bbbd69c3f203079e7a17620a33dc930de5c5858a1c72dd8beb22",
+    "models.py": "78162e126c8c04f86752381b453754af6b35c26b21f8575d049849ff3d028511",
+    "analyze_sgps_e120.py": "baf7a6b20444789654ce0606b2ef424bc53b1f25bdce4f6a074d0b96069c73db",
+    "embedding_head.py": "0720f5d9e13d5e569e50611de7da7374cca0d4629179246c8c4725c5814f32d5"
+  },
+  "evidence": {
+    "status": "TRAIN_SEEN_IN_SAMPLE",
+    "images": 5084,
+    "ids": 250,
+    "n_training_images": 51451,
+    "n_training_ids": 2500,
+    "training_source": "CARGO official train",
+    "train_manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42"
+  },
+  "batch_size": 8,
+  "device": "cuda",
+  "grid": {
+    "size": [
+      256,
+      128
+    ],
+    "grid": [
+      21,
+      10
+    ],
+    "kernel": [
+      16,
+      16
+    ],
+    "stride": [
+      12,
+      12
+    ],
+    "padding": [
+      0,
+      0
+    ],
+    "patches": 210,
+    "order": "row-major",
+    "indices": "zero-based"
+  },
+  "formulas": {
+    "G02": "g - v",
+    "G03": "BN_global(g)"
+  },
+  "bn_state_sha": "eb4a188b889560085e1896e526a85f08f6d3e721bad63e85f4c4ab7598216529",
+  "bn_epsilon": 1e-05,
+  "torch": "2.11.0+cu126",
+  "run_fingerprint": "a9b46c73bb186fc15d2ceddf197d353467becb2647fb6394c2e8a79eb210e990",
+  "published_sha256": {
+    "REPORT.md": "d371a99e4cdc1881f48de94009b79ee3bded906876fdd2b77adc44949c421f5d",
+    "metrics.csv": "35dbce47ad9ccf81491abeb5d28d1c1bb2f56410ed37d8311416c3b2615a1c71"
+  }
+}

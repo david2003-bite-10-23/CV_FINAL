@@ -127,11 +127,19 @@ C-R0 Shared 的 5E 在歷史 held-out 自排序為 89.9685%，在 fitting 固定
 
 <!-- etgm-usage:end -->
 
-## SGPS 離線分析
+## CARGO Patch 與 Token 消融
 
-CARGO PV4 E120 在原 Pilot 清單的 5,084 張影像進行 train-seen 分析。INV／SPE 原生 Top-64 平均共選 29.86 個 patch（46.66%），加入 CLIP-DINOiser 語意分數後為 27.88 個（43.56%）。
+PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論。分數以 ALL Plain Rank-1／mAP（%）表示。
 
-[分析程式與重現方式](research/sgps_offline/README.md) · [報告、分視角統計與圖表](research/sgps_offline/results/REPORT.md)
+| 實驗 | 主要觀察 |
+|---|---|
+| [Patch 重要性](research/sgps_offline/results/patch-and-token-ablation/REPORT.md) | 原生、隨機與最低分 Top-64 的完整 embedding mAP 差異小於 0.002 個百分點。語意融合 α=0.1 將 INV／SPE 共選率由 46.66% 降到 43.56%。 |
+| [Global／Local Token](research/sgps_offline/results/patch-and-token-ablation/REPORT.md) | 完整 embedding 100.00／99.75，Global 100.00／99.66，Local 原生選取 100.00／99.76。 |
+| [Global Token 2×2](research/sgps_offline/results/global-token-2x2/REPORT.md) | 原生 g、g−v、BN(g)、BN(g−v) 的 mAP 分別為 95.78、99.78、92.21、99.66。G02／G04 官方測試待完成。 |
+
+**SRCPS** 在 260 張 CARGO 訓練樣本上保留各分支 Top-48，INV／SPE 平均共選由 32.49 降至 28.49 個。M04 E120 官方測試 ALL Plain 為 **72.76／68.55**。 [SRCPS 結果、診斷與程式](research/srcps/README.md)
+
+[SGPS 程式與重現方式](research/sgps_offline/README.md) · [α 掃描](research/sgps_offline/results/patch-alpha-sweep/REPORT.md) · [Patch 共選圖表](research/sgps_offline/results/REPORT.md)
 
 ## 正式結果
 

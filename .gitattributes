@@ -17,3 +17,8 @@
 /results/retrieval/** -text -eol
 # Retain exact analysis sources used for the SGPS result fingerprints.
 /research/sgps_offline/*.py -text -eol
+
+# Preserve the archived research checksums across checkouts.
+/research/sgps_offline/results/patch-alpha-sweep/** -text -eol
+/research/sgps_offline/results/patch-and-token-ablation/** -text -eol
+/research/sgps_offline/results/global-token-2x2/** -text -eol

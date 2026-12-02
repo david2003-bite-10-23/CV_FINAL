@@ -29,3 +29,24 @@
     $cache = ".\.local\cargo-clustering\weights\C04"
     New-Item -ItemType Directory -Force -Path $cache | Out-Null
     Copy-Item -LiteralPath "$source\hf.json","$source\provenance.json","$source\resolved.yaml" -Destination $cache
+
+## Patch 與 Token 消融
+
+| 實驗 | 執行程式 | 歸檔 |
+|---|---|---|
+| SGPS α=0.0–0.5 | [evaluate_sgps_training_free.py](evaluate_sgps_training_free.py) | [報告](results/patch-alpha-sweep/REPORT.md) · [CSV](results/patch-alpha-sweep/metrics.csv) |
+| 原生、隨機、最低分 Patch 與 Global／Local | [sgps_selection_ablation.py](sgps_selection_ablation.py) | [報告](results/patch-and-token-ablation/REPORT.md) · [CSV](results/patch-and-token-ablation/metrics.csv) |
+| g、g−v 與 frozen BNNeck 的 2×2 | [sgps_global_token_ablation.py](sgps_global_token_ablation.py) | [報告](results/global-token-2x2/REPORT.md) · [CSV](results/global-token-2x2/metrics.csv) |
+| G02／G04 官方測試 | [sgps_global_token_official_test.py](sgps_global_token_official_test.py) | 待取得完整分數 |
+
+上面前三組使用 PV4 E120 在 CARGO 官方 train 已看過的 Pilot 影像，包含 5,084 張、250 PID。報告目錄中的 provenance.json 保存資料切分、原執行指紋、來源程式同一性與公開檔案 SHA256。公開檔案使用彙總指標。這三組分數用於解析模型在已見資料上的行為。
+
+先按上文準備權重、資料根目錄及語意快取，再從工作區根目錄依序執行。重現時若本機既有執行的程式或 evaluator 指紋與目前 checkout 不同，使用新的輸出位置或原始 checkout。官方測試須顯式指定 split。
+
+    $py = "$env:USERPROFILE\anaconda3\envs\visa-v75-local\python.exe"
+    & $py -X utf8 -u .\research\sgps_offline\evaluate_sgps_training_free.py --model-tag E120 --resume
+    & $py -X utf8 -u .\research\sgps_offline\sgps_selection_ablation.py --epoch 120 --resume
+    & $py -X utf8 -u .\research\sgps_offline\sgps_global_token_ablation.py --epoch 120 --resume
+    & $py -X utf8 -u .\research\sgps_offline\sgps_global_token_official_test.py --epoch 120 --split official-test --modes G02 G04 --resume
+
+前三組的原始工作區程式版本以 provenance 為準。固定基礎來源是 **ad95c3a3a0c48b4c1ba720dd8f6e9a91206fc2ac**；本目錄提供當次使用的消融程式。既有 SGPS 圖表的原版報表程式仍在 PR #25 的 commit 9980840。SRCPS 是另一組 selector 改動，見 [SRCPS 成果](../srcps/README.md)。
