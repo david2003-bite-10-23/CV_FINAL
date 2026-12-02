@@ -12,3 +12,6 @@
 /registry/** text eol=lf
 /experiments/** text eol=lf
 /weights/** text eol=lf
+# Preserve the byte-identical retrieval profile used by the committed evaluation lock.
+/protocols/lagper-retrieval-e20-v1.json -text -eol
+/results/retrieval/** -text -eol

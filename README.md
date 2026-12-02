@@ -221,6 +221,19 @@ C-R0 Shared 的 5E 在歷史 held-out 自排序為 89.9685%，在 fitting 固定
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | — | — | — |
 
+## LAGPeR E20 選參版後處理
+
+固定 E20 驗證集選參版。αQE 使用 k=3、α=3，Re-ranking 使用 k1=20、k2=6、λ=0.15。下表使用 LAGPeR 官方測試集。差值以同一 E120 權重的原版後處理為基準。[共用設定與重現指令](docs/LAGPER_RETRIEVAL_E20.md) · [完整 CSV](results/MASTER_LAGPER_RETRIEVAL.csv)
+
+| 模型 | Expert Top-K | 協議 | 方法 | Rank-1 / mAP | 相對原版差值（pp） | 證據 |
+|---|---|---|---|---|---|---|
+| L-R0 | 2 | AG | αQE | 40.74 / 34.20 | +0.33 / +0.28 | [JSON](results/retrieval/lagper-retrieval-e20-v1/L-R0/0bb3efb8470e4f3893131ef146e3a339/results.json) |
+| L-R0 | 2 | GA | αQE | 35.23 / 39.16 | +0.62 / +0.63 | [JSON](results/retrieval/lagper-retrieval-e20-v1/L-R0/0bb3efb8470e4f3893131ef146e3a339/results.json) |
+| L-R0 | 2 | GAG | αQE | 23.67 / 22.40 | -0.16 / +0.53 | [JSON](results/retrieval/lagper-retrieval-e20-v1/L-R0/0bb3efb8470e4f3893131ef146e3a339/results.json) |
+| L-R0 | 2 | AG | Re-ranking | 36.24 / 31.03 | -1.35 / -0.86 | [JSON](results/retrieval/lagper-retrieval-e20-v1/L-R0/0bb3efb8470e4f3893131ef146e3a339/results.json) |
+| L-R0 | 2 | GA | Re-ranking | 30.66 / 34.41 | -1.21 / -0.82 | [JSON](results/retrieval/lagper-retrieval-e20-v1/L-R0/0bb3efb8470e4f3893131ef146e3a339/results.json) |
+| L-R0 | 2 | GAG | Re-ranking | 25.15 / 23.43 | +0.07 / +0.13 | [JSON](results/retrieval/lagper-retrieval-e20-v1/L-R0/0bb3efb8470e4f3893131ef146e3a339/results.json) |
+
 <details>
 <summary>展開進度、完整矩陣、消融、效率與下載</summary>
 

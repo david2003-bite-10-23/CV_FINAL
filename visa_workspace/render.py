@@ -84,6 +84,29 @@ def pilot_summary(history):
         output.append([label, *scores, f"[{evidence}]({prefix}/{reference['evidence']})"])
     return table(["模型", *protocols, "來源"], output or [["—"] * 6])
 
+def lagper_retrieval_appendix():
+    from .lagper_retrieval_results import appendix
+    from .results import csv_file, markdown_table as table
+
+    rows = appendix(ROOT)
+    if not rows:
+        return ""
+    fields = ["experiment_id", "run_id", "protocol", "method", "rank1_pct", "map_pct"]
+    csv_file(ROOT/"results/MASTER_LAGPER_RETRIEVAL.csv", rows, fields)
+    summary = [[r["experiment_id"], r["expert_top_k"], r["protocol"],
+                "αQE" if r["method"] == "alpha_qe" else "Re-ranking",
+                f"{r['rank1_pct']:.2f} / {r['map_pct']:.2f}",
+                f"{r['delta_pp']['rank1_pct']:+.2f} / {r['delta_pp']['map_pct']:+.2f}",
+                f"[JSON]({r['evidence']})"] for r in rows]
+    intro = ("固定 E20 驗證集選參版。αQE 使用 k=3、α=3，Re-ranking 使用 "
+             "k1=20、k2=6、λ=0.15。下表使用 LAGPeR 官方測試集。"
+             "差值以同一 E120 權重的原版後處理為基準。"
+             "[共用設定與重現指令](docs/LAGPER_RETRIEVAL_E20.md) · "
+             "[完整 CSV](results/MASTER_LAGPER_RETRIEVAL.csv)")
+    return section("LAGPeR E20 選參版後處理", intro + "\n\n" + table(
+        ["模型", "Expert Top-K", "協議", "方法", "Rank-1 / mAP", "相對原版差值（pp）", "證據"], summary))
+
+
 def render(metrics, efficiency, training, weights, history):
     from .results import markdown_table as table
     snapshot = read(ROOT/"registry/snapshot.json", {})
@@ -222,6 +245,7 @@ def render(metrics, efficiency, training, weights, history):
         *result,
         section("αQE 結果", "\n\n".join(post_scores["alpha_qe"])),
         section("Re-ranking 結果", "\n\n".join(post_scores["reranking"])),
+        *filter(None, [lagper_retrieval_appendix()]),
         "<details>\n<summary>展開進度、完整矩陣、消融、效率與下載</summary>\n\n" + details + "\n</details>\n",
     ]))
     make(ROOT/"README.md",overview)
