@@ -97,6 +97,12 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 
 [SGPS 程式與重現方式](research/sgps_offline/README.md) · [α 掃描](research/sgps_offline/results/patch-alpha-sweep/REPORT.md) · [Patch 共選圖表](research/sgps_offline/results/REPORT.md)
 
+### VAB Only E20 A/B/C/D
+
+在 CARGO 候選驗證集的 5,084 張影像上重現 G12。ALL Rank-1／mAP 為 **93.80／86.77**，AG 為 **90.00／85.16**。G12 是四個協議中表現最佳的 G 層。固定 20% 的 AG 融合中，最佳 Patch 的 mAP 變化為 **−0.416 pp**，最佳較早 Global 為 **+0.011 pp**。
+
+推論干預 C04 停用全部扣除時，AG mAP 變化為 **+0.371 pp**。這是同一權重、同一候選切分上的干預結果。 [完整數據](research/vab_only_pilot/results/abcd-e020/REPORT.md) · [程式與重現方式](research/vab_only_pilot/ABCD.md)
+
 ## 正式結果
 
 [αQE 結果](#αqe-結果) · [Re-ranking 結果](#re-ranking-結果)
