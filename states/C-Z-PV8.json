@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 40,
-  "heartbeat_at": "2026-12-03T17:51:29+00:00",
+  "current_epoch": 42,
+  "heartbeat_at": "2026-12-03T17:59:51+00:00",
   "id": "C-Z-PV8",
   "lease_id": "5c61fb59c58f4b13bfc0ff0e4555328d",
   "model_id": "M07",
