@@ -1,5 +1,5 @@
 {
-  "blocked_reason": null,
+  "blocked_reason": "sync: Command '['C:\\\\Project\\\\CV final project\\\\.venv\\\\Scripts\\\\python.exe', '-c', 'from visa_workspace.publication import audit_staged; audit_staged(all_tracked=True)']' returned non-zero exit status 1.",
   "code_commit": "f92e208a2cab45f1d7892d07bc08cfdd33b055ab",
   "completion_checks": {
     "alpha_qe": true,
@@ -50,12 +50,12 @@
     "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
     "weight_sha": "0f6f208f11841ac61208a592757a7f1e9bb92258d25b079a2d7a434103666a8a"
   },
-  "heartbeat_at": "2026-12-03T04:09:04+00:00",
+  "heartbeat_at": "2026-12-03T04:09:21+00:00",
   "id": "C-F-PV8",
   "lease_id": "541be55a38154a60a978e7637c8fe173",
   "model_id": "M02",
   "owner": "wyw211",
-  "phase": "verifying",
+  "phase": "blocked",
   "priority": 1,
   "run_id": "759a84b70f844310a6ca03af6dc79f74",
   "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
