@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `cf39d42e7420ed5866d57c782cd505a2e2690616`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `e2b177940f92ea03e77c5c6fb2f56196d074b259`。
 
 完成 **0/18（0%）**。TODO 10 · RUNNING 8 · COMPLETED 0。
 
-狀態來源 cf39d42e7420ed5866d57c782cd505a2e2690616，同步時間 2026-12-03T04:12:24+00:00。
+狀態來源 e2b177940f92ea03e77c5c6fb2f56196d074b259，同步時間 2026-12-03T14:25:54+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 5/14 | 0/14 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 6/14 | 0/14 |
 
 
 # 研究動機
@@ -68,7 +68,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M06 Full | — | — | — | — |
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
-| M10 PV4 Asym 6/2/2 | — | — | — | — |
+| M10 PV4 Asym 6/2/2 | 74.68 / 69.55 | 74.47 / 72.87 | 88.39 / 84.71 | 85.00 / 71.87 |
 
 † 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
 
@@ -205,9 +205,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | L-R0-OFFICIAL | plain | AG — · GA — · GAG — |
 | L-R0-OFFICIAL | alpha_qe | AG — · GA — · GAG — |
 | L-R0-OFFICIAL | reranking | AG — · GA — · GAG — |
-| C-F-PV622 | plain | ALL — · AG — · GG — · AA — |
-| C-F-PV622 | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-F-PV622 | reranking | ALL — · AG — · GG — · AA — |
+| C-F-PV622 | plain | ALL 74.68 / 69.55 (Δ +0.00/+0.00 pp, 0.063s, Δ +0.000s) · AG 74.47 / 72.87 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 88.39 / 84.71 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · AA 85.00 / 71.87 (Δ +0.00/+0.00 pp, 0.015s, Δ +0.000s) |
+| C-F-PV622 | alpha_qe | ALL 80.45 / 74.72 (Δ +5.77/+5.17 pp, 72.208s, Δ +72.146s) · AG 80.85 / 78.94 (Δ +6.38/+6.07 pp, 27.415s, Δ +27.378s) · GG 91.96 / 90.09 (Δ +3.57/+5.37 pp, 27.693s, Δ +27.662s) · AA 85.00 / 71.91 (Δ +0.00/+0.04 pp, 9.294s, Δ +9.279s) |
+| C-F-PV622 | reranking | ALL 78.21 / 73.14 (Δ +3.53/+3.59 pp, 78.047s, Δ +77.985s) · AG 77.66 / 74.98 (Δ +3.19/+2.11 pp, 29.408s, Δ +29.371s) · GG 88.39 / 86.40 (Δ +0.00/+1.69 pp, 29.738s, Δ +29.707s) · AA 65.00 / 64.71 (Δ -20.00/-7.17 pp, 13.336s, Δ +13.320s) |
 
 # 歷史研究
 
