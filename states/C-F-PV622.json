@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 102,
-  "heartbeat_at": "2026-12-03T12:31:46+00:00",
+  "current_epoch": 104,
+  "heartbeat_at": "2026-12-03T12:41:28+00:00",
   "id": "C-F-PV622",
   "lease_id": "8b2b59800d5b437ab0b598b9882f112d",
   "model_id": "M10",
