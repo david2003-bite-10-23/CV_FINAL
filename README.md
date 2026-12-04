@@ -2,15 +2,15 @@
 
 研究以空拍與地面影像進行行人重辨識。目前 M05 採用 **P04 DMGF V2**，在 ViSA 的局部圖加入 Pilot 的 RGB 與深度雙圖增強。舊 MLP/Switch 屬 Full 歷史架構，Full 已暫停認領。正式比較涵蓋 CARGO 與 LAGPeR，主結果使用 E120 的 Plain Rank-1 和 mAP。
 
-[正式訓練 Checklist](#正式訓練-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
+[正式訓練 Checklist](#正式訓練-checklist) · [共同效能 Checklist](#共同效能-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/18（0%）**。TODO 10 · RUNNING 8 · COMPLETED 0。
+完成 **0/18（0%）**。TODO 8 · RUNNING 10 · COMPLETED 0。
 
-狀態來源 e2b177940f92ea03e77c5c6fb2f56196d074b259，同步時間 2026-12-03T14:25:54+00:00。
+狀態來源 983e8039919f8bc9445d566798bb24022eb75167，同步時間 2026-12-04T07:00:48+00:00。
 
 ## 正式訓練 Checklist
 
-進度以最近一次正式 registry 快照為準。☑ 完訓表示已回報 E120，正式驗收另列。
+表格顯示最近一次同步的進度。☑ 完訓表示已回報 E120，正式驗收另列。更新中的任務可查 [即時認領與進度](https://github.com/david2003-bite-10-23/CV_FINAL/tree/registry-state/states)。
 
 ### CARGO
 
@@ -20,9 +20,9 @@
 | M02 PV8（`C-F-PV8`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M03 PV4（`C-F-PV4`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M04 E6 SRCPS（`C-F-E6`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M05 P04 DMGF V2（`C-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M05 P04 DMGF V2（`C-F-E7`） | 2 | 否 | wyw211 | 訓練中 | 28/120 | ☐ | ☐ |
 | M06 Full（`C-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
-| M07 Frozen PV8（`C-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`C-Z-PV8`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M10 PV4 Asym 6/2/2（`C-F-PV622`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 
@@ -38,14 +38,14 @@
 | M06 Full（`L-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`L-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
-| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 訓練中 | 101/120 | ☐ | ☐ |
+| M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 6/14 | 0/14 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 8/14 | 0/14 |
 
 
 ## 模型架構
@@ -269,9 +269,9 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M05 | P04 DMGF V2 | — | — | — | — | — | — | — | TODO | — |
+| M05 | P04 DMGF V2 | wyw211 | 28 | — | — | — | — | — | RUNNING | — |
 | M06 | Full | — | — | — | — | — | — | — | TODO | — |
-| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
+| M07 | Frozen PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/33 |
 | M09 | Frozen Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19 |
 | M10 | PV4 Asym 6/2/2 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 
@@ -287,7 +287,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M00 | Official JX8 Top-3 | david2003-bite-10-23 | 101 | — | — | — | — | — | RUNNING | — |
+| M00 | Official JX8 Top-3 | david2003-bite-10-23 | 120 | — | — | — | — | — | RUNNING | — |
 
 ## 實驗矩陣
 
