@@ -10,7 +10,7 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import EFFICIENCY_MODELS, METHODS, PV622, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PV622, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
     def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
@@ -32,6 +32,12 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(claimable(initial(SPECS[PV622]), "member"))
         self.assertEqual(SPECS[PV622]["experts_per_group"], [6, 2, 2])
         self.assertEqual(SPECS[PV622]["expert_top_k"], 2)
+        lagper = SPECS[JX747]
+        self.assertTrue(claimable(initial(lagper), "member"))
+        self.assertEqual(lagper["experts_per_group"], [7, 4, 7])
+        self.assertEqual(lagper["expert_top_k"], 2)
+        self.assertEqual(lagper["initialization"], "JX")
+        self.assertEqual(lagper["protocols"], SPECS["L-R0"]["protocols"])
 
 
     def test_explicit_claim_reserves_unowned_task_before_inventory_and_keeps_reuse_identity(self):
@@ -88,7 +94,7 @@ class ContractTests(unittest.TestCase):
             _, before=reg.snapshot()
             locks=efficiency_inputs(before)
             self.assertEqual(set(locks), EFFICIENCY_MODELS)
-            self.assertEqual(len(locks),14)
+            self.assertEqual(len(locks),15)
             def try_claim(owner):
                 try:
                     return reg.claim_efficiency(owner,locks,"machine")
@@ -192,6 +198,22 @@ class ContractTests(unittest.TestCase):
                 self.assertRaises(Blocked,checkpoint_proof,root,SPECS["L-R0-OFFICIAL"],"fixture")
                 load.assert_not_called()
 
+    def test_retired_run_stays_out_of_formal_results_and_cannot_be_synced(self):
+        from visa_workspace.results import aggregate, stage_artifacts
+        from visa_workspace.spec import put
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            spec = SPECS["C-Z-FULL"]
+            run = "retired-fixture"
+            put(root/"registry/retired_runs.json", {spec["id"]: {run: {"reason": "fixture"}}})
+            published = root/"results/runs"/spec["id"]/run
+            put(published/"artifact_manifest.json", {"lock": {"run_id": run}, "sha256": {"missing": "fixture"}})
+            with patch("visa_workspace.results.ROOT", root), patch("visa_workspace.results.RESULTS", root/"results"):
+                self.assertEqual(aggregate(), ([], [], [], []))
+                with self.assertRaisesRegex(Blocked, "retired"):
+                    stage_artifacts(root, spec, published, {"run_id": run})
+
     def test_readme_checklist_distinguishes_training_from_verification(self):
         from visa_workspace.render import training_checklist
         rows = training_checklist({
@@ -255,11 +277,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),18)
-        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),9)
+        self.assertEqual(len(SPECS),19)
+        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),10)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),189)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),198)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -634,8 +656,10 @@ class ModelTests(unittest.TestCase):
         threads=torch.get_num_threads()
         torch.set_num_threads(min(threads,2))
         try:
-            asym = SPECS[PV622]
-            for spec, cfg in ((old,a),(new,b),(asym,resolved(asym,device="cpu",classes=2))):
+            asymmetric = [SPECS[PV622], SPECS[JX747]]
+            fixtures = [(old, a), (new, b)]
+            fixtures.extend((spec, resolved(spec, device="cpu", classes=2)) for spec in asymmetric)
+            for spec, cfg in fixtures:
                 model=build(spec,cfg).eval()
                 observed={}
                 dispatched={}

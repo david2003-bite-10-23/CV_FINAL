@@ -33,3 +33,4 @@
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 |
+| M11 JX Asym 7/4/7 | — | — | — |

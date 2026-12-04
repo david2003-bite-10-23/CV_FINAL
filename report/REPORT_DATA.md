@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `f4309e88821401cff7a2a5e3d864a976625bc700`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `904df4219dce4f608835e9b4e62fb3dec19b50a1`。
 
-完成 **0/18（0%）**。TODO 8 · RUNNING 10 · COMPLETED 0。
+完成 **0/19（0%）**。TODO 10 · RUNNING 9 · COMPLETED 0。
 
-狀態來源 f4309e88821401cff7a2a5e3d864a976625bc700，同步時間 2026-12-04T07:06:52+00:00。
+狀態來源 904df4219dce4f608835e9b4e62fb3dec19b50a1，同步時間 2026-12-04T07:16:26+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 8/14 | 0/14 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 8/15 | 0/15 |
 
 
 # 研究動機
@@ -35,7 +35,7 @@ Full 使用 PersonViT Teacher E240、每組四個 experts、E6 和 E7。E6 保�
 
 # 實作細節
 
-CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。新版 PersonViT 的 encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排除於 optimizer，其 View Tokens 使用 0.0016。JX View Tokens 使用 0.008。既有 C-F-FULL 實際使用 0.008，由原 optimizer 紀錄追溯。測試 batch 128。LAGPeR M00 復現官方 Expert Top-3，沿用團隊訓練協議。原 L-R0 及其他 15 組保留 Top-2。
+CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。新版 PersonViT 的 encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排除於 optimizer，其 View Tokens 使用 0.0016。JX View Tokens 使用 0.008。既有 C-F-FULL 實際使用 0.008，由原 optimizer 紀錄追溯。測試 batch 128。LAGPeR M00 復現官方 Expert Top-3，沿用團隊訓練協議。原 L-R0 及其餘正式模型保留 Top-2。LAGPeR M11 以 JX8 為對照，固定 Shared／Aerial／Ground 為 7／4／7。
 
 
 
@@ -86,6 +86,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 |
+| M11 JX Asym 7/4/7 | — | — | — |
 
 
 # 消融
@@ -208,6 +209,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-F-PV622 | plain | ALL 74.68 / 69.55 (Δ +0.00/+0.00 pp, 0.063s, Δ +0.000s) · AG 74.47 / 72.87 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 88.39 / 84.71 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · AA 85.00 / 71.87 (Δ +0.00/+0.00 pp, 0.015s, Δ +0.000s) |
 | C-F-PV622 | alpha_qe | ALL 80.45 / 74.72 (Δ +5.77/+5.17 pp, 72.208s, Δ +72.146s) · AG 80.85 / 78.94 (Δ +6.38/+6.07 pp, 27.415s, Δ +27.378s) · GG 91.96 / 90.09 (Δ +3.57/+5.37 pp, 27.693s, Δ +27.662s) · AA 85.00 / 71.91 (Δ +0.00/+0.04 pp, 9.294s, Δ +9.279s) |
 | C-F-PV622 | reranking | ALL 78.21 / 73.14 (Δ +3.53/+3.59 pp, 78.047s, Δ +77.985s) · AG 77.66 / 74.98 (Δ +3.19/+2.11 pp, 29.408s, Δ +29.371s) · GG 88.39 / 86.40 (Δ +0.00/+1.69 pp, 29.738s, Δ +29.707s) · AA 65.00 / 64.71 (Δ -20.00/-7.17 pp, 13.336s, Δ +13.320s) |
+| L-F-JX747 | plain | AG — · GA — · GAG — |
+| L-F-JX747 | alpha_qe | AG — · GA — · GAG — |
+| L-F-JX747 | reranking | AG — · GA — · GAG — |
 
 # 歷史研究
 

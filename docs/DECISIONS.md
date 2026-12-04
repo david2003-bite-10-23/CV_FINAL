@@ -17,3 +17,6 @@
 - 2026-11-29 組員同意 CARGO 正式訓練使用 8 個 DataLoader worker（`local.yaml` 的 `workers: 8`），以縮短每個 E120 的時間。worker 數寫入 resolved config 與 provenance，同一個 run 不能換 worker 數續訓。sampler 的索引序列仍可精確重播，但續訓後各 worker 的資料增強亂數會從固定 generator 重新開始，因此中斷續訓不再逐位元一致。worker 數為 0 時維持原本的精確續訓。
 - 2026-11-29 倉庫負責人核准把效能移出模型流程。第 18 個任務 `PROJECT-EFFICIENCY` 等 17 份 E120 可驗證、可取得後，由同一台核准電腦集中測量。已完成或已開始的個別量測保留，尚未開始的個別量測取消。
 - 2026-11-29 訓練 DataLoader worker 數可依本機設定為任意非負整數。留空沿用資料集 YAML。正式共用效能一律 `NUM_WORKERS=0`，原始紀錄須包含該欄位。保留既有 run 的 worker 數及成果。
+
+- 2026-12-04 倉庫負責人指定 LAGPeR 新增 M11（L-F-JX747），比較 JX8 Top-2 與 Shared／Aerial／Ground 7／4／7。沿用 L-R0 的初始化與其餘設定，保留不同 run 身分。共同效能等待 15 組啟用模型。
+- 2026-12-04 倉庫負責人指定 CARGO M09（C-Z-FULL）舊 E120 退役。清空正式面板的 run、負責人、Epoch 和結果，維持停止認領。原始 E120 的鎖與結果分支保留於退役紀錄，LAGPeR M09 沿用原狀態。
