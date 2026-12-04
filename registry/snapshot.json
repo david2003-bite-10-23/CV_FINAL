@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-04T07:16:26+00:00",
-  "commit": "904df4219dce4f608835e9b4e62fb3dec19b50a1",
+  "captured_at": "2026-12-04T08:01:16+00:00",
+  "commit": "2677fdbbdcbda5f02c77775efe1591678aad8be6",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 8,
@@ -98,8 +98,8 @@
         "verified": false
       },
       "config_sha256": null,
-      "current_epoch": 30,
-      "heartbeat_at": "2026-12-04T07:05:15+00:00",
+      "current_epoch": 38,
+      "heartbeat_at": "2026-12-04T07:50:41+00:00",
       "id": "C-F-E7",
       "lease_id": "cda8e05a7b8e49e6bfdc5eea06e787a1",
       "model_id": "M05",
@@ -342,7 +342,7 @@
       "priority": 1,
       "run_id": "759a84b70f844310a6ca03af6dc79f74",
       "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "f92e208a2cab45f1d7892d07bc08cfdd33b055ab",
@@ -892,17 +892,17 @@
       },
       "config_sha256": null,
       "current_epoch": null,
-      "heartbeat_at": null,
+      "heartbeat_at": "2026-12-04T07:58:22+00:00",
       "id": "L-Z-PV8",
-      "lease_id": null,
+      "lease_id": "d4249ca417ef49e5ac545dc9fa3f0774",
       "model_id": "M07",
-      "owner": null,
+      "owner": "david2003-bite-10-23",
       "phase": "archive_pending",
       "priority": 0,
       "run_id": null,
       "split_sha256": null,
       "stale": false,
-      "status": "TODO",
+      "status": "RUNNING",
       "target_epoch": 120
     }
   }

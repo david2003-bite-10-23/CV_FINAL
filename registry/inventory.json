@@ -354,8 +354,8 @@
     "owner": null
   },
   "L-Z-PV8": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -370,6 +370,6 @@
       "train": null
     },
     "experiment_id": "L-Z-PV8",
-    "owner": null
+    "owner": "david2003-bite-10-23"
   }
 }
