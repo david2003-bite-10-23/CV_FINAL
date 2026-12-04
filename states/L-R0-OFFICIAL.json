@@ -1,6 +1,6 @@
 {
   "blocked_reason": null,
-  "code_commit": null,
+  "code_commit": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
   "completion_checks": {
     "alpha_qe": false,
     "code_config": false,
@@ -15,17 +15,49 @@
     "training": false,
     "verified": false
   },
-  "config_sha256": null,
+  "config_sha256": "54453210e3d82811af640f15ab56ad55a5bb09113903948aa3114548ad8ba32e",
   "current_epoch": 120,
-  "heartbeat_at": "2026-12-04T06:18:40+00:00",
+  "final_allowlist": {
+    "epoch": 120,
+    "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+    "experiment_id": "L-R0-OFFICIAL",
+    "identity": {
+      "code_sha": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
+      "id": "L-R0-OFFICIAL",
+      "init_tensor_sha": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a",
+      "init_weight_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "54453210e3d82811af640f15ab56ad55a5bb09113903948aa3114548ad8ba32e",
+      "run_id": "0a3872dd32a54ac78743f45b9bed361b",
+      "spec_sha": "b3d84b707e27de0973c5cd4d18f9396fea71acac59b0e3e3cb835232c9b8e705",
+      "training_tree": "5397b660c54fbda76ad0b4edcfa44a2fd1d59b32888d6c5e11c2552e0926c0e3"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "0a3872dd32a54ac78743f45b9bed361b",
+    "spec_sha": "b3d84b707e27de0973c5cd4d18f9396fea71acac59b0e3e3cb835232c9b8e705",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220"
+  },
+  "heartbeat_at": "2026-12-04T06:27:52+00:00",
   "id": "L-R0-OFFICIAL",
   "lease_id": "5eaca765ee844bbb99295daefa9dd151",
   "model_id": "M00",
   "owner": "david2003-bite-10-23",
-  "phase": "training",
+  "phase": "uploading",
   "priority": 0,
   "run_id": "0a3872dd32a54ac78743f45b9bed361b",
-  "split_sha256": null,
+  "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
   "status": "RUNNING",
   "target_epoch": 120,
   "training_head": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
