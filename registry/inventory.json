@@ -156,8 +156,8 @@
     "owner": "wyw211"
   },
   "C-Z-FULL": {
-    "blocker": null,
-    "disposition": "approved_new",
+    "blocker": "Retired by owner; Frozen Full remains disabled",
+    "disposition": "archive_pending",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -172,7 +172,7 @@
       "train": null
     },
     "experiment_id": "C-Z-FULL",
-    "owner": "wyw211"
+    "owner": null
   },
   "C-Z-PV8": {
     "blocker": null,
@@ -248,6 +248,25 @@
       "train": null
     },
     "experiment_id": "L-F-FULL",
+    "owner": null
+  },
+  "L-F-JX747": {
+    "blocker": null,
+    "disposition": "approved_new",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-JX747",
     "owner": null
   },
   "L-F-PV4": {

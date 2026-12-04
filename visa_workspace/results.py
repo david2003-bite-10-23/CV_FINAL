@@ -285,8 +285,14 @@ def diagnostics_valid(spec, diag):
         )
     )
 
+def retired_runs(root, key):
+    return read(root/"registry/retired_runs.json", {}).get(key, {})
+
+
 def stage_artifacts(root, spec, folder, lock):
     from .inventory import sanitize
+    if lock["run_id"] in retired_runs(root, spec["id"]):
+        raise Blocked("This run was retired from the official results")
     dest = root/"results"/"runs"/spec["id"]/lock["run_id"]
     dest.mkdir(parents=True, exist_ok=True)
     existing = read(dest/"artifact_manifest.json", {})
@@ -479,7 +485,8 @@ def aggregate():
     for key, spec in SPECS.items():
         if not (formal/key).exists():
             continue
-        dirs = sorted((formal/key).iterdir())
+        retired = retired_runs(ROOT, key)
+        dirs = sorted(folder for folder in (formal/key).iterdir() if folder.name not in retired)
         selected = snapshot.get(key, {}).get("run_id")
         if len(dirs) > 1 and not selected:
             raise Blocked(f"No canonical run selected for {key}")

@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [共同效能 Checklist](#共同效能-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/18（0%）**。TODO 8 · RUNNING 10 · COMPLETED 0。
+完成 **0/19（0%）**。TODO 10 · RUNNING 9 · COMPLETED 0。
 
-狀態來源 f4309e88821401cff7a2a5e3d864a976625bc700，同步時間 2026-12-04T07:06:52+00:00。
+狀態來源 904df4219dce4f608835e9b4e62fb3dec19b50a1，同步時間 2026-12-04T07:16:26+00:00。
 
 ## 正式訓練 Checklist
 
@@ -23,7 +23,7 @@
 | M05 P04 DMGF V2（`C-F-E7`） | 2 | 否 | wyw211 | 訓練中 | 30/120 | ☐ | ☐ |
 | M06 Full（`C-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`C-Z-PV8`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M10 PV4 Asym 6/2/2（`C-F-PV622`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 
 ### LAGPeR
@@ -39,13 +39,14 @@
 | M07 Frozen PV8（`L-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M11 JX Asym 7/4/7（`L-F-JX747`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 8/14 | 0/14 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 8/15 | 0/15 |
 
 
 ## 模型架構
@@ -184,6 +185,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 |
+| M11 JX Asym 7/4/7 | — | — | — |
 
 ## αQE 結果
 
@@ -214,6 +216,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | 40.54 / 34.08 | 34.50 / 38.34 | 23.87 / 21.75 |
+| M11 JX Asym 7/4/7 | — | — | — |
 
 ## Re-ranking 結果
 
@@ -244,6 +247,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 Frozen PV8 | — | — | — |
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | 37.79 / 32.11 | 31.06 / 34.98 | 25.25 / 23.32 |
+| M11 JX Asym 7/4/7 | — | — | — |
 
 ## LAGPeR E20 選參版後處理
 
@@ -278,7 +282,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M05 | P04 DMGF V2 | wyw211 | 30 | — | — | — | — | — | RUNNING | — |
 | M06 | Full | — | — | — | — | — | — | — | TODO | — |
 | M07 | Frozen PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/33 |
-| M09 | Frozen Full | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/19 |
+| M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Retired by owner; Frozen Full remains disabled |
 | M10 | PV4 Asym 6/2/2 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 
 ## LAGPeR 進度
@@ -294,6 +298,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M00 | Official JX8 Top-3 | david2003-bite-10-23 | 120 | — | — | — | — | — | RUNNING | — |
+| M11 | JX Asym 7/4/7 | — | — | — | — | — | — | — | TODO | — |
 
 ## 實驗矩陣
 
@@ -317,6 +322,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | LAGPeR | L-Z-FULL | M09 Frozen Full | True | True | True | E240 | 4 | 2 | 0 |
 | LAGPeR | L-R0-OFFICIAL | M00 Official JX8 Top-3 | False | False | False | JX | 8 | 3 | 1 |
 | CARGO | C-F-PV622 | M10 PV4 Asym 6/2/2 | False | False | False | E240 | 6/2/2 | 2 | 0.2 |
+| LAGPeR | L-F-JX747 | M11 JX Asym 7/4/7 | False | False | False | JX | 7/4/7 | 2 | 1 |
 
 ## CARGO 消融差值（R1 / mAP 百分點）
 
@@ -407,6 +413,9 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | C-F-PV622 | plain | ALL 74.68 / 69.55 (Δ +0.00/+0.00 pp, 0.063s, Δ +0.000s) · AG 74.47 / 72.87 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 88.39 / 84.71 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · AA 85.00 / 71.87 (Δ +0.00/+0.00 pp, 0.015s, Δ +0.000s) |
 | C-F-PV622 | alpha_qe | ALL 80.45 / 74.72 (Δ +5.77/+5.17 pp, 72.208s, Δ +72.146s) · AG 80.85 / 78.94 (Δ +6.38/+6.07 pp, 27.415s, Δ +27.378s) · GG 91.96 / 90.09 (Δ +3.57/+5.37 pp, 27.693s, Δ +27.662s) · AA 85.00 / 71.91 (Δ +0.00/+0.04 pp, 9.294s, Δ +9.279s) |
 | C-F-PV622 | reranking | ALL 78.21 / 73.14 (Δ +3.53/+3.59 pp, 78.047s, Δ +77.985s) · AG 77.66 / 74.98 (Δ +3.19/+2.11 pp, 29.408s, Δ +29.371s) · GG 88.39 / 86.40 (Δ +0.00/+1.69 pp, 29.738s, Δ +29.707s) · AA 65.00 / 64.71 (Δ -20.00/-7.17 pp, 13.336s, Δ +13.320s) |
+| L-F-JX747 | plain | AG — · GA — · GAG — |
+| L-F-JX747 | alpha_qe | AG — · GA — · GAG — |
+| L-F-JX747 | reranking | AG — · GA — · GAG — |
 
 ## 效率
 
@@ -446,6 +455,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | L-Z-FULL | Pending | — | — |
 | L-R0-OFFICIAL | [E120](https://huggingface.co/david012555/visa-agreid/resolve/283bb43168639f145d18baccdbd085e8c000070b/LAGPeR/M00/0a3872dd32a54ac78743f45b9bed361b/model.safetensors) | 1052.4 MiB | `8f1264924cbf` |
 | C-F-PV622 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/7b74dd242cb6463b4a90e135b872a9e528faeed2/CARGO/M10/4fbbf54f5966441b825c1bef4291ae23/model.safetensors) | 672.2 MiB | `26e8dec776d8` |
+| L-F-JX747 | Pending | — | — |
 
 ## 專案完整性
 
