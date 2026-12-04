@@ -1,5 +1,5 @@
 {
-  "blocked_reason": null,
+  "blocked_reason": "train: 訓練程序結束，代碼 1。詳見 C:\\Project\\CV final project\\CV_FINAL\\.local\\runs\\C-F-E7\\8638d9148718461bbc5567383d91fe0a\\train.log",
   "code_commit": null,
   "completion_checks": {
     "alpha_qe": false,
@@ -17,12 +17,12 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-04T02:07:06+00:00",
+  "heartbeat_at": "2026-12-04T02:07:21+00:00",
   "id": "C-F-E7",
   "lease_id": "cda8e05a7b8e49e6bfdc5eea06e787a1",
   "model_id": "M05",
   "owner": "wyw211",
-  "phase": "preflight",
+  "phase": "blocked",
   "priority": 1,
   "run_id": "8638d9148718461bbc5567383d91fe0a",
   "split_sha256": null,
