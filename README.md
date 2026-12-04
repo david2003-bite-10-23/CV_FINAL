@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [共同效能 Checklist](#共同效能-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/19（0%）**。TODO 10 · RUNNING 9 · COMPLETED 0。
+完成 **0/19（0%）**。TODO 9 · RUNNING 10 · COMPLETED 0。
 
-狀態來源 904df4219dce4f608835e9b4e62fb3dec19b50a1，同步時間 2026-12-04T07:16:26+00:00。
+狀態來源 2677fdbbdcbda5f02c77775efe1591678aad8be6，同步時間 2026-12-04T08:01:16+00:00。
 
 ## 正式訓練 Checklist
 
@@ -20,7 +20,7 @@
 | M02 PV8（`C-F-PV8`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M03 PV4（`C-F-PV4`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M04 E6 SRCPS（`C-F-E6`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M05 P04 DMGF V2（`C-F-E7`） | 2 | 否 | wyw211 | 訓練中 | 30/120 | ☐ | ☐ |
+| M05 P04 DMGF V2（`C-F-E7`） | 2 | 否 | wyw211 | 訓練中 | 38/120 | ☐ | ☐ |
 | M06 Full（`C-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M07 Frozen PV8（`C-Z-PV8`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
@@ -36,7 +36,7 @@
 | M04 E6 SRCPS（`L-F-E6`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M05 P04 DMGF V2（`L-F-E7`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M06 Full（`L-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
-| M07 Frozen PV8（`L-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`L-Z-PV8`） | 2 | 否 | david2003-bite-10-23 | 已認領 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M11 JX Asym 7/4/7（`L-F-JX747`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
@@ -276,10 +276,10 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
+| M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M05 | P04 DMGF V2 | wyw211 | 30 | — | — | — | — | — | RUNNING | — |
+| M05 | P04 DMGF V2 | wyw211 | 38 | — | — | — | — | — | RUNNING | — |
 | M06 | Full | — | — | — | — | — | — | — | TODO | — |
 | M07 | Frozen PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/33 |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Retired by owner; Frozen Full remains disabled |
@@ -295,7 +295,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M05 | P04 DMGF V2 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M07 | Frozen PV8 | david2003-bite-10-23 | — | — | — | — | — | — | RUNNING | — |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M00 | Official JX8 Top-3 | david2003-bite-10-23 | 120 | — | — | — | — | — | RUNNING | — |
 | M11 | JX Asym 7/4/7 | — | — | — | — | — | — | — | TODO | — |
