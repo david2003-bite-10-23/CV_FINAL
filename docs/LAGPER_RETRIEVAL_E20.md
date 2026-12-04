@@ -20,3 +20,16 @@ LAGPeR 官方 train 依 PID 用 seed 0 切為 2,437 個訓練和 271 個驗證�
 結果存至 .local/retrieval/lagper-retrieval-e20-v1/<experiment_id>/<run_id>/results.json。每個方法及協議完成即保存，重跑會沿用同一鎖定的已完成列。eval_lock.json 綁定原 E120、test split、特徵雜湊、評估程式與新參數。前景顯示時間戳、方法進度及耗時。
 
 本版屬新增的驗證選參附表。原 Plain 主表、原版後處理結果、訓練設定和原 E120 評估鎖均保留。計時記錄是單次後處理耗時，共用效能任務依其自身規則執行。發布時只納入彙總結果、程式、設定及證據雜湊。
+
+## LAGPeR M00 Top-3 E120 重現
+
+M00 的正式任務為 `L-R0-OFFICIAL`，訓練程式固定於 [原訓練 commit](https://github.com/david2003-bite-10-23/CV_FINAL/tree/db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d)。[原始正式評估](../results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b) 與 [新版 Retrieval 附表證據](../results/retrieval/lagper-retrieval-e20-v1/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b) 對應同一 run、E120 權重和官方 AG／GA／GAG 分割。
+
+在主工作區執行以下 PowerShell 指令。原 Top-3 訓練工作區須保有該 run 的正式評估證據及本機特徵快取。
+
+```powershell
+$top3 = Join-Path (Split-Path -Parent (Get-Location).Path) 'visa-team-workspace-top3'
+& "$env:USERPROFILE\anaconda3\envs\visa-v75-local\python.exe" -X utf8 -u .\scripts\lagper_top3_retrieval.py --workspace $top3
+```
+
+加 `--preflight` 可只核對資料與特徵快取。主表保留正式 Plain 和原協議結果，E20 選參的 αQE 與 Re-ranking 另列於附表。

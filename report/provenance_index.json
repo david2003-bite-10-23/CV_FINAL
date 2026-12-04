@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T07:00:48+00:00",
+  "generated_at": "2026-12-04T07:06:52+00:00",
   "official": "22ff906c28c63144d382c160d097b0de6f4f0510",
   "peer": "768b863d0cbc96cc549d3a395083fea8bf78299e",
-  "registry": "983e8039919f8bc9445d566798bb24022eb75167",
+  "registry": "f4309e88821401cff7a2a5e3d864a976625bc700",
   "sources": [
     {
       "file": "results/MASTER_EFFICIENCY.csv",
@@ -10,15 +10,15 @@
     },
     {
       "file": "results/MASTER_LAGPER_RETRIEVAL.csv",
-      "sha256": "da17f104e527bec8a5f9d9a8bf380c9419469801d2229e75fea247beb9ea70de"
+      "sha256": "8b9fafe99a04a1cc2715c2b77b7e94591e0d3cd729820b081318c15da2a0249f"
     },
     {
       "file": "results/MASTER_RESULTS.csv",
-      "sha256": "8ca32431b2737fc9d31e6de4ee48e76b2899772322657d09b028ac07390a6d10"
+      "sha256": "220139bccc59ff0ca70345bd98ee95a81845d331d3b83aad6239fb232891e53e"
     },
     {
       "file": "results/MASTER_TRAINING.csv",
-      "sha256": "5b0f3db506f3ed151a444e5b06c0c1bb34ff219c309bc0750c415d4fbda089b7"
+      "sha256": "8c2282f87f4db701dd703a090cd4a06a16ed1da1bea03dd4e0bd811592c52377"
     },
     {
       "file": "results/PILOT_MASTER_RESULTS.csv",

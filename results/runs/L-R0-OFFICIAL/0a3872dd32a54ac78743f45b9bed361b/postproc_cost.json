@@ -1,0 +1,173 @@
+{
+  "alpha_qe/AG": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 22.26600000000326,
+    "n_gallery": 15533,
+    "n_query": 3046,
+    "samples_seconds": [
+      20.280999999988126,
+      22.375,
+      22.26600000000326
+    ]
+  },
+  "alpha_qe/GA": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 6.140999999974156,
+    "n_gallery": 7717,
+    "n_query": 3046,
+    "samples_seconds": [
+      6.140999999974156,
+      5.922000000020489,
+      6.264999999984866
+    ]
+  },
+  "alpha_qe/GAG": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 31.59399999998277,
+    "n_gallery": 20204,
+    "n_query": 3046,
+    "samples_seconds": [
+      32.828000000008615,
+      31.344000000011874,
+      31.59399999998277
+    ]
+  },
+  "plain/AG": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 0.7179999999934807,
+    "n_gallery": 15533,
+    "n_query": 3046,
+    "samples_seconds": [
+      0.610000000015134,
+      0.75,
+      0.7179999999934807
+    ]
+  },
+  "plain/GA": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 0.20300000000861473,
+    "n_gallery": 7717,
+    "n_query": 3046,
+    "samples_seconds": [
+      0.21900000001187436,
+      0.2029999999795109,
+      0.20300000000861473
+    ]
+  },
+  "plain/GAG": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 0.46900000001187436,
+    "n_gallery": 20204,
+    "n_query": 3046,
+    "samples_seconds": [
+      0.46900000001187436,
+      0.46899999998277053,
+      0.5
+    ]
+  },
+  "reranking/AG": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 20.844000000011874,
+    "n_gallery": 15533,
+    "n_query": 3046,
+    "samples_seconds": [
+      21.139999999984866,
+      20.844000000011874,
+      20.76600000000326
+    ]
+  },
+  "reranking/GA": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 10.687999999994645,
+    "n_gallery": 7717,
+    "n_query": 3046,
+    "samples_seconds": [
+      10.171999999991385,
+      10.687999999994645,
+      12.375
+    ]
+  },
+  "reranking/GAG": {
+    "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "cuda": "12.6",
+      "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.11.0+cu126"
+    },
+    "median_seconds": 34.64000000001397,
+    "n_gallery": 20204,
+    "n_query": 3046,
+    "samples_seconds": [
+      37.15700000000652,
+      34.64000000001397,
+      34.546999999991385
+    ]
+  }
+}
