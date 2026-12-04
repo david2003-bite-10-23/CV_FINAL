@@ -9,3 +9,7 @@
 
 Agent 依 [GitHub 決策權](PROJECT_RULES.md#github-決策權) 執行單次或常設合併授權。倉庫負責人的常設授權涵蓋已授權工作範圍內的 PR。組員本人可在 GitHub 權限允許的範圍內，直接決定是否提交或合併。
 獨立專案任務 `PROJECT-EFFICIENCY` 採獨立 Lease。等全部啟用的 14 組 E120 固定且核准電腦可取得全部權重才可認領。模型流程不得啟動新的個別量測；保留既有證據及正在進行的工作。
+
+## README 認領面板
+
+README 頂部的「正式訓練 Checklist」和「共同效能 Checklist」是固定交付。Agent 不得刪除、折疊、移至附錄或改名，也不得移除頁首連結、CARGO／LAGPeR 分組、認領、負責人、狀態、Epoch、完訓、驗收欄位或獨立共同效能列。更新狀態時從遠端 registry 快照重新生成。保留 `docs/DASHBOARD_INTRO.md` 的面板標記，禁止用舊版 README 覆蓋或手填狀態。維護方式見 [PROJECT_RULES.md](PROJECT_RULES.md#readme-認領面板)。

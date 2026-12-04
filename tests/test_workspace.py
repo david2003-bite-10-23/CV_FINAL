@@ -206,6 +206,34 @@ class ContractTests(unittest.TestCase):
         self.assertIn("已驗收 | 120/120 | ☑ | ☑", rows)
         self.assertIn("未認領・未開始 | 0/120 | ☐ | ☐", rows)
 
+    def test_readme_preserves_generated_claim_and_efficiency_panels(self):
+        from visa_workspace.render import training_checklist
+
+        template = (ROOT / "docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        markers = ("<!-- training-checklist -->", "<!-- shared-efficiency -->", "## 模型架構")
+        self.assertTrue(all(template.count(marker) == 1 for marker in markers))
+        self.assertEqual(sorted(markers, key=template.index), list(markers))
+        headings = ("## 正式訓練 Checklist", "## 共同效能 Checklist", "## 模型架構")
+        self.assertTrue(all(readme.count(heading) == 1 for heading in headings))
+        self.assertEqual(sorted(headings, key=readme.index), list(headings))
+        for anchor in ("#正式訓練-checklist", "#共同效能-checklist"):
+            self.assertIn(f"]({anchor})", readme[:readme.index(headings[0])])
+        start, end = (readme.index(heading) for heading in headings[:2])
+        board = readme[start:end]
+        self.assertNotIn("<details", board.lower())
+        self.assertIn("### CARGO", board)
+        self.assertIn("### LAGPeR", board)
+        header = "| 模型／任務 | Expert Top-K | 是否可以認領 | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |"
+        self.assertEqual(board.count(header), 2)
+        for key in SPECS:
+            self.assertEqual(board.count(f"`{key}`"), 1)
+        snapshot = read(ROOT / "registry/snapshot.json")
+        self.assertEqual(board.strip(), training_checklist(snapshot["states"]).strip())
+        shared = readme[end:readme.index(headings[2])]
+        self.assertNotIn("<details", shared.lower())
+        self.assertIn("| PROJECT-EFFICIENCY |", shared)
+
     def test_training_console_renders_events_without_logging_every_batch(self):
         import io
         import json

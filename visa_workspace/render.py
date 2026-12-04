@@ -17,7 +17,7 @@ def training_checklist(states):
     from .results import markdown_table as table
     from .workspace import claimable
 
-    output = ["進度以最近一次正式 registry 快照為準。☑ 完訓表示已回報 E120，正式驗收另列。"]
+    output = ["表格顯示最近一次同步的進度。☑ 完訓表示已回報 E120，正式驗收另列。更新中的任務可查 [即時認領與進度](https://github.com/david2003-bite-10-23/CV_FINAL/tree/registry-state/states)。"]
     for dataset in PROTOCOLS:
         rows = []
         for spec in SPECS.values():
