@@ -16,18 +16,19 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": null,
-  "heartbeat_at": "2026-12-04T03:59:10+00:00",
+  "current_epoch": 0,
+  "heartbeat_at": "2026-12-04T04:13:22+00:00",
   "id": "C-F-E7",
   "lease_id": "cda8e05a7b8e49e6bfdc5eea06e787a1",
   "model_id": "M05",
   "owner": "wyw211",
-  "phase": "preflight",
+  "phase": "training",
   "priority": 1,
   "run_id": "8638d9148718461bbc5567383d91fe0a",
   "split_sha256": null,
   "status": "RUNNING",
   "target_epoch": 120,
   "training_head": "f92e208a2cab45f1d7892d07bc08cfdd33b055ab",
-  "training_machine": "95e316a90beb423d95e6483feae48ffc"
+  "training_machine": "95e316a90beb423d95e6483feae48ffc",
+  "training_started": true
 }
