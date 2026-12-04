@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha": "d656d31ebd1b290b94a28691b5e3417dc3762d8d9dc5bb420b56b8f1ca59f265",
+  "code_sha": "f92e208a2cab45f1d7892d07bc08cfdd33b055ab",
+  "dataset": "CARGO",
+  "epoch": 120,
+  "evaluator_sha": "112aa7cd4ff26b95e870f9ca7e6fc91bdc990fd7ba7f4c648215e0c094616d30",
+  "experiment_id": "C-Z-PV8",
+  "global_step": 24000,
+  "group_ids": [
+    "C-FROZEN"
+  ],
+  "model_id": "M07",
+  "resolved_config_sha": "a7c5a91e1a073eabe0140eefa6422b7913e1f73e533e5bc79cfcff578b019855",
+  "run_id": "867ff53a0dc24c11926d2a793679628e",
+  "seed": 0,
+  "source_kind": "official",
+  "split": "official_test",
+  "split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+  "test_manifest_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+  "verification_level": "raw"
+}

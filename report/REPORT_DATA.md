@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `e2b177940f92ea03e77c5c6fb2f56196d074b259`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `503c7cb9fe855a08d7da705ad1903f17bf8b57e9`。
 
-完成 **0/18（0%）**。TODO 10 · RUNNING 8 · COMPLETED 0。
+完成 **0/18（0%）**。TODO 9 · RUNNING 9 · COMPLETED 0。
 
-狀態來源 e2b177940f92ea03e77c5c6fb2f56196d074b259，同步時間 2026-12-03T14:25:54+00:00。
+狀態來源 503c7cb9fe855a08d7da705ad1903f17bf8b57e9，同步時間 2026-12-04T02:03:53+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 6/14 | 0/14 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 7/14 | 0/14 |
 
 
 # 研究動機
@@ -66,7 +66,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M04 E6 SRCPS | 72.76 / 68.55 | 74.47 / 71.74 | 87.50 / 83.85 | 82.50 / 69.22 |
 | M05 P04 DMGF V2 | — | — | — | — |
 | M06 Full | — | — | — | — |
-| M07 Frozen PV8 | — | — | — | — |
+| M07 Frozen PV8 | 0.00 / 0.10 | 0.00 / 0.04 | 0.00 / 0.20 | 0.00 / 0.15 |
 | M09 Frozen Full | — | — | — | — |
 | M10 PV4 Asym 6/2/2 | 74.68 / 69.55 | 74.47 / 72.87 | 88.39 / 84.71 | 85.00 / 71.87 |
 
@@ -104,7 +104,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | Full−E6 | — / — | — / — | — / — | — / — |
 | 交互作用 | — / — | — / — | — / — | — / — |
 | Frozen Full−Frozen PV8 | — / — | — / — | — / — | — / — |
-| Frozen PV8−PV8 | — / — | — / — | — / — | — / — |
+| Frozen PV8−PV8 | -74.36 / -69.21 | -76.60 / -72.34 | -88.39 / -84.75 | -85.00 / -71.07 |
 | Frozen Full−Full | — / — | — / — | — / — | — / — |
 
 ## LAGPeR 消融差值（R1 / mAP 百分點）
@@ -172,9 +172,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-F-FULL | plain | ALL — · AG — · GG — · AA — |
 | C-F-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-FULL | reranking | ALL — · AG — · GG — · AA — |
-| C-Z-PV8 | plain | ALL — · AG — · GG — · AA — |
-| C-Z-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-Z-PV8 | reranking | ALL — · AG — · GG — · AA — |
+| C-Z-PV8 | plain | ALL 0.00 / 0.10 (Δ +0.00/+0.00 pp, 0.068s, Δ +0.000s) · AG 0.00 / 0.04 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · GG 0.00 / 0.20 (Δ +0.00/+0.00 pp, 0.036s, Δ +0.000s) · AA 0.00 / 0.15 (Δ +0.00/+0.00 pp, 0.020s, Δ +0.000s) |
+| C-Z-PV8 | alpha_qe | ALL 0.00 / 0.04 (Δ +0.00/-0.06 pp, 70.883s, Δ +70.815s) · AG 0.00 / 0.03 (Δ +0.00/-0.01 pp, 26.910s, Δ +26.880s) · GG 0.00 / 0.07 (Δ +0.00/-0.13 pp, 27.253s, Δ +27.217s) · AA 0.00 / 0.08 (Δ +0.00/-0.07 pp, 8.989s, Δ +8.969s) |
+| C-Z-PV8 | reranking | ALL 0.00 / 0.04 (Δ +0.00/-0.06 pp, 83.151s, Δ +83.083s) · AG 0.00 / 0.04 (Δ +0.00/-0.00 pp, 33.153s, Δ +33.122s) · GG 0.00 / 0.09 (Δ +0.00/-0.11 pp, 33.241s, Δ +33.204s) · AA 0.00 / 0.05 (Δ +0.00/-0.10 pp, 14.554s, Δ +14.534s) |
 | C-Z-FULL | plain | ALL — · AG — · GG — · AA — |
 | C-Z-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-Z-FULL | reranking | ALL — · AG — · GG — · AA — |

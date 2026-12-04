@@ -1,0 +1,25 @@
+{
+  "protocols": {
+    "AA": {
+      "n_gallery": 18444,
+      "n_query": 134,
+      "n_valid_query": 40
+    },
+    "AG": {
+      "n_gallery": 32268,
+      "n_query": 134,
+      "n_valid_query": 94
+    },
+    "ALL": {
+      "n_gallery": 50712,
+      "n_query": 312,
+      "n_valid_query": 312
+    },
+    "GG": {
+      "n_gallery": 32268,
+      "n_query": 178,
+      "n_valid_query": 112
+    }
+  },
+  "split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85"
+}

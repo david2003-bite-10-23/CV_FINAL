@@ -22,9 +22,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-F-FULL | plain | ALL — · AG — · GG — · AA — |
 | C-F-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-F-FULL | reranking | ALL — · AG — · GG — · AA — |
-| C-Z-PV8 | plain | ALL — · AG — · GG — · AA — |
-| C-Z-PV8 | alpha_qe | ALL — · AG — · GG — · AA — |
-| C-Z-PV8 | reranking | ALL — · AG — · GG — · AA — |
+| C-Z-PV8 | plain | ALL 0.00 / 0.10 (Δ +0.00/+0.00 pp, 0.068s, Δ +0.000s) · AG 0.00 / 0.04 (Δ +0.00/+0.00 pp, 0.031s, Δ +0.000s) · GG 0.00 / 0.20 (Δ +0.00/+0.00 pp, 0.036s, Δ +0.000s) · AA 0.00 / 0.15 (Δ +0.00/+0.00 pp, 0.020s, Δ +0.000s) |
+| C-Z-PV8 | alpha_qe | ALL 0.00 / 0.04 (Δ +0.00/-0.06 pp, 70.883s, Δ +70.815s) · AG 0.00 / 0.03 (Δ +0.00/-0.01 pp, 26.910s, Δ +26.880s) · GG 0.00 / 0.07 (Δ +0.00/-0.13 pp, 27.253s, Δ +27.217s) · AA 0.00 / 0.08 (Δ +0.00/-0.07 pp, 8.989s, Δ +8.969s) |
+| C-Z-PV8 | reranking | ALL 0.00 / 0.04 (Δ +0.00/-0.06 pp, 83.151s, Δ +83.083s) · AG 0.00 / 0.04 (Δ +0.00/-0.00 pp, 33.153s, Δ +33.122s) · GG 0.00 / 0.09 (Δ +0.00/-0.11 pp, 33.241s, Δ +33.204s) · AA 0.00 / 0.05 (Δ +0.00/-0.10 pp, 14.554s, Δ +14.534s) |
 | C-Z-FULL | plain | ALL — · AG — · GG — · AA — |
 | C-Z-FULL | alpha_qe | ALL — · AG — · GG — · AA — |
 | C-Z-FULL | reranking | ALL — · AG — · GG — · AA — |
