@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 4,
-  "heartbeat_at": "2026-12-04T18:58:52+00:00",
+  "current_epoch": 6,
+  "heartbeat_at": "2026-12-04T19:07:45+00:00",
   "id": "L-F-JX747",
   "lease_id": "fa679d60c6bf406d8092abceb233c876",
   "model_id": "M11",
