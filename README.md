@@ -290,10 +290,10 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | 模型 | 方法 | 負責人 | Epoch /120 | Plain | QE | RR | 效率 | HF | 狀態 | 缺口 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | david2003-bite-10-23 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M02 | PV8 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M03 | PV4 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M05 | P04 DMGF V2 | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
+| M02 | PV8 | — | — | — | — | — | — | — | TODO | — |
+| M03 | PV4 | — | — | — | — | — | — | — | TODO | — |
+| M04 | E6 SRCPS | — | — | — | — | — | — | — | TODO | — |
+| M05 | P04 DMGF V2 | — | — | — | — | — | — | — | TODO | — |
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M07 | Frozen PV8 | david2003-bite-10-23 | — | — | — | — | — | — | RUNNING | — |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
