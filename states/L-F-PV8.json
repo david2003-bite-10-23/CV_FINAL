@@ -17,7 +17,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-05T04:06:11+00:00",
+  "heartbeat_at": "2026-12-05T04:06:27+00:00",
   "id": "L-F-PV8",
   "lease_id": "31e87e5b1f6849e8b1a66aa1f4170245",
   "model_id": "M02",
@@ -27,5 +27,7 @@
   "run_id": "30ea51d75cb342c7ba65d8dbd4e849d9",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "8c5223f2b63a1ecb47333a748f706a039917fbfb",
+  "training_machine": "95e316a90beb423d95e6483feae48ffc"
 }
