@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `3896744c2f39f115c75538dc3c248319541bd0e2`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `250b7836d1703f230640cde74f34e3dd12f63464`。
 
-完成 **0/19（0%）**。TODO 6 · RUNNING 13 · COMPLETED 0。
+完成 **0/20（0%）**。TODO 6 · RUNNING 14 · COMPLETED 0。
 
-狀態來源 3896744c2f39f115c75538dc3c248319541bd0e2，同步時間 2026-12-05T23:09:42+00:00。
+狀態來源 250b7836d1703f230640cde74f34e3dd12f63464，同步時間 2026-12-06T10:14:40+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 12/15 | 0/15 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 12/16 | 0/16 |
 
 
 # 研究動機
@@ -35,7 +35,7 @@ Full 使用 PersonViT Teacher E240、每組四個 experts、E6 和 E7。E6 保�
 
 # 實作細節
 
-CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。新版 PersonViT 的 encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排除於 optimizer，其 View Tokens 使用 0.0016。JX View Tokens 使用 0.008。既有 C-F-FULL 實際使用 0.008，由原 optimizer 紀錄追溯。測試 batch 128。LAGPeR M00 復現官方 Expert Top-3，沿用團隊訓練協議。原 L-R0 及其餘正式模型保留 Top-2。LAGPeR M11 以 JX8 為對照，固定 Shared／Aerial／Ground 為 7／4／7。
+CARGO B256、4 instances/ID、預期 200 steps/epoch、prompt 16×2。LAGPeR B128、8 instances/ID、步數由實際訓練清單與鎖定基線取得、prompt 8×2。兩資料集固定 E120、seed0、SGD momentum .9、base LR .008、warmup 2000、cosine、最低 LR 1.6e-6、weight decay .0001、AMP 與 AC。新版 PersonViT 的 encoder 和兩個 View Tokens 基準 LR 為 0.0016。Frozen encoder 排除於 optimizer，其 View Tokens 使用 0.0016。JX View Tokens 使用 0.008。既有 C-F-FULL 實際使用 0.008，由原 optimizer 紀錄追溯。測試 batch 128。LAGPeR M00 復現官方 Expert Top-3，沿用團隊訓練協議。原 L-R0 及其餘正式模型保留 Top-2。LAGPeR M11 以 JX8 為對照，固定 Shared／Aerial／Ground 為 7／4／7。LAGPeR M12 沿用 PV8 的 PersonViT E240 初始化，比較每組 8 個 Expert 與 7／4／7，固定 Top-2。
 
 
 
@@ -47,7 +47,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 
 # 實驗設計
 
-同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。共十六個 E120 任務。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
+同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。現行矩陣共 20 個 E120 任務，其中 16 組啟用。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
 
 
 
@@ -87,6 +87,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M09 Frozen Full | — | — | — |
 | M00 Official JX8 Top-3 | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 |
 | M11 JX Asym 7/4/7 | 41.23 / 30.00 | 33.98 / 33.10 | 22.62 / 18.50 |
+| M12 PersonViT Asym 7/4/7 | — | — | — |
 
 
 # 消融
@@ -212,6 +213,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | L-F-JX747 | plain | AG 41.23 / 30.00 (Δ +0.00/+0.00 pp, 0.123s, Δ +0.000s) · GA 33.98 / 33.10 (Δ +0.00/+0.00 pp, 0.065s, Δ +0.000s) · GAG 22.62 / 18.50 (Δ +0.00/+0.00 pp, 0.174s, Δ +0.000s) |
 | L-F-JX747 | alpha_qe | AG 41.27 / 34.65 (Δ +0.03/+4.65 pp, 7.271s, Δ +7.147s) · GA 35.03 / 39.06 (Δ +1.05/+5.96 pp, 2.147s, Δ +2.082s) · GAG 24.43 / 22.17 (Δ +1.81/+3.66 pp, 12.285s, Δ +12.111s) |
 | L-F-JX747 | reranking | AG 38.31 / 32.64 (Δ -2.92/+2.64 pp, 14.136s, Δ +14.012s) · GA 32.21 / 35.89 (Δ -1.77/+2.80 pp, 6.679s, Δ +6.614s) · GAG 24.29 / 23.23 (Δ +1.67/+4.73 pp, 19.710s, Δ +19.536s) |
+| L-F-PV747 | plain | AG — · GA — · GAG — |
+| L-F-PV747 | alpha_qe | AG — · GA — · GAG — |
+| L-F-PV747 | reranking | AG — · GA — · GAG — |
 
 # 歷史研究
 

@@ -19,6 +19,7 @@
 - 2026-11-29 訓練 DataLoader worker 數可依本機設定為任意非負整數。留空沿用資料集 YAML。正式共用效能一律 `NUM_WORKERS=0`，原始紀錄須包含該欄位。保留既有 run 的 worker 數及成果。
 
 - 2026-12-04 倉庫負責人指定 LAGPeR 新增 M11（L-F-JX747），比較 JX8 Top-2 與 Shared／Aerial／Ground 7／4／7。沿用 L-R0 的初始化與其餘設定，保留不同 run 身分。共同效能等待 15 組啟用模型。
+- 2026-12-06 倉庫負責人指定 LAGPeR 新增 M12（L-F-PV747）。以 L-F-PV8 為對照，使用同一 PersonViT E240 初始化與訓練政策，將 Shared／Aerial／Ground 從 8／8／8 改為 7／4／7，路由保留 Top-2。M11 的 JX run 保留原始身分與成果。共同效能等待 16 組啟用模型。
 - 2026-12-04 倉庫負責人指定 CARGO M09（C-Z-FULL）舊 E120 退役。清空正式面板的 run、負責人、Epoch 和結果，維持停止認領。原始 E120 的鎖與結果分支保留於退役紀錄，LAGPeR M09 沿用原狀態。
 - 2026-12-04 倉庫負責人指定優先執行 LAGPeR M07（L-Z-PV8）。盤點未找到合規的既有 LAGPeR M07 E120，核准新 run。沿用 LAGPeR 正式資料鎖、PersonViT E240 與 Frozen encoder 範圍；兩個可訓練 View Tokens 的 optimizer 基準 LR 固定 0.0016。此核准只開啟執行資格。
 - 2026-12-05 wyw211 與倉庫負責人口頭確認：LAGPeR M02 PV8、M03 PV4、M04 E6、M05 E7（L-F-PV8、L-F-PV4、L-F-E6、L-F-E7）比照 CARGO 的同名模型，核准新 run，由 wyw211 訓練。沿用 LAGPeR 正式資料鎖與 PersonViT E240（stride 12×10 轉換，tensor hash 與中央鎖相符）；View Token 的 optimizer 基準 LR 固定 0.0016。本條以倉庫負責人合併為準，只開啟執行資格。
