@@ -1,0 +1,5 @@
+{
+ "_note": "DLFM expert-node edge weights on CARGO_VAL (query+gallery), medians over images. share/view = shared-GCN calls for the share and view paths. Produced by tools/analysis/edge_stats.py in the source repo.",
+ "personvit_dlfm_learned_cos": {"share": {"n_nodes": 65, "w_self_median": 0.0067, "norm_entropy_median": 0.9555, "top1_patch_median": 0.0508, "top8_patch_mass_median": 0.2805, "uniform": 0.0154}, "view": {"n_nodes": 65, "w_self_median": 0.0013, "norm_entropy_median": 0.909, "top1_patch_median": 0.073, "top8_patch_mass_median": 0.3713, "uniform": 0.0154}, "params": {"self_logit": -0.02226, "scale": 11.325, "edge_q_std": 0.01831, "edge_k_std": 0.01848}},
+ "personvit_dlfm_learned": {"share": {"n_nodes": 65, "w_self_median": 0.0226, "norm_entropy_median": 0.9927, "top1_patch_median": 0.0251, "top8_patch_mass_median": 0.1718, "uniform": 0.0154}, "view": {"n_nodes": 65, "w_self_median": 0.0299, "norm_entropy_median": 0.9675, "top1_patch_median": 0.0423, "top8_patch_mass_median": 0.2473, "uniform": 0.0154}, "params": {"self_logit": 0.00015, "scale": null, "edge_q_std": 0.02055, "edge_k_std": 0.02056}}
+}
