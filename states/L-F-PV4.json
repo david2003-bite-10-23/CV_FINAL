@@ -1,5 +1,5 @@
 {
-  "blocked_reason": "sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/43",
+  "blocked_reason": null,
   "code_commit": "e4380b421b44664c27f78e4e93115d6d7c4cf19c",
   "completion_checks": {
     "alpha_qe": true,
@@ -49,12 +49,12 @@
     "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
     "weight_sha": "e1f31dc25837cea30ec7ee70f2cec9e20cf23f18d7a22dba1578f3d4164c4b14"
   },
-  "heartbeat_at": "2026-12-05T23:09:52+00:00",
+  "heartbeat_at": "2026-12-06T03:51:54+00:00",
   "id": "L-F-PV4",
   "lease_id": "7716c46fc7e3471783510de2d0358fe0",
   "model_id": "M03",
   "owner": "wyw211",
-  "phase": "blocked",
+  "phase": "retry_pending",
   "priority": 0,
   "run_id": "eb29fefa82bf4f7192f76c4fcbcc9570",
   "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
