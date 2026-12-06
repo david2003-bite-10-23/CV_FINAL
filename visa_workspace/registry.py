@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .settings import Blocked
-from .spec import EFFICIENCY_MODELS, JX747, OFFICIAL_TOP3, PV622, ROOT, SPECS, UNCLAIMABLE, digest, put, read
+from .spec import EFFICIENCY_MODELS, JX747, OFFICIAL_TOP3, PV622, PV747, ROOT, SPECS, UNCLAIMABLE, digest, put, read
 
 BRANCH = "refs/heads/registry-state"
 EFFICIENCY_TASK = "PROJECT-EFFICIENCY"
@@ -104,7 +104,7 @@ class Registry:
             self.fetch(directory)
             head = process(directory, "rev-parse", "HEAD").stdout.strip()
             records = {key: read(self.state(directory, key)) for key in SPECS}
-            for key in (OFFICIAL_TOP3, PV622, JX747):
+            for key in (OFFICIAL_TOP3, PV622, JX747, PV747):
                 if records[key] is None:
                     records[key] = dict(initial(SPECS[key]), registered=False)
             if any(value is None for value in records.values()):

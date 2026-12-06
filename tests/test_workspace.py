@@ -10,7 +10,7 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PV622, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
     def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
@@ -38,6 +38,12 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(lagper["expert_top_k"], 2)
         self.assertEqual(lagper["initialization"], "JX")
         self.assertEqual(lagper["protocols"], SPECS["L-R0"]["protocols"])
+        pv747 = SPECS[PV747]
+        self.assertTrue(claimable(initial(pv747), "member"))
+        self.assertEqual(pv747["experts_per_group"], [7, 4, 7])
+        self.assertEqual(pv747["expert_top_k"], 2)
+        self.assertEqual(pv747["initialization"], "E240")
+        self.assertEqual(pv747["pretrained_lr_factor"], .2)
 
 
     def test_explicit_claim_reserves_unowned_task_before_inventory_and_keeps_reuse_identity(self):
@@ -94,7 +100,7 @@ class ContractTests(unittest.TestCase):
             _, before=reg.snapshot()
             locks=efficiency_inputs(before)
             self.assertEqual(set(locks), EFFICIENCY_MODELS)
-            self.assertEqual(len(locks),15)
+            self.assertEqual(len(locks),16)
             def try_claim(owner):
                 try:
                     return reg.claim_efficiency(owner,locks,"machine")
@@ -277,11 +283,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),19)
-        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),10)
+        self.assertEqual(len(SPECS),20)
+        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),11)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),198)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),207)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -656,7 +662,7 @@ class ModelTests(unittest.TestCase):
         threads=torch.get_num_threads()
         torch.set_num_threads(min(threads,2))
         try:
-            asymmetric = [SPECS[PV622], SPECS[JX747]]
+            asymmetric = [SPECS[PV622], SPECS[JX747], SPECS[PV747]]
             fixtures = [(old, a), (new, b)]
             fixtures.extend((spec, resolved(spec, device="cpu", classes=2)) for spec in asymmetric)
             for spec, cfg in fixtures:
