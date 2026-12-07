@@ -16,8 +16,8 @@
     "verified": false
   },
   "config_sha256": null,
-  "current_epoch": 50,
-  "heartbeat_at": "2026-12-07T13:27:56+00:00",
+  "current_epoch": 52,
+  "heartbeat_at": "2026-12-07T13:35:32+00:00",
   "id": "L-Z-PV8",
   "last_owner": null,
   "lease_id": "a63209eb926b4637bbac639427a788c8",
