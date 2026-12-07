@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-07T19:01:27+00:00",
+  "generated_at": "2026-12-07T20:13:17+00:00",
   "official": "22ff906c28c63144d382c160d097b0de6f4f0510",
   "peer": "768b863d0cbc96cc549d3a395083fea8bf78299e",
-  "registry": "20da8fda4721bdc6316b2a598843401a3be59640",
+  "registry": "a2c2316b06afef6185f789116f884f1902e0fb91",
   "sources": [
     {
       "file": "results/MASTER_EFFICIENCY.csv",
@@ -14,11 +14,11 @@
     },
     {
       "file": "results/MASTER_RESULTS.csv",
-      "sha256": "0e64036610813859ec849dbe92b7fcf48358b830145e5c5859c3185175f1adc5"
+      "sha256": "3cea5a79e84ea7a612ec42983211d430cd361852c360c0b7532d8a7b4fb3f83c"
     },
     {
       "file": "results/MASTER_TRAINING.csv",
-      "sha256": "1221135a4945b7464bb7a587f32e9c84e2739733fbbdd621063d02d4cf632a35"
+      "sha256": "55eb8fe8800d040ac24fdeee75fab1dad951c09fadbeeae81efb7d9c436d4f25"
     },
     {
       "file": "results/PILOT_MASTER_RESULTS.csv",
