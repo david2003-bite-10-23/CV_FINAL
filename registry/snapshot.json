@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-07T08:53:38+00:00",
-  "commit": "b7d753ab15bb9d22e2148723788a447f0dec15bb",
+  "captured_at": "2026-12-07T10:20:51+00:00",
+  "commit": "9c9dc39103ed886e6352cf6d768893a8a2895ac5",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 15,
@@ -617,7 +617,7 @@
       "training_started": true
     },
     "L-F-E7": {
-      "blocked_reason": "sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/46",
+      "blocked_reason": null,
       "code_commit": "22ddacace8520cd38de4139d988ce4a76ab60872",
       "completion_checks": {
         "alpha_qe": true,
@@ -668,12 +668,12 @@
         "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
         "weight_sha": "f7a9989f1618629dee3bd9ebe018a47e996ea595bcbaf30a81c3cf6029943713"
       },
-      "heartbeat_at": "2026-12-06T22:54:19+00:00",
+      "heartbeat_at": "2026-12-07T08:55:23+00:00",
       "id": "L-F-E7",
       "lease_id": "ae7134c171c44881919be5cbc3d6e170",
       "model_id": "M05",
       "owner": "wyw211",
-      "phase": "blocked",
+      "phase": "awaiting_efficiency",
       "priority": 1,
       "run_id": "8e113f008e144f34a95ab97904db3965",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
@@ -901,12 +901,12 @@
         "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
         "weight_sha": "c7ac44c503d9ce2886d0dadd00e3f34bfec7912df5f9ec18998797857604579a"
       },
-      "heartbeat_at": "2026-12-07T08:53:25+00:00",
+      "heartbeat_at": "2026-12-07T10:04:46+00:00",
       "id": "L-F-PV747",
       "lease_id": "72af2bc6d02c4d4d8158f0adb8bbd679",
       "model_id": "M12",
       "owner": "wyw211",
-      "phase": "verifying",
+      "phase": "awaiting_efficiency",
       "priority": 0,
       "run_id": "ae6af8560db6445da30228fc2411d600",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
@@ -1168,19 +1168,23 @@
         "verified": false
       },
       "config_sha256": null,
-      "current_epoch": null,
-      "heartbeat_at": "2026-12-04T07:58:22+00:00",
+      "current_epoch": 0,
+      "heartbeat_at": "2026-12-07T10:12:07+00:00",
       "id": "L-Z-PV8",
-      "lease_id": "d4249ca417ef49e5ac545dc9fa3f0774",
+      "last_owner": null,
+      "lease_id": "a63209eb926b4637bbac639427a788c8",
       "model_id": "M07",
-      "owner": "david2003-bite-10-23",
-      "phase": "archive_pending",
+      "owner": "wyw211",
+      "phase": "training",
       "priority": 0,
-      "run_id": null,
+      "run_id": "21ddc99fe387469497eece8975de6da3",
       "split_sha256": null,
-      "stale": true,
+      "stale": false,
       "status": "RUNNING",
-      "target_epoch": 120
+      "target_epoch": 120,
+      "training_head": "1c27dfd12f8a6e7783c32c07f7ebd4cb52060c51",
+      "training_machine": "95e316a90beb423d95e6483feae48ffc",
+      "training_started": true
     }
   }
 }
