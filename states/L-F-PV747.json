@@ -1,5 +1,5 @@
 {
-  "blocked_reason": "sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/47",
+  "blocked_reason": null,
   "code_commit": "c3882427e6a977e656f8cbd6b093ab734a0f7d8c",
   "completion_checks": {
     "alpha_qe": true,
@@ -49,12 +49,12 @@
     "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
     "weight_sha": "c7ac44c503d9ce2886d0dadd00e3f34bfec7912df5f9ec18998797857604579a"
   },
-  "heartbeat_at": "2026-12-07T08:53:48+00:00",
+  "heartbeat_at": "2026-12-07T10:03:30+00:00",
   "id": "L-F-PV747",
   "lease_id": "72af2bc6d02c4d4d8158f0adb8bbd679",
   "model_id": "M12",
   "owner": "wyw211",
-  "phase": "blocked",
+  "phase": "retry_pending",
   "priority": 0,
   "run_id": "ae6af8560db6445da30228fc2411d600",
   "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
