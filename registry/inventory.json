@@ -56,6 +56,38 @@
     "experiment_id": "C-F-FULL",
     "owner": null
   },
+  "C-F-PARTS": {
+    "blocker": null,
+    "checkpoint_sha": "afb09ac7b755a4dd3d2824a37ac45fe767b5b8a7d176401d8584602386cdf720",
+    "disposition": "verified_external",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-PARTS",
+    "external": {
+      "commit": "768b863d0cbc96cc549d3a395083fea8bf78299e",
+      "notes": [
+        "Trained outside this workspace with 8 DataLoader workers and a checkpoint every 5 epochs.",
+        "FastReID's last EvalHook scored the official test once at epoch 120; the fixed model_final.pth was not selected with it.",
+        "Code at 768b863 plus the run's source_changes.patch; the model, sampler, data and solver code equals commit ff1be32 of the same repository.",
+        "The branch, part count and loss weights were chosen on a 250-identity split of the CARGO training set, not on the official test.",
+        "The part-diversity loss stayed at its maximum for all 120 epochs: the four part queries attend to the same patches.",
+        "The ETGM experts and the DLFM graph are constructed and stored in the checkpoint but never used by the parts branch."
+      ],
+      "repository": "wyw211/cv-final-project"
+    },
+    "owner": "wyw211"
+  },
   "C-F-PV4": {
     "blocker": null,
     "checkpoint_sha": "5dcc4f36e8d8f01b90276101dbb186df7885d88a585f2e3fc85a837875801418",

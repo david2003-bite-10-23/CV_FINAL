@@ -744,6 +744,39 @@ class Vision_Transformer_ViSA(nn.Module):
         self.norm_view = nn.LayerNorm(self.in_planes)
         self.final_attn_token_to_image = OutAttenBlock(self.in_planes, num_heads)
 
+        # Only M13 sets LOCAL_BRANCH, so every other resolved config stays unchanged.
+        self.local_branch = cfg.MODEL.BACKBONE.get("LOCAL_BRANCH", "visa")
+        assert self.local_branch in ("visa", "parts"), self.local_branch
+        if self.local_branch == "parts":
+            k = cfg.MODEL.BACKBONE.PART_NUM
+            assert self.in_planes % k == 0, (self.in_planes, k)
+            self.part_num = k
+            self.part_div_weight = cfg.MODEL.BACKBONE.PART_DIV_WEIGHT
+            self.part_queries = nn.Parameter(torch.zeros(k, self.in_planes))
+            trunc_normal_(self.part_queries, std=.02)
+            self.part_attn = nn.MultiheadAttention(self.in_planes, num_heads, batch_first=True)
+            self.part_norm = nn.LayerNorm(self.in_planes)
+            self.part_proj = nn.Parameter(torch.empty(k, self.in_planes, self.in_planes // k))
+            for i in range(k):
+                nn.init.xavier_uniform_(self.part_proj.data[i])
+            self.part_div_loss = None
+
+    def _forward_parts(self, global_features, view_features, b1_patches):
+        B = b1_patches.shape[0]
+        q = self.part_queries.unsqueeze(0).expand(B, -1, -1)  # [B, K, D]
+        parts, attn = self.part_attn(q, b1_patches, b1_patches, need_weights=True,
+                                     average_attn_weights=True)  # [B, K, D], [B, K, N]
+        parts = self.part_norm(parts + q)
+        local = torch.einsum('bkd,kde->bke', parts, self.part_proj).reshape(B, -1)  # [B, D]
+        a = F.normalize(attn.float(), dim=-1)
+        overlap = a @ a.transpose(1, 2)  # [B, K, K]
+        k = self.part_num
+        off = overlap.sum((1, 2)) - overlap.diagonal(dim1=1, dim2=2).sum(-1)
+        self.part_div_loss = off.mean() / (k * (k - 1))
+        self.part_attn_maps = attn.detach()
+        return (global_features.reshape(B, -1, 1, 1), local.reshape(B, -1, 1, 1),
+                view_features.reshape(B, -1, 1, 1), parts, global_features.new_zeros(()))
+
     def _compute_expert_output(self, x, weights, indices, experts):
         output = torch.zeros(x.shape[0], self.prompt_len, x.shape[-1], device=x.device, dtype=x.dtype)
 
@@ -779,6 +812,8 @@ class Vision_Transformer_ViSA(nn.Module):
         view_features = local_feat[:, 1:2]
         # Patch tokens after b1 + LayerNorm: same scale as the routing tokens.
         b1_patches = local_feat[:, 2:]
+        if self.local_branch == "parts":
+            return self._forward_parts(global_features, view_features, b1_patches)
         local_feat = local_features[:, 2:]
         inv_features = global_features - view_features
         # strength_features = global_features + view_features

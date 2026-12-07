@@ -4,9 +4,9 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [共同效能 Checklist](#共同效能-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/20（0%）**。TODO 4 · RUNNING 16 · COMPLETED 0。
+完成 **0/21（0%）**。TODO 5 · RUNNING 16 · COMPLETED 0。
 
-狀態來源 0e3b7748e2f791aa0279692e011b6d595b216f88，同步時間 2026-12-07T18:12:57+00:00。
+狀態來源 20da8fda4721bdc6316b2a598843401a3be59640，同步時間 2026-12-07T19:01:27+00:00。
 
 ## 正式訓練 Checklist
 
@@ -25,6 +25,7 @@
 | M07 Frozen PV8（`C-Z-PV8`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M09 Frozen Full（`C-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M10 PV4 Asym 6/2/2（`C-F-PV622`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M13 Parts + View-Adv（`C-F-PARTS`） | — | 否 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
 ### LAGPeR
 
@@ -47,7 +48,7 @@
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 未認領・待核對全部權重與共同硬體 | 16/16 | 0/16 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 16/17 | 0/17 |
 
 
 ## 模型架構
@@ -169,8 +170,9 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
 | M10 PV4 Asym 6/2/2 | 74.68 / 69.55 | 74.47 / 72.87 | 88.39 / 84.71 | 85.00 / 71.87 |
+| M13 Parts + View-Adv † | — | — | — | — |
 
-† 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
+† 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json；M13 來自 `wyw211/cv-final-project@768b863`，與鎖定規格的差異見該 run 的 provenance.json。
 
 ## LAGPeR 正式 Plain 主表
 
@@ -204,6 +206,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
 | M10 PV4 Asym 6/2/2 | 80.45 / 74.72 | 80.85 / 78.94 | 91.96 / 90.09 | 85.00 / 71.91 |
+| M13 Parts + View-Adv † | — | — | — | — |
 
 ### LAGPeR
 
@@ -236,6 +239,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
 | M10 PV4 Asym 6/2/2 | 78.21 / 73.14 | 77.66 / 74.98 | 88.39 / 86.40 | 65.00 / 64.71 |
+| M13 Parts + View-Adv † | — | — | — | — |
 
 ### LAGPeR
 
@@ -288,6 +292,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M07 | Frozen PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/33 |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Retired by owner; Frozen Full remains disabled |
 | M10 | PV4 Asym 6/2/2 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
+| M13 | Parts + View-Adv | — | — | — | — | — | — | — | TODO | — |
 
 ## LAGPeR 進度
 
@@ -329,6 +334,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | CARGO | C-F-PV622 | M10 PV4 Asym 6/2/2 | False | False | False | E240 | 6/2/2 | 2 | 0.2 |
 | LAGPeR | L-F-JX747 | M11 JX Asym 7/4/7 | False | False | False | JX | 7/4/7 | 2 | 1 |
 | LAGPeR | L-F-PV747 | M12 PersonViT Asym 7/4/7 | False | False | False | E240 | 7/4/7 | 2 | 0.2 |
+| CARGO | C-F-PARTS | M13 Parts + View-Adv | False | False | False | E240 | — | — | 0.2 |
 
 ## CARGO 消融差值（R1 / mAP 百分點）
 
@@ -425,6 +431,9 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | L-F-PV747 | plain | AG 69.47 / 54.08 (Δ +0.00/+0.00 pp, 0.144s, Δ +0.000s) · GA 57.91 / 56.33 (Δ +0.00/+0.00 pp, 0.083s, Δ +0.000s) · GAG 47.05 / 39.99 (Δ +0.00/+0.00 pp, 0.229s, Δ +0.000s) |
 | L-F-PV747 | alpha_qe | AG 68.61 / 60.10 (Δ -0.85/+6.01 pp, 9.436s, Δ +9.293s) · GA 58.50 / 62.23 (Δ +0.59/+5.90 pp, 2.686s, Δ +2.603s) · GAG 48.29 / 45.26 (Δ +1.25/+5.28 pp, 15.129s, Δ +14.900s) |
 | L-F-PV747 | reranking | AG 64.77 / 57.53 (Δ -4.69/+3.45 pp, 14.615s, Δ +14.472s) · GA 54.99 / 58.82 (Δ -2.92/+2.48 pp, 6.994s, Δ +6.911s) · GAG 51.48 / 49.26 (Δ +4.43/+9.27 pp, 20.723s, Δ +20.495s) |
+| C-F-PARTS | plain | ALL — · AG — · GG — · AA — |
+| C-F-PARTS | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-PARTS | reranking | ALL — · AG — · GG — · AA — |
 
 ## 效率
 
@@ -466,6 +475,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | C-F-PV622 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/7b74dd242cb6463b4a90e135b872a9e528faeed2/CARGO/M10/4fbbf54f5966441b825c1bef4291ae23/model.safetensors) | 672.2 MiB | `26e8dec776d8` |
 | L-F-JX747 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/ed2e46962324fafa0fe04af204aff0d3fde6d545/LAGPeR/M11/ec52df29de634b99933056652082e645/model.safetensors) | 890.0 MiB | `b2ae4e7d011a` |
 | L-F-PV747 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/e47b02a6914b497d1a083f7e62248f9bde938681/LAGPeR/M12/ae6af8560db6445da30228fc2411d600/model.safetensors) | 890.0 MiB | `cf05af5a6e84` |
+| C-F-PARTS | Pending | — | — |
 
 ## 專案完整性
 

@@ -10,6 +10,10 @@ def make(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content.rstrip()+"\n", encoding="utf-8", newline="\n")
 
+def expert_setting(spec, key):
+    """The parts branch builds the Expert banks but never routes to them."""
+    return "—" if spec.get("local_branch") == "parts" else spec[key]
+
 def section(title, content):
     return f"## {title}\n\n{content}\n"
 
@@ -47,7 +51,7 @@ def training_checklist(states):
                 label = "未認領・未開始"
             available = claimable(dict(state, id=spec["id"]), state.get("last_owner")) if state else False
             claim_status = "否・停用" if spec["id"] in UNCLAIMABLE else ("是" if available else "否")
-            rows.append([f"{spec['model_id']} {spec['label']}（`{spec['id']}`）", spec["expert_top_k"], claim_status,
+            rows.append([f"{spec['model_id']} {spec['label']}（`{spec['id']}`）", expert_setting(spec, "expert_top_k"), claim_status,
                          owner or (state.get("owner") if verified else None) or "—", label,
                          f"{total if finished else epoch or 0}/{total}",
                          "☑" if finished else "☐", "☑" if verified else "☐"])
@@ -182,7 +186,7 @@ def render(metrics, efficiency, training, weights, history):
                                  for m in ("rank1_pct","map_pct")) for p in protocols]] for label,terms in contrasts])))
     experiment = table(["資料集","ID","模型","E6","E7","Frozen","預訓練","Experts／組","Expert Top-K","LR 倍率"],
                        [[r["dataset"],r["id"],r["model_id"]+" "+r["label"],r["e6"],r["e7"],r["frozen"],
-                         r["initialization"],"/".join(map(str,r["experts_per_group"])) if "experts_per_group" in r else r["experts"],r["expert_top_k"],r["pretrained_lr_factor"]] for r in SPECS.values()])
+                         r["initialization"],"/".join(map(str,r["experts_per_group"])) if "experts_per_group" in r else expert_setting(r,"experts"),expert_setting(r,"expert_top_k"),r["pretrained_lr_factor"]] for r in SPECS.values()])
     def methods_cost(spec, method):
         vals = []
         for protocol in spec["protocols"]:
