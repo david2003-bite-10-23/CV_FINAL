@@ -6,7 +6,7 @@
 
 完成 **0/20（0%）**。TODO 5 · RUNNING 15 · COMPLETED 0。
 
-狀態來源 7d6f68b9f982e85abb6f6caa0d033577db24c91e，同步時間 2026-12-06T22:54:08+00:00。
+狀態來源 a3925a5eef8bba70b634db4b1b9165b4038ebd83，同步時間 2026-12-07T10:00:13+00:00。
 
 ## 正式訓練 Checklist
 
@@ -36,18 +36,18 @@
 | M04 E6 SRCPS（`L-F-E6`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M05 P04 DMGF V2（`L-F-E7`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M06 Full（`L-F-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
-| M07 Frozen PV8（`L-Z-PV8`） | 2 | 否 | david2003-bite-10-23 | 心跳逾時 | 0/120 | ☐ | ☐ |
+| M07 Frozen PV8（`L-Z-PV8`） | 2 | 是 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 | M09 Frozen Full（`L-Z-FULL`） | 2 | 否・停用 | — | 已暫停 | 0/120 | ☐ | ☐ |
 | M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M11 JX Asym 7/4/7（`L-F-JX747`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
-| M12 PersonViT Asym 7/4/7（`L-F-PV747`） | 2 | 否 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
+| M12 PersonViT Asym 7/4/7（`L-F-PV747`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 等待 E120 | 14/16 | 0/16 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 15/16 | 0/16 |
 
 
 ## 模型架構
@@ -295,15 +295,15 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 |---|---|---|---|---|---|---|---|---|---|---|
 | M01 | JX8 | david2003-bite-10-23 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M02 | PV8 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
-| M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/45 |
+| M03 | PV4 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
+| M04 | E6 SRCPS | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M05 | P04 DMGF V2 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
 | M06 | Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
-| M07 | Frozen PV8 | david2003-bite-10-23 | — | — | — | — | — | — | RUNNING | stale · 等待原持有人確認 |
+| M07 | Frozen PV8 | — | — | — | — | — | — | — | TODO | — |
 | M09 | Frozen Full | — | — | — | — | — | — | — | TODO | Local dataset and approved effective baseline evidence are absent |
 | M00 | Official JX8 Top-3 | david2003-bite-10-23 | 120 | — | — | — | — | — | RUNNING | stale · 等待原持有人確認 |
 | M11 | JX Asym 7/4/7 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
-| M12 | PersonViT Asym 7/4/7 | — | — | — | — | — | — | — | TODO | — |
+| M12 | PersonViT Asym 7/4/7 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/47 |
 
 ## 實驗矩陣
 
