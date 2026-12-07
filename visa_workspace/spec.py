@@ -52,6 +52,15 @@ SPECS[OFFICIAL_TOP3] = dict(SPECS["L-R0"], id=OFFICIAL_TOP3, model_id="M00",
 PV622 = "C-F-PV622"
 SPECS[PV622] = dict(SPECS["C-F-PV4"], id=PV622, model_id="M10",
                    label="PV4 Asym 6/2/2", experts=0, experts_per_group=[6, 2, 2])
+JX747 = "L-F-JX747"
+SPECS[JX747] = dict(SPECS["L-R0"], id=JX747, model_id="M11", group="L-FORMAL-JX",
+                   label="JX Asym 7/4/7", experts=0, experts_per_group=[7, 4, 7])
+PV747 = "L-F-PV747"
+SPECS[PV747] = dict(SPECS["L-F-PV8"], id=PV747, model_id="M12", priority=0,
+                   label="PersonViT Asym 7/4/7", experts=0, experts_per_group=[7, 4, 7])
+PARTS = "C-F-PARTS"
+SPECS[PARTS] = dict(SPECS["C-F-PV4"], id=PARTS, model_id="M13", label="Parts + View-Adv",
+                    local_branch="parts", part_count=4, part_diversity_weight=.1, view_adversarial_weight=.1)
 UNCLAIMABLE = frozenset(key for key in SPECS if key.endswith("-FULL"))
 EFFICIENCY_MODELS = SPECS.keys() - UNCLAIMABLE
 REPRO_MODELS = {"M00", "M01", "M03", "M06"}

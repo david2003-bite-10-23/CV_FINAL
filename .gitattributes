@@ -22,3 +22,7 @@
 /research/sgps_offline/results/patch-alpha-sweep/** -text -eol
 /research/sgps_offline/results/patch-and-token-ablation/** -text -eol
 /research/sgps_offline/results/global-token-2x2/** -text -eol
+
+# Preserve the byte-level provenance of the VAB E020 research archive.
+/research/vab_only_pilot/*.py -text -eol
+/research/vab_only_pilot/results/** -text -eol

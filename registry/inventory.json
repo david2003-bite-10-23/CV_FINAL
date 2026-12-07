@@ -56,6 +56,38 @@
     "experiment_id": "C-F-FULL",
     "owner": null
   },
+  "C-F-PARTS": {
+    "blocker": null,
+    "checkpoint_sha": "afb09ac7b755a4dd3d2824a37ac45fe767b5b8a7d176401d8584602386cdf720",
+    "disposition": "verified_external",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "C-F-PARTS",
+    "external": {
+      "commit": "768b863d0cbc96cc549d3a395083fea8bf78299e",
+      "notes": [
+        "Trained outside this workspace with 8 DataLoader workers and a checkpoint every 5 epochs.",
+        "FastReID's last EvalHook scored the official test once at epoch 120; the fixed model_final.pth was not selected with it.",
+        "Code at 768b863 plus the run's source_changes.patch; the model, sampler, data and solver code equals commit ff1be32 of the same repository.",
+        "The branch, part count and loss weights were chosen on a 250-identity split of the CARGO training set, not on the official test.",
+        "The part-diversity loss stayed at its maximum for all 120 epochs: the four part queries attend to the same patches.",
+        "The ETGM experts and the DLFM graph are constructed and stored in the checkpoint but never used by the parts branch."
+      ],
+      "repository": "wyw211/cv-final-project"
+    },
+    "owner": "wyw211"
+  },
   "C-F-PV4": {
     "blocker": null,
     "checkpoint_sha": "5dcc4f36e8d8f01b90276101dbb186df7885d88a585f2e3fc85a837875801418",
@@ -156,8 +188,8 @@
     "owner": "wyw211"
   },
   "C-Z-FULL": {
-    "blocker": null,
-    "disposition": "approved_new",
+    "blocker": "Retired by owner; Frozen Full remains disabled",
+    "disposition": "archive_pending",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -172,7 +204,7 @@
       "train": null
     },
     "experiment_id": "C-Z-FULL",
-    "owner": "wyw211"
+    "owner": null
   },
   "C-Z-PV8": {
     "blocker": null,
@@ -194,8 +226,8 @@
     "owner": "wyw211"
   },
   "L-F-E6": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -210,11 +242,11 @@
       "train": null
     },
     "experiment_id": "L-F-E6",
-    "owner": null
+    "owner": "wyw211"
   },
   "L-F-E7": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -229,7 +261,7 @@
       "train": null
     },
     "experiment_id": "L-F-E7",
-    "owner": null
+    "owner": "wyw211"
   },
   "L-F-FULL": {
     "blocker": "Local dataset and approved effective baseline evidence are absent",
@@ -250,9 +282,28 @@
     "experiment_id": "L-F-FULL",
     "owner": null
   },
+  "L-F-JX747": {
+    "blocker": null,
+    "disposition": "approved_new",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-JX747",
+    "owner": null
+  },
   "L-F-PV4": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -267,11 +318,30 @@
       "train": null
     },
     "experiment_id": "L-F-PV4",
+    "owner": "wyw211"
+  },
+  "L-F-PV747": {
+    "blocker": null,
+    "disposition": "approved_new",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-PV747",
     "owner": null
   },
   "L-F-PV8": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -286,7 +356,7 @@
       "train": null
     },
     "experiment_id": "L-F-PV8",
-    "owner": null
+    "owner": "wyw211"
   },
   "L-R0": {
     "blocker": null,
@@ -335,8 +405,8 @@
     "owner": null
   },
   "L-Z-PV8": {
-    "blocker": "Local dataset and approved effective baseline evidence are absent",
-    "disposition": "archive_pending",
+    "blocker": null,
+    "disposition": "approved_new",
     "evidence": {
       "E120": null,
       "alpha_qe": null,
@@ -351,6 +421,6 @@
       "train": null
     },
     "experiment_id": "L-Z-PV8",
-    "owner": null
+    "owner": "david2003-bite-10-23"
   }
 }

@@ -1,0 +1,49 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+    "experiment_id": "L-R0-OFFICIAL",
+    "identity": {
+      "code_sha": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
+      "id": "L-R0-OFFICIAL",
+      "init_tensor_sha": "43b8c4901e227ea597f5a945d5ea87896d95c1c1e8ece7a422d4b659f684919a",
+      "init_weight_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "54453210e3d82811af640f15ab56ad55a5bb09113903948aa3114548ad8ba32e",
+      "run_id": "0a3872dd32a54ac78743f45b9bed361b",
+      "spec_sha": "b3d84b707e27de0973c5cd4d18f9396fea71acac59b0e3e3cb835232c9b8e705",
+      "training_tree": "5397b660c54fbda76ad0b4edcfa44a2fd1d59b32888d6c5e11c2552e0926c0e3"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "0a3872dd32a54ac78743f45b9bed361b",
+    "spec_sha": "b3d84b707e27de0973c5cd4d18f9396fea71acac59b0e3e3cb835232c9b8e705",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220"
+  },
+  "sha256": {
+    "alpha_qe.json": "59b8272e3e609e550056e188f172d5b4876d96c6ae382d469ec1362df820948d",
+    "commands.md": "541df154e0e1095df157f4c264af958ab1df7ed2f83b04d089853aec1edb29b3",
+    "evaluation_identity.json": "8816a78ae4a590615d673200eb9a0648c3d6da9d428fff8dd37518b15b835d8c",
+    "hf.json": "eff7c05415c69ff08a423dffce390671764e1e532727e3add1c754be66265864",
+    "optimizer_groups.json": "907a9d091b38768cc8d04eff2b059499aec6d9b1e78a5cb5a54c79b7923dc4e6",
+    "plain.json": "ed765faa7b4cc0ce7a1b4b77ca125862a825c25a284bdd999695ddb2718810bc",
+    "postproc_cost.json": "f6498dbfe4579b1729294fa3aab764d63bf705d25fba6ad589224f179d0d7b83",
+    "provenance.json": "daa472b14da1847f7846345adec42c1b5f232b53ef2f3f823fbfc97f190bf8b6",
+    "reranking.json": "55049173502a5a5c655e54bc23429a3c325a67665b87a2e0b4eb532e645456d8",
+    "resolved.yaml": "9f3a65908e78f89df71c52241f23457ca251b14a44bd31efc0cd394e73a0b475",
+    "test_summary.json": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7",
+    "train.jsonl": "98a15a8dcfe6e8e30f4b5857360bf2167a009f674ad920904ae3a6d4471fd867",
+    "train.log": "5ca7f513695ccdc9d7971c107b46ca22351f7534133475eb9c27e899fa919ab6"
+  }
+}

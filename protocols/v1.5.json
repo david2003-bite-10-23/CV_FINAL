@@ -220,6 +220,83 @@
       ],
       "warmup": 2000
     },
+    "C-F-PARTS": {
+      "activation_checkpointing": true,
+      "amp": true,
+      "batch": 256,
+      "batch_accumulation": 1,
+      "checkpoint_period": 2,
+      "dataset": "CARGO",
+      "e6": false,
+      "e7": false,
+      "epochs": 120,
+      "eval_batch": 128,
+      "expert_top_k": 2,
+      "experts": 4,
+      "frozen": false,
+      "graph_top_k": 64,
+      "group": "C-FORMAL-PV",
+      "id": "C-F-PARTS",
+      "initialization": "E240",
+      "instances": 4,
+      "label": "Parts + View-Adv",
+      "local_branch": "parts",
+      "methods": [
+        "plain",
+        "alpha_qe",
+        "reranking"
+      ],
+      "model_id": "M13",
+      "part_count": 4,
+      "part_diversity_weight": 0.1,
+      "postprocessing": {
+        "alpha_qe": {
+          "alpha": 3,
+          "k": 2
+        },
+        "reranking": {
+          "k1": 20,
+          "k2": 6,
+          "lambda": 0.3
+        }
+      },
+      "pretrained_lr_factor": 0.2,
+      "priority": 0,
+      "prompt_depth": 2,
+      "prompt_length": 16,
+      "protocols": [
+        "ALL",
+        "AG",
+        "GG",
+        "AA"
+      ],
+      "required_checks": [
+        "code_config",
+        "training",
+        "plain",
+        "alpha_qe",
+        "reranking",
+        "efficiency_local",
+        "efficiency_canonical",
+        "diagnostics_applicable",
+        "hf_weights",
+        "reproducibility",
+        "synced",
+        "verified"
+      ],
+      "resolution": [
+        256,
+        128
+      ],
+      "seed": 0,
+      "steps_per_epoch": 200,
+      "stride": [
+        12,
+        12
+      ],
+      "view_adversarial_weight": 0.1,
+      "warmup": 2000
+    },
     "C-F-PV4": {
       "activation_checkpointing": true,
       "amp": true,
@@ -880,6 +957,83 @@
       ],
       "warmup": 2000
     },
+    "L-F-JX747": {
+      "activation_checkpointing": true,
+      "amp": true,
+      "batch": 128,
+      "batch_accumulation": 1,
+      "checkpoint_period": 2,
+      "dataset": "LAGPeR",
+      "e6": false,
+      "e7": false,
+      "epochs": 120,
+      "eval_batch": 128,
+      "expert_top_k": 2,
+      "experts": 0,
+      "experts_per_group": [
+        7,
+        4,
+        7
+      ],
+      "frozen": false,
+      "graph_top_k": 64,
+      "group": "L-FORMAL-JX",
+      "id": "L-F-JX747",
+      "initialization": "JX",
+      "instances": 8,
+      "label": "JX Asym 7/4/7",
+      "methods": [
+        "plain",
+        "alpha_qe",
+        "reranking"
+      ],
+      "model_id": "M11",
+      "postprocessing": {
+        "alpha_qe": {
+          "alpha": 3,
+          "k": 2
+        },
+        "reranking": {
+          "k1": 20,
+          "k2": 6,
+          "lambda": 0.3
+        }
+      },
+      "pretrained_lr_factor": 1,
+      "priority": 0,
+      "prompt_depth": 2,
+      "prompt_length": 8,
+      "protocols": [
+        "AG",
+        "GA",
+        "GAG"
+      ],
+      "required_checks": [
+        "code_config",
+        "training",
+        "plain",
+        "alpha_qe",
+        "reranking",
+        "efficiency_local",
+        "efficiency_canonical",
+        "diagnostics_applicable",
+        "hf_weights",
+        "reproducibility",
+        "synced",
+        "verified"
+      ],
+      "resolution": [
+        256,
+        128
+      ],
+      "seed": 0,
+      "steps_per_epoch": null,
+      "stride": [
+        12,
+        10
+      ],
+      "warmup": 2000
+    },
     "L-F-PV4": {
       "activation_checkpointing": true,
       "amp": true,
@@ -906,6 +1060,83 @@
         "reranking"
       ],
       "model_id": "M03",
+      "postprocessing": {
+        "alpha_qe": {
+          "alpha": 3,
+          "k": 2
+        },
+        "reranking": {
+          "k1": 20,
+          "k2": 6,
+          "lambda": 0.3
+        }
+      },
+      "pretrained_lr_factor": 0.2,
+      "priority": 0,
+      "prompt_depth": 2,
+      "prompt_length": 8,
+      "protocols": [
+        "AG",
+        "GA",
+        "GAG"
+      ],
+      "required_checks": [
+        "code_config",
+        "training",
+        "plain",
+        "alpha_qe",
+        "reranking",
+        "efficiency_local",
+        "efficiency_canonical",
+        "diagnostics_applicable",
+        "hf_weights",
+        "reproducibility",
+        "synced",
+        "verified"
+      ],
+      "resolution": [
+        256,
+        128
+      ],
+      "seed": 0,
+      "steps_per_epoch": null,
+      "stride": [
+        12,
+        10
+      ],
+      "warmup": 2000
+    },
+    "L-F-PV747": {
+      "activation_checkpointing": true,
+      "amp": true,
+      "batch": 128,
+      "batch_accumulation": 1,
+      "checkpoint_period": 2,
+      "dataset": "LAGPeR",
+      "e6": false,
+      "e7": false,
+      "epochs": 120,
+      "eval_batch": 128,
+      "expert_top_k": 2,
+      "experts": 0,
+      "experts_per_group": [
+        7,
+        4,
+        7
+      ],
+      "frozen": false,
+      "graph_top_k": 64,
+      "group": "L-FORMAL-PV",
+      "id": "L-F-PV747",
+      "initialization": "E240",
+      "instances": 8,
+      "label": "PersonViT Asym 7/4/7",
+      "methods": [
+        "plain",
+        "alpha_qe",
+        "reranking"
+      ],
+      "model_id": "M12",
       "postprocessing": {
         "alpha_qe": {
           "alpha": 3,

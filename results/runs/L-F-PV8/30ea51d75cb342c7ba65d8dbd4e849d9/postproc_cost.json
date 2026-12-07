@@ -1,0 +1,173 @@
+{
+  "alpha_qe/AG": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 7.218203500000527,
+    "n_gallery": 15533,
+    "n_query": 3046,
+    "samples_seconds": [
+      6.72497960000328,
+      7.218203500000527,
+      7.253802799998084
+    ]
+  },
+  "alpha_qe/GA": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 1.8982021999981953,
+    "n_gallery": 7717,
+    "n_query": 3046,
+    "samples_seconds": [
+      1.8403822000036598,
+      1.8982021999981953,
+      2.107447800000955
+    ]
+  },
+  "alpha_qe/GAG": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 12.220951999996032,
+    "n_gallery": 20204,
+    "n_query": 3046,
+    "samples_seconds": [
+      12.220951999996032,
+      12.034098500000255,
+      12.672682899996289
+    ]
+  },
+  "plain/AG": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 0.12023010000120848,
+    "n_gallery": 15533,
+    "n_query": 3046,
+    "samples_seconds": [
+      0.14223990000027698,
+      0.12023010000120848,
+      0.11830429999827174
+    ]
+  },
+  "plain/GA": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 0.0626475000026403,
+    "n_gallery": 7717,
+    "n_query": 3046,
+    "samples_seconds": [
+      0.09947010000178125,
+      0.0626475000026403,
+      0.06207619999622693
+    ]
+  },
+  "plain/GAG": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 0.18262170000525657,
+    "n_gallery": 20204,
+    "n_query": 3046,
+    "samples_seconds": [
+      0.1968323999972199,
+      0.17266660000314005,
+      0.18262170000525657
+    ]
+  },
+  "reranking/AG": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 13.516840100004629,
+    "n_gallery": 15533,
+    "n_query": 3046,
+    "samples_seconds": [
+      13.4680331999989,
+      13.800130999996327,
+      13.516840100004629
+    ]
+  },
+  "reranking/GA": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 6.54286050000519,
+    "n_gallery": 7717,
+    "n_query": 3046,
+    "samples_seconds": [
+      6.108597999998892,
+      6.556984700000612,
+      6.54286050000519
+    ]
+  },
+  "reranking/GAG": {
+    "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+    "feature_dimension": 1536,
+    "hardware": {
+      "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "os": "Windows-11-10.0.26300-SP0",
+      "torch": "2.7.1+cu128"
+    },
+    "median_seconds": 19.425531399996544,
+    "n_gallery": 20204,
+    "n_query": 3046,
+    "samples_seconds": [
+      19.41359999999986,
+      19.68521220000548,
+      19.425531399996544
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "C-Z-FULL": {
+    "7b5829facc3a46269c1d05e033df91a7": {
+      "checkpoint_sha256": "6c14359525a0a5ff0f493ac1866127153f2c692ef85aad2c21fafd3468096ba6",
+      "reason": "Owner decision; removed from the active CARGO Frozen Full results",
+      "result_pull_request": 19,
+      "retired_on": "2026-12-04"
+    }
+  }
+}

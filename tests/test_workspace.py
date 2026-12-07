@@ -10,7 +10,7 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import EFFICIENCY_MODELS, METHODS, PV622, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PARTS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
     def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
@@ -32,6 +32,18 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(claimable(initial(SPECS[PV622]), "member"))
         self.assertEqual(SPECS[PV622]["experts_per_group"], [6, 2, 2])
         self.assertEqual(SPECS[PV622]["expert_top_k"], 2)
+        lagper = SPECS[JX747]
+        self.assertTrue(claimable(initial(lagper), "member"))
+        self.assertEqual(lagper["experts_per_group"], [7, 4, 7])
+        self.assertEqual(lagper["expert_top_k"], 2)
+        self.assertEqual(lagper["initialization"], "JX")
+        self.assertEqual(lagper["protocols"], SPECS["L-R0"]["protocols"])
+        pv747 = SPECS[PV747]
+        self.assertTrue(claimable(initial(pv747), "member"))
+        self.assertEqual(pv747["experts_per_group"], [7, 4, 7])
+        self.assertEqual(pv747["expert_top_k"], 2)
+        self.assertEqual(pv747["initialization"], "E240")
+        self.assertEqual(pv747["pretrained_lr_factor"], .2)
 
 
     def test_explicit_claim_reserves_unowned_task_before_inventory_and_keeps_reuse_identity(self):
@@ -88,7 +100,7 @@ class ContractTests(unittest.TestCase):
             _, before=reg.snapshot()
             locks=efficiency_inputs(before)
             self.assertEqual(set(locks), EFFICIENCY_MODELS)
-            self.assertEqual(len(locks),14)
+            self.assertEqual(len(locks),17)
             def try_claim(owner):
                 try:
                     return reg.claim_efficiency(owner,locks,"machine")
@@ -192,6 +204,22 @@ class ContractTests(unittest.TestCase):
                 self.assertRaises(Blocked,checkpoint_proof,root,SPECS["L-R0-OFFICIAL"],"fixture")
                 load.assert_not_called()
 
+    def test_retired_run_stays_out_of_formal_results_and_cannot_be_synced(self):
+        from visa_workspace.results import aggregate, stage_artifacts
+        from visa_workspace.spec import put
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            spec = SPECS["C-Z-FULL"]
+            run = "retired-fixture"
+            put(root/"registry/retired_runs.json", {spec["id"]: {run: {"reason": "fixture"}}})
+            published = root/"results/runs"/spec["id"]/run
+            put(published/"artifact_manifest.json", {"lock": {"run_id": run}, "sha256": {"missing": "fixture"}})
+            with patch("visa_workspace.results.ROOT", root), patch("visa_workspace.results.RESULTS", root/"results"):
+                self.assertEqual(aggregate(), ([], [], [], []))
+                with self.assertRaisesRegex(Blocked, "retired"):
+                    stage_artifacts(root, spec, published, {"run_id": run})
+
     def test_readme_checklist_distinguishes_training_from_verification(self):
         from visa_workspace.render import training_checklist
         rows = training_checklist({
@@ -205,6 +233,34 @@ class ContractTests(unittest.TestCase):
         self.assertIn("心跳逾時 | 8/120 | ☐ | ☐", rows)
         self.assertIn("已驗收 | 120/120 | ☑ | ☑", rows)
         self.assertIn("未認領・未開始 | 0/120 | ☐ | ☐", rows)
+
+    def test_readme_preserves_generated_claim_and_efficiency_panels(self):
+        from visa_workspace.render import training_checklist
+
+        template = (ROOT / "docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        markers = ("<!-- training-checklist -->", "<!-- shared-efficiency -->", "## 模型架構")
+        self.assertTrue(all(template.count(marker) == 1 for marker in markers))
+        self.assertEqual(sorted(markers, key=template.index), list(markers))
+        headings = ("## 正式訓練 Checklist", "## 共同效能 Checklist", "## 模型架構")
+        self.assertTrue(all(readme.count(heading) == 1 for heading in headings))
+        self.assertEqual(sorted(headings, key=readme.index), list(headings))
+        for anchor in ("#正式訓練-checklist", "#共同效能-checklist"):
+            self.assertIn(f"]({anchor})", readme[:readme.index(headings[0])])
+        start, end = (readme.index(heading) for heading in headings[:2])
+        board = readme[start:end]
+        self.assertNotIn("<details", board.lower())
+        self.assertIn("### CARGO", board)
+        self.assertIn("### LAGPeR", board)
+        header = "| 模型／任務 | Expert Top-K | 是否可以認領 | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |"
+        self.assertEqual(board.count(header), 2)
+        for key in SPECS:
+            self.assertEqual(board.count(f"`{key}`"), 1)
+        snapshot = read(ROOT / "registry/snapshot.json")
+        self.assertEqual(board.strip(), training_checklist(snapshot["states"]).strip())
+        shared = readme[end:readme.index(headings[2])]
+        self.assertNotIn("<details", shared.lower())
+        self.assertIn("| PROJECT-EFFICIENCY |", shared)
 
     def test_training_console_renders_events_without_logging_every_batch(self):
         import io
@@ -227,11 +283,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),18)
-        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),9)
+        self.assertEqual(len(SPECS),21)
+        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),11)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),189)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),219)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -606,8 +662,10 @@ class ModelTests(unittest.TestCase):
         threads=torch.get_num_threads()
         torch.set_num_threads(min(threads,2))
         try:
-            asym = SPECS[PV622]
-            for spec, cfg in ((old,a),(new,b),(asym,resolved(asym,device="cpu",classes=2))):
+            asymmetric = [SPECS[PV622], SPECS[JX747], SPECS[PV747]]
+            fixtures = [(old, a), (new, b)]
+            fixtures.extend((spec, resolved(spec, device="cpu", classes=2)) for spec in asymmetric)
+            for spec, cfg in fixtures:
                 model=build(spec,cfg).eval()
                 observed={}
                 dispatched={}
@@ -660,7 +718,42 @@ class ModelTests(unittest.TestCase):
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
                      if line[:2] in ("+ ","- ") and not line[2:].lstrip().startswith("- ")}
-            self.assertLessEqual(changed,{"EXPERTS","EXPERTS_PER_GROUP","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"})
+            self.assertLessEqual(changed,{"EXPERTS","EXPERTS_PER_GROUP","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"} | (
+                {"LOCAL_BRANCH","PART_NUM","PART_DIV_WEIGHT","VIEW_ADV","ENABLED","WEIGHT","GRL_SCALE"}
+                if spec["id"] == PARTS else set()))
+
+    def test_parts_branch_skips_experts_and_trains_the_view_adversary(self):
+        import torch
+        from fastreid.utils.events import EventStorage
+        from visa_workspace.model import build, resolved, routers
+        spec, control = SPECS[PARTS], SPECS["C-F-PV4"]
+        self.assertEqual({key for key in spec if spec[key] != control.get(key)},
+                         {"id", "model_id", "label", "local_branch", "part_count",
+                          "part_diversity_weight", "view_adversarial_weight"})
+        self.assertNotIn("VIEW_ADV", resolved(control).MODEL.LOSSES)
+        previous = torch.get_num_threads()
+        torch.set_num_threads(min(previous, 2))
+        try:
+            torch.manual_seed(0)
+            model = build(spec, resolved(spec, classes=2, device="cpu"))
+            called = []
+            for router in routers(model.backbone).values():
+                router.register_forward_hook(lambda *_: called.append(True))
+            batch = dict(images=torch.rand(4, 3, 256, 128)*255, camids=torch.tensor([0, 1, 0, 1]),
+                         viewids=["Aerial", "Ground"]*2, targets=torch.tensor([0, 0, 1, 1]))
+            with EventStorage():
+                losses = model.train()(dict(batch, images=batch["images"].clone()))
+            self.assertLessEqual({"loss_part_div", "loss_view_adv"}, losses.keys())
+            sum(losses.values()).backward()
+            for parameter in (model.backbone.part_queries, model.view_adv_head[0].weight):
+                self.assertGreater(float(parameter.grad.abs().sum()), 0)
+            with torch.inference_mode():
+                output = model.eval()(batch)
+            self.assertEqual(tuple(output.shape), (4, 1536))
+            self.assertTrue(torch.isfinite(output).all())
+            self.assertFalse(called)
+        finally:
+            torch.set_num_threads(previous)
 
     def test_real_optimizer_and_training_components_for_all_configs(self):
         import gc

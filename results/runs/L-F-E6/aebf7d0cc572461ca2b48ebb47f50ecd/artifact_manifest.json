@@ -1,0 +1,51 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "112aa7cd4ff26b95e870f9ca7e6fc91bdc990fd7ba7f4c648215e0c094616d30",
+    "experiment_id": "L-F-E6",
+    "identity": {
+      "code_sha": "22ddacace8520cd38de4139d988ce4a76ab60872",
+      "id": "L-F-E6",
+      "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "a792c9f30c8f135cb2cd8de57a315bd167ec9ed6685c953b775a98c213ad1498",
+      "run_id": "aebf7d0cc572461ca2b48ebb47f50ecd",
+      "spec_sha": "b937cb23d3606a2ae9bc401637e5f02c5c27eec2f833baf75297444ffa025692",
+      "training_tree": "441eeaef2a95b8bed4d72fb62b1aefd9d295d098b2c552a68d49dd54b3f31dd2"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "aebf7d0cc572461ca2b48ebb47f50ecd",
+    "spec_sha": "b937cb23d3606a2ae9bc401637e5f02c5c27eec2f833baf75297444ffa025692",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "574419e706f8dcf23720d5289f30fbfb28d0b77b19116fc82f7e9c0101844f5f"
+  },
+  "sha256": {
+    "alpha_qe.json": "b256c4ffdef4db7a7a27f621c05b72ab7089b4bca585493f29ca736d9a24cba3",
+    "commands.md": "1f0596f092c5b75f469efe40c19be586b285f47a4271479a87194d1066d3b0bb",
+    "diagnostics.json": "d6259aea629545e7ad9ff41440260af52374bab9b786aceea3ddc47f832dad87",
+    "evaluation_identity.json": "e529842d68a5062d781ce52bd783d2b23e3cab089b317d8f6b7b3befea4d0f01",
+    "hf.json": "fc98c61eadb3b70e505003f13ff4de9d286b67db5f626efc839038af6ca4220b",
+    "optimizer_groups.json": "84f337317574ad9994dc827396b1b369f6bddcc6ac6d4061934aed964a151929",
+    "plain.json": "34517a385828f52c0e3b5e5269ca35b8960767861ebd1acc1c78e161eeda94bd",
+    "postproc_cost.json": "f4d730b9b7e57c98895f3e367f83496747afb3c65c8bfb85349c3cae4e9a20d1",
+    "provenance.json": "1b2f9aa600cda3bc4a235a4005ffdf42ad3afbb538cae8288abfc19261578282",
+    "reproducibility.json": "a3c39594475188c60003a9c6ee1ad724159193c65bf931d74cd32d309501d1af",
+    "reranking.json": "ef61febe58bfd32d0259c65cc6f10b184ce5f986e6de50bb443cdd519420b4ca",
+    "resolved.yaml": "42c254bd71980cf3be71df9a324db614d776b815594e531fa219fd5043fc0f52",
+    "test_summary.json": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7",
+    "train.jsonl": "7d55015834a59b492cf5dbb81b95626e40104244c1ea731cd3c182855991995c",
+    "train.log": "a845ea47c9351b117b80842ae1435a3f5434c660465876707cf16e366cc3b84a"
+  }
+}

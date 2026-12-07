@@ -1,0 +1,21 @@
+{
+  "checkpoint_sha": "b5eb8b3609b6869ae5e6f98f51111f6465f887e0c07be80f0fc5c0d69a3d4a9c",
+  "code_sha": "f92e208a2cab45f1d7892d07bc08cfdd33b055ab",
+  "dataset": "CARGO",
+  "epoch": 120,
+  "evaluator_sha": "112aa7cd4ff26b95e870f9ca7e6fc91bdc990fd7ba7f4c648215e0c094616d30",
+  "experiment_id": "C-F-PV622",
+  "global_step": 24000,
+  "group_ids": [
+    "C-FORMAL-PV"
+  ],
+  "model_id": "M10",
+  "resolved_config_sha": "d94f7318b7ab24569b3b136bedfe2359afeb238248ed1da29ad1f4ed344a3dc6",
+  "run_id": "4fbbf54f5966441b825c1bef4291ae23",
+  "seed": 0,
+  "source_kind": "official",
+  "split": "official_test",
+  "split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+  "test_manifest_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+  "verification_level": "raw"
+}
