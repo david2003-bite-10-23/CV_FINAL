@@ -1,6 +1,6 @@
 # Parts local 分支與視角對抗（矩陣外研究）
 
-這份歸檔整理 PersonViT + 4 experts（PV4）之後的 CARGO 探索實驗。它**沒有登記在正式 18 組 E120 矩陣**，不經 registry、Lease 或 finalize 流程，數字不應與正式任務混用。程式碼在組員個人倉庫，這裡只放設定、結果與來源（見 [PROVENANCE.md](PROVENANCE.md)）。
+這份歸檔整理 PersonViT + 4 experts（PV4）之後的 CARGO 探索實驗。其中只有 CARGO 的 parts + vadv 0.1 E120 已於 2026-12-08 登記為正式模型 M13（`C-F-PARTS`，見 [規格](../../docs/specs/CARGO_PARTS_VADV.md)）；其餘實驗都在正式矩陣外。這裡的數字來自原倉庫的評估，不應與正式任務混用，M13 的正式結果以主表為準。程式碼在組員個人倉庫，這裡只放設定、結果與來源（見 [PROVENANCE.md](PROVENANCE.md)）。
 
 所有設計選擇都在 CARGO train 切出的驗證集（`CARGO_VAL*`，250 個 held-out 訓練身分，seed 0）上決定。官方 test 只在最後的 E120 用過一次。
 
@@ -61,5 +61,5 @@
 * **parts 沒有學到不同部位。** 4 個 query 的 attention 重疊（多樣性損失除以權重 0.1）在 E120 與 6 組 parts pilot 中，從頭到尾都約為最大值 1，代表它們看的 patch 分布幾乎相同，多樣性損失沒有作用。分數是這個版本實際測得的，但不能解釋成「模型學會看不同身體部位」。E120 的紀錄見 [metrics.json](runs/final_parts_vadv01_120ep/metrics.json) 的 `loss_part_div`。
 * 只有一個 seed；沒有 parts-only 或 vadv-only 的 test E120，增益如何分配只由 val 推論。
 * A↔A test 只有 40 個 query，R1 一題約 2.5 分。
-* 未登記在正式矩陣，沒有 canonical efficiency 量測，也沒有經過 E120 allowlist 與 finalize 檢查。
+* 本頁數字沒有經過 E120 allowlist 與 finalize 檢查，也沒有 canonical efficiency 量測。M13 的正式評測另外進行。
 * 權重未公開。
