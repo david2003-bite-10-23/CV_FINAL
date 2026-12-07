@@ -1,5 +1,5 @@
 {
-  "blocked_reason": null,
+  "blocked_reason": "sync: Merge the results PR before finalize: https://github.com/david2003-bite-10-23/CV_FINAL/pull/52",
   "code_commit": "wyw211/cv-final-project@768b863d0cbc96cc549d3a395083fea8bf78299e",
   "completion_checks": {
     "alpha_qe": true,
@@ -51,12 +51,12 @@
     "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
     "weight_sha": "fc7c01f48f18511af746e6bd19f3422ea62f7f5c2e58481aed531ff6c9f4efeb"
   },
-  "heartbeat_at": "2026-12-07T20:13:05+00:00",
+  "heartbeat_at": "2026-12-07T20:13:28+00:00",
   "id": "C-F-PARTS",
   "lease_id": "7722b8472428449a92bffdf184281e09",
   "model_id": "M13",
   "owner": "wyw211",
-  "phase": "verifying",
+  "phase": "blocked",
   "priority": 0,
   "run_id": "6a69d927abc649bdb9eb186b8e29648a",
   "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
