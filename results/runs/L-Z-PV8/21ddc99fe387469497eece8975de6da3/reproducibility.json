@@ -1,0 +1,11 @@
+{
+  "all_protocols_recomputed": false,
+  "anonymous_download_verified": true,
+  "checkpoint_sha": "9c6461541c7d5e76d813f077065256b6a33ffd3f939a5f35d7982ddbd883ee7d",
+  "export_sha256": "79b852be32f1e66173b2ff488635cc85f19c381cc1b610b16b4fe82a748e5c2f",
+  "recomputed_metrics": {},
+  "revision": "e476d092d1314847206d0d2a0525014acf71d31f",
+  "strict_load_verified": true,
+  "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+  "verification_timestamp": "2026-12-07T18:12:02+00:00"
+}
