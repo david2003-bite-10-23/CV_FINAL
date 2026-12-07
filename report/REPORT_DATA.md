@@ -2,17 +2,17 @@
 
 v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
-官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `0e3b7748e2f791aa0279692e011b6d595b216f88`。
+官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `20da8fda4721bdc6316b2a598843401a3be59640`。
 
-完成 **0/20（0%）**。TODO 4 · RUNNING 16 · COMPLETED 0。
+完成 **0/21（0%）**。TODO 5 · RUNNING 16 · COMPLETED 0。
 
-狀態來源 0e3b7748e2f791aa0279692e011b6d595b216f88，同步時間 2026-12-07T18:12:57+00:00。
+狀態來源 20da8fda4721bdc6316b2a598843401a3be59640，同步時間 2026-12-07T19:01:27+00:00。
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 未認領・待核對全部權重與共同硬體 | 16/16 | 0/16 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 16/17 | 0/17 |
 
 
 # 研究動機
@@ -47,7 +47,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 
 # 實驗設計
 
-同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。現行矩陣共 20 個 E120 任務，其中 16 組啟用。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
+同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。現行矩陣共 21 個 E120 任務，其中 17 組啟用。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
 
 
 
@@ -69,8 +69,9 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M07 Frozen PV8 | — | — | — | — |
 | M09 Frozen Full | — | — | — | — |
 | M10 PV4 Asym 6/2/2 | 74.68 / 69.55 | 74.47 / 72.87 | 88.39 / 84.71 | 85.00 / 71.87 |
+| M13 Parts + View-Adv † | — | — | — | — |
 
-† 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json。
+† 外部訓練：M01 來自 `wyw211/cv-final-project@22ff906`，與鎖定規格的差異見該 run 的 provenance.json；M03 來自 `wyw211/cv-final-project@a477b54`，與鎖定規格的差異見該 run 的 provenance.json；M13 來自 `wyw211/cv-final-project@768b863`，與鎖定規格的差異見該 run 的 provenance.json。
 
 ## LAGPeR 正式 Plain 主表
 
@@ -216,6 +217,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | L-F-PV747 | plain | AG 69.47 / 54.08 (Δ +0.00/+0.00 pp, 0.144s, Δ +0.000s) · GA 57.91 / 56.33 (Δ +0.00/+0.00 pp, 0.083s, Δ +0.000s) · GAG 47.05 / 39.99 (Δ +0.00/+0.00 pp, 0.229s, Δ +0.000s) |
 | L-F-PV747 | alpha_qe | AG 68.61 / 60.10 (Δ -0.85/+6.01 pp, 9.436s, Δ +9.293s) · GA 58.50 / 62.23 (Δ +0.59/+5.90 pp, 2.686s, Δ +2.603s) · GAG 48.29 / 45.26 (Δ +1.25/+5.28 pp, 15.129s, Δ +14.900s) |
 | L-F-PV747 | reranking | AG 64.77 / 57.53 (Δ -4.69/+3.45 pp, 14.615s, Δ +14.472s) · GA 54.99 / 58.82 (Δ -2.92/+2.48 pp, 6.994s, Δ +6.911s) · GAG 51.48 / 49.26 (Δ +4.43/+9.27 pp, 20.723s, Δ +20.495s) |
+| C-F-PARTS | plain | ALL — · AG — · GG — · AA — |
+| C-F-PARTS | alpha_qe | ALL — · AG — · GG — · AA — |
+| C-F-PARTS | reranking | ALL — · AG — · GG — · AA — |
 
 # 歷史研究
 

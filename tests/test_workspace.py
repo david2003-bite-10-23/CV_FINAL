@@ -10,7 +10,7 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PARTS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
     def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
@@ -100,7 +100,7 @@ class ContractTests(unittest.TestCase):
             _, before=reg.snapshot()
             locks=efficiency_inputs(before)
             self.assertEqual(set(locks), EFFICIENCY_MODELS)
-            self.assertEqual(len(locks),16)
+            self.assertEqual(len(locks),17)
             def try_claim(owner):
                 try:
                     return reg.claim_efficiency(owner,locks,"machine")
@@ -283,11 +283,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),20)
+        self.assertEqual(len(SPECS),21)
         self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),11)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),207)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),219)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -718,7 +718,42 @@ class ModelTests(unittest.TestCase):
             import difflib
             changed={line[2:].split(":",1)[0].strip() for line in difflib.ndiff(baseline,candidate)
                      if line[:2] in ("+ ","- ") and not line[2:].lstrip().startswith("- ")}
-            self.assertLessEqual(changed,{"EXPERTS","EXPERTS_PER_GROUP","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"})
+            self.assertLessEqual(changed,{"EXPERTS","EXPERTS_PER_GROUP","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"} | (
+                {"LOCAL_BRANCH","PART_NUM","PART_DIV_WEIGHT","VIEW_ADV","ENABLED","WEIGHT","GRL_SCALE"}
+                if spec["id"] == PARTS else set()))
+
+    def test_parts_branch_skips_experts_and_trains_the_view_adversary(self):
+        import torch
+        from fastreid.utils.events import EventStorage
+        from visa_workspace.model import build, resolved, routers
+        spec, control = SPECS[PARTS], SPECS["C-F-PV4"]
+        self.assertEqual({key for key in spec if spec[key] != control.get(key)},
+                         {"id", "model_id", "label", "local_branch", "part_count",
+                          "part_diversity_weight", "view_adversarial_weight"})
+        self.assertNotIn("VIEW_ADV", resolved(control).MODEL.LOSSES)
+        previous = torch.get_num_threads()
+        torch.set_num_threads(min(previous, 2))
+        try:
+            torch.manual_seed(0)
+            model = build(spec, resolved(spec, classes=2, device="cpu"))
+            called = []
+            for router in routers(model.backbone).values():
+                router.register_forward_hook(lambda *_: called.append(True))
+            batch = dict(images=torch.rand(4, 3, 256, 128)*255, camids=torch.tensor([0, 1, 0, 1]),
+                         viewids=["Aerial", "Ground"]*2, targets=torch.tensor([0, 0, 1, 1]))
+            with EventStorage():
+                losses = model.train()(dict(batch, images=batch["images"].clone()))
+            self.assertLessEqual({"loss_part_div", "loss_view_adv"}, losses.keys())
+            sum(losses.values()).backward()
+            for parameter in (model.backbone.part_queries, model.view_adv_head[0].weight):
+                self.assertGreater(float(parameter.grad.abs().sum()), 0)
+            with torch.inference_mode():
+                output = model.eval()(batch)
+            self.assertEqual(tuple(output.shape), (4, 1536))
+            self.assertTrue(torch.isfinite(output).all())
+            self.assertFalse(called)
+        finally:
+            torch.set_num_threads(previous)
 
     def test_real_optimizer_and_training_components_for_all_configs(self):
         import gc
