@@ -46,9 +46,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | L-F-FULL | plain | AG — · GA — · GAG — |
 | L-F-FULL | alpha_qe | AG — · GA — · GAG — |
 | L-F-FULL | reranking | AG — · GA — · GAG — |
-| L-Z-PV8 | plain | AG — · GA — · GAG — |
-| L-Z-PV8 | alpha_qe | AG — · GA — · GAG — |
-| L-Z-PV8 | reranking | AG — · GA — · GAG — |
+| L-Z-PV8 | plain | AG 19.70 / 12.93 (Δ +0.00/+0.00 pp, 0.128s, Δ +0.000s) · GA 15.79 / 14.98 (Δ +0.00/+0.00 pp, 0.063s, Δ +0.000s) · GAG 5.38 / 4.53 (Δ +0.00/+0.00 pp, 0.182s, Δ +0.000s) |
+| L-Z-PV8 | alpha_qe | AG 17.70 / 12.36 (Δ -2.00/-0.57 pp, 7.497s, Δ +7.369s) · GA 16.32 / 17.86 (Δ +0.53/+2.88 pp, 1.864s, Δ +1.801s) · GAG 5.84 / 5.20 (Δ +0.46/+0.67 pp, 12.185s, Δ +12.004s) |
+| L-Z-PV8 | reranking | AG 13.23 / 10.96 (Δ -6.47/-1.97 pp, 13.777s, Δ +13.650s) · GA 10.64 / 12.95 (Δ -5.15/-2.03 pp, 6.561s, Δ +6.498s) · GAG 6.70 / 5.81 (Δ +1.31/+1.28 pp, 19.806s, Δ +19.624s) |
 | L-Z-FULL | plain | AG — · GA — · GAG — |
 | L-Z-FULL | alpha_qe | AG — · GA — · GAG — |
 | L-Z-FULL | reranking | AG — · GA — · GAG — |
