@@ -17,7 +17,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-07T10:11:06+00:00",
+  "heartbeat_at": "2026-12-07T10:11:17+00:00",
   "id": "L-Z-PV8",
   "last_owner": null,
   "lease_id": "a63209eb926b4637bbac639427a788c8",
@@ -28,5 +28,7 @@
   "run_id": "21ddc99fe387469497eece8975de6da3",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "1c27dfd12f8a6e7783c32c07f7ebd4cb52060c51",
+  "training_machine": "95e316a90beb423d95e6483feae48ffc"
 }
