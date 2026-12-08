@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from itertools import islice
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import traceback
 from unittest.mock import patch
 from uuid import uuid4
@@ -116,6 +117,11 @@ def prepare(key, local, folder, device):
     portable.MODEL.BACKBONE.PRETRAIN_PATH = "@initialization/E240"
     (folder/"resolved.yaml").write_text(portable.dump(), encoding="utf-8")
     info["config_sha256"] = sha(folder/"resolved.yaml")
+    if isinstance(model, Proposed):
+        info["head_e0"] = {name: digest({k: tensor_hash(v) for k, v in head.state_dict().items()})
+                          for name, head in (("H", model.heads), ("F", getattr(model, "f_head", None)))
+                          if head is not None}
+        info["afm_e0"] = {k: tensor_hash(v) for k, v in model.afm.state_dict().items()} if spec["afm"] else {}
     put(folder/"parameter_origin_manifest.json", origins)
     put(folder/"optimizer_groups.json", groups)
     put(folder/"frozen_parameters.json", {n: origins[n] for n in model.frozen_encoder})
@@ -132,9 +138,60 @@ def check_fixed(model, origins):
             raise Blocked(f"Frozen encoder mutated: {name}")
 
 
+def afm_probe(model, batch, folder):
+    from .afm import mask_stage
+
+    if not isinstance(model, Proposed) or not model.spec["afm"]:
+        return
+    from fastreid.utils.events import EventStorage
+    saved_buffers = {n: t.clone() for n, t in model.named_buffers()}
+    cpu_rng, gpu_rng = torch.get_rng_state(), torch.cuda.get_rng_state()
+    outputs, succeeding_inputs = [], []
+
+    def record(g, v, module):
+        if module is not model.afm:
+            raise Blocked("AFM parameters are not shared across all blocks")
+        result = mask_stage(g, v, module)
+        outputs.append(result)
+        return result
+
+    def capture(_, args):
+        succeeding_inputs.append(args[0].detach())
+
+    blocks = [*model.backbone.base.blocks[:-1], model.backbone.b1]
+    hooks = [block.register_forward_pre_hook(capture) for block in blocks[1:]]
+    try:
+        with patch("visa_workspace.final_v3.model.mask_stage", record), EventStorage():
+            losses = model(dict(batch, images=batch["images"].clone()))
+        if len(outputs) != 12 or len(succeeding_inputs) != 11:
+            raise Blocked("AFM write-back coverage differs from S14")
+        for output, tokens in zip(outputs[:-1], succeeding_inputs, strict=True):
+            torch.testing.assert_close(output.detach(), tokens[:, 0], atol=0, rtol=0)
+        norms = {}
+        roles = ("H", "F") if hasattr(model, "f_head") else ("H",)
+        for role in roles:
+            names = ("earliest_afm_output", "shared_afm_weight", "aerial_view_token", "ground_view_token")
+            grads = torch.autograd.grad(losses[f"{role}_ID"] + losses[f"{role}_Triplet"],
+                (outputs[0], model.afm.last.weight, model.backbone.base.view_token_sky,
+                 model.backbone.base.view_token_ground), retain_graph=role != roles[-1])
+            norms[role] = {n: float(g.norm()) for n, g in zip(names, grads, strict=True)}
+            if not all(bool(g.isfinite().all()) and float(g.norm()) > 0 for g in grads):
+                raise Blocked(f"{role} ReID loss did not reach early AFM and both View Tokens")
+    finally:
+        for hook in hooks:
+            hook.remove()
+        torch.set_rng_state(cpu_rng)
+        torch.cuda.set_rng_state(gpu_rng)
+        for n, t in saved_buffers.items():
+            model.get_buffer(n).copy_(t)
+    put(folder/"afm_probe.json", dict(shared_applications=12, inter_block_g_writebacks=11,
+                                    early_gradient_norms=norms, frozen=model.spec["frozen"]))
+
+
 def ac_parity(model, raw, opt, folder):
     """Isolate an AC-off parity probe. Leave E0 weights, mode, BN and banks intact."""
     from fastreid.utils.events import EventStorage
+    from .trainer import AlignmentState
 
     # Select up to eight images spanning domains and identities. The full
     # smoke uses the native loader independently.
@@ -143,30 +200,77 @@ def ac_parity(model, raw, opt, folder):
     batch = {k: v[indices] if torch.is_tensor(v) and v.ndim else
              [v[i] for i in indices] if isinstance(v, (tuple, list)) and len(v) == len(raw["images"]) else v
              for k, v in raw.items()}
+    afm_probe(model, batch, folder)
     cpu_rng = torch.get_rng_state()
     gpu_rng = torch.cuda.get_rng_state()
     buffers = {n: t.detach().clone() for n,t in model.named_buffers() if t is not None}
     fields = (model.backbone, model.backbone.base)
-    names = ("backbone.base.view_token_sky", "backbone.base.view_token_ground", "afm.last.weight",
-             "mapper.aerial.fc2.weight", "mapper.ground.fc2.weight", "view_adv_head.0.weight")
-    probes = {n: p for n,p in model.named_parameters() if n in names}
+    trainable = {n: p for n, p in model.named_parameters() if p.requires_grad}
+    initial = {n: p.detach().cpu().clone() for n, p in trainable.items()}
+    optimizer = deepcopy(opt.state_dict())
+    alignment = AlignmentState(model) if isinstance(model, Proposed) else None
+    banks = alignment.state_dict() if alignment else None
+    origins = read(folder/"parameter_origin_manifest.json")
     proofs = {}
+
+    @torch.no_grad()
+    def reset():
+        for n, t in initial.items():
+            trainable[n].copy_(t)
+        for n, t in buffers.items():
+            model.get_buffer(n).copy_(t)
+        opt.load_state_dict(deepcopy(optimizer))
+        opt.zero_grad(set_to_none=False)
+        if alignment:
+            alignment.load_state_dict(banks)
+            model.proposals.clear()
+        torch.set_rng_state(cpu_rng)
+        torch.cuda.set_rng_state(gpu_rng)
+
     try:
         for dtype, tolerance in (("fp32", (2e-5, 2e-4)), ("amp", (1e-3, 1e-2))):
             results = []
             for enable in (True, False):
+                reset()
                 for part in fields:
                     part.activation_checkpointing = enable
-                torch.set_rng_state(cpu_rng)
-                torch.cuda.set_rng_state(gpu_rng)
-                for n, t in buffers.items():
-                    model.get_buffer(n).copy_(t)
-                opt.zero_grad(set_to_none=False)
+                scaler = torch.amp.GradScaler("cuda", init_scale=256, enabled=dtype=="amp")
+                features = []
+                def capture(_, args):
+                    features.append(args[0].detach().float().cpu().clone())
+                heads = [model.heads]
+                if hasattr(model, "f_head"):
+                    heads.append(model.f_head)
+                hooks = [head.register_forward_pre_hook(capture) for head in heads]
                 with EventStorage(), torch.amp.autocast("cuda", enabled=dtype=="amp"):
                     losses = model(dict(batch, images=batch["images"].clone()))
-                sum(losses.values()).backward()
+                for hook in hooks:
+                    hook.remove()
+                scaler.scale(sum(losses.values())).backward()
+                scaler.unscale_(opt)
+                if alignment:
+                    assert_state(alignment.state_dict(), banks)
+                steps = []
+                with opt.register_step_post_hook(lambda *_: steps.append(True)):
+                    scaler.step(opt)
+                    scaler.update()
+                if len(steps) != 1:
+                    raise Blocked(f"Isolated {dtype} optimizer step was skipped")
+                if alignment:
+                    model.commit_banks(True)
+                    if any(b.successful_step != 1 or int(b.data["updates"].max()) != 1
+                           for b in model.banks.values()):
+                        raise Blocked("Bank did not write each active slot exactly once")
+                check_fixed(model, origins)
                 result = {n: t.detach().float().cpu() for n,t in losses.items()}
-                result.update({n: p.grad.detach().float().cpu().clone() for n,p in probes.items() if p.grad is not None})
+                result.update({f"feature:{i}": t for i, t in enumerate(features)})
+                result.update({f"grad:{n}": p.grad.detach().cpu().clone()
+                               for n, p in trainable.items() if p.grad is not None})
+                result.update({f"delta:{n}": p.detach().cpu()-initial[n] for n, p in trainable.items()})
+                result.update({f"buffer:{n}": model.get_buffer(n).detach().cpu().clone() for n in buffers})
+                if alignment:
+                    result.update({f"bank:{role}:{n}": t.detach().cpu().clone()
+                                   for role, b in model.banks.items() for n, t in b.data.items()})
                 results.append(result)
             if results[0].keys() != results[1].keys():
                 raise Blocked("AC parity changed the compared keys")
@@ -174,18 +278,30 @@ def ac_parity(model, raw, opt, folder):
             errors = {}
             for key, left in results[0].items():
                 right = results[1][key]
-                torch.testing.assert_close(left, right, atol=atol, rtol=rtol)
-                errors[key] = float((left-right).abs().max())
+                if left.is_floating_point():
+                    torch.testing.assert_close(left, right, atol=atol, rtol=rtol, msg=lambda e: f"{key}: {e}")
+                    errors[key] = float((left-right).abs().max())
+                elif not torch.equal(left, right):
+                    raise Blocked(f"AC parity changed {key}")
             proofs[dtype] = dict(atol=atol, rtol=rtol, max_abs_diff=errors)
     finally:
         for part in fields:
             part.activation_checkpointing = True
-        torch.set_rng_state(cpu_rng)
-        torch.cuda.set_rng_state(gpu_rng)
-        for n,t in buffers.items():
-            model.get_buffer(n).copy_(t)
-        opt.zero_grad(set_to_none=False)
-    put(folder/"ac_parity.json", dict(scope="isolated_loss_and_probe_gradients", **proofs))
+        reset()
+    put(folder/"ac_parity.json", dict(scope="features_losses_gradients_deltas_buffers_banks_frozen", **proofs))
+
+
+def assert_state(left, right):
+    if isinstance(left, dict) and isinstance(right, dict) and left.keys() == right.keys():
+        for key in left:
+            assert_state(left[key], right[key])
+    elif isinstance(left, (tuple, list)) and type(left) is type(right) and len(left) == len(right):
+        for x, y in zip(left, right, strict=True):
+            assert_state(x, y)
+    elif torch.is_tensor(left) and torch.is_tensor(right):
+        torch.testing.assert_close(left.detach().cpu(), right.detach().cpu(), atol=0, rtol=0)
+    elif type(left) is not type(right) or left != right:
+        raise Blocked("Resume or bank state differs")
 
 
 def inference_probe(model, raw, folder):
@@ -209,6 +325,58 @@ def inference_probe(model, raw, folder):
             "fixed_subtraction_reference_checked": isinstance(model, Proposed) and not model.spec["afm"]})
     finally:
         model.train()
+
+
+def resume_probe(train, loader, iterator, model, cfg, opt, schedule, scaler, consumed, folder):
+    """Exercise the production restore path against a private shortened epoch."""
+    from types import SimpleNamespace
+    from fastreid.utils.env import RandomState
+    from .trainer import AlignmentState
+
+    identity = dict(scope="train-only-smoke", run=folder.name, spec_sha=digest(train.spec), ac=True, amp=True)
+    stateful = {"optimizer": opt, **schedule, "grad_scaler": scaler, "random_state": RandomState()}
+    if isinstance(model, Proposed) and model.banks:
+        stateful["alignment_state"] = AlignmentState(model)
+    state = dict(identity=identity, model=model.state_dict(), epoch=2, step=consumed,
+                 sampler_seed=train.sampler._seed, **{k: v.state_dict() for k, v in stateful.items()})
+    expected = next(iterator)
+    restored = SimpleNamespace(model=model, spec={**train.spec, "checkpoint_period": 2},
+        iters_per_epoch=consumed//2, identity=identity, sampler=train.sampler, data_loader=loader,
+        _trainer=SimpleNamespace(), checkpointer=SimpleNamespace(checkpointables=stateful),
+        check_frozen=lambda: check_fixed(model, read(folder/"parameter_origin_manifest.json")))
+    # The scaler may skip initial iterations. The cut is defined by consumed batches.
+    if consumed % 2:
+        raise Blocked("Isolated checkpoint cut must end on an even batch count")
+    with TemporaryDirectory(dir=folder) as temp:
+        path = Path(temp)/"E002.pth"
+        torch.save(state, path)
+        checkpoint_sha = sha(path)
+        # Require an actual mutation to be repaired by restore.
+        with torch.no_grad():
+            model.backbone.base.view_token_sky.zero_()
+        restored.identity = identity | {"ac": False}
+        try:
+            Trainer.restore(restored, path)
+        except Blocked:
+            pass
+        else:
+            raise Blocked("An AC-off checkpoint identity was accepted")
+        restored.identity = identity
+        Trainer.restore(restored, path)
+        snapshot = torch.load(path, weights_only=True, map_location="cpu", mmap=True)
+        assert_state(model.state_dict(), snapshot["model"])
+        for key, value in stateful.items():
+            assert_state(value.state_dict(), snapshot[key])
+        del snapshot
+        resumed = next(restored._trainer._data_loader_iter)
+        if expected["img_paths"] != resumed["img_paths"] or restored.start_epoch != 2:
+            raise Blocked("Native sampler resumed at the wrong batch")
+        if cfg.DATALOADER.NUM_WORKERS == 0:
+            assert_state(expected["images"], resumed["images"])
+    put(folder/"resume_probe.json", dict(sha256=checkpoint_sha, restored_epoch=2, consumed_batches=consumed,
+        checkpointables=list(stateful), next_batch_image_paths_match=True,
+        augmentation_matches=cfg.DATALOADER.NUM_WORKERS == 0, workers=cfg.DATALOADER.NUM_WORKERS,
+        rejected_ac_identity=True, virtual_epoch_steps=consumed // 2))
 
 
 def actual_smoke(spec, root, data, model, cfg, opt, folder):
@@ -297,7 +465,7 @@ def actual_smoke(spec, root, data, model, cfg, opt, folder):
                               gradients={k: v if torch.isfinite(torch.tensor(v)) else None for k, v in grads.items()})
                 records.append(record)
                 print(f"{spec['id']} | AC ON AMP ON | smoke {idx} | real optimizer steps {step}/5", flush=True)
-                if step >= 5:
+                if step >= 5 and idx % 2 == 0:
                     break
     finally:
         hook.remove()
@@ -316,6 +484,7 @@ def actual_smoke(spec, root, data, model, cfg, opt, folder):
         block_calls=total_calls or native_calls,
         allocated=torch.cuda.max_memory_allocated(), reserved=torch.cuda.max_memory_reserved(),
         steps=step, ac=True, amp=True))
+    resume_probe(train, loader, iterator, model, cfg, opt, schedule, scaler, idx, folder)
 
 
 def main():

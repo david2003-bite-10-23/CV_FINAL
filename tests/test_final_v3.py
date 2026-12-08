@@ -1,11 +1,14 @@
 import unittest
+from unittest.mock import patch
 
 import torch
 from torch import nn
 
 from visa_workspace.final_v3.dashboard import validate_public
 from visa_workspace.final_v3.gates import require_ready
-from visa_workspace.final_v3.model import GradientReverse
+from visa_workspace.final_v3.afm import AFM, mask_stage
+from visa_workspace.final_v3.model import GradientReverse, copy_head, tensor_hash
+from visa_workspace.final_v3.runtime import check_fixed, verify_optimizer
 from visa_workspace.final_v3.mapper import DualResidualMapper
 from visa_workspace.final_v3.memory_bank import MemoryBank
 from visa_workspace.final_v3.trainer import AlignmentState
@@ -70,6 +73,64 @@ class FinalV3(unittest.TestCase):
         state["banks"]["F"]["run"] = "other"
         with self.assertRaises(ValueError):
             adapter.load_state_dict(state)
+
+    def test_b2_head_seed_and_untouched_source(self):
+        class Head(nn.Sequential):
+            def reset_parameters(self):
+                nn.init.normal_(self[0].weight, std=.001)
+                self[1].reset_parameters()
+
+        donor = Head(nn.Linear(12, 4, bias=False), nn.BatchNorm1d(4))
+        donor[1].running_mean.fill_(1.)
+        rng = torch.get_rng_state()
+        h, f = copy_head(donor, 1741), copy_head(donor, 1742)
+        with torch.random.fork_rng(devices=[]):
+            reference = Head(nn.Linear(12, 4, bias=False), nn.BatchNorm1d(4))
+            torch.random.default_generator.manual_seed(1741)
+            reference.reset_parameters()
+        self.assertTrue(torch.equal(rng, torch.get_rng_state()))
+        self.assertTrue(torch.equal(reference[0].weight, h[0].weight))
+        self.assertFalse(torch.equal(h[0].weight, f[0].weight))
+        self.assertEqual(int(torch.count_nonzero(h[1].running_mean)), 0)
+        self.assertEqual(int(torch.count_nonzero(donor[1].running_mean)), 4)
+        self.assertNotEqual(h[0].weight.data_ptr(), f[0].weight.data_ptr())
+
+    def test_afm_pilot_equation_preserves_norm_and_zero_rows(self):
+        layer = AFM(8)
+        g, v = torch.randn(5, 8), torch.randn(5, 8)
+        g[0].zero_()
+        rms = ((g.square().mean(-1) + v.square().mean(-1))/2 + 1e-6).sqrt()[:, None]
+        logits = layer.last(torch.nn.functional.gelu(layer.first(torch.cat((g/rms, v/rms), dim=1))))
+        draft = g * (.8 + .2 * logits.sigmoid())
+        expected = draft * g.norm(dim=-1, keepdim=True) / draft.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+        actual = mask_stage(g, v, layer)
+        torch.testing.assert_close(actual, expected)
+        torch.testing.assert_close(actual.norm(dim=1), g.norm(dim=1))
+
+    def test_frozen_optimizer_rejects_wrong_lr_membership_and_changed_tensor(self):
+        model = nn.Module()
+        model.register_parameter("afm", nn.Parameter(torch.ones(2)))
+        model.register_parameter("fixed", nn.Parameter(torch.ones(2), requires_grad=False))
+        origin = {"afm": {"origin":"new/task"}, "fixed": {"origin":"pretrained/direct"}}
+        model.frozen_encoder = ["fixed"]
+        origin["fixed"]["sha256"] = tensor_hash(model.fixed)
+        check_fixed(model, origin)
+        with torch.no_grad():
+            model.fixed.add_(1)
+        with self.assertRaisesRegex(Blocked, "Frozen encoder mutated"):
+            check_fixed(model, origin)
+        for params, groups in (
+            ([model.afm], [{"names":["afm"], "lr":.0016, "weight_decay":0.}]),
+            ([model.afm, model.fixed], [{"names":["afm"], "lr":.008, "weight_decay":0.}]),
+            ([model.fixed], []),
+        ):
+            opt = torch.optim.SGD(params, lr=.008)
+            with (
+                patch("visa_workspace.final_v3.runtime.build_optimizer", return_value=(opt, None)),
+                patch("visa_workspace.final_v3.runtime.optimizer_evidence", return_value=groups),
+            ):
+                with self.assertRaises(Blocked):
+                    verify_optimizer(model, None, {}, origin)
 
 
 if __name__ == "__main__":

@@ -5,6 +5,6 @@
   "loss":{"identity_ce":1.0,"triplet":1.0,"view_ce":0.1,"intra":0.1,"inter":0.1,"grl_ce":0.1},
   "grl":{"input":"H pre-BN","scale":1.0,"widths":[768,256,2],"activation":"ReLU"},
   "readout":{"with_alignment":"F pre-BN, 768","without_alignment":"H pre-BN, 768","frozen_control":"native PV8"},
-  "head_review":"B2/S19A has two heads for distinct G and H before removing SSM. The current smoke uses a single common H head and retains the F head when enabled. Formal head acceptance is pending.",
+  "reid_heads":{"H":{"source":"B2/S19A H E0","seed":1741,"identity_ce":1.0,"triplet":1.0},"F":{"source":"B2/S19A F E0","seed":1742,"identity_ce":1.0,"triplet":1.0,"requires_alignment":true},"extra_g":false,"trained_reid_state_allowed":false,"M18":"native ViSA"},
   "policy":{"amp":true,"activation_checkpointing":true,"methods":["plain"],"formal_ready":false}
 }

@@ -32,9 +32,9 @@ class GradientReverse(torch.autograd.Function):
         return -gradient
 
 
-def copy_head(head):
+def copy_head(head, seed):
     with torch.random.fork_rng(devices=[]):
-        torch.random.default_generator.manual_seed(1742)
+        torch.random.default_generator.manual_seed(seed)
         copy = deepcopy(head)
         for module in copy.modules():
             if isinstance(module, nn.modules.batchnorm._BatchNorm):
@@ -51,7 +51,7 @@ class Proposed(nn.Module):
         self.backbone.base = donor.backbone.base
         self.backbone.b1 = donor.backbone.b1
         self.backbone.activation_checkpointing = donor.backbone.activation_checkpointing
-        self.heads = donor.heads
+        self.heads = copy_head(donor.heads, 1741)
         self.loss_args = donor.loss_kwargs
         self.preprocess_image = donor.preprocess_image.__func__.__get__(self, type(self))
         self.register_buffer("pixel_mean", donor.pixel_mean.detach().clone(), persistent=False)
@@ -70,7 +70,7 @@ class Proposed(nn.Module):
             with torch.random.fork_rng(devices=[]):
                 torch.random.default_generator.manual_seed(0)
                 self.mapper = DualResidualMapper()
-            self.f_head = copy_head(self.heads)
+            self.f_head = copy_head(donor.heads, 1742)
         if spec["grl"]:
             with torch.random.fork_rng(devices=[]):
                 # Independent stream preserves the heads, tokens and mapper across variants.

@@ -35,7 +35,7 @@ Isolated evidence is stored under the migration worktree's `.local/v3-audit/`. T
 
 ## Review limits
 
-- B2/S19A used **distinct** G and H ReID heads on pre-SSM and post-SSM vectors. Removing VD-SSM makes G and H the same vector. This branch's probe wiring uses a common H head and an F head when Alignment is active. Confirm which historical head initialization to retain for the common H head and whether any duplicate G supervision was intended before marking the new method ready.
+- The approved M14/M15/M16/M17/M19 H head replays B2/S19A E0 seed 1741. Keep F seed 1742 when Alignment is enabled. H and F each use the original 1.0 CE and 1.0 Triplet. The duplicated G head and G loss are omitted. M18 stays native.
 - The historical CARGO Frozen PV8 anomaly remains independent of the new E0 smoke. Its published zero Rank-1 values, recorded checksums, and run identity are preserved. Feature health and exact historical evaluator replay are tracked separately from the new model probes.
 - The new efficiency task remains unassigned until a team owner and canonical hardware profile are approved. Legacy measurement remains historical evidence. The new probe traces parameter storage consumed by inference and labels the FLOP counter's unsupported operators.
 - New reporting shows Plain and retains the reference paper's protocol caveat. The final paper package, signed completion transport, full native historical diagnostic replay, visualization acceptance and published formal results remain subject to their corresponding evidence.
