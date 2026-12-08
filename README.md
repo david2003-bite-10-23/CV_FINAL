@@ -6,7 +6,7 @@
 
 ## 正式訓練 Checklist
 
-新版一般組已開放認領與訓練。新版 Frozen 組等待 F15 驗收。
+新版一般組與 Frozen 組已開放認領與訓練。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。
 
 ### CARGO
 
@@ -23,8 +23,8 @@
 | M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M16 w/o GRL (`C-F-NOGRL`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M17 w/o Alignment (`C-F-NOALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
-| M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | — | BLOCKED_AUDIT | 0 | ☐ | ☐ |
-| M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 否 | — | BLOCKED_AUDIT | 0 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
+| M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 
 ### LAGPeR
 
@@ -42,8 +42,8 @@
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | — | BLOCKED_AUDIT | 0 | ☐ | ☐ |
-| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | — | BLOCKED_AUDIT | 0 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
+| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 
 ## 原始 ViSA
 
@@ -150,10 +150,10 @@ flowchart LR
 
 | 資料集 | 實驗 | 變體 | 驗收 |
 | --- | --- | --- | --- |
-| CARGO | C-Z-VISA-E240 | Frozen ViSA PV8 | BLOCKED_AUDIT |
-| CARGO | C-Z-AFM-GRL-ALIGN | Frozen Proposed | BLOCKED_AUDIT |
-| LAGPeR | L-Z-VISA-E240 | Frozen ViSA PV8 | BLOCKED_AUDIT |
-| LAGPeR | L-Z-AFM-GRL-ALIGN | Frozen Proposed | BLOCKED_AUDIT |
+| CARGO | C-Z-VISA-E240 | Frozen ViSA PV8 | READY_FOR_USER_RUN |
+| CARGO | C-Z-AFM-GRL-ALIGN | Frozen Proposed | READY_FOR_USER_RUN |
+| LAGPeR | L-Z-VISA-E240 | Frozen ViSA PV8 | READY_FOR_USER_RUN |
+| LAGPeR | L-Z-AFM-GRL-ALIGN | Frozen Proposed | READY_FOR_USER_RUN |
 
 ## 機制診斷與成功／失敗檢索圖
 

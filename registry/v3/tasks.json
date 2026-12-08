@@ -44,16 +44,18 @@
       "launch_policy": "owner_approved_preflight"
     },
     "C-Z-AFM-GRL-ALIGN": {
-      "can_claim": false,
-      "reason": "Complete version-bound F01?F14 and F16 receipts before formal launch. Historical Frozen F15 root cause remains open.",
-      "spec_sha": "6a7014cea7312cf0c14b72fad20562e969b32144ff4683df736056f08905deda",
-      "status": "BLOCKED_AUDIT"
+      "can_claim": true,
+      "reason": "F15 finding and normalized Triplet amendment approved by merge. Launch with the native local preflight.",
+      "spec_sha": "ab1b0b810b056bcfa668de730a08356832ebb228941933346d4a36488a3e0444",
+      "status": "READY_FOR_USER_RUN",
+      "launch_policy": "owner_approved_preflight"
     },
     "C-Z-VISA-E240": {
-      "can_claim": false,
-      "reason": "Complete version-bound F01?F14 and F16 receipts before formal launch. Historical Frozen F15 root cause remains open.",
-      "spec_sha": "e1235bd49fe7e72d53ba8fb267869157333d6d60ad5d0437efd3ee3a6ffea37f",
-      "status": "BLOCKED_AUDIT"
+      "can_claim": true,
+      "reason": "F15 finding and normalized Triplet amendment approved by merge. Launch with the native local preflight.",
+      "spec_sha": "06f0cf666660dc0f6a8ee9bcfb324617b1b8f662a95075ed165dbbb2b79d41e1",
+      "status": "READY_FOR_USER_RUN",
+      "launch_policy": "owner_approved_preflight"
     },
     "L-F-AFM-GRL-ALIGN": {
       "can_claim": true,
@@ -84,16 +86,18 @@
       "launch_policy": "owner_approved_preflight"
     },
     "L-Z-AFM-GRL-ALIGN": {
-      "can_claim": false,
-      "reason": "Complete version-bound F01?F14 and F16 receipts before formal launch. Historical Frozen F15 root cause remains open.",
-      "spec_sha": "57e4324fa054b10429d3eaa1979fe68c5e26836cbf7602d9210e7f87f9dc94e8",
-      "status": "BLOCKED_AUDIT"
+      "can_claim": true,
+      "reason": "F15 finding and normalized Triplet amendment approved by merge. Launch with the native local preflight.",
+      "spec_sha": "6e73fd73af7886d11b6241845bbd2da87c3f1037c6ffce46528f86eeb4fcccfd",
+      "status": "READY_FOR_USER_RUN",
+      "launch_policy": "owner_approved_preflight"
     },
     "L-Z-VISA-E240": {
-      "can_claim": false,
-      "reason": "Complete version-bound F01?F14 and F16 receipts before formal launch. Historical Frozen F15 root cause remains open.",
-      "spec_sha": "3be9581cf73a014c161b55cdd69cc349c5e5afe452c296a78df0952ec8e6446c",
-      "status": "BLOCKED_AUDIT"
+      "can_claim": true,
+      "reason": "F15 finding and normalized Triplet amendment approved by merge. Launch with the native local preflight.",
+      "spec_sha": "64a789d01441f067a6edc35e10417504d0639b9f68810edfc754a4fbcb321c93",
+      "status": "READY_FOR_USER_RUN",
+      "launch_policy": "owner_approved_preflight"
     }
   },
   "schema": "v1.6-v3"

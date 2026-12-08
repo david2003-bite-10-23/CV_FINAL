@@ -1,6 +1,6 @@
 # ViSA 研究執行契約
 
-新正式任務依 [v3 定案規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) 與 [v1.6 遷移紀錄](docs/FINAL_V3_MIGRATION.md)。M14–M19 每資料集各六組，AC／AMP 強制開啟，固定 E120 Plain。使用者已開放兩資料集的 M14–M17，開訓仍需鎖定 code/config、CAS lease 與本機 preflight。M18–M19 須通過 F15 與完整驗收。舊 v1.5 下已發布的 run 與歷史重現仍使用原身份。
+新正式任務依 [v3 定案規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) 與 [v1.6 遷移紀錄](docs/FINAL_V3_MIGRATION.md)。M14–M19 每資料集各六組，AC／AMP 強制開啟，固定 E120 Plain。兩資料集的 M14–M19 已開放，開訓仍需鎖定 code/config、CAS lease 與本機 preflight。M18–M19 採用 [Frozen 正規化 Triplet 修訂](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。舊 v1.5 下已發布的 run 與歷史重現仍使用原身份。
 
 第一道檢查是 [PROJECT_RULES.md](PROJECT_RULES.md) 與 GitHub 目標分支的規則。修改 `main` 走分支和 PR，依 GitHub 規則及已記錄授權，在必要 CI 通過後合併。已登記且可分派的未認領任務可直接指定 ID 認領。開訓前由執行者核對既有 E120、資料、初始化權重和 CUDA。歷史流程與修訂見 [流程檢討](docs/WORKSPACE_GUARDRAIL_REVIEW.md)。
 

@@ -32,6 +32,7 @@ def v3_resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=N
     cfg = resolved(donor_spec, weight=weight, device=device, workers=workers, classes=classes, output=output)
     cfg.defrost()
     cfg.SOLVER.PRETRAINED_LR_FACTOR = spec["pretrained_lr_factor"]
+    cfg.MODEL.LOSSES.TRI.NORM_FEAT = spec.get("triplet_norm_feat", False)
     if not spec["native_visa"]:
         cfg.MODEL.LOSSES.CE.VIEW_OREG = False
         cfg.MODEL.BACKBONE.INNER_SUB = not spec["afm"]

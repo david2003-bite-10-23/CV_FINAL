@@ -10,7 +10,7 @@ def require_ready(spec):
         raise Blocked("Formal AC and AMP must be enabled")
     if status["status"] != "READY_FOR_USER_RUN" or status["spec_sha"] != digest(spec):
         raise Blocked(f"{spec['id']}: {status['status']}. {status.get('reason', '')}")
-    if not spec["frozen"] and status.get("launch_policy") == "owner_approved_preflight":
+    if status.get("launch_policy") == "owner_approved_preflight":
         return
     directory = ROOT/".local"/"v3-readiness"
     proof = read(directory/f"{spec['id']}.json", {})

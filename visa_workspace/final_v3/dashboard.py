@@ -46,7 +46,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             "以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。"
             "保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)",
             "", "## 正式訓練 Checklist", "",
-            "新版一般組已開放認領與訓練。新版 Frozen 組等待 F15 驗收。"]
+            "新版一般組與 Frozen 組已開放認領與訓練。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。"]
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():
@@ -167,7 +167,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
 
     sources = ["README.md", pilot_source, "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
                "docs/FINAL_V3_ACCEPTANCE.md", "docs/FINAL_V3_B2_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
-               "docs/FINAL_V3_MIGRATION.md", "registry/v3/resolved_method.json",
+               "docs/FINAL_V3_MIGRATION.md", "docs/specs/FROZEN_NORMALIZED_TRIPLET.md", "registry/v3/resolved_method.json",
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
     sources += [p.relative_to(root).as_posix() for p in sorted((root/"report/tables").glob("FINAL_*.csv"))]
     provenance = root/"report/FINAL_V3_PROVENANCE.json"

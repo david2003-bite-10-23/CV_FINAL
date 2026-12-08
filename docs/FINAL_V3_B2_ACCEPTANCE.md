@@ -30,11 +30,11 @@
 | 舊 Frozen PV8 | 0.9504 / 0.9440 | 0.9967 / 0.9967 |
 | 正常 PV8 | 0.8217 / 0.2167 | 0.9319 / 0.6614 |
 
-舊 Frozen 的 INV 幾乎分不開這批樣本中的身分，local post-BN 仍有部分區分力。完整官方 Plain 重跑依輕量驗收範圍停止，舊 E0 更新對照仍未執行。F15 保持 `BLOCKED_AUDIT`。原始診斷位於 `.local/v3-audit/frozen-history/`。
+舊 Frozen 的 INV 幾乎分不開這批樣本中的身分，local post-BN 仍有部分區分力。完整官方 Plain 重跑依輕量驗收範圍停止，舊 E0 更新對照仍未執行。當時 F15 保持 `BLOCKED_AUDIT`，後續結論見 [Frozen 異常調查](FROZEN_PV8_ANOMALY_AUDIT.md)。原始診斷位於 `.local/v3-audit/frozen-history/`。
 
 ## PowerShell 正式入口
 
-使用者已開放八個一般組。正式入口仍核對 GitHub main 規格、CAS lease，並執行本機 preflight。Frozen 維持 `BLOCKED_AUDIT`。
+十二組都已開放。正式入口仍核對 GitHub main 規格、CAS lease，並執行本機 preflight。
 
 ```powershell
 Set-Location -LiteralPath "$env:USERPROFILE\Desktop\新增資料夾\visa-team-workspace\.local\final-locked-v3"
