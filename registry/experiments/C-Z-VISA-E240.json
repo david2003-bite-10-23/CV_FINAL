@@ -62,6 +62,7 @@
     12
   ],
   "task_lr": 0.008,
+  "triplet_norm_feat": true,
   "view_token_lr": 0.0016,
   "warmup": 2000
 }

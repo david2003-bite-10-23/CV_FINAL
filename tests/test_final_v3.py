@@ -8,7 +8,7 @@ from visa_workspace.final_v3.dashboard import validate_public
 from visa_workspace.final_v3.gates import require_ready
 from visa_workspace.final_v3.afm import AFM, mask_stage
 from visa_workspace.final_v3.model import GradientReverse, copy_head, tensor_hash
-from visa_workspace.final_v3.runtime import check_fixed, verify_optimizer
+from visa_workspace.final_v3.runtime import check_fixed, v3_resolved, verify_optimizer
 from visa_workspace.final_v3.mapper import DualResidualMapper
 from visa_workspace.final_v3.memory_bank import MemoryBank
 from visa_workspace.final_v3.trainer import AlignmentState
@@ -29,14 +29,14 @@ class FinalV3(unittest.TestCase):
             self.assertTrue(spec["amp"] and spec["activation_checkpointing"])
             self.assertEqual(spec["methods"], ["plain"])
             self.assertEqual(read(ROOT/"registry/v3/tasks.json")["models"][key]["spec_sha"], digest(spec))
+            require_ready(spec)
+            Registry.require_claim_enabled(key)
+            self.assertEqual(v3_resolved(spec, device="cpu").MODEL.LOSSES.TRI.NORM_FEAT, spec["frozen"])
             if spec["frozen"]:
                 with self.assertRaises(Blocked):
-                    require_ready(spec)
-                with self.assertRaises(Blocked):
-                    Registry.require_claim_enabled(key)
+                    require_ready({k: v for k, v in spec.items() if k != "triplet_norm_feat"})
             else:
-                require_ready(spec)
-                Registry.require_claim_enabled(key)
+                self.assertNotIn("triplet_norm_feat", spec)
             with self.assertRaises(Blocked):
                 require_ready(spec | {"activation_checkpointing": False})
 

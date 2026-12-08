@@ -97,6 +97,9 @@ for prefix, steps in (("C", 200), ("L", 318)):
                       graph_top_k=64 if native else None, prompt_length=SPECS[f"{prefix}-F-PV8"]["prompt_length"] if native else 0,
                       readout="native_post_bn" if native else ("pre_bn_F" if alignment else "pre_bn_H"),
                       view_token_lr=.0016, task_lr=.008)
+        if frozen:
+            # Only Frozen specs carry this key, so the digests of M14-M17 stay unchanged.
+            config["triplet_norm_feat"] = True
         V3_SPECS[key] = config
 V3_BASELINES = ("C-R0", "C-F-PV8", OFFICIAL_TOP3, "L-F-PV8")
 V3_MAIN = frozenset((*V3_BASELINES, *V3_SPECS))
