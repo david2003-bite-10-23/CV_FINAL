@@ -7,6 +7,7 @@
 /README.md text eol=lf
 /report/** text=auto eol=lf
 /results/*.csv text eol=lf
+/results/historical/v3_validation_pilots.json text eol=lf
 /results/runs/** -text -eol
 /protocols/** text eol=lf
 /registry/** text eol=lf
