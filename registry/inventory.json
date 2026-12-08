@@ -301,6 +301,40 @@
     "experiment_id": "L-F-JX747",
     "owner": null
   },
+  "L-F-PARTS": {
+    "blocker": null,
+    "checkpoint_sha": "6c4caa02199df998dceed482eac2f7f6a361796fc1f32c7834dce6e7cafb384f",
+    "disposition": "verified_external",
+    "evidence": {
+      "E120": null,
+      "alpha_qe": null,
+      "code": null,
+      "config": null,
+      "diagnostics": null,
+      "efficiency": null,
+      "hf": null,
+      "plain": null,
+      "repro": null,
+      "reranking": null,
+      "train": null
+    },
+    "experiment_id": "L-F-PARTS",
+    "external": {
+      "commit": "e50bb23ac7d59dbfd29925e732fb53486f66e3ac",
+      "notes": [
+        "Trained outside this workspace with 8 DataLoader workers and a checkpoint every 5 epochs.",
+        "FastReID's last EvalHook scored the official test once at epoch 120; the fixed model_final.pth was not selected with it.",
+        "Code at e50bb23 with no changes to tracked files; the run's config was untracked and is stored verbatim as resolved.yaml.",
+        "FASTREID_DATASETS pointed to the LAGPeR folder; the training log prints that path.",
+        "The branch, part count and loss weights were chosen on a 250-identity split of the CARGO training set and not tuned on LAGPeR.",
+        "The run was registered after its epoch-120 Plain scores were known.",
+        "The part-diversity loss stayed at its maximum: the four part queries attend to the same patches.",
+        "The ETGM experts and the DLFM graph are constructed and stored in the checkpoint but never used by the parts branch."
+      ],
+      "repository": "wyw211/cv-final-project"
+    },
+    "owner": "wyw211"
+  },
   "L-F-PV4": {
     "blocker": null,
     "disposition": "approved_new",
