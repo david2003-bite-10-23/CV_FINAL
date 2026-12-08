@@ -1,6 +1,6 @@
 {
   "blocked_reason": null,
-  "code_commit": null,
+  "code_commit": "wyw211/cv-final-project@e50bb23ac7d59dbfd29925e732fb53486f66e3ac",
   "completion_checks": {
     "alpha_qe": false,
     "code_config": false,
@@ -15,17 +15,50 @@
     "training": false,
     "verified": false
   },
-  "config_sha256": null,
-  "current_epoch": null,
-  "heartbeat_at": "2026-12-08T03:00:39+00:00",
+  "config_sha256": "2f8e47056cc25287767687bd95f30f1ecab30525b048822e84f0a254b2637386",
+  "current_epoch": 120,
+  "final_allowlist": {
+    "epoch": 120,
+    "evaluator_sha": "168a9a3581d5122d2a10ea74011c35152c48dae3a733ef7e0b021ba9c70dfb37",
+    "experiment_id": "L-F-PARTS",
+    "identity": {
+      "code_sha": "wyw211/cv-final-project@e50bb23ac7d59dbfd29925e732fb53486f66e3ac",
+      "id": "L-F-PARTS",
+      "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "2f8e47056cc25287767687bd95f30f1ecab30525b048822e84f0a254b2637386",
+      "run_id": "0e77349eec7945cead463c84ebb7197d",
+      "source": "external",
+      "source_checkpoint_sha256": "6c4caa02199df998dceed482eac2f7f6a361796fc1f32c7834dce6e7cafb384f",
+      "spec_sha": "f35adda51fcf4da793e320f40412a1d5b95eb1c78deefd3d8e119e81a8f90ee2"
+    },
+    "methods": [
+      "plain",
+      "alpha_qe",
+      "reranking"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "0e77349eec7945cead463c84ebb7197d",
+    "spec_sha": "f35adda51fcf4da793e320f40412a1d5b95eb1c78deefd3d8e119e81a8f90ee2",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "093c27863877bf553836241701ec9d4c51f4779fbca0ada960afb15353e6db73"
+  },
+  "heartbeat_at": "2026-12-08T03:01:19+00:00",
   "id": "L-F-PARTS",
   "lease_id": "254f8d34b36c42469084c96dcbed5ccb",
   "model_id": "M13",
   "owner": "wyw211",
-  "phase": "preflight",
+  "phase": "retrieval",
   "priority": 0,
   "run_id": "0e77349eec7945cead463c84ebb7197d",
-  "split_sha256": null,
+  "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
   "status": "RUNNING",
   "target_epoch": 120
 }
