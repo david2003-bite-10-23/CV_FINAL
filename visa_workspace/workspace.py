@@ -10,7 +10,7 @@ from uuid import uuid4
 from .registry import EFFICIENCY_TASK, Registry, efficiency_inputs, initial, now, process, stale, target
 from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
-from .spec import EFFICIENCY_MODELS, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
+from .spec import ARCHIVED_FROM_ACTIVE, EFFICIENCY_MODELS, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
@@ -93,7 +93,7 @@ def e120(session):
     return checkpoint_proof(session.directory, session.spec, session.row["run_id"])
 
 def claimable(row, owner):
-    return (row.get("id") not in UNCLAIMABLE and row.get("registered") is not False
+    return (row.get("id") not in (UNCLAIMABLE | ARCHIVED_FROM_ACTIVE) and row.get("registered") is not False
             and row["status"] == "TODO" and row.get("owner") is None
             and row["phase"] not in ("blocked", "paused") and not row.get("handoff_to")
             and row.get("last_owner") in (None, owner))
@@ -154,6 +154,9 @@ def locked_weight(spec, directory, row, local, verify_train_split=True, verify_e
         raise Blocked("Synthetic-only use requires a published evaluation lock")
     if (directory/"E120.pth").is_file():
         path, lock, train = checkpoint_proof(directory, spec, row["run_id"])
+        if spec.get("schema") == "v1.6-v3":
+            from .final_v3.operator import evaluation_identity
+            lock.update(methods=["plain"], evaluator_sha=evaluation_identity())
         if current_train and train["sha256"] != current_train["sha256"]:
             raise Blocked("Local dataset differs from the original E120 training split")
         fixed = row.get("final_allowlist")
@@ -472,6 +475,8 @@ def main(argv=None):
                 key: initial(spec) for key,spec in SPECS.items()}
             shared = rows.pop(EFFICIENCY_TASK, None)
             for key, row in rows.items():
+                if key in ARCHIVED_FROM_ACTIVE:
+                    continue
                 reason = readiness(SPECS[key], local)
                 if not args.ready or (not reason and claimable(row, local.get("owner"))):
                     print(f"{key:10} {row['status']:10} {row['phase']:15} {reason or ''}")

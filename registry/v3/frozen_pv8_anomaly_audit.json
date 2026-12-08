@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED_AUDIT",
+  "historical_cargo_reuse_eligible": false,
+  "causal_conclusion": null,
+  "complete_export_hash_verified": false,
+  "original_plain_replay": "PENDING",
+  "feature_health": "PENDING",
+  "historical_code_smoke_comparison": "PENDING",
+  "exports": {
+    "CARGO": {"downloaded_prefix_bytes": 84349193, "expected_bytes": 1102575528, "compared_frozen_tensors": 33, "frozen_tensors": 164, "prefix_tensor_mismatches": 0},
+    "LAGPeR": {"downloaded_prefix_bytes": 78627793, "expected_bytes": 1103521680, "compared_frozen_tensors": 33, "frozen_tensors": 164, "prefix_tensor_mismatches": 0}
+  }
+}

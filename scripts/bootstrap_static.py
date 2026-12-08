@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from visa_workspace.spec import ROOT, SPECS, SPEC_SHA, put, sha
+from visa_workspace.spec import ROOT, SPECS, SPEC_SHA, V3_SPECS, V3_EFFICIENCY_TASK, put, sha
 
 SHORTCUTS={"run":"run","train":"train","evaluate":"final-eval","efficiency":"efficiency"}
 
@@ -32,6 +32,14 @@ def main():
             encoding="utf-8", newline="\n")
     put(ROOT/"protocols/v1.5.json",dict(spec_sha256=SPEC_SHA,matrix=SPECS,
         published_results_are_reference=True,official_test_allowlist_required=True))
+    final = ROOT/"docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"
+    put(ROOT/"protocols/v1.6.json", dict(spec_sha256=sha(final), replaces_conflicts_in_sha256=SPEC_SHA,
+        matrix=V3_SPECS, efficiency_task=V3_EFFICIENCY_TASK, official_test_allowlist_required=True))
+    for key, spec in V3_SPECS.items():
+        put(ROOT/"registry/experiments"/f"{key}.json", spec)
+        directory = ROOT/"experiments"/spec["dataset"]/spec["model_id"]
+        put(directory/"experiment.yaml", spec)
+        put(directory/"config.yaml", dict(pinned_base=f"configs/{spec['dataset']}/visa.yml", matrix_entry=key, locked=spec))
 
 if __name__=="__main__":
     main()

@@ -1,0 +1,67 @@
+{
+  "activation_checkpointing": true,
+  "afm": false,
+  "alignment": false,
+  "amp": true,
+  "batch": 256,
+  "batch_accumulation": 1,
+  "checkpoint_period": 2,
+  "dataset": "CARGO",
+  "e6": false,
+  "e7": false,
+  "epochs": 120,
+  "eval_batch": 128,
+  "expert_top_k": 2,
+  "experts": 8,
+  "frozen": true,
+  "graph_top_k": 64,
+  "grl": false,
+  "group": "C-FROZEN-V3",
+  "id": "C-Z-VISA-E240",
+  "initialization": "E240",
+  "instances": 4,
+  "label": "Frozen ViSA PV8",
+  "methods": [
+    "plain"
+  ],
+  "model_id": "M18",
+  "native_visa": true,
+  "postprocessing": {},
+  "pretrained_lr_factor": 0,
+  "priority": 1,
+  "prompt_depth": 2,
+  "prompt_length": 16,
+  "protocols": [
+    "ALL",
+    "AG",
+    "GG",
+    "AA"
+  ],
+  "readout": "native_post_bn",
+  "required_checks": [
+    "code_config",
+    "training",
+    "plain",
+    "diagnostics_applicable",
+    "visualization",
+    "hf_weights",
+    "reproducibility",
+    "efficiency_canonical",
+    "synced",
+    "verified"
+  ],
+  "resolution": [
+    256,
+    128
+  ],
+  "schema": "v1.6-v3",
+  "seed": 0,
+  "steps_per_epoch": 200,
+  "stride": [
+    12,
+    12
+  ],
+  "task_lr": 0.008,
+  "view_token_lr": 0.0016,
+  "warmup": 2000
+}

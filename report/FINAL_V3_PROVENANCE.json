@@ -1,0 +1,56 @@
+{
+  "sources": [
+    {
+      "file": "README.md",
+      "sha256": "9a542bc3ed5019f0b05b013b709db5d7c5767f770e940c775a0b29f7a9a9236e"
+    },
+    {
+      "file": "report/FINAL_V3.md",
+      "sha256": "c1e3beaedf97679007fa971e0054400060736db3b0613082028536a56d20b54b"
+    },
+    {
+      "file": "docs/FINAL_V3_SOURCE_AUDIT.md",
+      "sha256": "dfbc9652095704a46a9db172c7beddbfa6c9d5cbbb9b91fb4f281060161761e6"
+    },
+    {
+      "file": "docs/FINAL_V3_ACCEPTANCE.md",
+      "sha256": "28faec1e2d241df69ca6f44b55b5b2be2abc3e22424d7245cdf29daa2997cdc2"
+    },
+    {
+      "file": "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
+      "sha256": "7e1241d35765c7cd366374fab698793261ec72c281f4dc0c38a28cad5c9b3c14"
+    },
+    {
+      "file": "docs/FINAL_V3_MIGRATION.md",
+      "sha256": "57a5428e237a4d99c16533e6518636de904b1a25b8a16b260e11cfd520c7f116"
+    },
+    {
+      "file": "registry/v3/resolved_method.json",
+      "sha256": "7fc84f86d79d87e73f6496d031ea158fe7425001a2723bcb8732113c114f96a6"
+    },
+    {
+      "file": "registry/v3/tasks.json",
+      "sha256": "29de3f108b0ed288c1bc8df2f334cae4655fb11f1bbd9996e4a9d9bb52c2ff57"
+    },
+    {
+      "file": "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md",
+      "sha256": "2af3d2a44c82dc2651a23eaf4c8a77ec8a01b6a5f7a8485ec2a11cb3a6b3f6b6"
+    },
+    {
+      "file": "report/tables/FINAL_ABLATIONS.csv",
+      "sha256": "be25a25a71e1520b42a7c8603592f9c2961490219c7ad45dd74da929a1888946"
+    },
+    {
+      "file": "report/tables/FINAL_EFFICIENCY.csv",
+      "sha256": "d70839593602141d0fbd8a36e7cc756dc8d639e3631e25411ca0ec6feec94950"
+    },
+    {
+      "file": "report/tables/FINAL_FROZEN.csv",
+      "sha256": "d138a8b4b22e086df2501eac0b7a1e10cbd906d345d07da065b96d00d0700cc9"
+    },
+    {
+      "file": "report/tables/FINAL_PLAIN_RESULTS.csv",
+      "sha256": "ea8018ab325a6116ce7f02fe76bd71d3ff91e1fe02935299b2d0ae11c5747c61"
+    }
+  ]
+}

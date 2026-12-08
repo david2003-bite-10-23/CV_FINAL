@@ -1,0 +1,15 @@
+{
+  "base:docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md": "d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885",
+  "base:registry/inventory.json": "fcc2cbb5cb5d425c4ba6ea33c22254983dbdbced7df3f0bef5d017b4bb28ab77",
+  "base:registry/snapshot.json": "6e6038973308641e948917995ced428e9ed9973dac82c888264d356215a68e06",
+  "base:results/MASTER_RESULTS.csv": "a2eb588f7897980e82a96cfaff200ca4dc050a7490c5f3671963a0c0ed101755",
+  "research/b5_b4_nossm/b5_model.py": "622a7e2574034725ff4cdac0d41ee775f0e8289253bc08f6a844fe82dc998aed",
+  "research/s05_j04_afm/afm_network.py": "c128e86dc382d627e86ee237ed3aa1620844634edcd8884eab0d87fa9bfbd7cc",
+  "research/s14_v_only_afm/model_v.py": "78af481f47f36c42fe222c5008ec130c625d7b2070b059a992a5dfb0c082f347",
+  "research/s15_abc_g_alignment/alignment_losses.py": "cb0134ad396f4e05845f49394c74323be237d6e9cc162d35672d02fe70214f87",
+  "research/s15_abc_g_alignment/memory_bank.py": "4d348397016279ec46522b420d93aad6376b17180a05a5de15e3414d8fa2ea5c",
+  "research/s18_dual_residual_mapping/mapping.py": "7b9fcad700cb6ba60ca7f762e5c470f9bcc0443d1cf0a87cf01753527e64d7b0",
+  "research/s19_vdssm_alignment/architecture.py": "fa4d32f5751ff4f830fa9b56ea38548e6ca31e34e359029813b5f8ab1ffe79ab",
+  "research/s20_alignment_ablation/ablation_model.py": "ff7ebda4b771a79a1663184d7b9c1fbd94f41ca932367ce52d7e6df9d3f17798",
+  "research/vab_j04_j02_7pilot_queue/queue_model.py": "d26991a5b2810b65d4c041b871929395d41a513732e831273c4959152c0811f8"
+}

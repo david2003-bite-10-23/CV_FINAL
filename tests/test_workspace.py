@@ -235,32 +235,28 @@ class ContractTests(unittest.TestCase):
         self.assertIn("未認領・未開始 | 0/120 | ☐ | ☐", rows)
 
     def test_readme_preserves_generated_claim_and_efficiency_panels(self):
-        from visa_workspace.render import training_checklist
+        from visa_workspace.final_v3.dashboard import validate_public
+        from visa_workspace.spec import ARCHIVED_FROM_ACTIVE, V3_SPECS, V3_EFFICIENCY_TASK
 
         template = (ROOT / "docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         markers = ("<!-- training-checklist -->", "<!-- shared-efficiency -->", "## 模型架構")
         self.assertTrue(all(template.count(marker) == 1 for marker in markers))
         self.assertEqual(sorted(markers, key=template.index), list(markers))
-        headings = ("## 正式訓練 Checklist", "## 共同效能 Checklist", "## 模型架構")
+        headings = ("## 正式訓練 Checklist", "## 原始 ViSA", "## 獨立 Efficiency Table")
         self.assertTrue(all(readme.count(heading) == 1 for heading in headings))
         self.assertEqual(sorted(headings, key=readme.index), list(headings))
-        for anchor in ("#正式訓練-checklist", "#共同效能-checklist"):
-            self.assertIn(f"]({anchor})", readme[:readme.index(headings[0])])
         start, end = (readme.index(heading) for heading in headings[:2])
         board = readme[start:end]
         self.assertNotIn("<details", board.lower())
         self.assertIn("### CARGO", board)
         self.assertIn("### LAGPeR", board)
-        header = "| 模型／任務 | Expert Top-K | 是否可以認領 | 負責人 | 訓練狀態 | 已回報 Epoch | 完訓 | 驗收 |"
+        header = "| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |"
         self.assertEqual(board.count(header), 2)
-        for key in SPECS:
+        for key in (set(SPECS) - ARCHIVED_FROM_ACTIVE) | set(V3_SPECS):
             self.assertEqual(board.count(f"`{key}`"), 1)
-        snapshot = read(ROOT / "registry/snapshot.json")
-        self.assertEqual(board.strip(), training_checklist(snapshot["states"]).strip())
-        shared = readme[end:readme.index(headings[2])]
-        self.assertNotIn("<details", shared.lower())
-        self.assertIn("| PROJECT-EFFICIENCY |", shared)
+        self.assertIn(f"`{V3_EFFICIENCY_TASK}`", readme[readme.index(headings[2]):])
+        validate_public(readme)
 
     def test_training_console_renders_events_without_logging_every_batch(self):
         import io
@@ -283,13 +279,14 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
+        from visa_workspace.spec import V3_SPECS
         self.assertEqual(len(SPECS),22)
         self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),12)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
         self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),228)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
-        self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
+        self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS) | set(V3_SPECS))
         for key,spec in SPECS.items():
             self.assertEqual(read(ROOT/"registry/experiments"/f"{key}.json"),spec)
             self.assertEqual(read(ROOT/"experiments"/spec["dataset"]/spec["model_id"]/"experiment.yaml"),spec)
@@ -640,7 +637,7 @@ class ContractTests(unittest.TestCase):
 
     def test_report_provenance_and_zip_use_portable_metadata(self):
         from zipfile import ZipFile
-        from visa_workspace.render import render
+        from visa_workspace.render import render_legacy as render
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "docs").mkdir()

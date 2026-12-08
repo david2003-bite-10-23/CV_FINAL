@@ -115,6 +115,11 @@ def lagper_retrieval_appendix():
 
 
 def render(metrics, efficiency, training, weights, history):
+    from .final_v3.dashboard import render as render_final
+    return render_final(metrics, efficiency, weights, history)
+
+
+def render_legacy(metrics, efficiency, training, weights, history):
     from .results import markdown_table as table
     snapshot = read(ROOT/"registry/snapshot.json", {})
     states = snapshot.get("states", {})

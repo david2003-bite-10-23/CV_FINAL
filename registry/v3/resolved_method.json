@@ -1,0 +1,10 @@
+{
+  "afm": {"applications":12,"shared":true,"widths":[1536,64,768],"rms_epsilon":0.000001,"mask_multiplier":0.2,"preserve_g_norm":true,"after_b1_norm":true},
+  "cold_start": {"roles":{"H":"intra","F":"inter"},"momentum":0.8,"minimum_norm":0.000001,"cross_variant":"A","both_available_weights":[0.5,0.5],"initial_valid_slots":0,"reset_each_epoch":false,"update":"after_actual_optimizer_step"},
+  "mapper":{"count":1,"routes":["Aerial","Ground"],"widths":[768,128,768],"activation":"GELU","bias":true,"residual":true,"first_weight":"Xavier uniform","last_weight":"zero"},
+  "loss":{"identity_ce":1.0,"triplet":1.0,"view_ce":0.1,"intra":0.1,"inter":0.1,"grl_ce":0.1},
+  "grl":{"input":"H pre-BN","scale":1.0,"widths":[768,256,2],"activation":"ReLU"},
+  "readout":{"with_alignment":"F pre-BN, 768","without_alignment":"H pre-BN, 768","frozen_control":"native PV8"},
+  "reid_heads":{"H":{"source":"B2/S19A H E0","seed":1741,"identity_ce":1.0,"triplet":1.0},"F":{"source":"B2/S19A F E0","seed":1742,"identity_ce":1.0,"triplet":1.0,"requires_alignment":true},"extra_g":false,"trained_reid_state_allowed":false,"M18":"native ViSA"},
+  "policy":{"amp":true,"activation_checkpointing":true,"methods":["plain"],"formal_ready":false}
+}

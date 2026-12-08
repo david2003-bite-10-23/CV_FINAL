@@ -1,0 +1,13 @@
+# Final v3 source audit
+
+| Component | Local evidence | Finding |
+| --- | --- | --- |
+| Shared AFM | `research/s14_v_only_afm/model_v.py:14–49`, `research/vab_j04_j02_7pilot_queue/queue_model.py:15–33`, `research/s05_j04_afm/afm_network.py:20–31` | One 1536→64→768 mask MLP shared across 12 calls. Joint G/V RMS includes 1e-6; sigmoid mask uses 0.2 residual multiplier and restores the original G norm. V and patch positions are preserved. AFM follows b1 including its LN. |
+| Cross Mapper | `research/s19_vdssm_alignment/architecture.py:41–51`, `research/s18_dual_residual_mapping/mapping.py:10–41`, `research/b5_b4_nossm/b5_model.py:12–29` | B2 is the historical S19A with one view-routed mapper. B5 uses the same cross mapper and a separate intra mapper, which v3 omits. Each route is 768→128→768, GELU, bias enabled, Xavier/zero initialization and identity residual. |
+| Banks | `research/s19_vdssm_alignment/architecture.py:17–30,82–103`, `research/s15_abc_g_alignment/alignment_losses.py:7–33,76–123`, `research/s15_abc_g_alignment/memory_bank.py:5–15,80–126` | Separate cold start H and F banks. Duplicate image keys omitted. Same-domain H uses a detached historical EMA target and averages active views. Inter-domain F uses variant A's centroid and inverse-view EMA, each 0.5 when both available, full weight for the sole available component. EMA 0.8, valid prototype minimum norm 1e-6. Update occurs after a real optimizer step. |
+| Heads | B2/S19A `architecture.py:41?51,76?86`, S14 `model_v.py:51?67` and S20 E0 `model_e20.py:29?35` | B2 H initialization is seed 1741 and F is seed 1742. Each supervised ReID vector has CE 1.0 and Triplet 1.0. The shared H path has one such pair of terms. View CE stays 0.1. |
+| View-Adv | Archived M13 original meta-architecture and configuration | GRL λ=1, Linear 768→256→2 with ReLU, CE weight 0.1. The new branch uses pre-BN H and leaves the ordinary View CE on V. |
+| Original subtraction | `fastreid/modeling/backbones/vision_transformer_multiview_ViSA.py`, `base._run_block`, native `b1`, native meta-architecture | Fixed replacement uses eleven internal G−V writebacks, unmodified b1, and final G−V once. |
+| LR / frozen scope | Stored S20/B5 optimizer groups; pinned ViSA source; v3 audit output | Pilot AFM, View CE and Mapper 0.008; encoder and View Tokens 0.0016. New Frozen excludes all Teacher-backed names including b1. View Tokens retain 0.0016 and task weights retain 0.008. |
+
+Input source SHA256 values are recorded in `registry/v3/source_snapshot.json`. The portable math modules are explicit extracts of the audited Pilot functions, so the branch does not depend on untracked research directories on another user's machine.

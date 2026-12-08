@@ -67,6 +67,40 @@ UNCLAIMABLE = frozenset(key for key in SPECS if key.endswith("-FULL"))
 EFFICIENCY_MODELS = SPECS.keys() - UNCLAIMABLE
 REPRO_MODELS = {"M00", "M01", "M03", "M06"}
 
+# Retain exact legacy dictionaries because published checkpoint and evaluator
+# identities include digest(spec).
+ARCHIVED_FROM_ACTIVE = frozenset(k for k, s in SPECS.items() if s["model_id"] in {"M06", "M07", "M09"})
+V3_EFFICIENCY_TASK = "EFFICIENCY-CANONICAL"
+V3_VARIANTS = (
+    ("M14", "F-AFM-GRL-ALIGN", "Proposed", True, True, True, False),
+    ("M15", "F-NOAFM", "w/o AFM (fixed subtraction)", False, True, True, False),
+    ("M16", "F-NOGRL", "w/o GRL", True, False, True, False),
+    ("M17", "F-NOALIGN", "w/o Alignment", True, True, False, False),
+    ("M18", "Z-VISA-E240", "Frozen ViSA PV8", False, False, False, True),
+    ("M19", "Z-AFM-GRL-ALIGN", "Frozen Proposed", True, True, True, True),
+)
+V3_CHECKS = ("code_config", "training", "plain", "diagnostics_applicable", "visualization",
+             "hf_weights", "reproducibility", "efficiency_canonical", "synced", "verified")
+V3_SPECS = {}
+for prefix, steps in (("C", 200), ("L", 318)):
+    for mid, suffix, label, afm, grl, alignment, frozen in V3_VARIANTS:
+        key = f"{prefix}-{suffix}"
+        if key in SPECS or any(item["model_id"] == mid for item in SPECS.values()):
+            raise RuntimeError(f"v3 experiment ID collision: {key}")
+        native = mid == "M18"
+        config = dict(SPECS[f"{prefix}-F-PV8"], id=key, model_id=mid, label=label, schema="v1.6-v3",
+                      group=f"{prefix}-{'FROZEN-V3' if frozen else 'FORMAL-V3'}",
+                      frozen=frozen, pretrained_lr_factor=0 if frozen else .2,
+                      steps_per_epoch=steps, methods=["plain"], required_checks=list(V3_CHECKS), postprocessing={},
+                      afm=afm, grl=grl, alignment=alignment, native_visa=native,
+                      experts=8 if native else 0, expert_top_k=2 if native else None,
+                      graph_top_k=64 if native else None, prompt_length=SPECS[f"{prefix}-F-PV8"]["prompt_length"] if native else 0,
+                      readout="native_post_bn" if native else ("pre_bn_F" if alignment else "pre_bn_H"),
+                      view_token_lr=.0016, task_lr=.008)
+        V3_SPECS[key] = config
+V3_BASELINES = ("C-R0", "C-F-PV8", OFFICIAL_TOP3, "L-F-PV8")
+V3_MAIN = frozenset((*V3_BASELINES, *V3_SPECS))
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()

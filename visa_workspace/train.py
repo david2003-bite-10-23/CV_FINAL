@@ -344,6 +344,18 @@ def training_workers(spec, local):
     return workers
 
 def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None):
+    resolve_config, trainer_class = resolved, Trainer
+    if spec.get("schema") == "v1.6-v3":
+        from .final_v3.gates import require_ready
+        from .final_v3.runtime import v3_resolved
+        from .final_v3.trainer import V3Trainer
+
+        if smoke:
+            raise Blocked("Use the isolated v3 runtime smoke entry point")
+        require_ready(spec)
+        if not (run_id and training_head and heartbeat):
+            raise Blocked("The v3 worker requires its confirmed canonical lease and pinned revision")
+        resolve_config, trainer_class = v3_resolved, V3Trainer
     require_cuda()
     if progress:
         progress("message", message="檢查訓練資料與初始化權重")
@@ -351,7 +363,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     workers = training_workers(spec, local)
     manifest = train_manifest(spec, root, steps)
     # The worker count is part of the resolved config, so a run cannot resume with a different one.
-    portable = resolved(spec, workers=workers, classes=manifest["identities"])
+    portable = resolve_config(spec, workers=workers, classes=manifest["identities"])
     portable.defrost()
     portable.MODEL.BACKBONE.PRETRAIN = True
     portable.MODEL.BACKBONE.PRETRAIN_PATH = f"@initialization/{spec['initialization']}"
@@ -402,8 +414,8 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
             if progress:
                 progress("message", message=f"執行 B{spec['batch']} 訓練前檢查")
             seed_all_rng(spec["seed"])
-            cfg = resolved(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
-            trainer = Trainer(cfg, spec, manifest, root, folder, identity, depth_db=depth_db)
+            cfg = resolve_config(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
+            trainer = trainer_class(cfg, spec, manifest, root, folder, identity, depth_db=depth_db)
             trial(trainer, folder)
             del trainer
             gc.collect()
@@ -415,8 +427,8 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
         if checkpoints and checkpoints[-1].name == "E120.pth":
             raise Blocked("Existing E120 requires repair or evaluation, never retraining")
         seed_all_rng(spec["seed"])
-        cfg = resolved(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
-        trainer = Trainer(cfg, spec, manifest, root, folder, identity, heartbeat, progress, depth_db=depth_db)
+        cfg = resolve_config(spec, weight, workers=workers, classes=manifest["identities"], output=folder)
+        trainer = trainer_class(cfg, spec, manifest, root, folder, identity, heartbeat, progress, depth_db=depth_db)
         if checkpoints:
             last = checkpoints[-1]
             committed = read(last.with_suffix(".manifest.json"), {})
