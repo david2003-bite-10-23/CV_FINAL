@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 import re
 
-from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, V3_BASELINES,
+from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE, V3_BASELINES,
                     V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, read)
 
 
@@ -19,7 +19,7 @@ def table(fields, rows):
 
 def validate_public(text):
     identifiers = "|".join(re.escape(k) for k in sorted(ARCHIVED_FROM_ACTIVE))
-    if re.search(rf"\b(?:M06|M07|M09|{identifiers})\b|αQE|re-ranking|MASTER_LAGPER_RETRIEVAL", text, re.I):
+    if re.search(rf"\b(?:M06|M07|M09|M11|{identifiers})\b|αQE|re-ranking|MASTER_LAGPER_RETRIEVAL", text, re.I):
         raise ValueError("The v3 README contains a retired identifier or extra post-processing")
 
 
@@ -48,17 +48,21 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
             "以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。"
             "保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)",
             "", "## 正式訓練 Checklist", "",
-            "既有任務依已同步狀態顯示。新任務依 v3 驗收清單顯示。"]
+            "新版一般組已開放認領與訓練。新版 Frozen 組等待 F15 驗收。"]
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():
             if spec["dataset"] != ds:
                 continue
             state = states.get(k, {})
-            phase = staged["models"][k]["status"] if k in V3_SPECS else state.get("status", "TODO")
-            complete = k not in V3_SPECS and state.get("current_epoch") == 120
-            verified = k not in V3_SPECS and state.get("status") == "COMPLETED"
-            claim = (k not in V3_SPECS and state.get("status") == "TODO" and not state.get("owner")
+            policy = staged["models"].get(k)
+            phase = state.get("status", "TODO")
+            complete = state.get("current_epoch") == 120
+            verified = phase == "COMPLETED"
+            if policy and (not policy["can_claim"] or not state):
+                phase = policy["status"]
+            enabled = policy["can_claim"] if policy else k not in UNCLAIMABLE
+            claim = (enabled and state.get("status", "TODO" if policy else "") == "TODO" and not state.get("owner")
                      and state.get("phase") not in ("blocked", "paused") and not state.get("handoff_to"))
             rows.append([f"{spec['model_id']} {spec['label']} (`{k}`)", "是" if claim else "否",
                          state.get("owner") or "—", phase, state.get("current_epoch") or 0,
@@ -82,31 +86,38 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
              "可訓練的 PersonViT encoder 與 View Tokens 用 0.0016，AFM、GRL、Mapper 與 ReID heads 用 0.008。"
              "固定 E120 後評估完整官方測試集。新方法輸出 pre-BN 768d，原 ViSA 沿用 native readout。",
              "", "## Main results", "", "每格為 Rank-1 / mAP（%）。"]
-    plain_rows, ablation_rows, frozen_rows = [], [], []
-    for ds, protos in PROTOCOLS.items():
-        ids = [k for k in (*V3_BASELINES, *V3_SPECS) if active[k]["dataset"] == ds]
-        others = [k for k in active if active[k]["dataset"] == ds and k not in V3_MAIN]
+    historical_rows, plain_rows, ablation_rows, frozen_rows = [], [], [], []
+    historical_table, new_table = [], []
+    columns = tuple(dict.fromkeys(p for protocols in PROTOCOLS.values() for p in protocols))
 
-        def scores(k):
-            vals = []
-            for p in protos:
-                fact = score.get((k, p))
-                vals.append(f"{float(fact['rank1_pct']):.2f} / {float(fact['map_pct']):.2f}" if fact else "—")
-                if k in V3_MAIN:
-                    plain_rows.append((ds, k, p, fact["rank1_pct"] if fact else "",
-                                       fact["map_pct"] if fact else "", fact["run_id"] if fact else ""))
-            return [active[k]["label"], *vals]
+    def scores(ds, key, records):
+        values = {}
+        for protocol in PROTOCOLS[ds]:
+            fact = score.get((key, protocol))
+            if fact:
+                values[protocol] = f"{float(fact['rank1_pct']):.2f} / {float(fact['map_pct']):.2f}"
+                records.append((ds, key, protocol, fact["rank1_pct"], fact["map_pct"], fact["run_id"]))
+            elif key in V3_SPECS:
+                records.append((ds, key, protocol, "", "", ""))
+        return [ds, f"{active[key]['model_id']} {active[key]['label']}", *[values.get(p, "—") for p in columns]]
 
-        refs = [[f"[{r['label']}]({r['source']})", *[r["values"].get(p, "—") for p in protos]]
-                for r in references if r["dataset"] == ds]
-        text += ["", f"### {ds} Plain", "", table(("模型",*protos), refs + [scores(k) for k in ids]),
-                 "", "<details><summary>其他既有模型的 Plain 結果</summary>", "",
-                 table(("模型",*protos), [scores(k) for k in others]), "", "</details>"]
+    for ds in PROTOCOLS:
+        ids = [k for k in V3_SPECS if active[k]["dataset"] == ds]
+        history_ids = [k for k in dict.fromkeys((*V3_BASELINES, *active))
+                       if k not in V3_SPECS and active[k]["dataset"] == ds
+                       and any((k, p) in score for p in PROTOCOLS[ds])]
+        historical_table.extend([ds, f"[{r['label']}]({r['source']})", *[r["values"].get(p, "—") for p in columns]]
+                                for r in references if r["dataset"] == ds)
+        historical_table.extend(scores(ds, k, historical_rows) for k in history_ids)
+        new_table.extend(scores(ds, k, plain_rows) for k in ids)
         ablation_rows.extend((ds,k,active[k]["label"],staged["models"][k]["status"])
                              for k in ids if k in V3_SPECS and not active[k]["frozen"])
         frozen_rows.extend((ds,k,active[k]["label"],staged["models"][k]["status"])
                            for k in ids if k in V3_SPECS and active[k]["frozen"])
-    text += ["", "## 三模組消融", "", table(("資料集","實驗","變體","驗收"), ablation_rows),
+    text += ["", "### 歷史 Plain", "", table(("資料集", "模型", *columns), historical_table),
+             "", "### 新版正式 Plain", "", "固定 E120 後填入官方測試結果。— 代表尚無結果或該資料集無此協議。",
+             "", table(("資料集", "模型", *columns), new_table),
+             "", "## 三模組消融", "", table(("資料集","實驗","變體","驗收"), ablation_rows),
              "", "## Frozen 比較", "", table(("資料集","實驗","變體","驗收"), frozen_rows),
              "", "## 機制診斷與成功／失敗檢索圖", "",
              "保留原生 cosine 的圖像展示。前期資料見上方來源，正式新方法圖與機制診斷待 E120。",
@@ -127,7 +138,7 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
         text += ["", f"### {ds} 效能", "", table(("資料集","實驗","視角","Params","GFLOPs","Latency ms"), rows)]
         eff_rows.extend(rows)
     text += ["", "## 可重現性與限制", "",
-             "單一 seed。基準組與新方法可能有 readout 與來源差異。新正式任務需通過本機符合同版本的驗收。",
+             "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
              "[v3 規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) · "
              "[環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_V3_MIGRATION.md) · [正式報告索引](report/FINAL_V3.md)",
              "", "### 權重", ""]
@@ -142,6 +153,7 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
     (root/"README.md").write_text(output, encoding="utf-8", newline="\n")
     for name, header, rows in (
         ("FINAL_PLAIN_RESULTS", ("dataset", "experiment_id", "protocol", "rank1_pct", "map_pct", "run_id"), plain_rows),
+        ("FINAL_HISTORICAL_PLAIN_RESULTS", ("dataset", "experiment_id", "protocol", "rank1_pct", "map_pct", "run_id"), historical_rows),
         ("FINAL_ABLATIONS", ("dataset","experiment_id","variant","status"), ablation_rows),
         ("FINAL_FROZEN", ("dataset","experiment_id","variant","status"), frozen_rows),
         ("FINAL_EFFICIENCY", ("dataset","experiment_id","view","params","gflops","latency_ms"), eff_rows)):
@@ -153,7 +165,7 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
     from ..spec import put, sha
 
     sources = ["README.md", "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
-               "docs/FINAL_V3_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
+               "docs/FINAL_V3_ACCEPTANCE.md", "docs/FINAL_V3_B2_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
                "docs/FINAL_V3_MIGRATION.md", "registry/v3/resolved_method.json",
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
     sources += [p.relative_to(root).as_posix() for p in sorted((root/"report/tables").glob("FINAL_*.csv"))]

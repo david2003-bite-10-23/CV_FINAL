@@ -34,7 +34,7 @@
 
 ## PowerShell 正式入口
 
-以下是正式入口。這次交付保留在本機審查分支。需要版本相符的完整驗收憑證與 GitHub main 規格才會受理，目前會回報 `BLOCKED_AUDIT`。
+使用者已開放八個一般組。正式入口仍核對 GitHub main 規格、CAS lease，並執行本機 preflight。Frozen 維持 `BLOCKED_AUDIT`。
 
 ```powershell
 Set-Location -LiteralPath "$env:USERPROFILE\Desktop\新增資料夾\visa-team-workspace\.local\final-locked-v3"
@@ -45,4 +45,4 @@ $settings = (Resolve-Path -LiteralPath '..\..\local.yaml').Path
 & $py -B -X utf8 -u -m visa_workspace.final_v3.operator queue --dataset LAGPeR --settings $settings
 ```
 
-Frozen 隊列使用同一入口加 `--frozen`。同一 run 的續訓使用 `operator resume --id <實驗 ID> --settings $settings`。
+同一 run 的續訓使用 `operator resume --id <實驗 ID> --settings $settings`。

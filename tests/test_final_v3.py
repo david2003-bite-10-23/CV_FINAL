@@ -12,6 +12,7 @@ from visa_workspace.final_v3.runtime import check_fixed, verify_optimizer
 from visa_workspace.final_v3.mapper import DualResidualMapper
 from visa_workspace.final_v3.memory_bank import MemoryBank
 from visa_workspace.final_v3.trainer import AlignmentState
+from visa_workspace.registry import Registry
 from visa_workspace.settings import Blocked
 from visa_workspace.spec import ARCHIVED_FROM_ACTIVE, ROOT, SPECS, V3_MAIN, V3_SPECS, digest, read, sha
 
@@ -22,21 +23,27 @@ class FinalV3(unittest.TestCase):
         self.assertEqual(len(V3_SPECS), 12)
         self.assertEqual(len(V3_MAIN), 16)
         self.assertFalse(set(V3_SPECS) & set(SPECS))
-        self.assertEqual(len(ARCHIVED_FROM_ACTIVE), 6)
+        self.assertEqual(len(ARCHIVED_FROM_ACTIVE), 7)
         for key, spec in V3_SPECS.items():
             self.assertEqual(spec, read(ROOT/f"registry/experiments/{key}.json"))
             self.assertTrue(spec["amp"] and spec["activation_checkpointing"])
             self.assertEqual(spec["methods"], ["plain"])
             self.assertEqual(read(ROOT/"registry/v3/tasks.json")["models"][key]["spec_sha"], digest(spec))
-            with self.assertRaises(Blocked):
+            if spec["frozen"]:
+                with self.assertRaises(Blocked):
+                    require_ready(spec)
+                with self.assertRaises(Blocked):
+                    Registry.require_claim_enabled(key)
+            else:
                 require_ready(spec)
+                Registry.require_claim_enabled(key)
             with self.assertRaises(Blocked):
                 require_ready(spec | {"activation_checkpointing": False})
 
     def test_readme_exclusions_and_history(self):
         body = (ROOT/"README.md").read_text(encoding="utf-8")
         validate_public(body)
-        for forbidden in ARCHIVED_FROM_ACTIVE | {"M06", "M07", "M09", "αQE", "re-ranking"}:
+        for forbidden in ARCHIVED_FROM_ACTIVE | {"M06", "M07", "M09", "M11", "αQE", "re-ranking"}:
             with self.assertRaises(ValueError):
                 validate_public(body+"\n"+forbidden)
         for value in ("正式訓練 Checklist", "三模組消融", "Frozen 比較", "獨立 Efficiency Table"):
@@ -45,6 +52,11 @@ class FinalV3(unittest.TestCase):
         for filename, value in baseline.items():
             if filename.startswith("base:"):
                 self.assertEqual(sha(ROOT/filename.removeprefix("base:")), value)
+        self.assertIn("### 歷史 Plain\n", body)
+        self.assertIn("### 新版正式 Plain\n", body)
+        self.assertIn("L-F-JX747", SPECS)
+        with self.assertRaises(Blocked):
+            Registry.require_claim_enabled("L-F-JX747")
 
     def test_grl_gradient_and_identity_mapper(self):
         torch.manual_seed(0)

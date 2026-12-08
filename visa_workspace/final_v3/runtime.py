@@ -499,8 +499,9 @@ def main():
     if not keys:
         parser.error("No v3 experiment matches the requested filters")
     if args.stage == "list":
+        states = read(ROOT/"registry/v3/tasks.json")["models"]
         for key in keys:
-            print(key, "BLOCKED_AUDIT", "AC=ON AMP=ON Plain")
+            print(key, states[key]["status"], "AC=ON AMP=ON Plain")
         return 0
     import yaml
     local = yaml.safe_load(args.settings.read_text(encoding="utf-8")) if args.settings else local_settings()
