@@ -33,7 +33,9 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(SPECS[PV622]["experts_per_group"], [6, 2, 2])
         self.assertEqual(SPECS[PV622]["expert_top_k"], 2)
         lagper = SPECS[JX747]
-        self.assertTrue(claimable(initial(lagper), "member"))
+        self.assertFalse(claimable(initial(lagper), "member"))
+        with self.assertRaisesRegex(Blocked, "disabled"):
+            registry.claim(JX747, "member")
         self.assertEqual(lagper["experts_per_group"], [7, 4, 7])
         self.assertEqual(lagper["expert_top_k"], 2)
         self.assertEqual(lagper["initialization"], "JX")
