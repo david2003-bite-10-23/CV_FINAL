@@ -61,5 +61,5 @@
 * **parts 沒有學到不同部位。** 4 個 query 的 attention 重疊（多樣性損失除以權重 0.1）在 E120 與 6 組 parts pilot 中，從頭到尾都約為最大值 1，代表它們看的 patch 分布幾乎相同，多樣性損失沒有作用。分數是這個版本實際測得的，但不能解釋成「模型學會看不同身體部位」。E120 的紀錄見 [metrics.json](runs/final_parts_vadv01_120ep/metrics.json) 的 `loss_part_div`。
 * 只有一個 seed；沒有 parts-only 或 vadv-only 的 test E120，增益如何分配只由 val 推論。
 * A↔A test 只有 40 個 query，R1 一題約 2.5 分。
-* 本頁數字沒有經過 E120 allowlist 與 finalize 檢查，也沒有 canonical efficiency 量測。M13 的正式評測另外進行。
-* 權重未公開。
+* 本頁數字沒有經過 E120 allowlist 與 finalize 檢查，也沒有 canonical efficiency 量測。M13 的正式評測結果見[首頁](../../README.md)主表。
+* 權重已隨 M13（`C-F-PARTS`）公開，連結見[首頁](../../README.md)的權重表。

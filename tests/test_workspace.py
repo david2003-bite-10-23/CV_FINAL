@@ -10,7 +10,7 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import EFFICIENCY_MODELS, JX747, METHODS, PARTS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import EFFICIENCY_MODELS, JX747, LAGPER_PARTS, METHODS, PARTS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
     def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
@@ -100,7 +100,7 @@ class ContractTests(unittest.TestCase):
             _, before=reg.snapshot()
             locks=efficiency_inputs(before)
             self.assertEqual(set(locks), EFFICIENCY_MODELS)
-            self.assertEqual(len(locks),17)
+            self.assertEqual(len(locks),18)
             def try_claim(owner):
                 try:
                     return reg.claim_efficiency(owner,locks,"machine")
@@ -283,11 +283,11 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        self.assertEqual(len(SPECS),21)
-        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),11)
+        self.assertEqual(len(SPECS),22)
+        self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),12)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
-        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),219)
+        self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),228)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS))
         for key,spec in SPECS.items():
@@ -511,6 +511,16 @@ class ContractTests(unittest.TestCase):
                 self.assertRaises(Blocked,external.import_external_run,spec,"run-1",
                                   dict(approval,checkpoint_sha="0"*64),local,destination)
                 self.assertRaises(Blocked,external.import_external_run,SPECS["C-Z-PV8"],"run-1",approval,local,destination)
+                # A dataset_root must be the folder the training log printed, and the locked one.
+                moved=dict(reuse_runs={spec["id"]:dict(local["reuse_runs"][spec["id"]],dataset_root="data/CARGO")})
+                with self.assertRaisesRegex(Blocked,"does not show"):
+                    external.import_external_run(spec,"run-1",approval,moved,destination)
+                (source/"train.stdout.log").write_text("data/CARGO\\CARGO\n",encoding="utf-8")
+                with self.assertRaisesRegex(Blocked,"different dataset folder"):
+                    external.import_external_run(spec,"run-1",approval,moved,destination)
+                (source/"train.stdout.log").write_text("datasets/CARGO\\CARGO\n",encoding="utf-8")
+                moved["reuse_runs"][spec["id"]]["dataset_root"]="datasets/CARGO"
+                external.import_external_run(spec,"run-1",approval,moved,Path(tmp)/"moved")
                 external.import_external_run(spec,"run-1",approval,local,destination)
             identity=read(destination/"identity.json")
             self.assertEqual(identity["source"],"external")
@@ -720,16 +730,16 @@ class ModelTests(unittest.TestCase):
                      if line[:2] in ("+ ","- ") and not line[2:].lstrip().startswith("- ")}
             self.assertLessEqual(changed,{"EXPERTS","EXPERTS_PER_GROUP","PRETRAINED_LR_FACTOR","VIEW_TOKEN_LR_FACTOR","WORKSPACE_PV","TOP_K"} | (
                 {"LOCAL_BRANCH","PART_NUM","PART_DIV_WEIGHT","VIEW_ADV","ENABLED","WEIGHT","GRL_SCALE"}
-                if spec["id"] == PARTS else set()))
+                if spec["id"] in (PARTS, LAGPER_PARTS) else set()))
 
     def test_parts_branch_skips_experts_and_trains_the_view_adversary(self):
         import torch
         from fastreid.utils.events import EventStorage
         from visa_workspace.model import build, resolved, routers
-        spec, control = SPECS[PARTS], SPECS["C-F-PV4"]
-        self.assertEqual({key for key in spec if spec[key] != control.get(key)},
-                         {"id", "model_id", "label", "local_branch", "part_count",
-                          "part_diversity_weight", "view_adversarial_weight"})
+        for spec, control in ((SPECS[LAGPER_PARTS], SPECS["L-F-PV4"]), (SPECS[PARTS], SPECS["C-F-PV4"])):
+            self.assertEqual({key for key in spec if spec[key] != control.get(key)},
+                             {"id", "model_id", "label", "local_branch", "part_count",
+                              "part_diversity_weight", "view_adversarial_weight"})
         self.assertNotIn("VIEW_ADV", resolved(control).MODEL.LOSSES)
         previous = torch.get_num_threads()
         torch.set_num_threads(min(previous, 2))

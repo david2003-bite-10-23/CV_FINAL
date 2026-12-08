@@ -4,7 +4,7 @@
 
 [正式訓練 Checklist](#正式訓練-checklist) · [共同效能 Checklist](#共同效能-checklist) · [模型架構](#模型架構) · [Pilot 驗證](#相關-pilot-驗證) · [正式結果](#正式結果) · [重現指令](#重現-quickstart) · [可直接複製的 Prompt](#可直接複製的-prompt) · [論文資料包](report/REPORT_DATA.md)
 
-完成 **0/21（0%）**。TODO 4 · RUNNING 17 · COMPLETED 0。
+完成 **0/22（0%）**。TODO 5 · RUNNING 17 · COMPLETED 0。
 
 狀態來源 a2c2316b06afef6185f789116f884f1902e0fb91，同步時間 2026-12-07T20:13:17+00:00。
 
@@ -42,13 +42,14 @@
 | M00 Official JX8 Top-3（`L-R0-OFFICIAL`） | 3 | 否 | david2003-bite-10-23 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M11 JX Asym 7/4/7（`L-F-JX747`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
 | M12 PersonViT Asym 7/4/7（`L-F-PV747`） | 2 | 否 | wyw211 | 已完訓・待驗收 | 120/120 | ☑ | ☐ |
+| M13 Parts + View-Adv（`L-F-PARTS`） | — | 否 | — | 未認領・未開始 | 0/120 | ☐ | ☐ |
 
 
 ## 共同效能 Checklist
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 未認領・待核對全部權重與共同硬體 | 17/17 | 0/17 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 17/18 | 0/18 |
 
 
 ## 模型架構
@@ -190,6 +191,9 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M00 Official JX8 Top-3 | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 |
 | M11 JX Asym 7/4/7 | 41.23 / 30.00 | 33.98 / 33.10 | 22.62 / 18.50 |
 | M12 PersonViT Asym 7/4/7 | 69.47 / 54.08 | 57.91 / 56.33 | 47.05 / 39.99 |
+| M13 Parts + View-Adv † | — | — | — |
+
+† 外部訓練：M13 來自 `wyw211/cv-final-project@e50bb23`，與鎖定規格的差異見該 run 的 provenance.json。
 
 ## αQE 結果
 
@@ -223,6 +227,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M00 Official JX8 Top-3 | 40.54 / 34.08 | 34.50 / 38.34 | 23.87 / 21.75 |
 | M11 JX Asym 7/4/7 | 41.27 / 34.65 | 35.03 / 39.06 | 24.43 / 22.17 |
 | M12 PersonViT Asym 7/4/7 | 68.61 / 60.10 | 58.50 / 62.23 | 48.29 / 45.26 |
+| M13 Parts + View-Adv † | — | — | — |
 
 ## Re-ranking 結果
 
@@ -256,6 +261,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M00 Official JX8 Top-3 | 37.79 / 32.11 | 31.06 / 34.98 | 25.25 / 23.32 |
 | M11 JX Asym 7/4/7 | 38.31 / 32.64 | 32.21 / 35.89 | 24.29 / 23.23 |
 | M12 PersonViT Asym 7/4/7 | 64.77 / 57.53 | 54.99 / 58.82 | 51.48 / 49.26 |
+| M13 Parts + View-Adv † | — | — | — |
 
 ## LAGPeR E20 選參版後處理
 
@@ -309,6 +315,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | M00 | Official JX8 Top-3 | david2003-bite-10-23 | 120 | — | — | — | — | — | RUNNING | stale · 等待原持有人確認 |
 | M11 | JX Asym 7/4/7 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | stale · 等待原持有人確認 |
 | M12 | PersonViT Asym 7/4/7 | wyw211 | 120 | ✓ | ✓ | ✓ | — | ✓ | RUNNING | — |
+| M13 | Parts + View-Adv | — | — | — | — | — | — | — | TODO | — |
 
 ## 實驗矩陣
 
@@ -335,6 +342,7 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | LAGPeR | L-F-JX747 | M11 JX Asym 7/4/7 | False | False | False | JX | 7/4/7 | 2 | 1 |
 | LAGPeR | L-F-PV747 | M12 PersonViT Asym 7/4/7 | False | False | False | E240 | 7/4/7 | 2 | 0.2 |
 | CARGO | C-F-PARTS | M13 Parts + View-Adv | False | False | False | E240 | — | — | 0.2 |
+| LAGPeR | L-F-PARTS | M13 Parts + View-Adv | False | False | False | E240 | — | — | 0.2 |
 
 ## CARGO 消融差值（R1 / mAP 百分點）
 
@@ -434,6 +442,9 @@ PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論
 | C-F-PARTS | plain | ALL 78.85 / 72.35 (Δ +0.00/+0.00 pp, 0.099s, Δ +0.000s) · AG 77.66 / 73.62 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 86.61 / 83.91 (Δ +0.00/+0.00 pp, 0.041s, Δ +0.000s) · AA 75.00 / 74.19 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
 | C-F-PARTS | alpha_qe | ALL 79.17 / 75.65 (Δ +0.32/+3.31 pp, 72.371s, Δ +72.272s) · AG 74.47 / 75.82 (Δ -3.19/+2.20 pp, 28.568s, Δ +28.531s) · GG 90.18 / 87.40 (Δ +3.57/+3.49 pp, 28.642s, Δ +28.602s) · AA 75.00 / 71.74 (Δ +0.00/-2.44 pp, 9.361s, Δ +9.341s) |
 | C-F-PARTS | reranking | ALL 77.56 / 74.81 (Δ -1.28/+2.47 pp, 95.482s, Δ +95.383s) · AG 75.53 / 74.62 (Δ -2.13/+1.00 pp, 33.916s, Δ +33.879s) · GG 87.50 / 84.11 (Δ +0.89/+0.20 pp, 33.967s, Δ +33.926s) · AA 80.00 / 76.43 (Δ +5.00/+2.24 pp, 15.352s, Δ +15.332s) |
+| L-F-PARTS | plain | AG — · GA — · GAG — |
+| L-F-PARTS | alpha_qe | AG — · GA — · GAG — |
+| L-F-PARTS | reranking | AG — · GA — · GAG — |
 
 ## 效率
 
@@ -476,6 +487,7 @@ LAGPeR 共用硬體效率差值（Top-2 − Top-3）
 | L-F-JX747 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/ed2e46962324fafa0fe04af204aff0d3fde6d545/LAGPeR/M11/ec52df29de634b99933056652082e645/model.safetensors) | 890.0 MiB | `b2ae4e7d011a` |
 | L-F-PV747 | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/e47b02a6914b497d1a083f7e62248f9bde938681/LAGPeR/M12/ae6af8560db6445da30228fc2411d600/model.safetensors) | 890.0 MiB | `cf05af5a6e84` |
 | C-F-PARTS | [E120](https://huggingface.co/WYW211/visa-agreid/resolve/60cd65b31c5f6e65be1d508815c2a54e523858e7/CARGO/M13/6a69d927abc649bdb9eb186b8e29648a/model.safetensors) | 738.4 MiB | `eccfb95d6f25` |
+| L-F-PARTS | Pending | — | — |
 
 ## 專案完整性
 

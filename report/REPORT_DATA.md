@@ -4,7 +4,7 @@ v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
 官方來源 `22ff906c28c63144d382c160d097b0de6f4f0510`。團隊來源 `768b863d0cbc96cc549d3a395083fea8bf78299e`。狀態快照 `a2c2316b06afef6185f789116f884f1902e0fb91`。
 
-完成 **0/21（0%）**。TODO 4 · RUNNING 17 · COMPLETED 0。
+完成 **0/22（0%）**。TODO 5 · RUNNING 17 · COMPLETED 0。
 
 狀態來源 a2c2316b06afef6185f789116f884f1902e0fb91，同步時間 2026-12-07T20:13:17+00:00。
 
@@ -12,7 +12,7 @@ v1.5 SHA256 `d43cae0d1bbdcc587c1ad8e401fbdcca0231ab662844617c143e46ffd14c8885`
 
 | 任務 | 負責人 | 狀態 | 可用 E120 鎖 | 驗證量測 |
 |---|---|---|---|---|
-| PROJECT-EFFICIENCY | — | 未認領・待核對全部權重與共同硬體 | 17/17 | 0/17 |
+| PROJECT-EFFICIENCY | — | 等待 E120 | 17/18 | 0/18 |
 
 
 # 研究動機
@@ -47,7 +47,7 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 
 # 實驗設計
 
-同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。現行矩陣共 21 個 E120 任務，其中 17 組啟用。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
+同一資料集各做 JX8、PV8、PV4、E6、E7、Full、Frozen PV8、Frozen Full。現行矩陣共 22 個 E120 任務，其中 18 組啟用。E6/E7 各自為一個不可拆的因子，固定因素交互作用為 Full−E6−E7+PV4。JX8 與 PV8 同時存在初始化及預訓練 LR 政策差異。
 
 
 
@@ -89,6 +89,9 @@ CARGO Pilot 固定 2250/250 identities，181 steps 為本機 E3–E7 完整批�
 | M00 Official JX8 Top-3 | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 |
 | M11 JX Asym 7/4/7 | 41.23 / 30.00 | 33.98 / 33.10 | 22.62 / 18.50 |
 | M12 PersonViT Asym 7/4/7 | 69.47 / 54.08 | 57.91 / 56.33 | 47.05 / 39.99 |
+| M13 Parts + View-Adv † | — | — | — |
+
+† 外部訓練：M13 來自 `wyw211/cv-final-project@e50bb23`，與鎖定規格的差異見該 run 的 provenance.json。
 
 
 # 消融
@@ -220,6 +223,9 @@ Plain 使用 cosine。αQE 固定 k=2、α=3，歸一化 gallery expansion 後�
 | C-F-PARTS | plain | ALL 78.85 / 72.35 (Δ +0.00/+0.00 pp, 0.099s, Δ +0.000s) · AG 77.66 / 73.62 (Δ +0.00/+0.00 pp, 0.037s, Δ +0.000s) · GG 86.61 / 83.91 (Δ +0.00/+0.00 pp, 0.041s, Δ +0.000s) · AA 75.00 / 74.19 (Δ +0.00/+0.00 pp, 0.019s, Δ +0.000s) |
 | C-F-PARTS | alpha_qe | ALL 79.17 / 75.65 (Δ +0.32/+3.31 pp, 72.371s, Δ +72.272s) · AG 74.47 / 75.82 (Δ -3.19/+2.20 pp, 28.568s, Δ +28.531s) · GG 90.18 / 87.40 (Δ +3.57/+3.49 pp, 28.642s, Δ +28.602s) · AA 75.00 / 71.74 (Δ +0.00/-2.44 pp, 9.361s, Δ +9.341s) |
 | C-F-PARTS | reranking | ALL 77.56 / 74.81 (Δ -1.28/+2.47 pp, 95.482s, Δ +95.383s) · AG 75.53 / 74.62 (Δ -2.13/+1.00 pp, 33.916s, Δ +33.879s) · GG 87.50 / 84.11 (Δ +0.89/+0.20 pp, 33.967s, Δ +33.926s) · AA 80.00 / 76.43 (Δ +5.00/+2.24 pp, 15.352s, Δ +15.332s) |
+| L-F-PARTS | plain | AG — · GA — · GAG — |
+| L-F-PARTS | alpha_qe | AG — · GA — · GAG — |
+| L-F-PARTS | reranking | AG — · GA — · GAG — |
 
 # 歷史研究
 

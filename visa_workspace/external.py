@@ -133,7 +133,15 @@ def import_external_run(spec, run_id, approval, local, destination):
     used = code_root / cfg["MODEL"]["BACKBONE"]["PRETRAIN_PATH"]
     if sha(used) != sha(weight):
         raise Blocked("External run used a different initialization file")
-    if cfg["DATASETS"]["NAMES"] != [spec["dataset"]] or (code_root / "datasets" / spec["dataset"]).resolve() != root:
+    # A run started with FASTREID_DATASETS names that folder in local.yaml; FastReID printed it while loading.
+    folder = location.get("dataset_root")
+    if folder:
+        log = source / "train.stdout.log"
+        printed = log.read_text(encoding="utf-8", errors="replace").splitlines() if log.is_file() else []
+        if not any(line.strip().replace("\\", "/") == f"{folder}/{spec['dataset']}" for line in printed):
+            raise Blocked("The external training log does not show reuse_runs.<id>.dataset_root")
+    if cfg["DATASETS"]["NAMES"] != [spec["dataset"]] \
+            or (code_root / (folder or f"datasets/{spec['dataset']}")).resolve() != root:
         raise Blocked("External run trained on a different dataset folder")
 
     total = 120 * steps
