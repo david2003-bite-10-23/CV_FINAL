@@ -1,0 +1,176 @@
+{
+  "dataset": "CARGO",
+  "epoch": 20,
+  "split": "train-derived validation",
+  "postproc": "plain",
+  "rows": [
+    {
+      "pilot": "VAB Only (G-V)",
+      "formal_variants": "M15",
+      "source": "research/vab_only_pilot/results/abcd-e020/baseline_metrics.csv",
+      "source_sha256": "43bc0efc39c9408cb609812424d84fbc0da8c4971231d2148d6a06df77a0e550",
+      "scores": {
+        "ALL": [
+          93.79999990463257,
+          86.7674525629684
+        ],
+        "AG": [
+          90.00000004768371,
+          85.16143661315517
+        ],
+        "GG": [
+          95.99999961853027,
+          92.21951523928742
+        ],
+        "AA": [
+          89.95984002768276,
+          83.08702368412088
+        ]
+      }
+    },
+    {
+      "pilot": "S14 V-only AFM",
+      "formal_variants": "M14/M17",
+      "source": "local archive: s14-v-only-afm/metrics.json",
+      "source_sha256": "cc2a59624a6b7315e0b86cb8090a266eaa6a3919f41df4b918a286140bf61b6f",
+      "scores": {
+        "ALL": [
+          95.0,
+          89.18285875937151
+        ],
+        "AG": [
+          90.4,
+          87.05499508038696
+        ],
+        "GG": [
+          96.0,
+          93.93992479767583
+        ],
+        "AA": [
+          91.56626506024097,
+          85.37752433108606
+        ]
+      }
+    },
+    {
+      "pilot": "B2 / S19A",
+      "formal_variants": "M14/M17",
+      "source": "local archive: e0-fair-pilots-pv4/S19A-VDSSM-INTRA-DRM-GCPA-MB-E0-E020-CS/metrics.json",
+      "source_sha256": "4c7d9790d86c123f66497e09756487062b2321fc95ed2930c5977b042db51e95",
+      "scores": {
+        "ALL": [
+          95.2,
+          89.66275503748427
+        ],
+        "AG": [
+          91.6,
+          87.69309831717604
+        ],
+        "GG": [
+          96.4,
+          94.20231042554175
+        ],
+        "AA": [
+          91.16465863453816,
+          85.87987326277762
+        ]
+      }
+    },
+    {
+      "pilot": "B4 (VD-SSM)",
+      "formal_variants": "M14",
+      "source": "local archive: s20-alignment-ablation-ac-on/S20D-B4-VDSSM-INTRAMLP-DRM-GCPA-MB-E0-E020-CS-ACON/metrics.json",
+      "source_sha256": "6028332de271793084ef7f65034a70e4b181d836195890a8e03e3a5c7d3b7d86",
+      "scores": {
+        "ALL": [
+          95.2,
+          89.67003930581538
+        ],
+        "AG": [
+          91.6,
+          87.60376778340058
+        ],
+        "GG": [
+          96.4,
+          94.11501972548223
+        ],
+        "AA": [
+          91.56626506024097,
+          85.91853018711814
+        ]
+      }
+    },
+    {
+      "pilot": "B5 (No SSM)",
+      "formal_variants": "M14",
+      "source": "local archive: b5-b4-dualmlp-nossm/B5_B4_DualMLP_NoSSM/metrics.json",
+      "source_sha256": "b2a028680a1238ec5391221efeb65e265427883eaba2c2582a316f68e420f64b",
+      "scores": {
+        "ALL": [
+          95.0,
+          89.68309951223132
+        ],
+        "AG": [
+          91.2,
+          87.58781858873445
+        ],
+        "GG": [
+          96.4,
+          94.05792068559377
+        ],
+        "AA": [
+          91.56626506024097,
+          86.0736589220541
+        ]
+      }
+    },
+    {
+      "pilot": "PV4 (native)",
+      "formal_variants": "M14/M16",
+      "source": "research/parts_vadv/README.md",
+      "source_sha256": "0dfff30c0f2673f95ad339d7faa8e6d972f71934b43dd58173a35db69ee0f420",
+      "scores": {
+        "ALL": [
+          94.0,
+          87.88
+        ],
+        "AG": [
+          89.6,
+          86.0
+        ],
+        "GG": [
+          96.8,
+          92.98
+        ],
+        "AA": [
+          91.16,
+          84.6
+        ]
+      }
+    },
+    {
+      "pilot": "PV4 + GRL 0.1",
+      "formal_variants": "M14/M16",
+      "source": "research/parts_vadv/README.md",
+      "source_sha256": "0dfff30c0f2673f95ad339d7faa8e6d972f71934b43dd58173a35db69ee0f420",
+      "scores": {
+        "ALL": [
+          93.0,
+          87.95
+        ],
+        "AG": [
+          90.0,
+          86.38
+        ],
+        "GG": [
+          96.0,
+          92.92
+        ],
+        "AA": [
+          89.56,
+          84.14
+        ]
+      }
+    }
+  ]
+}

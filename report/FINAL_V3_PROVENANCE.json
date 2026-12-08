@@ -2,7 +2,11 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "da84e49cfae9af2eab079f8fa161bca27398d7c0be2ab6b62981809f15894541"
+      "sha256": "24f1c71a15582bc9263094942ca9cf4b1c37801cb73afe131f1ce034633bda56"
+    },
+    {
+      "file": "results/historical/v3_validation_pilots.json",
+      "sha256": "b3492476faf1753250097579f424f4ff27433b100609351451261352b0df5236"
     },
     {
       "file": "report/FINAL_V3.md",

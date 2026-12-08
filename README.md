@@ -53,72 +53,19 @@ VAB 產生 G 與 V，ETGM 路由 Shared／Aerial／Ground Experts，DLFM 聚合�
 
 CARGO 官方 ALL／AG／GG／AA，LAGPeR 官方 AG／GA／GAG。LAGPeR 的官方 JX8 Top-3 與團隊 Top-2 使用各自的既有 run。兩組 PersonViT 控制沿用 E240 和各資料集原生網格。
 
-## 前期分析與研究動機
+## 正式實驗的驗證集 Pilot
 
-| 模型 | ALL | AG | AA | GG | 來源 |
-|---|---|---|---|---|---|
-| JX8（seed 0） | 90.80 / 80.55 | 85.20 / 78.55 | 81.53 / 74.78 | 95.20 / 89.41 | [上游摘要](history/peer/results/val/pilot_ep20_summary.md) |
-| PV8 | 94.40 / 87.91 | 89.20 / 86.05 | 90.36 / 84.47 | 96.80 / 92.89 | [上游摘要](history/peer/results/val/pilot_ep20_summary.md) |
-| PV4 | 94.00 / 87.88 | 89.60 / 86.00 | 91.16 / 84.60 | 96.80 / 92.98 | [結果檔](history/peer/results/val/posthoc_variants_personvit_experts4.json) |
-| PV4 + E6 | 94.20 / 87.91 | 91.20 / 86.33 | 91.97 / 84.83 | 96.40 / 92.98 | [結果檔](history/local/C-P-E6/val/E020_ALL_plain.json) |
-| PV4 + E7 | 93.80 / 88.05 | 90.00 / 86.40 | 90.76 / 84.55 | 96.00 / 93.03 | [結果檔](history/local/C-P-E7/val/E020_ALL_plain.json) |
+CARGO train 切出的驗證集，E20 Plain Rank-1 / mAP（%）。PV4／PV4 + GRL 使用原生讀出，其餘使用 pre-BN。對應欄標示設計關聯。 [數據與來源](results/historical/v3_validation_pilots.json)
 
-<!-- etgm-usage:begin -->
-
-## ETGM Expert 使用率與容量決策
-
-對 CARGO（51,451 張）與 LAGPeR（40,770 張）的官方 train 來源全量影像，統計三份原生 8/8/8、Top-2 E120 權重的真實選擇與混合係數。依 fitting 派送次數排序，於 held-out 計算保留派送占比（Slot）與兩個 Expert 均保留的影像比例（Pair）。
-
-**R1** 要求 Slot ≥90%。**R2** 同時要求 Pair ≥85%。85% 是觀察 LAGPeR 後增加的探索門檻。下表使用固定 fitting 排序，列出 held-out 達標的最小 E（至少 2）。
-
-| 權重 | R1 S/A/G | R2 S/A/G | R2 Slot（%） | R2 Pair（%） |
-| --- | --- | --- | --- | --- |
-| CARGO JX8 (C-R0) | 6/2/2 | **6/2/2** | 96.40 / 98.83 / 98.95 | 92.80 / 97.67 / 97.90 |
-| CARGO PV8 (exploratory) (C02) | 6/2/2 | **6/2/2** | 92.55 / 99.73 / 97.60 | 85.09 / 99.46 / 95.20 |
-| LAGPeR JX8 (L-R0) | 7/4/6 | **7/4/7** | 95.76 / 93.40 / 97.68 | 91.51 / 86.80 / 95.36 |
-
-| 關鍵比較 | E | Slot（%） | Pair（%） | R2 |
-| --- | --- | --- | --- | --- |
-| C-R0 shared | 5 | 87.0378 | 74.0755 | 未達標 |
-| C-R0 shared | 6 | 96.4005 | 92.8009 | 達標 |
-| L-R0 ground | 6 | 92.0199 | 84.0398 | 未達標 |
-| L-R0 ground | 7 | 97.6778 | 95.3557 | 達標 |
-
-C-R0 Shared 的 5E 在歷史 held-out 自排序為 89.9685%，在 fitting 固定排序則為 87.0378%。兩種皆未達 90%。
-
-![三組在 held-out 的累積派送覆蓋率](research/etgm_usage_allocation/figures/coverage_by_group.svg)
-
-![關鍵容量的 Slot、Pair 與混合權重覆蓋](research/etgm_usage_allocation/figures/pair_weight_tradeoff.svg)
-
-![Full 的逐影像 Top-1 與 Top-2 gate weight](research/etgm_usage_allocation/figures/rank_weight_comparison.svg)
-
-**設計候選為 CARGO 6/2/2、LAGPeR 7/4/7。** LAGPeR Ground 在 6E 已達派送門檻，完整配對仍低於 85%。C02 的 View Token LR 不合規，且其 fitting Shared 的 R2 選到 **7E**，held-out 描述性最小值是 **6E**。L-R0 的警告來自 Shared 鄰接容量接近門檻。診斷使用 train 來源，正式 ReID 效能仍待獨立驗證。
-
-[完整研究與圖表](research/etgm_usage_allocation/README.md) · [決策與敏感度](research/etgm_usage_allocation/DECISION.md) · [程式與重現](research/etgm_usage_allocation/reproduce.ps1) · [CSV 數據](research/etgm_usage_allocation/data/) · [原始報告與警告](research/etgm_usage_allocation/PROVENANCE.md)
-
-<!-- etgm-usage:end -->
-
-## CARGO Patch 與 Token 消融
-
-PV4 E120 在正式訓練看過的 5,084 張 Pilot 影像上做固定權重推論。分數以 ALL Plain Rank-1／mAP（%）表示。
-
-| 實驗 | 主要觀察 |
-|---|---|
-| [Patch 重要性](research/sgps_offline/results/patch-and-token-ablation/REPORT.md) | 原生、隨機與最低分 Top-64 的完整 embedding mAP 差異小於 0.002 個百分點。語意融合 α=0.1 將 INV／SPE 共選率由 46.66% 降到 43.56%。 |
-| [Global／Local Token](research/sgps_offline/results/patch-and-token-ablation/REPORT.md) | 完整 embedding 100.00／99.75，Global 100.00／99.66，Local 原生選取 100.00／99.76。 |
-| [Global Token 2×2](research/sgps_offline/results/global-token-2x2/REPORT.md) | 原生 g、g−v、BN(g)、BN(g−v) 的 mAP 分別為 95.78、99.78、92.21、99.66。G02／G04 官方測試待完成。 |
-
-**SRCPS** 在 260 張 CARGO 訓練樣本上保留各分支 Top-48，INV／SPE 平均共選由 32.49 降至 28.49 個。M04 E120 官方測試 ALL Plain 為 **72.76／68.55**。 [SRCPS 結果、診斷與程式](research/srcps/README.md)
-
-[SGPS 程式與重現方式](research/sgps_offline/README.md) · [α 掃描](research/sgps_offline/results/patch-alpha-sweep/REPORT.md) · [Patch 共選圖表](research/sgps_offline/results/REPORT.md)
-
-### VAB Only E20 A/B/C/D
-
-在 CARGO 候選驗證集的 5,084 張影像上重現 G12。ALL Rank-1／mAP 為 **93.80／86.77**，AG 為 **90.00／85.16**。G12 是四個協議中表現最佳的 G 層。固定 20% 的 AG 融合中，最佳 Patch 的 mAP 變化為 **−0.416 pp**，最佳較早 Global 為 **+0.011 pp**。
-
-推論干預 C04 停用全部扣除時，AG mAP 變化為 **+0.371 pp**。這是同一權重、同一候選切分上的干預結果。 [完整數據](research/vab_only_pilot/results/abcd-e020/REPORT.md) · [程式與重現方式](research/vab_only_pilot/ABCD.md)
-
-
+| Pilot | 對應正式組 | ALL | AG | GG | AA |
+| --- | --- | --- | --- | --- | --- |
+| VAB Only (G-V) | M15 | 93.80 / 86.77 | 90.00 / 85.16 | 96.00 / 92.22 | 89.96 / 83.09 |
+| S14 V-only AFM | M14/M17 | 95.00 / 89.18 | 90.40 / 87.05 | 96.00 / 93.94 | 91.57 / 85.38 |
+| B2 / S19A | M14/M17 | 95.20 / 89.66 | 91.60 / 87.69 | 96.40 / 94.20 | 91.16 / 85.88 |
+| B4 (VD-SSM) | M14 | 95.20 / 89.67 | 91.60 / 87.60 | 96.40 / 94.12 | 91.57 / 85.92 |
+| B5 (No SSM) | M14 | 95.00 / 89.68 | 91.20 / 87.59 | 96.40 / 94.06 | 91.57 / 86.07 |
+| PV4 (native) | M14/M16 | 94.00 / 87.88 | 89.60 / 86.00 | 96.80 / 92.98 | 91.16 / 84.60 |
+| PV4 + GRL 0.1 | M14/M16 | 93.00 / 87.95 | 90.00 / 86.38 | 96.00 / 92.92 | 89.56 / 84.14 |
 
 ## Proposed 方法
 
