@@ -23,9 +23,7 @@ def validate_public(text):
         raise ValueError("The v3 README contains a retired identifier or extra post-processing")
 
 
-def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT):
-    from ..render import pilot_summary
-
+def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     snapshot = read(root/"registry/snapshot.json", {})
     states = snapshot.get("states", {})
     staged = read(root/"registry/v3/tasks.json")
@@ -34,16 +32,16 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
     efficiency = efficiency if efficiency is not None else csv_rows(root/"results/MASTER_EFFICIENCY.csv")
     weights = weights if weights is not None else read(root/"weights/manifest.json", [])
     references = read(root/"results/published/reference.json", [])
-    if history is None:
-        history = read(root/"results/historical/index.json", [])
     score = {(r["experiment_id"], r["protocol"]): r for r in metrics
              if r["postproc"] == "plain" and r["experiment_id"] in active}
     efficiency = [r for r in efficiency if r["experiment_id"] in active
                   and str(r["canonical"]).lower() == "true"]
-    prelim = (root/"docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
-    prelim = prelim[prelim.index("<!-- etgm-usage:begin -->"):prelim.index("## 正式結果")]
-    pilot = pilot_summary(history) if history else table(
-        ("Pilot", "數據來源"), [["CARGO JX8／PV8／PV4／E6／E7", "[歷史資料](results/PILOT_MASTER_RESULTS.csv)"]])
+    pilot_source = "results/historical/v3_validation_pilots.json"
+    pilot_protocols = PROTOCOLS["CARGO"]
+    pilots = read(root/pilot_source)["rows"]
+    pilot_rows = [(row["pilot"], row["formal_variants"], *[
+        " / ".join(f"{value:.2f}" for value in row["scores"][protocol]) for protocol in pilot_protocols])
+        for row in pilots]
     text = ["# ViSA 空地行人重辨識", "", "## 題目與課程目標", "",
             "以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。"
             "保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)",
@@ -74,7 +72,10 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
              "", "## 資料集與受控 Baseline", "",
              "CARGO 官方 ALL／AG／GG／AA，LAGPeR 官方 AG／GA／GAG。LAGPeR 的官方 JX8 Top-3 與團隊 Top-2 使用各自的既有 run。"
              "兩組 PersonViT 控制沿用 E240 和各資料集原生網格。",
-             "", "## 前期分析與研究動機", "", pilot, "", prelim,
+             "", "## 正式實驗的驗證集 Pilot", "",
+             "CARGO train 切出的驗證集，E20 Plain Rank-1 / mAP（%）。PV4／PV4 + GRL 使用原生讀出，其餘使用 pre-BN。"
+             f"對應欄標示設計關聯。 [數據與來源]({pilot_source})",
+             "", table(("Pilot", "對應正式組", *pilot_protocols), pilot_rows),
              "", "## Proposed 方法", "",
              "```mermaid", "flowchart LR", " I[影像] --> E[PersonViT 與 VAB]", ' E --> A["12 次共享 V-only AFM"]',
              ' A --> H["H：最後 AFM 後的 G′"]', " H --> M[跨域 Mapper]",
@@ -164,7 +165,7 @@ def render(metrics=None, efficiency=None, weights=None, history=None, root=ROOT)
     from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
     from ..spec import put, sha
 
-    sources = ["README.md", "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
+    sources = ["README.md", pilot_source, "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
                "docs/FINAL_V3_ACCEPTANCE.md", "docs/FINAL_V3_B2_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
                "docs/FINAL_V3_MIGRATION.md", "registry/v3/resolved_method.json",
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
