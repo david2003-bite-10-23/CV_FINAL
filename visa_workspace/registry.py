@@ -241,6 +241,9 @@ class Registry:
     def require_claim_enabled(key):
         if key in UNCLAIMABLE or key in ARCHIVED_FROM_ACTIVE:
             raise Blocked(f"{key} is disabled for new claims")
+        if key in V3_SPECS:
+            from .final_v3.gates import require_ready
+            require_ready(V3_SPECS[key])
 
     def retry(self, key, owner):
         self.require_claim_enabled(key)

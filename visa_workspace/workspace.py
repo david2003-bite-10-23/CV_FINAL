@@ -406,7 +406,7 @@ def accept_handoff(local, key):
     return registry.accept_handoff(key, owner, offer)
 
 def write_snapshot(root, registry):
-    head, rows = registry.snapshot(include_project=True)
+    head, rows = registry.snapshot(include_project=True, include_v3=True)
     project = rows.pop(EFFICIENCY_TASK)
     project_summary = {key: project[key] for key in ("id", "status", "owner", "phase", "measured")}
     project_summary["e120_ready"] = len(efficiency_inputs(rows))

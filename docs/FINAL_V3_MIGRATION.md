@@ -31,7 +31,7 @@ $settings = "$workspace\local.yaml"
 & $py -B -X utf8 -m unittest discover -s tests -p test_final_v3.py -v
 ```
 
-Isolated evidence is stored under the migration worktree's `.local/v3-audit/`. The v3 operator exposes register, claim, train, resume and Plain, gated by the reviewed source revision, the records in `registry/v3/tasks.json`, all required receipts and the original lease. The twelve formal runs currently have no granted start condition. The GPU probes never produce a formal E0 or E120 checkpoint.
+Isolated evidence is stored under the migration worktree's `.local/v3-audit/`. The v3 operator exposes register, claim, train, resume and Plain. The eight non-Frozen tasks may launch after the reviewed configuration, CAS lease and native local preflight checks. All four Frozen tasks remain blocked pending F15 and the required receipts. The GPU probes never produce a formal E0 or E120 checkpoint.
 
 ## Review limits
 

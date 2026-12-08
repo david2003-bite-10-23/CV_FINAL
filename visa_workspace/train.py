@@ -307,16 +307,22 @@ def training_identity(spec, dataset, cfg, code):
                 num_classes=dataset["identities"])
 
 def trial(trainer, folder):
+    from contextlib import nullcontext
+
     records = []
     torch.cuda.reset_peak_memory_stats()
-    with EventStorage(0) as storage:
+    applied = []
+    versioned = trainer.spec.get("schema") == "v1.6-v3"
+    hook = trainer.optimizer.register_step_post_hook(lambda *_: applied.append(True)) if versioned else nullcontext()
+    with hook, EventStorage(0) as storage:
         for i in range(12):
             trainer.iter = storage.iter = i
             scale = trainer.grad_scaler.get_scale()
+            previous = len(applied)
             start = time.monotonic()
             trainer.run_step()
             torch.cuda.synchronize()
-            updated = trainer.grad_scaler.get_scale() >= scale
+            updated = len(applied) > previous if versioned else trainer.grad_scaler.get_scale() >= scale
             loss = float(storage.latest()["total_loss"][0])
             records.append(dict(step=i+1, loss=loss, optimizer_updated=updated, seconds=time.monotonic()-start))
             print(f"Preflight {trainer.spec['id']} step {i+1}, finite update {updated}", flush=True)
@@ -344,6 +350,10 @@ def training_workers(spec, local):
     return workers
 
 def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None):
+    from .spec import JX747
+
+    if spec["id"] == JX747:
+        raise Blocked(f"{JX747} is archived for historical evaluation and is closed to training")
     resolve_config, trainer_class = resolved, Trainer
     if spec.get("schema") == "v1.6-v3":
         from .final_v3.gates import require_ready
@@ -405,8 +415,9 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
                             data_image_count=manifest["images"], data_id_count=manifest["identities"],
                             loaded_init_file_sha=sha(weight), steps_per_epoch=steps, total_steps=120*steps, dataloader_workers=workers,
                             timestamp=now()))
-    (folder / "commands.md").write_text(
-        f"# {spec['id']}\n\n`python scripts/workspace.py run --id {spec['id']}`\n", encoding="utf-8")
+    command = (f"python -m visa_workspace.final_v3.operator train --id {spec['id']} --settings local.yaml"
+               if spec.get("schema") == "v1.6-v3" else f"python scripts/workspace.py run --id {spec['id']}")
+    (folder / "commands.md").write_text(f"# {spec['id']}\n\n`{command}`\n", encoding="utf-8")
     with device_writer():
         proof = read(folder / "preflight.json", {})
         checkpoints = sorted(folder.glob("E[0-9][0-9][0-9].pth"))

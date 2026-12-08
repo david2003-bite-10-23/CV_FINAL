@@ -69,7 +69,7 @@ REPRO_MODELS = {"M00", "M01", "M03", "M06"}
 
 # Retain exact legacy dictionaries because published checkpoint and evaluator
 # identities include digest(spec).
-ARCHIVED_FROM_ACTIVE = frozenset(k for k, s in SPECS.items() if s["model_id"] in {"M06", "M07", "M09"})
+ARCHIVED_FROM_ACTIVE = frozenset(k for k, s in SPECS.items() if s["model_id"] in {"M06", "M07", "M09", "M11"})
 V3_EFFICIENCY_TASK = "EFFICIENCY-CANONICAL"
 V3_VARIANTS = (
     ("M14", "F-AFM-GRL-ALIGN", "Proposed", True, True, True, False),

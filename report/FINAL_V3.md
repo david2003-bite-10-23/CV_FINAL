@@ -1,7 +1,8 @@
 # ViSA v3 formal report index
 
 - [Method and source audit](../docs/FINAL_V3_SOURCE_AUDIT.md)
-- [Official Plain results](tables/FINAL_PLAIN_RESULTS.csv)
+- [Historical Plain results](tables/FINAL_HISTORICAL_PLAIN_RESULTS.csv)
+- [New v3 official Plain results](tables/FINAL_PLAIN_RESULTS.csv)
 - [Three component ablations](tables/FINAL_ABLATIONS.csv)
 - [Frozen comparisons](tables/FINAL_FROZEN.csv)
 - [Independent benchmark](tables/FINAL_EFFICIENCY.csv)

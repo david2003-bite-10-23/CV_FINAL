@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 from .registry import process
 from .settings import Blocked
-from .spec import METHODS, REPRO_MODELS, ROOT, SPECS, digest, put, read, sha
+from .spec import METHODS, REPRO_MODELS, ROOT, SPECS, V3_SPECS, digest, put, read, sha
 
 RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
@@ -482,7 +482,7 @@ def aggregate():
     formal = RESULTS/"runs"
     seen = set()
     snapshot = read(ROOT/"registry/snapshot.json", {}).get("states", {})
-    for key, spec in SPECS.items():
+    for key, spec in (SPECS | V3_SPECS).items():
         if not (formal/key).exists():
             continue
         retired = retired_runs(ROOT, key)
@@ -500,7 +500,7 @@ def aggregate():
             for file, checksum in proof["sha256"].items():
                 if not (folder/file).is_file() or sha(folder/file) != checksum:
                     raise Blocked(f"Central result checksum differs: {folder.name}/{file}")
-            for method in METHODS:
+            for method in spec.get("methods", METHODS):
                 rows = read(folder/f"{method}.json", [])
                 if not metrics_valid(rows, spec, lock, method):
                     continue

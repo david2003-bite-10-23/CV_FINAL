@@ -2,11 +2,11 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "9a542bc3ed5019f0b05b013b709db5d7c5767f770e940c775a0b29f7a9a9236e"
+      "sha256": "da84e49cfae9af2eab079f8fa161bca27398d7c0be2ab6b62981809f15894541"
     },
     {
       "file": "report/FINAL_V3.md",
-      "sha256": "c1e3beaedf97679007fa971e0054400060736db3b0613082028536a56d20b54b"
+      "sha256": "50491d98e63e227a45d796a85230fc7883be8be18c703d508faacbaadfab3695"
     },
     {
       "file": "docs/FINAL_V3_SOURCE_AUDIT.md",
@@ -14,7 +14,11 @@
     },
     {
       "file": "docs/FINAL_V3_ACCEPTANCE.md",
-      "sha256": "28faec1e2d241df69ca6f44b55b5b2be2abc3e22424d7245cdf29daa2997cdc2"
+      "sha256": "c428a6c20d76314020e8a48e3eb91c43f93db438547c02e23ac291e533ac76e3"
+    },
+    {
+      "file": "docs/FINAL_V3_B2_ACCEPTANCE.md",
+      "sha256": "aacaf345c808df715f0b5e7bf5ab4095186d6ffb9fe59127b5ba97b866268d98"
     },
     {
       "file": "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
@@ -22,15 +26,15 @@
     },
     {
       "file": "docs/FINAL_V3_MIGRATION.md",
-      "sha256": "57a5428e237a4d99c16533e6518636de904b1a25b8a16b260e11cfd520c7f116"
+      "sha256": "3eba6b0558374e22001046b5becc558421e563b577c12118ae00099380114d07"
     },
     {
       "file": "registry/v3/resolved_method.json",
-      "sha256": "7fc84f86d79d87e73f6496d031ea158fe7425001a2723bcb8732113c114f96a6"
+      "sha256": "31cc66de6ed4b3cb0775c17ea50d56c853442650bce8847083e6b217c6e1c4d1"
     },
     {
       "file": "registry/v3/tasks.json",
-      "sha256": "29de3f108b0ed288c1bc8df2f334cae4655fb11f1bbd9996e4a9d9bb52c2ff57"
+      "sha256": "769ee866b5d92c0cd55bbe015e74ce6ea999ad6fba7a8e863479867fc0af78aa"
     },
     {
       "file": "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md",
@@ -38,7 +42,7 @@
     },
     {
       "file": "report/tables/FINAL_ABLATIONS.csv",
-      "sha256": "be25a25a71e1520b42a7c8603592f9c2961490219c7ad45dd74da929a1888946"
+      "sha256": "e9602549f76cf54f1fa7e3a319b7a96352232c170cda3ec1dececf87ecbc7fb5"
     },
     {
       "file": "report/tables/FINAL_EFFICIENCY.csv",
@@ -49,8 +53,12 @@
       "sha256": "d138a8b4b22e086df2501eac0b7a1e10cbd906d345d07da065b96d00d0700cc9"
     },
     {
+      "file": "report/tables/FINAL_HISTORICAL_PLAIN_RESULTS.csv",
+      "sha256": "c4b253ef7a6d8f4989f2d617f75e72d4023855ecffa21bde4a3f3e47e88d5c1e"
+    },
+    {
       "file": "report/tables/FINAL_PLAIN_RESULTS.csv",
-      "sha256": "ea8018ab325a6116ce7f02fe76bd71d3ff91e1fe02935299b2d0ae11c5747c61"
+      "sha256": "ed9e6add513274124dd6115e7bc5871c39cc3c94278ca90129900cf652e5c519"
     }
   ]
 }
