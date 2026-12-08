@@ -15,7 +15,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-08T12:31:25+00:00",
+  "heartbeat_at": "2026-12-08T13:08:02+00:00",
   "id": "L-F-AFM-GRL-ALIGN",
   "lease_id": "ddfb07793e9142abb5c74242012b6828",
   "model_id": "M14",
@@ -25,5 +25,7 @@
   "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "af149b70ea40169cb7d3b34bbee9dbb1977eb328",
+  "training_machine": "683a6b03112e4b3e8254e2c654382858"
 }
