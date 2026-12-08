@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-08T03:22:05+00:00",
-  "commit": "e3b5788bd78b8bfa36f683f3c003ab379849cc01",
+  "captured_at": "2026-12-08T12:32:19+00:00",
+  "commit": "aaddb0710a942832b4991ac0588201648c94af38",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -615,6 +615,36 @@
       "training_machine": "95e316a90beb423d95e6483feae48ffc",
       "training_started": true
     },
+    "L-F-AFM-GRL-ALIGN": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": null,
+      "heartbeat_at": "2026-12-08T12:31:25+00:00",
+      "id": "L-F-AFM-GRL-ALIGN",
+      "lease_id": "ddfb07793e9142abb5c74242012b6828",
+      "model_id": "M14",
+      "owner": "david2003-bite-10-23",
+      "phase": "preflight",
+      "priority": 1,
+      "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120
+    },
     "L-F-E6": {
       "blocked_reason": null,
       "code_commit": "22ddacace8520cd38de4139d988ce4a76ab60872",
@@ -743,7 +773,7 @@
       "priority": 1,
       "run_id": "8e113f008e144f34a95ab97904db3965",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "22ddacace8520cd38de4139d988ce4a76ab60872",
@@ -901,12 +931,12 @@
         "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
         "weight_sha": "093c27863877bf553836241701ec9d4c51f4779fbca0ada960afb15353e6db73"
       },
-      "heartbeat_at": "2026-12-08T03:21:52+00:00",
+      "heartbeat_at": "2026-12-08T03:37:04+00:00",
       "id": "L-F-PARTS",
       "lease_id": "254f8d34b36c42469084c96dcbed5ccb",
       "model_id": "M13",
       "owner": "wyw211",
-      "phase": "verifying",
+      "phase": "awaiting_efficiency",
       "priority": 0,
       "run_id": "0e77349eec7945cead463c84ebb7197d",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
@@ -1041,7 +1071,7 @@
       "priority": 0,
       "run_id": "ae6af8560db6445da30228fc2411d600",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "c3882427e6a977e656f8cbd6b093ab734a0f7d8c",

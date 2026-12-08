@@ -38,7 +38,7 @@
 | M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M12 PersonViT Asym 7/4/7 (`L-F-PV747`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M13 Parts + View-Adv (`L-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
+| M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 0 | ☐ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
