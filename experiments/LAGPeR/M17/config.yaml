@@ -1,0 +1,70 @@
+{
+  "locked": {
+    "activation_checkpointing": true,
+    "afm": true,
+    "alignment": false,
+    "amp": true,
+    "batch": 128,
+    "batch_accumulation": 1,
+    "checkpoint_period": 2,
+    "dataset": "LAGPeR",
+    "e6": false,
+    "e7": false,
+    "epochs": 120,
+    "eval_batch": 128,
+    "expert_top_k": null,
+    "experts": 0,
+    "frozen": false,
+    "graph_top_k": null,
+    "grl": true,
+    "group": "L-FORMAL-V3",
+    "id": "L-F-NOALIGN",
+    "initialization": "E240",
+    "instances": 8,
+    "label": "w/o Alignment",
+    "methods": [
+      "plain"
+    ],
+    "model_id": "M17",
+    "native_visa": false,
+    "postprocessing": {},
+    "pretrained_lr_factor": 0.2,
+    "priority": 1,
+    "prompt_depth": 2,
+    "prompt_length": 0,
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "readout": "pre_bn_H",
+    "required_checks": [
+      "code_config",
+      "training",
+      "plain",
+      "diagnostics_applicable",
+      "visualization",
+      "hf_weights",
+      "reproducibility",
+      "efficiency_canonical",
+      "synced",
+      "verified"
+    ],
+    "resolution": [
+      256,
+      128
+    ],
+    "schema": "v1.6-v3",
+    "seed": 0,
+    "steps_per_epoch": 318,
+    "stride": [
+      12,
+      10
+    ],
+    "task_lr": 0.008,
+    "view_token_lr": 0.0016,
+    "warmup": 2000
+  },
+  "matrix_entry": "L-F-NOALIGN",
+  "pinned_base": "configs/LAGPeR/visa.yml"
+}

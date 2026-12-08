@@ -1,0 +1,367 @@
+"""Read-only v3 model construction and isolated train-only acceptance probes."""
+import argparse
+from contextlib import nullcontext
+from copy import deepcopy
+from datetime import datetime, timezone
+from itertools import islice
+from pathlib import Path
+import sys
+import traceback
+from unittest.mock import patch
+from uuid import uuid4
+
+import torch
+
+from fastreid.solver import build_optimizer
+from fastreid.solver.build import build_lr_scheduler
+from fastreid.utils.env import seed_all_rng
+from ..datasets import train_manifest
+from ..model import build, optimizer_evidence, resolved
+from ..settings import Blocked, inputs, local_settings, research_lock
+from ..spec import ROOT, V3_SPECS, digest, put, read, sha
+from ..train import Trainer, device_writer, require_cuda, training_workers
+from .model import Proposed, tensor_hash, verify_origins
+
+
+def v3_resolved(spec, weight=None, device="cuda", workers=0, classes=0, output=None):
+    prefix = spec["id"][0]
+    from ..spec import SPECS
+
+    donor_spec = dict(SPECS[f"{prefix}-F-PV8"], frozen=False)
+    cfg = resolved(donor_spec, weight=weight, device=device, workers=workers, classes=classes, output=output)
+    cfg.defrost()
+    cfg.SOLVER.PRETRAINED_LR_FACTOR = spec["pretrained_lr_factor"]
+    if not spec["native_visa"]:
+        cfg.MODEL.LOSSES.CE.VIEW_OREG = False
+        cfg.MODEL.BACKBONE.INNER_SUB = not spec["afm"]
+    cfg.freeze()
+    if not (spec["activation_checkpointing"] and spec["amp"] and cfg.MODEL.BACKBONE.ACTIVATION_CHECKPOINTING
+            and cfg.SOLVER.AMP.ENABLED and cfg.SOLVER.IMS_PER_BATCH == spec["batch"]
+            and not cfg.DATASETS.TESTS and not cfg.DATASETS.COMBINEALL):
+        raise Blocked("The v3 AC/AMP/physical-batch/train-only lock differs")
+    return cfg
+
+
+def locked_model(spec, weight, classes, device, workers):
+    from ..spec import SPECS
+
+    cfg = v3_resolved(spec, weight, device, workers, classes)
+    donor_spec = dict(SPECS[f"{spec['id'][0]}-F-PV8"], frozen=False)
+    seed_all_rng(spec["seed"])
+    donor_cfg = cfg.clone()
+    donor_cfg.defrost()
+    donor_cfg.MODEL.DEVICE = "cpu"
+    donor_cfg.freeze()
+    donor = build(donor_spec, donor_cfg)
+    model = donor if spec["native_visa"] else Proposed(donor, spec)
+    del donor
+    origins, encoder = verify_origins(model, weight, spec["frozen"])
+    if spec["native_visa"] and spec["frozen"]:
+        from types import MethodType
+        from ..model import train_frozen
+
+        def mode(self, enabled=True):
+            train_frozen(self, enabled)
+            self.backbone.base.pos_drop.eval()
+            return self
+
+        model.train = MethodType(mode, model)
+    model.frozen_encoder = encoder if spec["frozen"] else []
+    model.train().eval().train()
+    if spec["frozen"] and any(layer.training for layer in (model.backbone.base.blocks,
+            model.backbone.base.norm, model.backbone.b1, model.backbone.base.pos_drop)):
+        raise Blocked("Frozen model has active encoder stochastic modules")
+    return model.to(device), cfg, origins, encoder
+
+
+def verify_optimizer(model, cfg, spec, origins):
+    opt, wrapper = build_optimizer(cfg, model)
+    groups = optimizer_evidence(cfg, model, opt, wrapper)
+    params = dict(model.named_parameters())
+    idx = {name: i for i, group in enumerate(groups) for name in group["names"]}
+    optim_storage = {p.untyped_storage().data_ptr() for g in opt.param_groups for p in g["params"]}
+    for name, item in origins.items():
+        p = params[name]
+        group = groups[idx[name]] if name in idx else None
+        expected = (None if not p.requires_grad else .0016 if item["origin"].startswith("pretrained/")
+                    or name in ("backbone.base.view_token_sky", "backbone.base.view_token_ground") else .008)
+        if (group and group["lr"]) != expected or (p.requires_grad and p.untyped_storage().data_ptr() not in optim_storage):
+            raise Blocked(f"Optimizer or contiguous storage mismatch for {name}")
+        if not p.requires_grad and (p.grad is not None or p.untyped_storage().data_ptr() in optim_storage):
+            raise Blocked(f"Fixed parameter overlaps optimizer storage: {name}")
+        item.update(optimizer_group=idx.get(name), lr=expected, weight_decay=group["weight_decay"] if group else None,
+                    storage_offset=p.storage_offset() if group else None)
+    return opt, wrapper, groups
+
+
+def prepare(key, local, folder, device):
+    spec = V3_SPECS[key]
+    root, weight, steps = inputs(spec, local)
+    data = train_manifest(spec, root, steps)
+    if steps != spec["steps_per_epoch"]:
+        raise Blocked("Native steps do not match the v3 research lock")
+    model, cfg, origins, encoder = locked_model(spec, weight, data["identities"], device,
+                                                training_workers(spec, local))
+    expected_grid = (21, 10 if spec["dataset"] == "CARGO" else 12)
+    patch = model.backbone.base.patch_embed
+    if (patch.num_y, patch.num_x) != expected_grid:
+        raise Blocked("Converted positional grid does not match the dataset")
+    opt, wrapper, groups = verify_optimizer(model, cfg, spec, origins)
+    info = dict(spec_sha=digest(spec), train_manifest_sha=data["sha256"], steps=steps,
+                converted_sha256=sha(weight), teacher_sha256=research_lock()["initialization"]["E240"]["sha256"],
+                grid=expected_grid, encoder_sha=digest({name: origins[name]["sha256"] for name in encoder}),
+                torch=str(torch.__version__), precision="AMP", ac=True, batch=spec["batch"])
+    portable = cfg.clone()
+    portable.defrost()
+    portable.MODEL.BACKBONE.PRETRAIN_PATH = "@initialization/E240"
+    (folder/"resolved.yaml").write_text(portable.dump(), encoding="utf-8")
+    info["config_sha256"] = sha(folder/"resolved.yaml")
+    put(folder/"parameter_origin_manifest.json", origins)
+    put(folder/"optimizer_groups.json", groups)
+    put(folder/"frozen_parameters.json", {n: origins[n] for n in model.frozen_encoder})
+    put(folder/"mode_audit.json", {"frozen": spec["frozen"], "b1_training": model.backbone.b1.training,
+                                  "base_training": model.backbone.base.training,
+                                  "pos_drop_training": model.backbone.base.pos_drop.training})
+    return spec, root, data, model, cfg, opt, wrapper, info
+
+
+def check_fixed(model, origins):
+    for name in model.frozen_encoder:
+        param = model.get_parameter(name)
+        if param.grad is not None or tensor_hash(param) != origins[name]["sha256"]:
+            raise Blocked(f"Frozen encoder mutated: {name}")
+
+
+def ac_parity(model, raw, opt, folder):
+    """Isolate an AC-off parity probe. Leave E0 weights, mode, BN and banks intact."""
+    from fastreid.utils.events import EventStorage
+
+    # Select up to eight images spanning domains and identities. The full
+    # smoke uses the native loader independently.
+    indices = list(dict.fromkeys([0, *[raw["viewids"].index(v) for v in sorted(set(raw["viewids"]))],
+                                 *range(8)]))[:8]
+    batch = {k: v[indices] if torch.is_tensor(v) and v.ndim else
+             [v[i] for i in indices] if isinstance(v, (tuple, list)) and len(v) == len(raw["images"]) else v
+             for k, v in raw.items()}
+    cpu_rng = torch.get_rng_state()
+    gpu_rng = torch.cuda.get_rng_state()
+    buffers = {n: t.detach().clone() for n,t in model.named_buffers() if t is not None}
+    fields = (model.backbone, model.backbone.base)
+    names = ("backbone.base.view_token_sky", "backbone.base.view_token_ground", "afm.last.weight",
+             "mapper.aerial.fc2.weight", "mapper.ground.fc2.weight", "view_adv_head.0.weight")
+    probes = {n: p for n,p in model.named_parameters() if n in names}
+    proofs = {}
+    try:
+        for dtype, tolerance in (("fp32", (2e-5, 2e-4)), ("amp", (1e-3, 1e-2))):
+            results = []
+            for enable in (True, False):
+                for part in fields:
+                    part.activation_checkpointing = enable
+                torch.set_rng_state(cpu_rng)
+                torch.cuda.set_rng_state(gpu_rng)
+                for n, t in buffers.items():
+                    model.get_buffer(n).copy_(t)
+                opt.zero_grad(set_to_none=False)
+                with EventStorage(), torch.amp.autocast("cuda", enabled=dtype=="amp"):
+                    losses = model(dict(batch, images=batch["images"].clone()))
+                sum(losses.values()).backward()
+                result = {n: t.detach().float().cpu() for n,t in losses.items()}
+                result.update({n: p.grad.detach().float().cpu().clone() for n,p in probes.items() if p.grad is not None})
+                results.append(result)
+            if results[0].keys() != results[1].keys():
+                raise Blocked("AC parity changed the compared keys")
+            atol, rtol = tolerance
+            errors = {}
+            for key, left in results[0].items():
+                right = results[1][key]
+                torch.testing.assert_close(left, right, atol=atol, rtol=rtol)
+                errors[key] = float((left-right).abs().max())
+            proofs[dtype] = dict(atol=atol, rtol=rtol, max_abs_diff=errors)
+    finally:
+        for part in fields:
+            part.activation_checkpointing = True
+        torch.set_rng_state(cpu_rng)
+        torch.cuda.set_rng_state(gpu_rng)
+        for n,t in buffers.items():
+            model.get_buffer(n).copy_(t)
+        opt.zero_grad(set_to_none=False)
+    put(folder/"ac_parity.json", dict(scope="isolated_loss_and_probe_gradients", **proofs))
+
+
+def inference_probe(model, raw, folder):
+    batch = {k: v[:4] if isinstance(v, (list, tuple)) or torch.is_tensor(v) and v.ndim else v
+             for k, v in raw.items()}
+    model.eval()
+    try:
+        with torch.inference_mode():
+            output = model(dict(batch, images=batch["images"].clone()))
+            dim = 768 if isinstance(model, Proposed) else 1536
+            if output.shape != (4, dim) or output.dtype != torch.float32 or not torch.isfinite(output).all():
+                raise Blocked("Unexpected train-source inference shape, precision or finite result")
+            if isinstance(model, Proposed) and not model.spec["afm"]:
+                domain = torch.tensor([{"Aerial":0,"Ground":1}[v] for v in batch["viewids"]], device=model.device)
+                x = model.preprocess_image(dict(batch, images=batch["images"].clone()))
+                official = model.backbone.b1(model.backbone.base(x, batch["camids"], domain))
+                reference = official[:,0]-official[:,1]
+                actual = model.features(dict(batch, images=batch["images"].clone()))[0]
+                torch.testing.assert_close(reference, actual, atol=1e-6, rtol=1e-6)
+        put(folder/"inference_probe.json", {"shape": [4, dim], "source": "official_train",
+            "fixed_subtraction_reference_checked": isinstance(model, Proposed) and not model.spec["afm"]})
+    finally:
+        model.train()
+
+
+def actual_smoke(spec, root, data, model, cfg, opt, folder):
+    from types import SimpleNamespace
+    from fastreid.utils.events import EventStorage
+
+    train = SimpleNamespace(spec=spec, root=root, data=data)
+    loader = Trainer.build_train_loader(train, cfg)
+    if isinstance(model, Proposed):
+        model.init_banks(data["identities"], data["sha256"], f"smoke:{folder.name}")
+    iterator = iter(loader)
+    first = next(iterator)
+    inference_probe(model, first, folder)
+    ac_parity(model, first, opt, folder)
+    from itertools import chain
+    schedule = build_lr_scheduler(cfg, opt, data["steps_per_epoch"])
+    scaler = torch.amp.GradScaler("cuda")
+    if not scaler.is_enabled():
+        raise Blocked("AMP scaler disabled")
+    origins = read(folder/"parameter_origin_manifest.json")
+    step = 0
+
+    def advanced(*_):
+        nonlocal step
+        step += 1
+
+    hook = opt.register_step_post_hook(advanced)
+    torch.cuda.reset_peak_memory_stats()
+    names = ("backbone.base.view_token_sky", "backbone.base.view_token_ground", "afm.last.weight",
+             "view_adv_head.0.weight", "mapper.aerial.fc2.weight", "mapper.ground.fc2.weight")
+    probes = {n: p for n, p in model.named_parameters() if n in names}
+    deltas = {n: p.detach().clone() for n, p in probes.items()}
+    records = []
+    total_calls = []
+    native_calls = []
+    if spec["native_visa"]:
+        from fastreid.modeling.backbones import vision_transformer_multiview_ViSA as native
+
+        original = native.checkpoint
+        def observe(fn, *args, **kwargs):
+            block = next((idx for idx, layer in enumerate(model.backbone.base.blocks, 1)
+                          if any(value is layer for value in args)), None)
+            block = 12 if fn is model.backbone.b1 else block
+            if block and (kwargs.get("use_reentrant") is not False or kwargs.get("preserve_rng_state") is not True):
+                raise Blocked("Native encoder checkpoint uses a different AC policy")
+            def traced(*values):
+                if block:
+                    native_calls.append(block)
+                return fn(*values)
+            return original(traced, *args, **kwargs)
+        observe_native = patch.object(native, "checkpoint", observe)
+    else:
+        observe_native = nullcontext()
+    try:
+        with observe_native, EventStorage() as storage:
+            for idx, batch in enumerate(islice(chain((first,), iterator), 32), start=1):
+                storage.iter = idx-1
+                if len(batch["images"]) != spec["batch"]:
+                    raise Blocked("The physical batch differs")
+                opt.zero_grad(set_to_none=False)
+                with torch.amp.autocast("cuda"):
+                    loss = model(batch)
+                    total = sum(loss.values())
+                if not torch.isfinite(total):
+                    raise Blocked("Nonfinite smoke loss")
+                previous = step
+                previous_scale = scaler.get_scale()
+                scaler.scale(total).backward()
+                scaler.unscale_(opt)
+                grads = {n: float(p.grad.detach().float().norm()) if p.grad is not None else 0. for n, p in probes.items()}
+                scaler.step(opt)
+                scaler.update()
+                applied = step != previous
+                if isinstance(model, Proposed):
+                    model.commit_banks(applied)
+                    total_calls = model.ac_trace.copy()
+                    if not all(row["checkpoint"] for row in model.forward_trace) or len(total_calls) <= 12:
+                        raise Blocked("Proposed did not execute checkpoint recomputation through the last block")
+                elif set(native_calls) != set(range(1, 13)) or len(native_calls) <= 12:
+                    raise Blocked("Native Frozen control missed encoder checkpoint/recompute coverage")
+                check_fixed(model, origins)
+                if "warmup_sched" in schedule and scaler.get_scale() == previous_scale and applied:
+                    schedule["warmup_sched"].step()
+                record = dict(step=idx, successful_updates=step, scaler=scaler.get_scale(), applied=applied,
+                              loss={n: float(v.detach()) for n, v in loss.items()},
+                              gradients={k: v if torch.isfinite(torch.tensor(v)) else None for k, v in grads.items()})
+                records.append(record)
+                print(f"{spec['id']} | AC ON AMP ON | smoke {idx} | real optimizer steps {step}/5", flush=True)
+                if step >= 5:
+                    break
+    finally:
+        hook.remove()
+        put(folder/"gradients.json", records)
+    if step < 5:
+        raise Blocked("Fewer than five real optimizer steps")
+    changed = {n: bool(torch.count_nonzero(p.detach()-deltas[n])) for n, p in probes.items()}
+    if not all(changed.values()) or not all(any(r["applied"] and (r["gradients"].get(n) or 0) > 0 for r in records)
+                                            for n in probes):
+        raise Blocked(f"Missing nonzero training gradient or delta: {changed}")
+    put(folder/"parameter_delta.json", changed)
+    if isinstance(model, Proposed):
+        put(folder/"forward_trace.json", model.forward_trace)
+        put(folder/"bank_audit.json", {n: b.diagnostics(data["steps_per_epoch"]) for n,b in model.banks.items()})
+    put(folder/"activation_checkpointing_audit.json", dict(scope="physical_smoke",
+        block_calls=total_calls or native_calls,
+        allocated=torch.cuda.max_memory_allocated(), reserved=torch.cuda.max_memory_reserved(),
+        steps=step, ac=True, amp=True))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("stage", choices=("list", "audit", "smoke"))
+    parser.add_argument("--dataset", choices=("CARGO", "LAGPeR"))
+    parser.add_argument("--id", choices=V3_SPECS)
+    parser.add_argument("--settings", type=Path)
+    args = parser.parse_args()
+    keys = [key for key, spec in V3_SPECS.items() if (not args.id or key == args.id)
+            and (not args.dataset or spec["dataset"] == args.dataset)]
+    if not keys:
+        parser.error("No v3 experiment matches the requested filters")
+    if args.stage == "list":
+        for key in keys:
+            print(key, "BLOCKED_AUDIT", "AC=ON AMP=ON Plain")
+        return 0
+    import yaml
+    local = yaml.safe_load(args.settings.read_text(encoding="utf-8")) if args.settings else local_settings()
+    torch.set_num_threads(3)
+    failure = False
+    for key in keys:
+        folder = ROOT/".local"/"v3-audit"/key/uuid4().hex[:12]
+        folder.mkdir(parents=True)
+        info = dict(id=key, stage=args.stage, timestamp=datetime.now(timezone.utc).isoformat(),
+                    source_sha={p.name: sha(p) for p in sorted(Path(__file__).parent.glob("*.py"))})
+        try:
+            physical = args.stage == "smoke"
+            if physical:
+                require_cuda()
+            with device_writer() if physical else nullcontext():
+                spec, root, data, model, cfg, opt, wrapper, evidence = prepare(
+                    key, local, folder, "cuda" if physical else "cpu")
+                info.update(evidence)
+                if physical:
+                    actual_smoke(spec, root, data, model, cfg, opt, folder)
+                del model, opt, wrapper
+            info["status"] = "PHYSICAL_PROBE_PASS" if physical else "E0_AUDIT_PASS"
+        except Exception as exc:
+            failure = True
+            info.update(status="BLOCKED_AUDIT", error=str(exc))
+            (folder/"traceback.txt").write_text(traceback.format_exc(), encoding="utf-8")
+        put(folder/"audit.json", info)
+        print(f"{key} | {info['status']} | {info.get('error', '')} | {folder}", flush=True)
+    return int(failure)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

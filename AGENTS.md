@@ -1,5 +1,7 @@
 # ViSA 研究執行契約
 
+新正式任務依 [v3 定案規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) 與 [v1.6 遷移紀錄](docs/FINAL_V3_MIGRATION.md)。M14–M19 每資料集各六組，AC／AMP 強制開啟，固定 E120 Plain。v3 階段以當前 code/config、完整驗收收據及 CAS lease 為準。舊 v1.5 下已發布的 run 與歷史重現仍使用原身份。
+
 第一道檢查是 [PROJECT_RULES.md](PROJECT_RULES.md) 與 GitHub 目標分支的規則。修改 `main` 走分支和 PR，依 GitHub 規則及已記錄授權，在必要 CI 通過後合併。已登記且可分派的未認領任務可直接指定 ID 認領。開訓前由執行者核對既有 E120、資料、初始化權重和 CUDA。歷史流程與修訂見 [流程檢討](docs/WORKSPACE_GUARDRAIL_REVIEW.md)。
 
 先讀 [PROJECT_RULES.md](PROJECT_RULES.md)、[EXPERIMENT_PLAN.md](EXPERIMENT_PLAN.md)、[EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md) 和 [v1.5 原文](docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md)。依 v1.5、已核准的決策紀錄、鎖定配置、本機設定和遠端 registry 工作。先盤點現有成果，新任務取得 CAS lease 後才開始正式訓練。在已授權啟動的工作時段可依 P0/P1 接續，缺項 repair，保護舊 checkpoint。每 2 epochs 儲存最新 checkpoint 並回報 heartbeat，長階段約每 15 分鐘回報。逾時標記 stale，不搶占。續訓驗證模型、optimizer、scheduler、scaler、RNG、sampler、epoch 及 fingerprint。
