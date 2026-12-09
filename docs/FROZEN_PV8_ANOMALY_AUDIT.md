@@ -62,3 +62,5 @@ Each probe starts from E0 with the v3 model and optimizer, CARGO B256, AMP, AC a
 - The probes use v3 code. A separate run of the historical training code and the small-batch overfit check from F15 step 4 were not done.
 
 The proposed change is in [the Frozen Triplet amendment](specs/FROZEN_NORMALIZED_TRIPLET.md). No historical Frozen run has been assigned to a new ID.
+
+The new CARGO M19 result and the decision not to tune Frozen further are in [CARGO Frozen 結果與限制](FROZEN_V3_LIMITS.md).
