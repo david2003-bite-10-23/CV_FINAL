@@ -15,12 +15,42 @@
   },
   "config_sha256": null,
   "current_epoch": 120,
-  "heartbeat_at": "2026-12-09T22:51:22+00:00",
+  "final_allowlist": {
+    "epoch": 120,
+    "evaluator_sha": "dc9433d097c0ccd0abb9a306789197c476295c2516c3651172c9d95bed5235dc",
+    "experiment_id": "L-F-AFM-GRL-ALIGN",
+    "identity": {
+      "code_sha": "af149b70ea40169cb7d3b34bbee9dbb1977eb328",
+      "id": "L-F-AFM-GRL-ALIGN",
+      "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "87b14453f24a7a40bc742f2b4f970b9a19bec5d1929bb0fd040c02c1466c1ca9",
+      "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+      "spec_sha": "de7129ddfb68b44c84fca2edc7b71ac578691c0e475740451142f90470b720bc",
+      "training_tree": "d4bf64419c075ab4269908d11d44448a2951808d7553bd82a051f1983c06a427"
+    },
+    "methods": [
+      "plain"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+    "spec_sha": "de7129ddfb68b44c84fca2edc7b71ac578691c0e475740451142f90470b720bc",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "1dfffe1f884b284b000194f943f4d4e010dbe594387341bd132185cec1f6b41d"
+  },
+  "heartbeat_at": "2026-12-09T22:51:43+00:00",
   "id": "L-F-AFM-GRL-ALIGN",
   "lease_id": "ddfb07793e9142abb5c74242012b6828",
   "model_id": "M14",
   "owner": "david2003-bite-10-23",
-  "phase": "training",
+  "phase": "evaluating_plain",
   "priority": 1,
   "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
   "split_sha256": null,
