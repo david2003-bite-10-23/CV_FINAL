@@ -15,7 +15,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-09T10:52:21+00:00",
+  "heartbeat_at": "2026-12-09T10:52:35+00:00",
   "id": "L-F-NOAFM",
   "lease_id": "9ff9283f912f4bfb8dab699213bb2985",
   "model_id": "M15",
@@ -25,5 +25,7 @@
   "run_id": "2d1e6220744e4a91a6076bfc3edea594",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+  "training_machine": "7e931d1580824f38974bb9a56128236f"
 }
