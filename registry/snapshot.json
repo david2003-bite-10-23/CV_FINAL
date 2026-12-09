@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-08T12:32:19+00:00",
-  "commit": "aaddb0710a942832b4991ac0588201648c94af38",
+  "captured_at": "2026-12-09T04:23:09+00:00",
+  "commit": "ee48dbb0431fb73c78bf1531be6e72cf91fa3516",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -12,6 +12,70 @@
     }
   },
   "states": {
+    "C-F-AFM-GRL-ALIGN": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "dc9433d097c0ccd0abb9a306789197c476295c2516c3651172c9d95bed5235dc",
+        "experiment_id": "C-F-AFM-GRL-ALIGN",
+        "identity": {
+          "code_sha": "f9ea2b38e3724317074c10e6bcd4a9cb09d569d4",
+          "id": "C-F-AFM-GRL-ALIGN",
+          "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+          "num_classes": 2500,
+          "resolved_config_sha": "c2df80ee347cfeb4fc386111140c8dcab15a0b61d5ae17aa5c9ba7f5afea6c1a",
+          "run_id": "5640da95b919460383ccde7a384cee48",
+          "spec_sha": "794ee5c47cae6afd5b2b29731854cf20cf0aa0840e7b8ece7fbce1d1c93a2061",
+          "training_tree": "d4bf64419c075ab4269908d11d44448a2951808d7553bd82a051f1983c06a427"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "ALL",
+          "AG",
+          "GG",
+          "AA"
+        ],
+        "run_id": "5640da95b919460383ccde7a384cee48",
+        "spec_sha": "794ee5c47cae6afd5b2b29731854cf20cf0aa0840e7b8ece7fbce1d1c93a2061",
+        "step": 24000,
+        "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+        "weight_sha": "ad3f819f1079f62778b0dd538f8aadb1a8605b96a84fe2304579a62c0189cfef"
+      },
+      "heartbeat_at": "2026-12-09T04:22:48+00:00",
+      "id": "C-F-AFM-GRL-ALIGN",
+      "lease_id": "0f307e9c816440d8b1dd86e602c92558",
+      "model_id": "M14",
+      "owner": "wyw211",
+      "phase": "uploading",
+      "priority": 1,
+      "run_id": "5640da95b919460383ccde7a384cee48",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "f9ea2b38e3724317074c10e6bcd4a9cb09d569d4",
+      "training_machine": "95e316a90beb423d95e6483feae48ffc",
+      "training_started": true
+    },
     "C-F-E6": {
       "blocked_reason": null,
       "code_commit": "ef6d712a4c2e110c9921faa0854a75b8e7840ead",
@@ -243,7 +307,7 @@
       "priority": 0,
       "run_id": "6a69d927abc649bdb9eb186b8e29648a",
       "split_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120
     },
@@ -515,6 +579,39 @@
       "status": "RUNNING",
       "target_epoch": 120
     },
+    "C-Z-AFM-GRL-ALIGN": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 110,
+      "heartbeat_at": "2026-12-09T04:22:11+00:00",
+      "id": "C-Z-AFM-GRL-ALIGN",
+      "lease_id": "e3a06023470b42a6920fb2affde3b1c6",
+      "model_id": "M19",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "42b9ec03de994034b8257022294aa42f",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "0822dca4f24f4911815e05c3216661ef",
+      "training_started": true
+    },
     "C-Z-FULL": {
       "blocked_reason": null,
       "code_commit": null,
@@ -631,19 +728,22 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": null,
-      "heartbeat_at": "2026-12-08T12:31:25+00:00",
+      "current_epoch": 48,
+      "heartbeat_at": "2026-12-09T01:41:23+00:00",
       "id": "L-F-AFM-GRL-ALIGN",
       "lease_id": "ddfb07793e9142abb5c74242012b6828",
       "model_id": "M14",
       "owner": "david2003-bite-10-23",
-      "phase": "preflight",
+      "phase": "training",
       "priority": 1,
       "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
       "split_sha256": null,
       "stale": false,
       "status": "RUNNING",
-      "target_epoch": 120
+      "target_epoch": 120,
+      "training_head": "af149b70ea40169cb7d3b34bbee9dbb1977eb328",
+      "training_machine": "683a6b03112e4b3e8254e2c654382858",
+      "training_started": true
     },
     "L-F-E6": {
       "blocked_reason": null,
@@ -879,6 +979,39 @@
       "training_machine": "95e316a90beb423d95e6483feae48ffc",
       "training_started": true
     },
+    "L-F-NOALIGN": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 72,
+      "heartbeat_at": "2026-12-09T04:09:34+00:00",
+      "id": "L-F-NOALIGN",
+      "lease_id": "958805c049ea4776b0d535ff6314b845",
+      "model_id": "M17",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "7e931d1580824f38974bb9a56128236f",
+      "training_started": true
+    },
     "L-F-PARTS": {
       "blocked_reason": null,
       "code_commit": "wyw211/cv-final-project@e50bb23ac7d59dbfd29925e732fb53486f66e3ac",
@@ -940,7 +1073,7 @@
       "priority": 0,
       "run_id": "0e77349eec7945cead463c84ebb7197d",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120
     },
@@ -1372,7 +1505,7 @@
       "priority": 0,
       "run_id": "21ddc99fe387469497eece8975de6da3",
       "split_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "1c27dfd12f8a6e7783c32c07f7ebd4cb52060c51",
