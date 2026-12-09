@@ -37,7 +37,9 @@ def upload(session):
     from ..workspace import official_weight
     if not read(session.directory/"plain.json"):
         raise Blocked("Run Plain before publishing the E120 weight")
-    checkpoint, lock, _, public = official_weight(session)
+    # Like sync and verify: the weight bytes, not the evaluator files, identify what is published.
+    # operator.evaluation_identity() hashes runtime.py, so an unrelated later edit (e.g. #59) changes it.
+    checkpoint, lock, _, public = official_weight(session, verify_evaluator=False)
     if public:
         return
     if session.row.get("final_allowlist") != lock:
