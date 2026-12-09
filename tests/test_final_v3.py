@@ -159,6 +159,13 @@ class FinalV3(unittest.TestCase):
         with patch("visa_workspace.final_v3.publish.read", return_value=None):
             with self.assertRaisesRegex(Blocked, "Run Plain"):
                 publish.upload(session)
+        lock = {"evaluator_sha": "new"}
+        session.row["final_allowlist"] = {"evaluator_sha": "old"}
+        with (patch("visa_workspace.final_v3.publish.read", return_value=[{}]),
+              patch("visa_workspace.workspace.official_weight", return_value=("w", lock, None, False)) as weight):
+            with self.assertRaisesRegex(Blocked, "committed final evaluation lock"):
+                publish.upload(session)
+        self.assertEqual(weight.call_args.kwargs, {"verify_evaluator": False})
         with patch("pathlib.Path.is_file", return_value=False):
             with self.assertRaisesRegex(Blocked, "Upload the E120 weight"):
                 publish.sync(session)
