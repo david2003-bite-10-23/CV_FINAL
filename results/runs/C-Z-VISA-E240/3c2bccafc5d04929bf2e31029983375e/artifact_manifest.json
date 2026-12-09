@@ -1,0 +1,43 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+    "experiment_id": "C-Z-VISA-E240",
+    "identity": {
+      "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "id": "C-Z-VISA-E240",
+      "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "num_classes": 2500,
+      "resolved_config_sha": "0ff3f4c7f00413e0fd1c89d113f7dbfa4e4148f0ae3f729884803c385c8492aa",
+      "run_id": "3c2bccafc5d04929bf2e31029983375e",
+      "spec_sha": "06f0cf666660dc0f6a8ee9bcfb324617b1b8f662a95075ed165dbbb2b79d41e1",
+      "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+    },
+    "methods": [
+      "plain"
+    ],
+    "protocols": [
+      "ALL",
+      "AG",
+      "GG",
+      "AA"
+    ],
+    "run_id": "3c2bccafc5d04929bf2e31029983375e",
+    "spec_sha": "06f0cf666660dc0f6a8ee9bcfb324617b1b8f662a95075ed165dbbb2b79d41e1",
+    "step": 24000,
+    "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+    "weight_sha": "f39a9f945cffb7c5ec6732f38e879038bba54c6e4f515347e5b352de8b709f00"
+  },
+  "sha256": {
+    "commands.md": "8e89d0520e8528b2666972c00531392aa3e711afa264950f8a69209c43680f84",
+    "frozen_parameters.json": "7c9a8d19fbe95a99039f3e6bda15734fecd7d4a98727d816c9b1fdc8c72432eb",
+    "hf.json": "ee61ba9b16430324fc9d5a1cc4ad57687e08632dda70c99be587bcd28a8affdb",
+    "optimizer_groups.json": "8e990230297d9605fa49bf17ae0a198d13e99edbbf125a185516b0dec684ae5c",
+    "plain.json": "f4c5bbb244991cb55fa9dd0777814b99064b841597448e1ce71006611306b0d0",
+    "provenance.json": "d59aded9d45514881670d931579442f5724e9064a3265085e0359a523e05934d",
+    "resolved.yaml": "12efe75e06710c29df6d1b8144bd42d8cf394dc35c048514a557d0f7e3348aee",
+    "train.jsonl": "6d855254d144616e4945986015ea02ea94f24bd998c68cc96ca09bc836b03108"
+  }
+}

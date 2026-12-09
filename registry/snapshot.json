@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-09T16:49:42+00:00",
-  "commit": "112602b397c75867adfe2502e763ff6a328b510e",
+  "captured_at": "2026-12-09T16:56:37+00:00",
+  "commit": "753f44b3de6237017e8a3ddb2ad4b81d5f75e760",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -261,8 +261,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 40,
-      "heartbeat_at": "2026-12-09T16:46:28+00:00",
+      "current_epoch": 42,
+      "heartbeat_at": "2026-12-09T16:53:29+00:00",
       "id": "C-F-NOAFM",
       "lease_id": "33b4ce722cd64d4fa0e7e04df5a73dd8",
       "model_id": "M15",
@@ -824,12 +824,12 @@
         "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
         "weight_sha": "f39a9f945cffb7c5ec6732f38e879038bba54c6e4f515347e5b352de8b709f00"
       },
-      "heartbeat_at": "2026-12-09T14:20:18+00:00",
+      "heartbeat_at": "2026-12-09T16:51:51+00:00",
       "id": "C-Z-VISA-E240",
       "lease_id": "0aeac0a39ec74b149e2b40e91ba87715",
       "model_id": "M18",
       "owner": "wyw211",
-      "phase": "evaluating_plain",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "3c2bccafc5d04929bf2e31029983375e",
       "split_sha256": null,
@@ -856,8 +856,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 86,
-      "heartbeat_at": "2026-12-09T16:39:09+00:00",
+      "current_epoch": 87,
+      "heartbeat_at": "2026-12-09T16:54:21+00:00",
       "id": "L-F-AFM-GRL-ALIGN",
       "lease_id": "ddfb07793e9142abb5c74242012b6828",
       "model_id": "M14",
@@ -1123,8 +1123,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 43,
-      "heartbeat_at": "2026-12-09T16:49:31+00:00",
+      "current_epoch": 44,
+      "heartbeat_at": "2026-12-09T16:50:35+00:00",
       "id": "L-F-NOAFM",
       "lease_id": "9ff9283f912f4bfb8dab699213bb2985",
       "model_id": "M15",
