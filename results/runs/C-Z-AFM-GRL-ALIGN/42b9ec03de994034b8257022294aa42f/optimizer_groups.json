@@ -1,0 +1,46 @@
+[
+  {
+    "freeze_status": "normal",
+    "lr": 0.0016,
+    "names": [
+      "backbone.base.view_token_sky",
+      "backbone.base.view_token_ground"
+    ],
+    "weight_decay": 0.0001
+  },
+  {
+    "freeze_status": "normal",
+    "lr": 0.008,
+    "names": [
+      "heads.weight",
+      "view_head.weight",
+      "afm.first.weight",
+      "afm.last.weight",
+      "mapper.aerial.fc1.weight",
+      "mapper.aerial.fc2.weight",
+      "mapper.ground.fc1.weight",
+      "mapper.ground.fc2.weight",
+      "f_head.weight",
+      "view_adv_head.0.weight",
+      "view_adv_head.2.weight"
+    ],
+    "weight_decay": 0.0001
+  },
+  {
+    "freeze_status": "normal",
+    "lr": 0.008,
+    "names": [
+      "heads.bottleneck.0.weight",
+      "afm.first.bias",
+      "afm.last.bias",
+      "mapper.aerial.fc1.bias",
+      "mapper.aerial.fc2.bias",
+      "mapper.ground.fc1.bias",
+      "mapper.ground.fc2.bias",
+      "f_head.bottleneck.0.weight",
+      "view_adv_head.0.bias",
+      "view_adv_head.2.bias"
+    ],
+    "weight_decay": 0.0005
+  }
+]

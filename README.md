@@ -20,7 +20,7 @@
 | M10 PV4 Asym 6/2/2 (`C-F-PV622`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M13 Parts + View-Adv (`C-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`C-F-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 否 | wyw211 | RUNNING | 40 | ☐ | ☐ |
+| M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 否 | wyw211 | RUNNING | 42 | ☐ | ☐ |
 | M16 w/o GRL (`C-F-NOGRL`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M17 w/o Alignment (`C-F-NOALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
@@ -38,7 +38,7 @@
 | M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M12 PersonViT Asym 7/4/7 (`L-F-PV747`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M13 Parts + View-Adv (`L-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 86 | ☐ | ☐ |
+| M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 87 | ☐ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 44 | ☐ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
@@ -125,7 +125,7 @@ flowchart LR
 | CARGO | M16 w/o GRL | — | — | — | — | — | — |
 | CARGO | M17 w/o Alignment | — | — | — | — | — | — |
 | CARGO | M18 Frozen ViSA PV8 | 0.00 / 0.37 | 0.00 / 0.32 | 0.00 / 0.68 | 0.00 / 0.95 | — | — |
-| CARGO | M19 Frozen Proposed | — | — | — | — | — | — |
+| CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
 | LAGPeR | M14 Proposed | — | — | — | — | — | — |
 | LAGPeR | M15 w/o AFM (fixed subtraction) | — | — | — | — | — | — |
 | LAGPeR | M16 w/o GRL | — | — | — | — | — | — |
@@ -216,6 +216,7 @@ flowchart LR
 | L-F-PARTS | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/0722a37ae0872745ec64a9a70d5064303183a7a9/LAGPeR/M13/0e77349eec7945cead463c84ebb7197d/model.safetensors) |
 | C-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/59dc83fec6054051835d3e78c390cb5195ed39f3/CARGO/M14/5640da95b919460383ccde7a384cee48/model.safetensors) |
 | C-Z-VISA-E240 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/2445c1bd15c5de9512bcc00427846c1836bb8506/CARGO/M18/3c2bccafc5d04929bf2e31029983375e/model.safetensors) |
+| C-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/ba54aa485ee5bdc90f506a2d293226c3f655ae0c/CARGO/M19/42b9ec03de994034b8257022294aa42f/model.safetensors) |
 | L-F-NOALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/b21ed941a07ec15875fe50d487b024ee464e1f1a/LAGPeR/M17/cb30f7affb5e4dcd8a0c9e6663241950/model.safetensors) |
 
 ### 可直接複製的 Prompt
