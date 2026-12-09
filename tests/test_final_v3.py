@@ -147,6 +147,21 @@ class FinalV3(unittest.TestCase):
                 with self.assertRaises(Blocked):
                     verify_optimizer(model, None, {}, origin)
 
+    def test_publish_stages_keep_evaluation_identity(self):
+        from visa_workspace.final_v3 import operator, publish
+        source = (ROOT/"visa_workspace/final_v3/operator.py").read_text(encoding="utf-8")
+        self.assertNotIn("publish", source)
+        self.assertNotIn("publish.py", operator.evaluation_identity.__code__.co_consts)
+        with self.assertRaises(SystemExit):
+            publish.main(["download", "--id", "C-F-AFM-GRL-ALIGN", "--settings", "local.yaml"])
+        session = publish.V3Session.__new__(publish.V3Session)
+        session.local, session.key, session.row = {}, "C-F-AFM-GRL-ALIGN", {"run_id": "r"}
+        with patch("visa_workspace.final_v3.publish.read", return_value=None):
+            with self.assertRaisesRegex(Blocked, "Run Plain"):
+                publish.upload(session)
+        with patch("pathlib.Path.is_file", return_value=False):
+            with self.assertRaisesRegex(Blocked, "Upload the E120 weight"):
+                publish.sync(session)
 
 if __name__ == "__main__":
     unittest.main()
