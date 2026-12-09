@@ -38,8 +38,24 @@ def sample_input(spec=None):
 
 def embedding(spec, identity, checkpoint, public=False):
     import torch
+    if spec.get("schema") == "v1.6-v3":
+        return v3_embedding(spec, identity, checkpoint)
     from .evaluation import load_model
     model, _ = load_model(spec, identity, checkpoint, public=public, device="cpu")
+    with torch.inference_mode():
+        return model(sample_input(spec)).detach()
+
+def v3_embedding(spec, identity, checkpoint):
+    import torch
+    from safetensors.torch import load_file
+    from .final_v3.runtime import locked_model
+    from .settings import inputs, local_settings
+    _, initialization, _ = inputs(spec, local_settings())
+    model = locked_model(spec, initialization, identity["num_classes"], "cpu", 0)[0]
+    state = (load_file(str(checkpoint)) if str(checkpoint).endswith(".safetensors")
+             else torch.load(checkpoint, weights_only=True, map_location="cpu")["model"])
+    model.load_state_dict(state, strict=True)
+    model.eval()
     with torch.inference_mode():
         return model(sample_input(spec)).detach()
 
