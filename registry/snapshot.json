@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-09T04:23:09+00:00",
-  "commit": "ee48dbb0431fb73c78bf1531be6e72cf91fa3516",
+  "captured_at": "2026-12-09T12:12:08+00:00",
+  "commit": "956a46d1a6585871ec71d77f69825214cd4b6e62",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -595,13 +595,44 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 110,
-      "heartbeat_at": "2026-12-09T04:22:11+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "C-Z-AFM-GRL-ALIGN",
+        "identity": {
+          "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+          "id": "C-Z-AFM-GRL-ALIGN",
+          "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+          "num_classes": 2500,
+          "resolved_config_sha": "80d3e3a7a06db0229c5eb7d8f79db91e1867e8c39caf30ab9f38d7a128e18ef3",
+          "run_id": "42b9ec03de994034b8257022294aa42f",
+          "spec_sha": "ab1b0b810b056bcfa668de730a08356832ebb228941933346d4a36488a3e0444",
+          "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "ALL",
+          "AG",
+          "GG",
+          "AA"
+        ],
+        "run_id": "42b9ec03de994034b8257022294aa42f",
+        "spec_sha": "ab1b0b810b056bcfa668de730a08356832ebb228941933346d4a36488a3e0444",
+        "step": 24000,
+        "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+        "weight_sha": "91a70c4194afbf3f872981abf1220e56ab628287d7e6ecadfe398ca19da1f1bd"
+      },
+      "heartbeat_at": "2026-12-09T04:50:59+00:00",
       "id": "C-Z-AFM-GRL-ALIGN",
       "lease_id": "e3a06023470b42a6920fb2affde3b1c6",
       "model_id": "M19",
       "owner": "wyw211",
-      "phase": "training",
+      "phase": "evaluating_plain",
       "priority": 1,
       "run_id": "42b9ec03de994034b8257022294aa42f",
       "split_sha256": null,
@@ -712,6 +743,39 @@
       "training_machine": "95e316a90beb423d95e6483feae48ffc",
       "training_started": true
     },
+    "C-Z-VISA-E240": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 92,
+      "heartbeat_at": "2026-12-09T12:11:59+00:00",
+      "id": "C-Z-VISA-E240",
+      "lease_id": "0aeac0a39ec74b149e2b40e91ba87715",
+      "model_id": "M18",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "3c2bccafc5d04929bf2e31029983375e",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "0822dca4f24f4911815e05c3216661ef",
+      "training_started": true
+    },
     "L-F-AFM-GRL-ALIGN": {
       "blocked_reason": null,
       "code_commit": null,
@@ -728,8 +792,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 48,
-      "heartbeat_at": "2026-12-09T01:41:23+00:00",
+      "current_epoch": 58,
+      "heartbeat_at": "2026-12-09T12:09:27+00:00",
       "id": "L-F-AFM-GRL-ALIGN",
       "lease_id": "ddfb07793e9142abb5c74242012b6828",
       "model_id": "M14",
@@ -979,6 +1043,39 @@
       "training_machine": "95e316a90beb423d95e6483feae48ffc",
       "training_started": true
     },
+    "L-F-NOAFM": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 8,
+      "heartbeat_at": "2026-12-09T11:58:52+00:00",
+      "id": "L-F-NOAFM",
+      "lease_id": "9ff9283f912f4bfb8dab699213bb2985",
+      "model_id": "M15",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "2d1e6220744e4a91a6076bfc3edea594",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "7e931d1580824f38974bb9a56128236f",
+      "training_started": true
+    },
     "L-F-NOALIGN": {
       "blocked_reason": null,
       "code_commit": null,
@@ -995,13 +1092,43 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 72,
-      "heartbeat_at": "2026-12-09T04:09:34+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "L-F-NOALIGN",
+        "identity": {
+          "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+          "id": "L-F-NOALIGN",
+          "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+          "num_classes": 2708,
+          "resolved_config_sha": "ded3d45ad65d8528c4de538ae21d08533da99340dc115b1c6cb96db9018f577f",
+          "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
+          "spec_sha": "3308b8788e9e5aae6c4f7345c78cf99a68ccc5736028c9f56436fe831fc374e8",
+          "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "AG",
+          "GA",
+          "GAG"
+        ],
+        "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
+        "spec_sha": "3308b8788e9e5aae6c4f7345c78cf99a68ccc5736028c9f56436fe831fc374e8",
+        "step": 38160,
+        "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+        "weight_sha": "03e9d0d35a6379b8596d29d01534cbba54acc25890c5bb490010cb2c92e188a4"
+      },
+      "heartbeat_at": "2026-12-09T12:11:45+00:00",
       "id": "L-F-NOALIGN",
       "lease_id": "958805c049ea4776b0d535ff6314b845",
       "model_id": "M17",
       "owner": "wyw211",
-      "phase": "training",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
       "split_sha256": null,

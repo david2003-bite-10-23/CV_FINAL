@@ -1,0 +1,41 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+    "experiment_id": "L-F-NOALIGN",
+    "identity": {
+      "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "id": "L-F-NOALIGN",
+      "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "num_classes": 2708,
+      "resolved_config_sha": "ded3d45ad65d8528c4de538ae21d08533da99340dc115b1c6cb96db9018f577f",
+      "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
+      "spec_sha": "3308b8788e9e5aae6c4f7345c78cf99a68ccc5736028c9f56436fe831fc374e8",
+      "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+    },
+    "methods": [
+      "plain"
+    ],
+    "protocols": [
+      "AG",
+      "GA",
+      "GAG"
+    ],
+    "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
+    "spec_sha": "3308b8788e9e5aae6c4f7345c78cf99a68ccc5736028c9f56436fe831fc374e8",
+    "step": 38160,
+    "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+    "weight_sha": "03e9d0d35a6379b8596d29d01534cbba54acc25890c5bb490010cb2c92e188a4"
+  },
+  "sha256": {
+    "commands.md": "8c454fd2961b3ba5ff46c14c15feab4de0cb1a584480ddb66995c8352d3f9fb6",
+    "hf.json": "30a21ab538ceaf9ed40511e52909ae826bc5fd68b4de094d9b3687167c97fe6b",
+    "optimizer_groups.json": "66aab2a0b879ac85bc549d36d78fad2931decd214a3a47d89c4eeb1185f5f114",
+    "plain.json": "0b59a75f508df522b2b3e34a4b53f0264eb85348295f8e36d365724705acc01f",
+    "provenance.json": "7667dae0a3d864697193405bc132d6868bbb94602dc8c80845379a6491be5d1a",
+    "resolved.yaml": "9f68b887ba617e9107c7b702c9e88ff406a18dd4a471e23e510f718d9a53fdfc",
+    "train.jsonl": "cc9b05dacafe43d8c1d1d3202c254a9a0258eb0fe58d04f9d7c31de76c2447ae"
+  }
+}
