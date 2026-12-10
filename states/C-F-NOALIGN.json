@@ -15,7 +15,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-10T06:42:02+00:00",
+  "heartbeat_at": "2026-12-10T06:42:12+00:00",
   "id": "C-F-NOALIGN",
   "lease_id": "e710f1cdce0441bfa4a6d350ddef6f9d",
   "model_id": "M17",
@@ -25,5 +25,7 @@
   "run_id": "d48dddebc9754fadbf514b2a67103bdb",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+  "training_machine": "0822dca4f24f4911815e05c3216661ef"
 }
