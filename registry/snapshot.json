@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-10T14:17:30+00:00",
-  "commit": "55f66b2e652d47fd161a6d284f87d2e3591b5436",
+  "captured_at": "2026-12-10T16:49:11+00:00",
+  "commit": "508034a350ee7f29b6431241152db9fb8b64a949",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -1438,8 +1438,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 60,
-      "heartbeat_at": "2026-12-10T14:04:26+00:00",
+      "current_epoch": 80,
+      "heartbeat_at": "2026-12-10T16:47:15+00:00",
       "id": "L-F-NOGRL",
       "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
       "model_id": "M16",
@@ -1871,8 +1871,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 12,
-      "heartbeat_at": "2026-12-10T14:12:01+00:00",
+      "current_epoch": 66,
+      "heartbeat_at": "2026-12-10T16:45:58+00:00",
       "id": "L-Z-AFM-GRL-ALIGN",
       "lease_id": "abb295929e9748ec9792110115bb3bc8",
       "model_id": "M19",
@@ -1987,6 +1987,36 @@
       "training_head": "1c27dfd12f8a6e7783c32c07f7ebd4cb52060c51",
       "training_machine": "95e316a90beb423d95e6483feae48ffc",
       "training_started": true
+    },
+    "L-Z-VISA-E240": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": null,
+      "heartbeat_at": "2026-12-10T16:41:30+00:00",
+      "id": "L-Z-VISA-E240",
+      "lease_id": "7c86f914efd74b5daa14b7c946ae1f02",
+      "model_id": "M18",
+      "owner": "david2003-bite-10-23",
+      "phase": "preflight",
+      "priority": 1,
+      "run_id": "cb86e62a0347413c8f73134482bd8075",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120
     }
   }
 }

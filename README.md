@@ -40,10 +40,10 @@
 | M13 Parts + View-Adv (`L-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 60 | ☐ | ☐ |
+| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 80 | ☐ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
-| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 12 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 0 | ☐ | ☐ |
+| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 66 | ☐ | ☐ |
 
 ## 原始 ViSA
 
