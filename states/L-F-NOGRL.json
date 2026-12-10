@@ -1,0 +1,29 @@
+{
+  "blocked_reason": null,
+  "code_commit": null,
+  "completion_checks": {
+    "code_config": false,
+    "diagnostics_applicable": null,
+    "efficiency_canonical": false,
+    "hf_weights": false,
+    "plain": false,
+    "reproducibility": false,
+    "synced": false,
+    "training": false,
+    "verified": false,
+    "visualization": false
+  },
+  "config_sha256": null,
+  "current_epoch": null,
+  "heartbeat_at": null,
+  "id": "L-F-NOGRL",
+  "lease_id": null,
+  "model_id": "M16",
+  "owner": null,
+  "phase": "archive_pending",
+  "priority": 1,
+  "run_id": null,
+  "split_sha256": null,
+  "status": "TODO",
+  "target_epoch": 120
+}
