@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-10T06:46:32+00:00",
-  "commit": "526345570d6a71b488529adfa1565321494d7d5c",
+  "captured_at": "2026-12-10T06:53:19+00:00",
+  "commit": "908a5bc632f35531f8ba7359ce792b62c3b1237d",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -325,8 +325,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 0,
-      "heartbeat_at": "2026-12-10T06:43:06+00:00",
+      "current_epoch": 2,
+      "heartbeat_at": "2026-12-10T06:50:37+00:00",
       "id": "C-F-NOALIGN",
       "lease_id": "e710f1cdce0441bfa4a6d350ddef6f9d",
       "model_id": "M17",
@@ -1015,12 +1015,12 @@
         "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
         "weight_sha": "1dfffe1f884b284b000194f943f4d4e010dbe594387341bd132185cec1f6b41d"
       },
-      "heartbeat_at": "2026-12-09T22:51:43+00:00",
+      "heartbeat_at": "2026-12-10T06:52:47+00:00",
       "id": "L-F-AFM-GRL-ALIGN",
       "lease_id": "ddfb07793e9142abb5c74242012b6828",
       "model_id": "M14",
       "owner": "david2003-bite-10-23",
-      "phase": "evaluating_plain",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
       "split_sha256": null,
@@ -1407,8 +1407,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 4,
-      "heartbeat_at": "2026-12-10T06:33:34+00:00",
+      "current_epoch": 6,
+      "heartbeat_at": "2026-12-10T06:49:37+00:00",
       "id": "L-F-NOGRL",
       "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
       "model_id": "M16",
