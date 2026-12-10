@@ -1,9 +1,10 @@
 {
+  "heartbeat_at": "2026-12-10T21:14:18+00:00",
   "id": "EFFICIENCY-CANONICAL",
-  "lease_id": null,
+  "lease_id": "4c7d9b443390457c8185e9d4ca8d3071",
   "measured": [],
-  "owner": null,
-  "phase": "ready",
+  "owner": "wyw211",
+  "phase": "efficiency",
   "profile_sha": "4cdba83e8570cf1cc6c1a8ac1db4d665d51b1554351f7c7c0dc3b00abecdeee6",
-  "status": "TODO"
+  "status": "RUNNING"
 }
