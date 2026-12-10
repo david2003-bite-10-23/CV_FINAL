@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-10T06:01:41+00:00",
-  "commit": "a5e73259eab14f2ae92f61edee613121245f44b4",
+  "captured_at": "2026-12-10T06:46:32+00:00",
+  "commit": "526345570d6a71b488529adfa1565321494d7d5c",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -309,6 +309,39 @@
       "training_machine": "0822dca4f24f4911815e05c3216661ef",
       "training_started": true
     },
+    "C-F-NOALIGN": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 0,
+      "heartbeat_at": "2026-12-10T06:43:06+00:00",
+      "id": "C-F-NOALIGN",
+      "lease_id": "e710f1cdce0441bfa4a6d350ddef6f9d",
+      "model_id": "M17",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "d48dddebc9754fadbf514b2a67103bdb",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "0822dca4f24f4911815e05c3216661ef",
+      "training_started": true
+    },
     "C-F-NOGRL": {
       "blocked_reason": null,
       "code_commit": null,
@@ -325,13 +358,44 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 110,
-      "heartbeat_at": "2026-12-10T06:01:04+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "C-F-NOGRL",
+        "identity": {
+          "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+          "id": "C-F-NOGRL",
+          "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+          "num_classes": 2500,
+          "resolved_config_sha": "c2df80ee347cfeb4fc386111140c8dcab15a0b61d5ae17aa5c9ba7f5afea6c1a",
+          "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
+          "spec_sha": "e1946659f379ec3947ab5e9582386eeb5163833783f68ba445cb6cb8b718164a",
+          "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "ALL",
+          "AG",
+          "GG",
+          "AA"
+        ],
+        "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
+        "spec_sha": "e1946659f379ec3947ab5e9582386eeb5163833783f68ba445cb6cb8b718164a",
+        "step": 24000,
+        "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+        "weight_sha": "e1030496f197a7d62e21ffb8f3cc862c89a532697231ed33c98a40a65378b557"
+      },
+      "heartbeat_at": "2026-12-10T06:46:14+00:00",
       "id": "C-F-NOGRL",
       "lease_id": "9121dd5c984640b99e27896d7d817b23",
       "model_id": "M16",
       "owner": "wyw211",
-      "phase": "training",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
       "split_sha256": null,
@@ -1248,7 +1312,7 @@
         "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
         "weight_sha": "74ef31bfd673a1428b05f8f62fe421e9bd25c6b54f2bd23d8945f04758e473e3"
       },
-      "heartbeat_at": "2026-12-10T06:01:17+00:00",
+      "heartbeat_at": "2026-12-10T06:13:06+00:00",
       "id": "L-F-NOAFM",
       "lease_id": "9ff9283f912f4bfb8dab699213bb2985",
       "model_id": "M15",
@@ -1343,8 +1407,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 0,
-      "heartbeat_at": "2026-12-10T06:00:48+00:00",
+      "current_epoch": 4,
+      "heartbeat_at": "2026-12-10T06:33:34+00:00",
       "id": "L-F-NOGRL",
       "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
       "model_id": "M16",

@@ -1,0 +1,42 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+    "experiment_id": "C-F-NOGRL",
+    "identity": {
+      "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "id": "C-F-NOGRL",
+      "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "num_classes": 2500,
+      "resolved_config_sha": "c2df80ee347cfeb4fc386111140c8dcab15a0b61d5ae17aa5c9ba7f5afea6c1a",
+      "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
+      "spec_sha": "e1946659f379ec3947ab5e9582386eeb5163833783f68ba445cb6cb8b718164a",
+      "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+    },
+    "methods": [
+      "plain"
+    ],
+    "protocols": [
+      "ALL",
+      "AG",
+      "GG",
+      "AA"
+    ],
+    "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
+    "spec_sha": "e1946659f379ec3947ab5e9582386eeb5163833783f68ba445cb6cb8b718164a",
+    "step": 24000,
+    "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+    "weight_sha": "e1030496f197a7d62e21ffb8f3cc862c89a532697231ed33c98a40a65378b557"
+  },
+  "sha256": {
+    "commands.md": "9d57c362d50dd2f69ea29cae883d90b36999270f74a4abea9cbccdce7610367c",
+    "hf.json": "5051cc839ecb8d840b3a1288f547169d01299fa5ad4fbc6b2ff8431a5095bcc2",
+    "optimizer_groups.json": "c16fb736ef4f37d8c8bf0c8cb19acf973fbd9e16d34336fd503a97840d0f59dd",
+    "plain.json": "bec31edb00ddd999345ce5231ed2429315ccafe9db7a8fd29653f0bda06f9500",
+    "provenance.json": "8dd0112c1e9cb198f29be3a3f8f3aba286b0c64fbdb938946a587c075aac1fa0",
+    "resolved.yaml": "f5bc1177ba6ec431c32396fea14ec0efd835b403a28814efa608d7c7430b22d3",
+    "train.jsonl": "7e4255dfc9ba0b85a3c17474abaf007871c0827119a59452e9ae5a3e92db7a31"
+  }
+}
