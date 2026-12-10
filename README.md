@@ -22,7 +22,7 @@
 | M14 Proposed (`C-F-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`C-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M17 w/o Alignment (`C-F-NOALIGN`) | 否 | wyw211 | RUNNING | 2 | ☐ | ☐ |
+| M17 w/o Alignment (`C-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 
@@ -40,10 +40,10 @@
 | M13 Parts + View-Adv (`L-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 6 | ☐ | ☐ |
+| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 60 | ☐ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
-| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 是 | — | READY_FOR_USER_RUN | 0 | ☐ | ☐ |
+| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 12 | ☐ | ☐ |
 
 ## 原始 ViSA
 
@@ -123,7 +123,7 @@ flowchart LR
 | CARGO | M14 Proposed | 80.77 / 75.06 | 78.72 / 75.68 | 91.07 / 88.08 | 80.00 / 76.02 | — | — |
 | CARGO | M15 w/o AFM (fixed subtraction) | 78.53 / 73.63 | 77.66 / 74.06 | 90.18 / 87.49 | 80.00 / 74.65 | — | — |
 | CARGO | M16 w/o GRL | 79.81 / 74.73 | 78.72 / 75.63 | 90.18 / 88.10 | 80.00 / 76.42 | — | — |
-| CARGO | M17 w/o Alignment | — | — | — | — | — | — |
+| CARGO | M17 w/o Alignment | 80.13 / 75.42 | 76.60 / 75.01 | 90.18 / 88.61 | 80.00 / 76.35 | — | — |
 | CARGO | M18 Frozen ViSA PV8 | 0.00 / 0.37 | 0.00 / 0.32 | 0.00 / 0.68 | 0.00 / 0.95 | — | — |
 | CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
 | LAGPeR | M14 Proposed | — | 68.75 / 53.42 | — | — | 57.94 / 55.22 | 46.29 / 39.12 |
@@ -217,6 +217,7 @@ flowchart LR
 | C-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/59dc83fec6054051835d3e78c390cb5195ed39f3/CARGO/M14/5640da95b919460383ccde7a384cee48/model.safetensors) |
 | C-F-NOAFM | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/c71af88eece6ebf8def23d8e9f6e2e7186efd526/CARGO/M15/e0f27bbd5d104cf28b3733f92be082cf/model.safetensors) |
 | C-F-NOGRL | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/f407a9103557b73c930bac9f87d7e862acbba91d/CARGO/M16/cedaf5b0543e4cbe88d4d053c8a642a8/model.safetensors) |
+| C-F-NOALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/c1e607b52f394542551c555e14c8a51fdf6daac1/CARGO/M17/d48dddebc9754fadbf514b2a67103bdb/model.safetensors) |
 | C-Z-VISA-E240 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/2445c1bd15c5de9512bcc00427846c1836bb8506/CARGO/M18/3c2bccafc5d04929bf2e31029983375e/model.safetensors) |
 | C-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/ba54aa485ee5bdc90f506a2d293226c3f655ae0c/CARGO/M19/42b9ec03de994034b8257022294aa42f/model.safetensors) |
 | L-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/d9558897397918d0dcfb4547477b869b2ec70962/LAGPeR/M14/033082c1f10c4e4aba64c31c05ed69bb/model.safetensors) |

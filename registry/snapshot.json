@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-10T06:53:19+00:00",
-  "commit": "908a5bc632f35531f8ba7359ce792b62c3b1237d",
+  "captured_at": "2026-12-10T14:17:30+00:00",
+  "commit": "55f66b2e652d47fd161a6d284f87d2e3591b5436",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -325,13 +325,44 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 2,
-      "heartbeat_at": "2026-12-10T06:50:37+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "C-F-NOALIGN",
+        "identity": {
+          "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+          "id": "C-F-NOALIGN",
+          "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+          "num_classes": 2500,
+          "resolved_config_sha": "c2df80ee347cfeb4fc386111140c8dcab15a0b61d5ae17aa5c9ba7f5afea6c1a",
+          "run_id": "d48dddebc9754fadbf514b2a67103bdb",
+          "spec_sha": "08cb9bfd35ad4c3b5af426e295590b6e18ad5e0aaf1447816747a8ae46ed5225",
+          "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "ALL",
+          "AG",
+          "GG",
+          "AA"
+        ],
+        "run_id": "d48dddebc9754fadbf514b2a67103bdb",
+        "spec_sha": "08cb9bfd35ad4c3b5af426e295590b6e18ad5e0aaf1447816747a8ae46ed5225",
+        "step": 24000,
+        "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+        "weight_sha": "8e3edf390a2afb3a06bea9c52f28d9538d62909bc8f00284761a1d79bbb4f297"
+      },
+      "heartbeat_at": "2026-12-10T14:17:12+00:00",
       "id": "C-F-NOALIGN",
       "lease_id": "e710f1cdce0441bfa4a6d350ddef6f9d",
       "model_id": "M17",
       "owner": "wyw211",
-      "phase": "training",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "d48dddebc9754fadbf514b2a67103bdb",
       "split_sha256": null,
@@ -1384,7 +1415,7 @@
       "priority": 1,
       "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -1407,8 +1438,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 6,
-      "heartbeat_at": "2026-12-10T06:49:37+00:00",
+      "current_epoch": 60,
+      "heartbeat_at": "2026-12-10T14:04:26+00:00",
       "id": "L-F-NOGRL",
       "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
       "model_id": "M16",
@@ -1822,6 +1853,39 @@
       "target_epoch": 120,
       "training_head": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
       "training_machine": "45d9f9daae6d4aa7833fa73ae12749c6",
+      "training_started": true
+    },
+    "L-Z-AFM-GRL-ALIGN": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 12,
+      "heartbeat_at": "2026-12-10T14:12:01+00:00",
+      "id": "L-Z-AFM-GRL-ALIGN",
+      "lease_id": "abb295929e9748ec9792110115bb3bc8",
+      "model_id": "M19",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "0bcf0dc9ab4045ad89e4e8e0f86d12b1",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "0822dca4f24f4911815e05c3216661ef",
       "training_started": true
     },
     "L-Z-FULL": {
