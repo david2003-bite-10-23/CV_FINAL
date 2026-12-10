@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-10T16:49:11+00:00",
-  "commit": "508034a350ee7f29b6431241152db9fb8b64a949",
+  "captured_at": "2026-12-10T20:03:11+00:00",
+  "commit": "7ea6f01503b028b2ee137260bc33cda20613e99c",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -828,7 +828,7 @@
       "priority": 1,
       "run_id": "42b9ec03de994034b8257022294aa42f",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -992,7 +992,7 @@
       "priority": 1,
       "run_id": "3c2bccafc5d04929bf2e31029983375e",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -1438,8 +1438,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 80,
-      "heartbeat_at": "2026-12-10T16:47:15+00:00",
+      "current_epoch": 104,
+      "heartbeat_at": "2026-12-10T20:02:46+00:00",
       "id": "L-F-NOGRL",
       "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
       "model_id": "M16",
@@ -1871,13 +1871,43 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 66,
-      "heartbeat_at": "2026-12-10T16:45:58+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "L-Z-AFM-GRL-ALIGN",
+        "identity": {
+          "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+          "id": "L-Z-AFM-GRL-ALIGN",
+          "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+          "num_classes": 2708,
+          "resolved_config_sha": "9fe0da444a8494829191f5c03574e9c699d806b47ba962f281325bf55300e37b",
+          "run_id": "0bcf0dc9ab4045ad89e4e8e0f86d12b1",
+          "spec_sha": "6e73fd73af7886d11b6241845bbd2da87c3f1037c6ffce46528f86eeb4fcccfd",
+          "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "AG",
+          "GA",
+          "GAG"
+        ],
+        "run_id": "0bcf0dc9ab4045ad89e4e8e0f86d12b1",
+        "spec_sha": "6e73fd73af7886d11b6241845bbd2da87c3f1037c6ffce46528f86eeb4fcccfd",
+        "step": 38160,
+        "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+        "weight_sha": "70370bba434d615826b51411ab521c0fab955069c7d0d509710ff2d87e046ef9"
+      },
+      "heartbeat_at": "2026-12-10T20:02:54+00:00",
       "id": "L-Z-AFM-GRL-ALIGN",
       "lease_id": "abb295929e9748ec9792110115bb3bc8",
       "model_id": "M19",
       "owner": "wyw211",
-      "phase": "training",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "0bcf0dc9ab4045ad89e4e8e0f86d12b1",
       "split_sha256": null,
@@ -2004,19 +2034,22 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": null,
-      "heartbeat_at": "2026-12-10T16:41:30+00:00",
+      "current_epoch": 4,
+      "heartbeat_at": "2026-12-10T19:52:06+00:00",
       "id": "L-Z-VISA-E240",
       "lease_id": "7c86f914efd74b5daa14b7c946ae1f02",
       "model_id": "M18",
       "owner": "david2003-bite-10-23",
-      "phase": "preflight",
+      "phase": "training",
       "priority": 1,
       "run_id": "cb86e62a0347413c8f73134482bd8075",
       "split_sha256": null,
       "stale": false,
       "status": "RUNNING",
-      "target_epoch": 120
+      "target_epoch": 120,
+      "training_head": "215ca641b5d2cee4f5e305744ce2356f96c9ba37",
+      "training_machine": "b8c859e656b64136847fcadac8d40362",
+      "training_started": true
     }
   }
 }
