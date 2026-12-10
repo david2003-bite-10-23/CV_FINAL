@@ -1,0 +1,28 @@
+{
+  "data_id_count": 2708,
+  "data_image_count": 40770,
+  "dataloader_workers": 4,
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch": "2.7.1+cu128"
+  },
+  "identity": {
+    "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+    "id": "L-F-NOAFM",
+    "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+    "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+    "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+    "num_classes": 2708,
+    "resolved_config_sha": "68b1add5a57f7d507f4f0c33c3dd04be0da2f59913ea53adf50bce30ce60943b",
+    "run_id": "2d1e6220744e4a91a6076bfc3edea594",
+    "spec_sha": "19d706be7dc6537656788fdac7e6c3091635359c3f35ae90c1c1aac00bf14b5c",
+    "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+  },
+  "loaded_init_file_sha": "0ae2ca334865920a0fbec88c13d18fc022ad15d8a6d76a0e75021cd289194628",
+  "steps_per_epoch": 318,
+  "timestamp": "2026-12-09T10:52:47+00:00",
+  "total_steps": 38160
+}

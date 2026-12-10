@@ -1186,6 +1186,60 @@
   },
   {
     "anonymous_download_verified": true,
+    "bytes": 390791680,
+    "checkpoint_sha": "74ef31bfd673a1428b05f8f62fe421e9bd25c6b54f2bd23d8945f04758e473e3",
+    "code_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+    "dataset": "LAGPeR",
+    "epoch": 120,
+    "experiment_id": "L-F-NOAFM",
+    "format": "safetensors",
+    "forward_equivalence_verified": true,
+    "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+    "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+    "lock": {
+      "epoch": 120,
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "experiment_id": "L-F-NOAFM",
+      "identity": {
+        "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+        "id": "L-F-NOAFM",
+        "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+        "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+        "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+        "num_classes": 2708,
+        "resolved_config_sha": "68b1add5a57f7d507f4f0c33c3dd04be0da2f59913ea53adf50bce30ce60943b",
+        "run_id": "2d1e6220744e4a91a6076bfc3edea594",
+        "spec_sha": "19d706be7dc6537656788fdac7e6c3091635359c3f35ae90c1c1aac00bf14b5c",
+        "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+      },
+      "methods": [
+        "plain"
+      ],
+      "protocols": [
+        "AG",
+        "GA",
+        "GAG"
+      ],
+      "run_id": "2d1e6220744e4a91a6076bfc3edea594",
+      "spec_sha": "19d706be7dc6537656788fdac7e6c3091635359c3f35ae90c1c1aac00bf14b5c",
+      "step": 38160,
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "weight_sha": "74ef31bfd673a1428b05f8f62fe421e9bd25c6b54f2bd23d8945f04758e473e3"
+    },
+    "model_id": "M15",
+    "path": "LAGPeR/M15/2d1e6220744e4a91a6076bfc3edea594/model.safetensors",
+    "repo_id": "WYW211/visa-agreid",
+    "resolved_config_sha": "68b1add5a57f7d507f4f0c33c3dd04be0da2f59913ea53adf50bce30ce60943b",
+    "revision": "4ae93c8424b807cf26b9a7ce8eaa4f19df2b591e",
+    "run_id": "2d1e6220744e4a91a6076bfc3edea594",
+    "sha256": "e910e01fb3755e2e7bcdad8cc521f7ebe4804fd5d61bb1ef93999b2652c90b67",
+    "source_license": "Fine-tuned on LAGPeR (dataset terms apply). Init: PersonViT teacher E240 from huggingface.co/lakeAGI/PersonViT (tagged cc, variant unspecified). See docs/SOURCES.md.",
+    "split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+    "strict_load_verified": true,
+    "verification_timestamp": "2026-12-10T06:01:00+00:00"
+  },
+  {
+    "anonymous_download_verified": true,
     "bytes": 381472520,
     "checkpoint_sha": "03e9d0d35a6379b8596d29d01534cbba54acc25890c5bb490010cb2c92e188a4",
     "code_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
