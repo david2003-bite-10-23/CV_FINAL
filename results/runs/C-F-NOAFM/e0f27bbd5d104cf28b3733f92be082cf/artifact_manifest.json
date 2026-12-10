@@ -1,0 +1,42 @@
+{
+  "lock": {
+    "epoch": 120,
+    "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+    "experiment_id": "C-F-NOAFM",
+    "identity": {
+      "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "id": "C-F-NOAFM",
+      "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+      "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+      "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "num_classes": 2500,
+      "resolved_config_sha": "3c3038df7d3b968420f6cf9a8a459f6ed136418faeb3bd2fe772072a813bfba1",
+      "run_id": "e0f27bbd5d104cf28b3733f92be082cf",
+      "spec_sha": "3d41712644fb2d76a5dffb1786a12be55f4615ae4723937e46e764e127f55820",
+      "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+    },
+    "methods": [
+      "plain"
+    ],
+    "protocols": [
+      "ALL",
+      "AG",
+      "GG",
+      "AA"
+    ],
+    "run_id": "e0f27bbd5d104cf28b3733f92be082cf",
+    "spec_sha": "3d41712644fb2d76a5dffb1786a12be55f4615ae4723937e46e764e127f55820",
+    "step": 24000,
+    "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+    "weight_sha": "12112e1f7255970a816b65b38a5d2a7d45a7652a56934b5b4ffc3d49a3602680"
+  },
+  "sha256": {
+    "commands.md": "710332cef062ef610d49004522ad735bef0c8f8b589ff6a6392cd5a8b1793eee",
+    "hf.json": "f1d36fbfcb345e62d9e50793d96fb59ea618761f7b9ad48495a82a664100edbe",
+    "optimizer_groups.json": "d83490169cdbb2977d24740fbbcb63a03090bc9be84e6849efbc7507af75643f",
+    "plain.json": "2e4001826d32300ea2b24b3b4638246eaebbec5d9c158d95e5fc1690e9127757",
+    "provenance.json": "e2f251f567dab6aac552e589c56c8f33803106c50ea58f8aa2df0b2ad94f4262",
+    "resolved.yaml": "195d0bcc2d405eb5fae21a515ee9575198976d91684faabd1db09c476367cbb6",
+    "train.jsonl": "0bf0a0ed22e5e4a107adebc9ac665408edb765a7a94071c75212b48891d2cb6b"
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-09T16:56:37+00:00",
-  "commit": "753f44b3de6237017e8a3ddb2ad4b81d5f75e760",
+  "captured_at": "2026-12-10T02:20:08+00:00",
+  "commit": "b32c5187db98ef117dd21402e9b85156133e3d1e",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -261,15 +261,79 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 42,
-      "heartbeat_at": "2026-12-09T16:53:29+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "C-F-NOAFM",
+        "identity": {
+          "code_sha": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+          "id": "C-F-NOAFM",
+          "init_tensor_sha": "13efc6df9cde1e35a196dfc8c52176948506f6c62a29ec37cec6401f5160278a",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+          "num_classes": 2500,
+          "resolved_config_sha": "3c3038df7d3b968420f6cf9a8a459f6ed136418faeb3bd2fe772072a813bfba1",
+          "run_id": "e0f27bbd5d104cf28b3733f92be082cf",
+          "spec_sha": "3d41712644fb2d76a5dffb1786a12be55f4615ae4723937e46e764e127f55820",
+          "training_tree": "20988418c2f96780fd797705d2bc37c240a750170f55410ef5cb575e988cacfd"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "ALL",
+          "AG",
+          "GG",
+          "AA"
+        ],
+        "run_id": "e0f27bbd5d104cf28b3733f92be082cf",
+        "spec_sha": "3d41712644fb2d76a5dffb1786a12be55f4615ae4723937e46e764e127f55820",
+        "step": 24000,
+        "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+        "weight_sha": "12112e1f7255970a816b65b38a5d2a7d45a7652a56934b5b4ffc3d49a3602680"
+      },
+      "heartbeat_at": "2026-12-10T02:19:50+00:00",
       "id": "C-F-NOAFM",
       "lease_id": "33b4ce722cd64d4fa0e7e04df5a73dd8",
       "model_id": "M15",
       "owner": "wyw211",
-      "phase": "training",
+      "phase": "uploading",
       "priority": 1,
       "run_id": "e0f27bbd5d104cf28b3733f92be082cf",
+      "split_sha256": null,
+      "stale": false,
+      "status": "RUNNING",
+      "target_epoch": 120,
+      "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "training_machine": "0822dca4f24f4911815e05c3216661ef",
+      "training_started": true
+    },
+    "C-F-NOGRL": {
+      "blocked_reason": null,
+      "code_commit": null,
+      "completion_checks": {
+        "code_config": false,
+        "diagnostics_applicable": null,
+        "efficiency_canonical": false,
+        "hf_weights": false,
+        "plain": false,
+        "reproducibility": false,
+        "synced": false,
+        "training": false,
+        "verified": false,
+        "visualization": false
+      },
+      "config_sha256": null,
+      "current_epoch": 44,
+      "heartbeat_at": "2026-12-10T02:14:31+00:00",
+      "id": "C-F-NOGRL",
+      "lease_id": "9121dd5c984640b99e27896d7d817b23",
+      "model_id": "M16",
+      "owner": "wyw211",
+      "phase": "training",
+      "priority": 1,
+      "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
       "split_sha256": null,
       "stale": false,
       "status": "RUNNING",
@@ -856,13 +920,43 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 87,
-      "heartbeat_at": "2026-12-09T16:54:21+00:00",
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "dc9433d097c0ccd0abb9a306789197c476295c2516c3651172c9d95bed5235dc",
+        "experiment_id": "L-F-AFM-GRL-ALIGN",
+        "identity": {
+          "code_sha": "af149b70ea40169cb7d3b34bbee9dbb1977eb328",
+          "id": "L-F-AFM-GRL-ALIGN",
+          "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+          "num_classes": 2708,
+          "resolved_config_sha": "87b14453f24a7a40bc742f2b4f970b9a19bec5d1929bb0fd040c02c1466c1ca9",
+          "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+          "spec_sha": "de7129ddfb68b44c84fca2edc7b71ac578691c0e475740451142f90470b720bc",
+          "training_tree": "d4bf64419c075ab4269908d11d44448a2951808d7553bd82a051f1983c06a427"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "AG",
+          "GA",
+          "GAG"
+        ],
+        "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+        "spec_sha": "de7129ddfb68b44c84fca2edc7b71ac578691c0e475740451142f90470b720bc",
+        "step": 38160,
+        "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+        "weight_sha": "1dfffe1f884b284b000194f943f4d4e010dbe594387341bd132185cec1f6b41d"
+      },
+      "heartbeat_at": "2026-12-09T22:51:43+00:00",
       "id": "L-F-AFM-GRL-ALIGN",
       "lease_id": "ddfb07793e9142abb5c74242012b6828",
       "model_id": "M14",
       "owner": "david2003-bite-10-23",
-      "phase": "training",
+      "phase": "evaluating_plain",
       "priority": 1,
       "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
       "split_sha256": null,
@@ -1123,8 +1217,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 44,
-      "heartbeat_at": "2026-12-09T16:50:35+00:00",
+      "current_epoch": 94,
+      "heartbeat_at": "2026-12-10T02:17:04+00:00",
       "id": "L-F-NOAFM",
       "lease_id": "9ff9283f912f4bfb8dab699213bb2985",
       "model_id": "M15",
