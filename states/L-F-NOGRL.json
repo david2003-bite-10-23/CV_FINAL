@@ -15,7 +15,7 @@
   },
   "config_sha256": null,
   "current_epoch": null,
-  "heartbeat_at": "2026-12-10T05:59:19+00:00",
+  "heartbeat_at": "2026-12-10T05:59:31+00:00",
   "id": "L-F-NOGRL",
   "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
   "model_id": "M16",
@@ -25,5 +25,7 @@
   "run_id": "d387f3a8f072487c8ae524f939c5da1c",
   "split_sha256": null,
   "status": "RUNNING",
-  "target_epoch": 120
+  "target_epoch": 120,
+  "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+  "training_machine": "7e931d1580824f38974bb9a56128236f"
 }
