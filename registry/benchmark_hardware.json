@@ -1,1 +1,13 @@
-null
+{
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "nvidia_driver_versions": [
+      "610.88"
+    ],
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch": "2.7.1+cu128"
+  },
+  "machine": "95e316a90beb423d95e6483feae48ffc"
+}
