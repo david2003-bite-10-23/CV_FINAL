@@ -2,7 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "fa50160b30fada73c77dd497a1c2ca9da0aca42b628b8b8a0c11c54c51a9b1fc"
+      "sha256": "a50c73d71ec33defe124ecbbf3bb2b16dec30bc92b52c2fe613f7f92966581da"
     },
     {
       "file": "results/historical/v3_validation_pilots.json",
@@ -66,7 +66,7 @@
     },
     {
       "file": "report/tables/FINAL_PLAIN_RESULTS.csv",
-      "sha256": "cf1b047f677506c5012f8ef274f755470c06de7f194af1e9dcef6a0c9341cb40"
+      "sha256": "f2910a810bc3002d434afb1c416fd25809ff7a27889f5cb88cf85939a7bd9d12"
     }
   ]
 }
