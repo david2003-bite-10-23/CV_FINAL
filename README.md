@@ -40,9 +40,9 @@
 | M13 Parts + View-Adv (`L-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 104 | ☐ | ☐ |
+| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 4 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 46 | ☐ | ☐ |
 | M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 
 ## 原始 ViSA
@@ -128,7 +128,7 @@ flowchart LR
 | CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
 | LAGPeR | M14 Proposed | — | 68.75 / 53.42 | — | — | 57.94 / 55.22 | 46.29 / 39.12 |
 | LAGPeR | M15 w/o AFM (fixed subtraction) | — | 69.24 / 53.72 | — | — | 56.60 / 55.13 | 46.03 / 38.66 |
-| LAGPeR | M16 w/o GRL | — | — | — | — | — | — |
+| LAGPeR | M16 w/o GRL | — | 68.15 / 53.01 | — | — | 55.84 / 54.69 | 44.85 / 38.32 |
 | LAGPeR | M17 w/o Alignment | — | 68.98 / 54.19 | — | — | 57.68 / 55.61 | 48.03 / 40.50 |
 | LAGPeR | M18 Frozen ViSA PV8 | — | — | — | — | — | — |
 | LAGPeR | M19 Frozen Proposed | — | 26.40 / 17.15 | — | — | 20.62 / 19.41 | 7.78 / 6.53 |
@@ -222,6 +222,7 @@ flowchart LR
 | C-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/ba54aa485ee5bdc90f506a2d293226c3f655ae0c/CARGO/M19/42b9ec03de994034b8257022294aa42f/model.safetensors) |
 | L-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/d9558897397918d0dcfb4547477b869b2ec70962/LAGPeR/M14/033082c1f10c4e4aba64c31c05ed69bb/model.safetensors) |
 | L-F-NOAFM | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/4ae93c8424b807cf26b9a7ce8eaa4f19df2b591e/LAGPeR/M15/2d1e6220744e4a91a6076bfc3edea594/model.safetensors) |
+| L-F-NOGRL | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/b96bd874a89f07219aa62ea1f691b8bae070487f/LAGPeR/M16/d387f3a8f072487c8ae524f939c5da1c/model.safetensors) |
 | L-F-NOALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/b21ed941a07ec15875fe50d487b024ee464e1f1a/LAGPeR/M17/cb30f7affb5e4dcd8a0c9e6663241950/model.safetensors) |
 | L-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/9e8d8c90111e0cd3deb8ecceea6653aa68b50e72/LAGPeR/M19/0bcf0dc9ab4045ad89e4e8e0f86d12b1/model.safetensors) |
 
