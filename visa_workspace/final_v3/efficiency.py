@@ -9,6 +9,9 @@ from ..registry import Registry, now, target
 from ..settings import Blocked
 from ..spec import CONCAT_SPECS, FORMAL_MAIN, FORMAL_SPECS, ROOT, SPECS, V3_EFFICIENCY_TASK, digest, put, read, sha
 
+# Every model in the README score tables needs the same measurement, including baselines outside the v3 matrix.
+EFFICIENCY_MAIN = FORMAL_MAIN | {"C-F-PV4", "L-R0", "L-F-PV4"}
+
 
 def measure(model, checkpoint, folder):
     import torch
@@ -86,11 +89,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("status", "register", "claim", "measure"))
     parser.add_argument("--settings", type=Path)
-    parser.add_argument("--id", choices=sorted(FORMAL_MAIN))
+    parser.add_argument("--id", choices=sorted(EFFICIENCY_MAIN))
     args = parser.parse_args()
     policy = read(ROOT/"registry/v3/tasks.json")["efficiency"]
     if args.stage == "status":
-        print(f"{V3_EFFICIENCY_TASK} | {policy['status']} | {len(FORMAL_MAIN)} model slots")
+        print(f"{V3_EFFICIENCY_TASK} | {policy['status']} | {len(EFFICIENCY_MAIN)} model slots")
         return 0
     if not args.settings or not policy["owner"] or not hardware_lock():
         raise Blocked("Assign the canonical benchmark owner and hardware through the reviewed registry first")

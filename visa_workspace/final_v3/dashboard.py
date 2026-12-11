@@ -6,6 +6,7 @@ from urllib.parse import quote
 
 from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE,
                     V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, read)
+from .efficiency import EFFICIENCY_MAIN
 
 # Left out of the README only. Registry records, results, weights and report tables stay complete.
 README_HIDDEN_MODELS = frozenset({"M04", "M05", "M10", "M12", "M13", "M20"})
@@ -161,7 +162,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():
-            if spec["dataset"] != ds or k not in V3_MAIN:
+            if spec["dataset"] != ds or k not in EFFICIENCY_MAIN:
                 continue
             fact = benchmark["models"].get(k)
             label = f"{spec['model_id']} {spec['label']}"
