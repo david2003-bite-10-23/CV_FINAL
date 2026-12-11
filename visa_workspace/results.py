@@ -11,13 +11,14 @@ from urllib.parse import quote
 
 from .registry import process
 from .settings import Blocked
-from .spec import METHODS, REPRO_MODELS, ROOT, SPECS, V3_SPECS, digest, put, read, sha
+from .spec import FORMAL_SPECS, METHODS, REPRO_MODELS, ROOT, SPECS, digest, put, read, sha
 
 RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
 FILES = (*TRAIN_FILES, "frozen_parameters.json", "train.log", "plain.json", "alpha_qe.json", "test_summary.json",
          "reranking.json", "efficiency.json", "efficiency_canonical.json", "postproc_cost.json", "hf.json",
-         "verification.json", "evaluation_identity.json", "reproducibility.json", "diagnostics.json", "test_depth_cache.json")
+         "verification.json", "evaluation_identity.json", "reproducibility.json", "diagnostics.json", "test_depth_cache.json",
+         "visualization_receipt.json")
 
 def destination(spec, lock):
     return RESULTS/"runs"/spec["id"]/lock["run_id"]
@@ -40,7 +41,8 @@ def metrics_valid(rows, spec, lock, method):
         and r.get("source_kind") == "official" and r.get("verification_level") == "raw"
         and isinstance(r.get("timestamp"), str) and bool(r.get("timestamp"))
         and bool(re.fullmatch(r"[0-9a-f]{64}", str(r.get("hardware_id", ""))))
-        and r.get("postproc") == method and r.get("evaluator_sha") == lock["evaluator_sha"]
+          and r.get("postproc") == method and r.get("evaluator_sha") == lock["evaluator_sha"]
+          and ("feature_dim" not in spec or r.get("feature_dim")==spec["feature_dim"] and r.get("readout")==spec["readout"])
         and r.get("resolved_config_sha") == lock["identity"]["resolved_config_sha"]
         and r.get("checkpoint_sha") == lock["weight_sha"]
         and r.get("split_sha") == lock.get("test_split_sha") and bool(lock.get("test_split_sha"))
@@ -102,7 +104,10 @@ def verified_remote(spec, lock, folder=None, handoff=False):
     if spec["frozen"]:
         needed.add("frozen_parameters.json")
     if not handoff:
-        needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency_canonical.json reproducibility.json".split())
+        if spec.get("schema")=="v1.7-concat1536":
+            needed.update(("plain.json","efficiency_canonical.json","reproducibility.json","visualization_receipt.json"))
+        else:
+            needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency_canonical.json reproducibility.json".split())
         if spec["e6"] or spec["e7"]:
             needed.add("diagnostics.json")
     if not needed <= files.keys():
@@ -118,6 +123,8 @@ def timings(values, count):
 
 def efficiency_valid(row, lock, canonical=False):
     from .benchmarking import benchmark_workers_valid
+    if row.get("record_schema")=="canonical-1536-v1":
+        return efficiency_1536_valid(row,lock,canonical)
     if (not benchmark_workers_valid(row)
         or row.get("weights_sha") != lock["weight_sha"] or row.get("run_id") != lock["run_id"]
         or set(row.get("view", {})) != {"Aerial", "Ground"} or row.get("batch") != 1
@@ -146,6 +153,31 @@ def efficiency_valid(row, lock, canonical=False):
         expected = dict(latency_mean_ms=mean(raw), latency_median_ms=median(raw),
                         latency_stdev_ms=stdev(raw), latency_p95_ms=sorted(raw)[int(.95*(len(raw)-1))])
         if any(view.get(key) != value for key,value in expected.items()) or not 0 < view.get("gmacs", 0) == view.get("gflops", 0)/2:
+            return False
+    return True
+
+
+def efficiency_1536_valid(row,lock,canonical):
+    from .benchmarking import hardware_lock
+    from .spec import CONCAT_SPECS, V3_EFFICIENCY_TASK
+    profile=hardware_lock()
+    keys={f"{v}/B{n}" for v in ("Aerial","Ground") for n in (1,64)}
+    if not (canonical and profile and row.get("hardware")==profile and row.get("profile_sha256")==digest(profile)
+            and lock["experiment_id"] in CONCAT_SPECS and row.get("project_task")==V3_EFFICIENCY_TASK
+            and row.get("weights_sha")==lock["weight_sha"] and row.get("run_id")==lock["run_id"]
+            and row.get("feature_dim")==1536 and row.get("dtype")=="FP32" and type(row.get("num_workers")) is int
+            and row["num_workers"]==0 and row.get("warmup")==100 and row.get("samples")==500 and row.get("rounds")==5
+            and set(row.get("view",{}))==keys and row.get("unsupported_ops")
+            and re.fullmatch(r"[0-9a-f]{64}",row.get("measurement_code_sha",""))
+            and 0<row.get("params_inference_active",0)<=row.get("params_total",0)
+            and 0<row.get("params_trainable",0)<=row.get("params_total",0)):
+        return False
+    for view in row["view"].values():
+        runs=view.get("raw_ms",[])
+        if len(runs)!=5 or not all(timings(batch,500) for batch in runs) or len(view.get("telemetry",[]))!=5:
+            return False
+        if view.get("latency_median_ms")!=median(t for batch in runs for t in batch) or not (
+                math.isfinite(view.get("gflops",0)) and view["gflops"]>0):
             return False
     return True
 
@@ -482,7 +514,7 @@ def aggregate():
     formal = RESULTS/"runs"
     seen = set()
     snapshot = read(ROOT/"registry/snapshot.json", {}).get("states", {})
-    for key, spec in (SPECS | V3_SPECS).items():
+    for key, spec in (SPECS | FORMAL_SPECS).items():
         if not (formal/key).exists():
             continue
         retired = retired_runs(ROOT, key)

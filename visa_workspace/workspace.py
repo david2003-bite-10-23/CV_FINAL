@@ -157,6 +157,9 @@ def locked_weight(spec, directory, row, local, verify_train_split=True, verify_e
         if spec.get("schema") == "v1.6-v3":
             from .final_v3.operator import evaluation_identity
             lock.update(methods=["plain"], evaluator_sha=evaluation_identity())
+        elif spec.get("schema") == "v1.7-concat1536":
+            from .final_1536.operator import evaluation_identity
+            lock.update(methods=["plain"], evaluator_sha=evaluation_identity())
         if current_train and train["sha256"] != current_train["sha256"]:
             raise Blocked("Local dataset differs from the original E120 training split")
         fixed = row.get("final_allowlist")
@@ -177,7 +180,11 @@ def locked_weight(spec, directory, row, local, verify_train_split=True, verify_e
     if not record:
         raise Blocked("Missing local E120 and a verified, public HF artifact for this run")
     lock = record["lock"]
-    if lock != row.get("final_allowlist") or (verify_evaluator and lock["evaluator_sha"] != evaluator_sha()):
+    expected_evaluator=evaluator_sha()
+    if spec.get("schema")=="v1.7-concat1536" and verify_evaluator:
+        from .final_1536.operator import evaluation_identity
+        expected_evaluator=evaluation_identity()
+    if lock != row.get("final_allowlist") or (verify_evaluator and lock["evaluator_sha"] != expected_evaluator):
         raise Blocked("Public weight does not match the published E120 evaluation lock")
     if current_train and current_train["sha256"] != lock["identity"]["manifest_sha"]:
         raise Blocked("Cross-machine training split fingerprint differs")

@@ -7,7 +7,7 @@ from uuid import uuid4
 from ..benchmarking import conditions, hardware_lock, hardware_profile
 from ..registry import Registry, now, target
 from ..settings import Blocked
-from ..spec import ROOT, SPECS, V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, digest, put, read, sha
+from ..spec import CONCAT_SPECS, FORMAL_MAIN, FORMAL_SPECS, ROOT, SPECS, V3_EFFICIENCY_TASK, digest, put, read, sha
 
 
 def measure(model, checkpoint, folder):
@@ -86,11 +86,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=("status", "register", "claim", "measure"))
     parser.add_argument("--settings", type=Path)
-    parser.add_argument("--id", choices=sorted(V3_MAIN))
+    parser.add_argument("--id", choices=sorted(FORMAL_MAIN))
     args = parser.parse_args()
     policy = read(ROOT/"registry/v3/tasks.json")["efficiency"]
     if args.stage == "status":
-        print(f"{V3_EFFICIENCY_TASK} | {policy['status']} | {len(V3_MAIN)} model slots")
+        print(f"{V3_EFFICIENCY_TASK} | {policy['status']} | {len(FORMAL_MAIN)} model slots")
         return 0
     if not args.settings or not policy["owner"] or not hardware_lock():
         raise Blocked("Assign the canonical benchmark owner and hardware through the reviewed registry first")
@@ -135,11 +135,15 @@ def main():
         if not row.get("final_allowlist") or row.get("current_epoch") != 120:
             raise Blocked("This model has no fixed E120 for measurement")
         key = args.id
-        spec = V3_SPECS[key] if key in V3_SPECS else SPECS[key]
+        spec = FORMAL_SPECS[key] if key in FORMAL_SPECS else SPECS[key]
         folder = folder_for(local, key, row["run_id"])
         cp, lock, _, public = locked_weight(spec, folder, row, local,
                                            verify_train_split=False, verify_evaluator=False)
-        if key in V3_SPECS:
+        if key in CONCAT_SPECS:
+            from ..final_1536.operator import evaluation_identity, idle_gpu
+            from ..final_1536.runtime import locked_model
+            idle_gpu()
+        if key in FORMAL_SPECS:
             if lock["evaluator_sha"] != evaluation_identity():
                 raise Blocked("Published v3 measurement code and audit checkout differ")
             _, initial, _ = inputs(spec, local)
@@ -156,7 +160,16 @@ def main():
         out = ROOT/".local"/"v3-efficiency"/key/uuid4().hex
         out.mkdir(parents=True)
         print(f"Measurement evidence | {out}", flush=True)
-        measure(model, cp, out)
+        raw=measure(model, cp, out)
+        if key in CONCAT_SPECS:
+            from ..benchmarking import publish_measurement, published_measurement
+            if not published_measurement(spec,lock):
+                views={name:dict(row,latency_median_ms=row["median_ms"]) for name,row in raw.pop("views").items()}
+                raw.update(record_schema="canonical-1536-v1",canonical=True,run_id=lock["run_id"],weights_sha=lock["weight_sha"],
+                           inference_sha=sha(cp),feature_dim=1536,profile_sha256=digest(profile),
+                           measurement_code_sha=sha(__file__),view=views)
+                put(out/"efficiency_canonical.json",raw)
+                publish_measurement(spec,lock,raw)
     return 0
 
 

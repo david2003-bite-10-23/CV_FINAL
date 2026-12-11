@@ -104,6 +104,19 @@ for prefix, steps in (("C", 200), ("L", 318)):
 V3_BASELINES = ("C-R0", "C-F-PV8", OFFICIAL_TOP3, "L-F-PV8")
 V3_MAIN = frozenset((*V3_BASELINES, *V3_SPECS))
 
+# Separate IDs keep historical registry, checkpoint and weight digests intact.
+CONCAT_SPECS = {}
+for prefix in ("C", "L"):
+    key = f"{prefix}-F-1536-FULL"
+    old = V3_SPECS[f"{prefix}-F-AFM-GRL-ALIGN"]
+    donor = SPECS[f"{prefix}-F-PV8"]
+    CONCAT_SPECS[key] = dict(old, id=key, model_id="M20", label="Proposed 1536D", schema="v1.7-concat1536",
+        group=f"{prefix}-FORMAL-1536", experts=donor["experts"], expert_top_k=donor["expert_top_k"],
+        graph_top_k=donor["graph_top_k"], prompt_length=donor["prompt_length"],
+        readout="native_post_bn_concat_1536", feature_dim=1536, triplet_norm_feat=False)
+FORMAL_SPECS = V3_SPECS | CONCAT_SPECS
+FORMAL_MAIN = V3_MAIN | CONCAT_SPECS.keys()
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()

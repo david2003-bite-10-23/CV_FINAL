@@ -8,7 +8,7 @@ import sys
 
 from ..registry import Registry, target
 from ..settings import Blocked
-from ..spec import V3_SPECS, read
+from ..spec import FORMAL_SPECS, V3_SPECS, read
 from ..workspace import Session, folder_for
 
 
@@ -18,7 +18,7 @@ class V3Session(Session):
     def __init__(self, local, key):
         url, self.owner = target(local)
         self.registry = Registry(url)
-        self.local, self.key, self.spec = local, key, V3_SPECS[key]
+        self.local, self.key, self.spec = local, key, FORMAL_SPECS[key]
         self.row = self.registry.snapshot(include_v3=True)[1].get(key, {})
         if self.row.get("status") != "RUNNING" or self.row.get("owner") != self.owner or not self.row.get("lease_id"):
             raise Blocked("An owned v3 lease is required")

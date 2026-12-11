@@ -104,16 +104,23 @@ class SyncLoader(DataLoader):
 def device_writer():
     path = ROOT / ".local" / "gpu_writer.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
+    windows = os.name=="nt"
+    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY
+    if windows:
+        flags |= os.O_TEMPORARY | os.O_NOINHERIT
     try:
-        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError as exc:
+        fd = os.open(path, flags)
+    except (FileExistsError,PermissionError) as exc:
+        if not path.exists():
+            raise
         raise Blocked("Local workspace GPU writer lock is occupied") from exc
     try:
         os.write(fd, str(os.getpid()).encode())
         yield
     finally:
         os.close(fd)
-        path.unlink()
+        if not windows:
+            path.unlink()
 
 def add_log(path, row):
     import json
@@ -312,7 +319,7 @@ def trial(trainer, folder):
     records = []
     torch.cuda.reset_peak_memory_stats()
     applied = []
-    versioned = trainer.spec.get("schema") == "v1.6-v3"
+    versioned = trainer.spec.get("schema") in ("v1.6-v3", "v1.7-concat1536")
     hook = trainer.optimizer.register_step_post_hook(lambda *_: applied.append(True)) if versioned else nullcontext()
     with hook, EventStorage(0) as storage:
         for i in range(12):
@@ -355,17 +362,22 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     if spec["id"] == JX747:
         raise Blocked(f"{JX747} is archived for historical evaluation and is closed to training")
     resolve_config, trainer_class = resolved, Trainer
-    if spec.get("schema") == "v1.6-v3":
-        from .final_v3.gates import require_ready
+    schema = spec.get("schema")
+    if schema in ("v1.6-v3", "v1.7-concat1536"):
         from .final_v3.runtime import v3_resolved
-        from .final_v3.trainer import V3Trainer
+        if schema=="v1.7-concat1536":
+            from .final_1536.gates import require_ready
+            from .final_1536.runtime import ConcatTrainer as VersionedTrainer
+        else:
+            from .final_v3.gates import require_ready
+            from .final_v3.trainer import V3Trainer as VersionedTrainer
 
         if smoke:
             raise Blocked("Use the isolated v3 runtime smoke entry point")
         require_ready(spec)
         if not (run_id and training_head and heartbeat):
             raise Blocked("The v3 worker requires its confirmed canonical lease and pinned revision")
-        resolve_config, trainer_class = v3_resolved, V3Trainer
+        resolve_config, trainer_class = v3_resolved, VersionedTrainer
     require_cuda()
     if progress:
         progress("message", message="檢查訓練資料與初始化權重")
@@ -415,8 +427,9 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
                             data_image_count=manifest["images"], data_id_count=manifest["identities"],
                             loaded_init_file_sha=sha(weight), steps_per_epoch=steps, total_steps=120*steps, dataloader_workers=workers,
                             timestamp=now()))
-    command = (f"python -m visa_workspace.final_v3.operator train --id {spec['id']} --settings local.yaml"
-               if spec.get("schema") == "v1.6-v3" else f"python scripts/workspace.py run --id {spec['id']}")
+    package = {"v1.6-v3":"final_v3", "v1.7-concat1536":"final_1536"}.get(schema)
+    command = (f"python -m visa_workspace.{package}.operator train --id {spec['id']} --settings local.yaml"
+               if package else f"python scripts/workspace.py run --id {spec['id']}")
     (folder / "commands.md").write_text(f"# {spec['id']}\n\n`{command}`\n", encoding="utf-8")
     with device_writer():
         proof = read(folder / "preflight.json", {})

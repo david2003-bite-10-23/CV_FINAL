@@ -7,6 +7,7 @@ CARGO,C-F-NOGRL,—,—,—,—
 CARGO,C-F-NOALIGN,—,—,—,—
 CARGO,C-Z-VISA-E240,—,—,—,—
 CARGO,C-Z-AFM-GRL-ALIGN,—,—,—,—
+CARGO,C-F-1536-FULL,—,—,—,—
 LAGPeR,L-F-PV8,—,—,—,—
 LAGPeR,L-R0-OFFICIAL,—,—,—,—
 LAGPeR,L-F-AFM-GRL-ALIGN,—,—,—,—
@@ -15,3 +16,4 @@ LAGPeR,L-F-NOGRL,—,—,—,—
 LAGPeR,L-F-NOALIGN,—,—,—,—
 LAGPeR,L-Z-VISA-E240,—,—,—,—
 LAGPeR,L-Z-AFM-GRL-ALIGN,—,—,—,—
+LAGPeR,L-F-1536-FULL,—,—,—,—

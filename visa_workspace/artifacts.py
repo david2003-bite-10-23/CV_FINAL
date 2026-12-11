@@ -36,21 +36,24 @@ def sample_input(spec=None):
         batch.update(pilot_depth=depth, pilot_mask=mask)
     return batch
 
-def embedding(spec, identity, checkpoint, public=False):
+def embedding(spec, identity, checkpoint, public=False, local=None):
     import torch
-    if spec.get("schema") == "v1.6-v3":
-        return v3_embedding(spec, identity, checkpoint)
+    if spec.get("schema") in ("v1.6-v3","v1.7-concat1536"):
+        return v3_embedding(spec, identity, checkpoint, local)
     from .evaluation import load_model
     model, _ = load_model(spec, identity, checkpoint, public=public, device="cpu")
     with torch.inference_mode():
         return model(sample_input(spec)).detach()
 
-def v3_embedding(spec, identity, checkpoint):
+def v3_embedding(spec, identity, checkpoint, local=None):
     import torch
     from safetensors.torch import load_file
-    from .final_v3.runtime import locked_model
+    if spec.get("schema")=="v1.7-concat1536":
+        from .final_1536.runtime import locked_model
+    else:
+        from .final_v3.runtime import locked_model
     from .settings import inputs, local_settings
-    _, initialization, _ = inputs(spec, local_settings())
+    _, initialization, _ = inputs(spec, local if local is not None else local_settings())
     model = locked_model(spec, initialization, identity["num_classes"], "cpu", 0)[0]
     state = (load_file(str(checkpoint)) if str(checkpoint).endswith(".safetensors")
              else torch.load(checkpoint, weights_only=True, map_location="cpu")["model"])
@@ -75,7 +78,7 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
     info = api.model_info(repo_id, token=False)
     if info.private or info.gated:
         raise Blocked("HF destination must allow anonymous downloads")
-    previous = embedding(spec, lock["identity"], checkpoint)
+    previous = embedding(spec, lock["identity"], checkpoint, local=local)
     with TemporaryDirectory() as temp:
         filename = Path(temp)/"model.safetensors"
         tensors = torch.load(checkpoint, weights_only=True, map_location="cpu")["model"]
@@ -84,7 +87,7 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
         expected = sha(filename)
         if current and (current.get("lock") != lock or current.get("sha256") != expected):
             raise Blocked("A storage move must preserve the verified run and inference bytes")
-        result = embedding(spec, lock["identity"], filename, public=True)
+        result = embedding(spec, lock["identity"], filename, public=True, local=local)
         torch.testing.assert_close(previous, result, rtol=0, atol=0)
         target = f"{spec['dataset']}/{spec['model_id']}/{lock['run_id']}/model.safetensors"
         pulse(force=True)
@@ -107,7 +110,7 @@ def upload(spec, local, folder, checkpoint, lock, pulse):
                       verification_timestamp=now(), lock=lock)
         with TemporaryDirectory() as anonymous:
             restored = download(record, cache=anonymous)
-            torch.testing.assert_close(previous, embedding(spec, lock["identity"], restored, public=True), rtol=0, atol=0)
+            torch.testing.assert_close(previous, embedding(spec, lock["identity"], restored, public=True, local=local), rtol=0, atol=0)
         record.update(anonymous_download_verified=True, strict_load_verified=True, forward_equivalence_verified=True)
         if current and current != record:
             put(folder/"hf_history"/f"{current['revision']}.json", current)

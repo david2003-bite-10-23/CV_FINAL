@@ -281,14 +281,14 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(console.error, "BLOCKED: checkpoint mismatch")
 
     def test_matrix_matches_committed_specs(self):
-        from visa_workspace.spec import V3_SPECS
+        from visa_workspace.spec import FORMAL_SPECS
         self.assertEqual(len(SPECS),22)
         self.assertEqual(sum(s["dataset"] == "LAGPeR" for s in SPECS.values()),12)
         self.assertEqual({s["id"] for s in SPECS.values() if s["expert_top_k"] == 3},{"L-R0-OFFICIAL"})
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
         self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),228)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
-        self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS) | set(V3_SPECS))
+        self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS) | set(FORMAL_SPECS))
         for key,spec in SPECS.items():
             self.assertEqual(read(ROOT/"registry/experiments"/f"{key}.json"),spec)
             self.assertEqual(read(ROOT/"experiments"/spec["dataset"]/spec["model_id"]/"experiment.yaml"),spec)
