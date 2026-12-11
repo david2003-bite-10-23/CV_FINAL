@@ -3,11 +3,11 @@ import csv
 from pathlib import Path
 import re
 
-from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE, V3_BASELINES,
+from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE,
                     V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, read)
 
 # Left out of the README only. Registry records, results, weights and report tables stay complete.
-README_HIDDEN_MODELS = frozenset({"M04", "M05", "M10", "M13", "M20"})
+README_HIDDEN_MODELS = frozenset({"M04", "M05", "M10", "M12", "M13", "M20"})
 
 
 EFFICIENCY_SOURCE = "results/efficiency_v3.json"
@@ -35,6 +35,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     staged = read(root/"registry/v3/tasks.json")
     policies = staged["models"]
     active = {**{k: v for k,v in SPECS.items() if k not in ARCHIVED_FROM_ACTIVE}, **V3_SPECS}
+    active = dict(sorted(active.items(), key=lambda item: (item[1]["dataset"], item[1]["model_id"])))
     shown = {k for k, v in active.items() if v["model_id"] not in README_HIDDEN_MODELS}
     metrics = metrics if metrics is not None else csv_rows(root/"results/MASTER_RESULTS.csv")
     benchmark = read(root/EFFICIENCY_SOURCE)
@@ -110,7 +111,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
 
     for ds in PROTOCOLS:
         ids = [k for k in V3_SPECS if active[k]["dataset"] == ds]
-        history_ids = [k for k in dict.fromkeys((*V3_BASELINES, *active))
+        history_ids = [k for k in active
                        if k not in V3_SPECS and active[k]["dataset"] == ds
                        and any((k, p) in score for p in PROTOCOLS[ds])]
         historical_table.extend([ds, f"[{r['label']}]({r['source']})", *[r["values"].get(p, "—") for p in columns]]
@@ -164,7 +165,8 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
              "", "### 權重", ""]
     from urllib.parse import quote
     text += [table(("實驗","E120"), [[r["experiment_id"], f'[固定版本](https://huggingface.co/{r["repo_id"]}/resolve/'
-                      f'{r["revision"]}/{quote(r["path"], safe="/")})'] for r in weights if r["experiment_id"] in shown])]
+                      f'{r["revision"]}/{quote(r["path"], safe="/")})'] for r in sorted((w for w in weights if w["experiment_id"] in shown),
+                                      key=lambda w: list(active).index(w["experiment_id"]))])]
     text += ["", "### 可直接複製的 Prompt", "", "```text",
              "閱讀 README、正式報告與來源紀錄。依資料集整理原版 ViSA、Proposed、消融和 Frozen 的 Plain 結果，保留原始協議並標註缺項。",
              "```", ""]
