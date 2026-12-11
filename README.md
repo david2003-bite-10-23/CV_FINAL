@@ -6,17 +6,7 @@
 
 ## 正式訓練 Checklist
 
-沿用既有認領與訓練進度。新版可認領條件見下節；歷史 Frozen ViSA 仍遵循[正規化 Triplet 修訂](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。
-
-### 正式 1536D 訓練認領
-
-本版採用 Global／Local post-BN 1536D 串接。開放狀態由已審核的實體 batch 證據與遠端 registry 決定。
-[設定、認領、前置驗收與續訓指令](docs/FINAL_1536_OPERATIONS.md)
-
-| 資料集 | 實驗 ID | 方法 | 負責人 | 狀態 | Epoch／維度 | Code ref | 認領入口 | 正式結果 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CARGO | C-F-1536-FULL | Proposed 1536D | — | BLOCKED | 0/120 · 1536D | main / 固定 training commit | — | — |
-| LAGPeR | L-F-1536-FULL | Proposed 1536D | — | BLOCKED | 0/120 · 1536D | main / 固定 training commit | — | — |
+M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。
 
 ### CARGO
 
@@ -25,17 +15,12 @@
 | M01 JX8 (`C-R0`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M02 PV8 (`C-F-PV8`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M03 PV4 (`C-F-PV4`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M04 E6 SRCPS (`C-F-E6`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M05 P04 DMGF V2 (`C-F-E7`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M10 PV4 Asym 6/2/2 (`C-F-PV622`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M13 Parts + View-Adv (`C-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`C-F-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`C-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M17 w/o Alignment (`C-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M20 Proposed 1536D (`C-F-1536-FULL`) | 否 | — | BLOCKED | 0 | ☐ | ☐ |
 
 ### LAGPeR
 
@@ -44,18 +29,14 @@
 | M01 JX8 (`L-R0`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M02 PV8 (`L-F-PV8`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M03 PV4 (`L-F-PV4`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M04 E6 SRCPS (`L-F-E6`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M05 P04 DMGF V2 (`L-F-E7`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M12 PersonViT Asym 7/4/7 (`L-F-PV747`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M13 Parts + View-Adv (`L-F-PARTS`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 48 | ☐ | ☐ |
 | M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M20 Proposed 1536D (`L-F-1536-FULL`) | 否 | — | BLOCKED | 0 | ☐ | ☐ |
 
 ## 原始 ViSA
 
@@ -89,22 +70,16 @@ flowchart LR
  H --> M[跨域 Mapper]
  M --> F["F：pre-BN 768d"]
  H --> D[Intra Loss]
- H --> R[GRL]
- A --> V[View CE]
+ H --> R[GRL 與 View CE]
  F --> C[跨域 GCPA]
- H --> L[原版 PV8 ETGM 與 DLFM]
- F --> B[Global BNNeck]
- L --> N[Local BNNeck]
- B --> J[1536D 串接與 L2]
- N --> J
- J --> P[Plain cosine]
+ F --> P[Plain cosine]
 ```
 
-CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生配置。D2 Pilot 的 pair loss 不納入正式方法。
+最終 V 保留一般 View CE。移除 AFM 的組別恢復原版固定減法，移除 Alignment 的組別以 H 檢索。
 
 ## 固定訓練條件
 
-120 epochs，SGD，cosine，warmup 2,000，seed 0，AC 與 AMP 強制開啟。CARGO B256／200 steps，LAGPeR B128／318 steps。可訓練的 PersonViT encoder 與 View Tokens 用 0.0016，AFM、GRL、Mapper 與 ReID heads 用 0.008。固定 E120 後評估完整官方測試集。正式方法的檢索輸出為 1536D post-BN concat。
+120 epochs，SGD，cosine，warmup 2,000，seed 0，AC 與 AMP 強制開啟。CARGO B256／200 steps，LAGPeR B128／318 steps。可訓練的 PersonViT encoder 與 View Tokens 用 0.0016，AFM、GRL、Mapper 與 ReID heads 用 0.008。固定 E120 後評估完整官方測試集。新方法輸出 pre-BN 768d，原 ViSA 沿用 native readout。
 
 ## Main results
 
@@ -118,30 +93,12 @@ CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生
 | CARGO | M01 JX8 | 68.91 / 64.59 | 69.15 / 68.16 | 85.71 / 82.02 | 77.50 / 66.99 | — | — |
 | CARGO | M02 PV8 | 74.36 / 69.31 | 76.60 / 72.38 | 88.39 / 84.95 | 85.00 / 71.22 | — | — |
 | CARGO | M03 PV4 | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 | — | — |
-| CARGO | M04 E6 SRCPS | 72.76 / 68.55 | 74.47 / 71.74 | 87.50 / 83.85 | 82.50 / 69.22 | — | — |
-| CARGO | M05 P04 DMGF V2 | 73.40 / 68.80 | 74.47 / 71.35 | 88.39 / 84.28 | 85.00 / 70.17 | — | — |
-| CARGO | M10 PV4 Asym 6/2/2 | 74.68 / 69.55 | 74.47 / 72.87 | 88.39 / 84.71 | 85.00 / 71.87 | — | — |
-| CARGO | M13 Parts + View-Adv | 78.85 / 72.35 | 77.66 / 73.62 | 86.61 / 83.91 | 75.00 / 74.19 | — | — |
-| CARGO | M14 Proposed | 80.77 / 75.06 | 78.72 / 75.68 | 91.07 / 88.08 | 80.00 / 76.02 | — | — |
-| CARGO | M15 w/o AFM (fixed subtraction) | 78.53 / 73.63 | 77.66 / 74.06 | 90.18 / 87.49 | 80.00 / 74.65 | — | — |
-| CARGO | M16 w/o GRL | 79.81 / 74.73 | 78.72 / 75.63 | 90.18 / 88.10 | 80.00 / 76.42 | — | — |
-| CARGO | M17 w/o Alignment | 80.13 / 75.42 | 76.60 / 75.01 | 90.18 / 88.61 | 80.00 / 76.35 | — | — |
-| CARGO | M18 Frozen ViSA PV8 | 0.00 / 0.37 | 0.00 / 0.32 | 0.00 / 0.68 | 0.00 / 0.95 | — | — |
-| CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
 | LAGPeR | [ViSA published（Table 4）](https://arxiv.org/html/2605.18192v1) | — | 41.37 / 30.42 | — | — | 35.06 / 33.59 | 25.61 / 20.31 |
 | LAGPeR | M00 Official JX8 Top-3 | — | 40.64 / 29.49 | — | — | 33.95 / 32.52 | 22.52 / 18.19 |
 | LAGPeR | M02 PV8 | — | 68.78 / 54.13 | — | — | 57.09 / 55.99 | 47.21 / 40.04 |
 | LAGPeR | M01 JX8 | — | 39.63 / 29.05 | — | — | 34.01 / 32.42 | 22.72 / 18.30 |
 | LAGPeR | M03 PV4 | — | 69.30 / 54.10 | — | — | 57.94 / 56.40 | 47.01 / 40.06 |
-| LAGPeR | M04 E6 SRCPS | — | 69.73 / 54.10 | — | — | 57.94 / 56.38 | 47.05 / 40.00 |
-| LAGPeR | M05 P04 DMGF V2 | — | 69.24 / 54.14 | — | — | 57.75 / 56.36 | 46.65 / 39.98 |
 | LAGPeR | M12 PersonViT Asym 7/4/7 | — | 69.47 / 54.08 | — | — | 57.91 / 56.33 | 47.05 / 39.99 |
-| LAGPeR | M13 Parts + View-Adv | — | 69.73 / 55.15 | — | — | 58.80 / 56.88 | 48.88 / 41.77 |
-| LAGPeR | M14 Proposed | — | 68.75 / 53.42 | — | — | 57.94 / 55.22 | 46.29 / 39.12 |
-| LAGPeR | M15 w/o AFM (fixed subtraction) | — | 69.24 / 53.72 | — | — | 56.60 / 55.13 | 46.03 / 38.66 |
-| LAGPeR | M16 w/o GRL | — | 68.15 / 53.01 | — | — | 55.84 / 54.69 | 44.85 / 38.32 |
-| LAGPeR | M17 w/o Alignment | — | 68.98 / 54.19 | — | — | 57.68 / 55.61 | 48.03 / 40.50 |
-| LAGPeR | M19 Frozen Proposed | — | 26.40 / 17.15 | — | — | 20.62 / 19.41 | 7.78 / 6.53 |
 
 ### 新版正式 Plain
 
@@ -149,12 +106,20 @@ CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生
 
 | 資料集 | 模型 | ALL | AG | GG | AA | GA | GAG |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CARGO | M20 Proposed 1536D | — | — | — | — | — | — |
-| LAGPeR | M20 Proposed 1536D | — | — | — | — | — | — |
+| CARGO | M14 Proposed | 80.77 / 75.06 | 78.72 / 75.68 | 91.07 / 88.08 | 80.00 / 76.02 | — | — |
+| CARGO | M15 w/o AFM (fixed subtraction) | 78.53 / 73.63 | 77.66 / 74.06 | 90.18 / 87.49 | 80.00 / 74.65 | — | — |
+| CARGO | M16 w/o GRL | 79.81 / 74.73 | 78.72 / 75.63 | 90.18 / 88.10 | 80.00 / 76.42 | — | — |
+| CARGO | M17 w/o Alignment | 80.13 / 75.42 | 76.60 / 75.01 | 90.18 / 88.61 | 80.00 / 76.35 | — | — |
+| CARGO | M18 Frozen ViSA PV8 | 0.00 / 0.37 | 0.00 / 0.32 | 0.00 / 0.68 | 0.00 / 0.95 | — | — |
+| CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
+| LAGPeR | M14 Proposed | — | 68.75 / 53.42 | — | — | 57.94 / 55.22 | 46.29 / 39.12 |
+| LAGPeR | M15 w/o AFM (fixed subtraction) | — | 69.24 / 53.72 | — | — | 56.60 / 55.13 | 46.03 / 38.66 |
+| LAGPeR | M16 w/o GRL | — | 68.15 / 53.01 | — | — | 55.84 / 54.69 | 44.85 / 38.32 |
+| LAGPeR | M17 w/o Alignment | — | 68.98 / 54.19 | — | — | 57.68 / 55.61 | 48.03 / 40.50 |
+| LAGPeR | M18 Frozen ViSA PV8 | — | — | — | — | — | — |
+| LAGPeR | M19 Frozen Proposed | — | 26.40 / 17.15 | — | — | 20.62 / 19.41 | 7.78 / 6.53 |
 
 ## 三模組消融
-
-歷史 v3 實驗。1536D 本次只發布 Full。
 
 | 資料集 | 實驗 | 變體 | 驗收 |
 | --- | --- | --- | --- |
@@ -169,8 +134,6 @@ CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生
 
 ## Frozen 比較
 
-歷史 v3 實驗。
-
 | 資料集 | 實驗 | 變體 | 驗收 |
 | --- | --- | --- | --- |
 | CARGO | C-Z-VISA-E240 | Frozen ViSA PV8 | READY_FOR_USER_RUN |
@@ -184,41 +147,40 @@ CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生
 
 ## 獨立 Efficiency Table
 
-沿用 `EFFICIENCY-CANONICAL` 的既有負責人和共用硬體設定。
-集中測量 Params／GFLOPs／Latency，分列 trainable、inference-active、throughput 與峰值顯存。
+`EFFICIENCY-CANONICAL`，NVIDIA GeForce RTX 5070 Ti 單機集中量測，FP32、256×128。參數單位為百萬，推論參數只計前向實際用到的部分。GFLOPs 為單張影像，MAC×2。延遲為單張中位數，吞吐與峰值顯存為 batch 64。A／G 為 Aerial／Ground。
+
+單張延遲波動較大，速度比較以 batch 64 吞吐為準。 [量測數據](results/efficiency_v3.json)
 
 ### CARGO 效能
 
-| 資料集 | 實驗 | 視角 | Params | GFLOPs | Latency ms |
-| --- | --- | --- | --- | --- | --- |
-| CARGO | C-R0 | — | — | — | — |
-| CARGO | C-F-PV8 | — | — | — | — |
-| CARGO | C-F-AFM-GRL-ALIGN | — | — | — | — |
-| CARGO | C-F-NOAFM | — | — | — | — |
-| CARGO | C-F-NOGRL | — | — | — | — |
-| CARGO | C-F-NOALIGN | — | — | — | — |
-| CARGO | C-Z-VISA-E240 | — | — | — | — |
-| CARGO | C-Z-AFM-GRL-ALIGN | — | — | — | — |
-| CARGO | C-F-1536-FULL | — | — | — | — |
+| 模型 | 總參數 | 可訓練 | 推論參數 | GFLOPs | 延遲 ms（A / G） | 吞吐 img/s（A / G） | 峰值顯存 MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M01 JX8 | 275.62 | 275.62 | 143.22 | 42.06 | 14.87 / 19.05 | 151.4 / 153.0 | 2486 |
+| M02 PV8 | 275.62 | 275.62 | 157.42 | 42.06 | 13.83 / 13.77 | 155.3 / 155.0 | 2486 |
+| M14 Proposed | 97.49 | 97.48 | 86.36 | 37.92 | 8.20 / 8.41 | 201.8 / 201.8 | 996 |
+| M15 w/o AFM (fixed subtraction) | 97.34 | 97.34 | 86.21 | 37.92 | 6.26 / 6.35 | 203.5 / 203.5 | 995 |
+| M16 w/o GRL | 97.29 | 97.29 | 86.36 | 37.92 | 8.38 / 8.35 | 201.9 / 201.9 | 995 |
+| M17 w/o Alignment | 95.17 | 95.17 | 85.96 | 37.92 | 8.10 / 8.07 | 202.6 / 202.3 | 987 |
+| M18 Frozen ViSA PV8 | 275.62 | 182.72 | 136.12 | 42.06 | 14.72 / 15.09 | 152.2 / 150.2 | 2486 |
+| M19 Frozen Proposed | 97.49 | 4.59 | 86.36 | 37.92 | 9.01 / 8.48 | 202.3 / 202.4 | 996 |
 
 ### LAGPeR 效能
 
-| 資料集 | 實驗 | 視角 | Params | GFLOPs | Latency ms |
-| --- | --- | --- | --- | --- | --- |
-| LAGPeR | L-F-PV8 | — | — | — | — |
-| LAGPeR | L-R0-OFFICIAL | — | — | — | — |
-| LAGPeR | L-F-AFM-GRL-ALIGN | — | — | — | — |
-| LAGPeR | L-F-NOAFM | — | — | — | — |
-| LAGPeR | L-F-NOGRL | — | — | — | — |
-| LAGPeR | L-F-NOALIGN | — | — | — | — |
-| LAGPeR | L-Z-VISA-E240 | — | — | — | — |
-| LAGPeR | L-Z-AFM-GRL-ALIGN | — | — | — | — |
-| LAGPeR | L-F-1536-FULL | — | — | — | — |
+| 模型 | 總參數 | 可訓練 | 推論參數 | GFLOPs | 延遲 ms（A / G） | 吞吐 img/s（A / G） | 峰值顯存 MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M02 PV8 | 275.85 | 275.85 | 150.30 | 47.90 | 13.51 / 14.01 | 144.8 / 145.2 | 1894 |
+| M00 Official JX8 Top-3 | 275.85 | 275.85 | 171.59 | 48.10 | 16.75 / 16.67 | 144.5 / 142.8 | 1894 |
+| M14 Proposed | 97.84 | 97.84 | 86.39 | 45.83 | 13.34 / 8.28 | 166.2 / 166.2 | 1169 |
+| M15 w/o AFM (fixed subtraction) | 97.69 | 97.69 | 86.24 | 45.82 | 5.92 / 5.96 | 168.0 / 167.8 | 1169 |
+| M16 w/o GRL | 97.64 | 97.64 | 86.39 | 45.83 | 8.22 / 8.10 | 166.7 / 166.4 | 1169 |
+| M17 w/o Alignment | 95.36 | 95.36 | 85.99 | 45.83 | 7.41 / 7.90 | 166.9 / 166.7 | 1160 |
+| M18 Frozen ViSA PV8 | — | — | — | — | — | — | — |
+| M19 Frozen Proposed | 97.84 | 4.90 | 86.39 | 45.83 | 8.21 / 8.02 | 166.7 / 166.5 | 1169 |
 
 ## 可重現性與限制
 
 單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。
-[1536D 定案](docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md) · [環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_1536_OPERATIONS.md) · [歷史 v3 報告](report/FINAL_V3.md)
+[v3 規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) · [環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_V3_MIGRATION.md) · [正式報告索引](report/FINAL_V3.md)
 
 ### 權重
 
@@ -227,18 +189,11 @@ CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生
 | C-R0 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/030d9302434ea9aab1dad4126102c780331e6e57/CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors) |
 | C-F-PV8 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/68865206ecadc85349d8bdb22b56d9f01c0fc5e7/CARGO/M02/759a84b70f844310a6ca03af6dc79f74/model.safetensors) |
 | C-F-PV4 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94/CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors) |
-| C-F-E6 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/087d8f023f6a9dd9afab76151b117158959af1e6/CARGO/M04/2fe616a54f354f3887fe6779fe800c1a/model.safetensors) |
-| C-F-E7 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/183d37f8156e1daf64227207a849aa95bab90412/CARGO/M05/8638d9148718461bbc5567383d91fe0a/model.safetensors) |
 | L-R0 | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/a9151d591d065f13535a3d6964a49abd8d7bd47f/LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors) |
 | L-F-PV8 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/4c56d03761bca4461d1e430f8cd7181b7c103740/LAGPeR/M02/30ea51d75cb342c7ba65d8dbd4e849d9/model.safetensors) |
 | L-F-PV4 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/54a1aafc61771c645b5fd9dc6a5658ad70a7e2ac/LAGPeR/M03/eb29fefa82bf4f7192f76c4fcbcc9570/model.safetensors) |
-| L-F-E6 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/f111aa132dc57fc7c2c5da54f9464704812d130b/LAGPeR/M04/aebf7d0cc572461ca2b48ebb47f50ecd/model.safetensors) |
-| L-F-E7 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/38b3899a41463b94c4f82a88f96aa4fcd7587513/LAGPeR/M05/8e113f008e144f34a95ab97904db3965/model.safetensors) |
 | L-R0-OFFICIAL | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/283bb43168639f145d18baccdbd085e8c000070b/LAGPeR/M00/0a3872dd32a54ac78743f45b9bed361b/model.safetensors) |
-| C-F-PV622 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/7b74dd242cb6463b4a90e135b872a9e528faeed2/CARGO/M10/4fbbf54f5966441b825c1bef4291ae23/model.safetensors) |
 | L-F-PV747 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/e47b02a6914b497d1a083f7e62248f9bde938681/LAGPeR/M12/ae6af8560db6445da30228fc2411d600/model.safetensors) |
-| C-F-PARTS | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/60cd65b31c5f6e65be1d508815c2a54e523858e7/CARGO/M13/6a69d927abc649bdb9eb186b8e29648a/model.safetensors) |
-| L-F-PARTS | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/0722a37ae0872745ec64a9a70d5064303183a7a9/LAGPeR/M13/0e77349eec7945cead463c84ebb7197d/model.safetensors) |
 | C-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/59dc83fec6054051835d3e78c390cb5195ed39f3/CARGO/M14/5640da95b919460383ccde7a384cee48/model.safetensors) |
 | C-F-NOAFM | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/c71af88eece6ebf8def23d8e9f6e2e7186efd526/CARGO/M15/e0f27bbd5d104cf28b3733f92be082cf/model.safetensors) |
 | C-F-NOGRL | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/f407a9103557b73c930bac9f87d7e862acbba91d/CARGO/M16/cedaf5b0543e4cbe88d4d053c8a642a8/model.safetensors) |
