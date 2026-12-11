@@ -34,7 +34,7 @@ M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen �
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | [接手續訓](https://huggingface.co/david012555/visa-agreid/tree/1b31a62b1f5894daf907b6cca0425fa4f6a3dfaf/checkpoints/LAGPeR/M18/cb86e62a0347413c8f73134482bd8075/E064/resume) | — | 等待他人繼續訓練 | 64/120 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 
 ## 原始 ViSA
@@ -114,7 +114,7 @@ flowchart LR
 | LAGPeR | M15 w/o AFM (fixed subtraction) | — | 69.24 / 53.72 | — | — | 56.60 / 55.13 | 46.03 / 38.66 |
 | LAGPeR | M16 w/o GRL | — | 68.15 / 53.01 | — | — | 55.84 / 54.69 | 44.85 / 38.32 |
 | LAGPeR | M17 w/o Alignment | — | 68.98 / 54.19 | — | — | 57.68 / 55.61 | 48.03 / 40.50 |
-| LAGPeR | M18 Frozen ViSA PV8 | — | — | — | — | — | — |
+| LAGPeR | M18 Frozen ViSA PV8 | — | 21.08 / 14.08 | — | — | 17.76 / 18.19 | 5.71 / 5.12 |
 | LAGPeR | M19 Frozen Proposed | — | 26.40 / 17.15 | — | — | 20.62 / 19.41 | 7.78 / 6.53 |
 
 ## 三模組消融
@@ -201,6 +201,7 @@ flowchart LR
 | L-F-NOAFM | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/4ae93c8424b807cf26b9a7ce8eaa4f19df2b591e/LAGPeR/M15/2d1e6220744e4a91a6076bfc3edea594/model.safetensors) |
 | L-F-NOGRL | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/b96bd874a89f07219aa62ea1f691b8bae070487f/LAGPeR/M16/d387f3a8f072487c8ae524f939c5da1c/model.safetensors) |
 | L-F-NOALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/b21ed941a07ec15875fe50d487b024ee464e1f1a/LAGPeR/M17/cb30f7affb5e4dcd8a0c9e6663241950/model.safetensors) |
+| L-Z-VISA-E240 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/5283b52d757efa1f3307a2fed146b226e842f138/LAGPeR/M18/cb86e62a0347413c8f73134482bd8075/model.safetensors) |
 | L-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/9e8d8c90111e0cd3deb8ecceea6653aa68b50e72/LAGPeR/M19/0bcf0dc9ab4045ad89e4e8e0f86d12b1/model.safetensors) |
 
 ### 可直接複製的 Prompt

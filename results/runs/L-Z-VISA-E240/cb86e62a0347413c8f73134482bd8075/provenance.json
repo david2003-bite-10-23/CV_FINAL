@@ -1,0 +1,28 @@
+{
+  "data_id_count": 2708,
+  "data_image_count": 40770,
+  "dataloader_workers": 0,
+  "hardware": {
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cu126"
+  },
+  "identity": {
+    "code_sha": "215ca641b5d2cee4f5e305744ce2356f96c9ba37",
+    "id": "L-Z-VISA-E240",
+    "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+    "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+    "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+    "num_classes": 2708,
+    "resolved_config_sha": "be274cd1c886f8d1db0a85399810dd966fac6aafd478b907f9d3531c8bfc277d",
+    "run_id": "cb86e62a0347413c8f73134482bd8075",
+    "spec_sha": "64a789d01441f067a6edc35e10417504d0639b9f68810edfc754a4fbcb321c93",
+    "training_tree": "69e80c279fd21e2d117deaeb79e01c99e0920097c3f50a3df1c491d98c884fad"
+  },
+  "loaded_init_file_sha": "326bbcc881d820319484f3de1ff6e8a001f9301e594598bf0a540179ecc71ae7",
+  "steps_per_epoch": 318,
+  "timestamp": "2026-12-10T18:52:49+00:00",
+  "total_steps": 38160
+}
