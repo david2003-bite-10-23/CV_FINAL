@@ -6,7 +6,17 @@
 
 ## 正式訓練 Checklist
 
-新版一般組與 Frozen 組已開放認領與訓練。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。
+沿用既有認領與訓練進度。新版可認領條件見下節；歷史 Frozen ViSA 仍遵循[正規化 Triplet 修訂](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。
+
+### 正式 1536D 訓練認領
+
+本版採用 Global／Local post-BN 1536D 串接。開放狀態由已審核的實體 batch 證據與遠端 registry 決定。
+[設定、認領、前置驗收與續訓指令](docs/FINAL_1536_OPERATIONS.md)
+
+| 資料集 | 實驗 ID | 方法 | 負責人 | 狀態 | Epoch／維度 | Code ref | 認領入口 | 正式結果 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CARGO | C-F-1536-FULL | Proposed 1536D | — | BLOCKED | 0/120 · 1536D | main / 固定 training commit | — | — |
+| LAGPeR | L-F-1536-FULL | Proposed 1536D | — | BLOCKED | 0/120 · 1536D | main / 固定 training commit | — | — |
 
 ### CARGO
 
@@ -25,6 +35,7 @@
 | M17 w/o Alignment (`C-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
+| M20 Proposed 1536D (`C-F-1536-FULL`) | 否 | — | BLOCKED | 0 | ☐ | ☐ |
 
 ### LAGPeR
 
@@ -42,8 +53,9 @@
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 46 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 48 | ☐ | ☐ |
 | M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
+| M20 Proposed 1536D (`L-F-1536-FULL`) | 否 | — | BLOCKED | 0 | ☐ | ☐ |
 
 ## 原始 ViSA
 
@@ -77,16 +89,22 @@ flowchart LR
  H --> M[跨域 Mapper]
  M --> F["F：pre-BN 768d"]
  H --> D[Intra Loss]
- H --> R[GRL 與 View CE]
+ H --> R[GRL]
+ A --> V[View CE]
  F --> C[跨域 GCPA]
- F --> P[Plain cosine]
+ H --> L[原版 PV8 ETGM 與 DLFM]
+ F --> B[Global BNNeck]
+ L --> N[Local BNNeck]
+ B --> J[1536D 串接與 L2]
+ N --> J
+ J --> P[Plain cosine]
 ```
 
-最終 V 保留一般 View CE。移除 AFM 的組別恢復原版固定減法，移除 Alignment 的組別以 H 檢索。
+CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生配置。D2 Pilot 的 pair loss 不納入正式方法。
 
 ## 固定訓練條件
 
-120 epochs，SGD，cosine，warmup 2,000，seed 0，AC 與 AMP 強制開啟。CARGO B256／200 steps，LAGPeR B128／318 steps。可訓練的 PersonViT encoder 與 View Tokens 用 0.0016，AFM、GRL、Mapper 與 ReID heads 用 0.008。固定 E120 後評估完整官方測試集。新方法輸出 pre-BN 768d，原 ViSA 沿用 native readout。
+120 epochs，SGD，cosine，warmup 2,000，seed 0，AC 與 AMP 強制開啟。CARGO B256／200 steps，LAGPeR B128／318 steps。可訓練的 PersonViT encoder 與 View Tokens 用 0.0016，AFM、GRL、Mapper 與 ReID heads 用 0.008。固定 E120 後評估完整官方測試集。正式方法的檢索輸出為 1536D post-BN concat。
 
 ## Main results
 
@@ -104,6 +122,12 @@ flowchart LR
 | CARGO | M05 P04 DMGF V2 | 73.40 / 68.80 | 74.47 / 71.35 | 88.39 / 84.28 | 85.00 / 70.17 | — | — |
 | CARGO | M10 PV4 Asym 6/2/2 | 74.68 / 69.55 | 74.47 / 72.87 | 88.39 / 84.71 | 85.00 / 71.87 | — | — |
 | CARGO | M13 Parts + View-Adv | 78.85 / 72.35 | 77.66 / 73.62 | 86.61 / 83.91 | 75.00 / 74.19 | — | — |
+| CARGO | M14 Proposed | 80.77 / 75.06 | 78.72 / 75.68 | 91.07 / 88.08 | 80.00 / 76.02 | — | — |
+| CARGO | M15 w/o AFM (fixed subtraction) | 78.53 / 73.63 | 77.66 / 74.06 | 90.18 / 87.49 | 80.00 / 74.65 | — | — |
+| CARGO | M16 w/o GRL | 79.81 / 74.73 | 78.72 / 75.63 | 90.18 / 88.10 | 80.00 / 76.42 | — | — |
+| CARGO | M17 w/o Alignment | 80.13 / 75.42 | 76.60 / 75.01 | 90.18 / 88.61 | 80.00 / 76.35 | — | — |
+| CARGO | M18 Frozen ViSA PV8 | 0.00 / 0.37 | 0.00 / 0.32 | 0.00 / 0.68 | 0.00 / 0.95 | — | — |
+| CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
 | LAGPeR | [ViSA published（Table 4）](https://arxiv.org/html/2605.18192v1) | — | 41.37 / 30.42 | — | — | 35.06 / 33.59 | 25.61 / 20.31 |
 | LAGPeR | M00 Official JX8 Top-3 | — | 40.64 / 29.49 | — | — | 33.95 / 32.52 | 22.52 / 18.19 |
 | LAGPeR | M02 PV8 | — | 68.78 / 54.13 | — | — | 57.09 / 55.99 | 47.21 / 40.04 |
@@ -113,6 +137,11 @@ flowchart LR
 | LAGPeR | M05 P04 DMGF V2 | — | 69.24 / 54.14 | — | — | 57.75 / 56.36 | 46.65 / 39.98 |
 | LAGPeR | M12 PersonViT Asym 7/4/7 | — | 69.47 / 54.08 | — | — | 57.91 / 56.33 | 47.05 / 39.99 |
 | LAGPeR | M13 Parts + View-Adv | — | 69.73 / 55.15 | — | — | 58.80 / 56.88 | 48.88 / 41.77 |
+| LAGPeR | M14 Proposed | — | 68.75 / 53.42 | — | — | 57.94 / 55.22 | 46.29 / 39.12 |
+| LAGPeR | M15 w/o AFM (fixed subtraction) | — | 69.24 / 53.72 | — | — | 56.60 / 55.13 | 46.03 / 38.66 |
+| LAGPeR | M16 w/o GRL | — | 68.15 / 53.01 | — | — | 55.84 / 54.69 | 44.85 / 38.32 |
+| LAGPeR | M17 w/o Alignment | — | 68.98 / 54.19 | — | — | 57.68 / 55.61 | 48.03 / 40.50 |
+| LAGPeR | M19 Frozen Proposed | — | 26.40 / 17.15 | — | — | 20.62 / 19.41 | 7.78 / 6.53 |
 
 ### 新版正式 Plain
 
@@ -120,20 +149,12 @@ flowchart LR
 
 | 資料集 | 模型 | ALL | AG | GG | AA | GA | GAG |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CARGO | M14 Proposed | 80.77 / 75.06 | 78.72 / 75.68 | 91.07 / 88.08 | 80.00 / 76.02 | — | — |
-| CARGO | M15 w/o AFM (fixed subtraction) | 78.53 / 73.63 | 77.66 / 74.06 | 90.18 / 87.49 | 80.00 / 74.65 | — | — |
-| CARGO | M16 w/o GRL | 79.81 / 74.73 | 78.72 / 75.63 | 90.18 / 88.10 | 80.00 / 76.42 | — | — |
-| CARGO | M17 w/o Alignment | 80.13 / 75.42 | 76.60 / 75.01 | 90.18 / 88.61 | 80.00 / 76.35 | — | — |
-| CARGO | M18 Frozen ViSA PV8 | 0.00 / 0.37 | 0.00 / 0.32 | 0.00 / 0.68 | 0.00 / 0.95 | — | — |
-| CARGO | M19 Frozen Proposed | 2.88 / 3.00 | 4.26 / 4.19 | 4.46 / 5.64 | 10.00 / 6.07 | — | — |
-| LAGPeR | M14 Proposed | — | 68.75 / 53.42 | — | — | 57.94 / 55.22 | 46.29 / 39.12 |
-| LAGPeR | M15 w/o AFM (fixed subtraction) | — | 69.24 / 53.72 | — | — | 56.60 / 55.13 | 46.03 / 38.66 |
-| LAGPeR | M16 w/o GRL | — | 68.15 / 53.01 | — | — | 55.84 / 54.69 | 44.85 / 38.32 |
-| LAGPeR | M17 w/o Alignment | — | 68.98 / 54.19 | — | — | 57.68 / 55.61 | 48.03 / 40.50 |
-| LAGPeR | M18 Frozen ViSA PV8 | — | — | — | — | — | — |
-| LAGPeR | M19 Frozen Proposed | — | 26.40 / 17.15 | — | — | 20.62 / 19.41 | 7.78 / 6.53 |
+| CARGO | M20 Proposed 1536D | — | — | — | — | — | — |
+| LAGPeR | M20 Proposed 1536D | — | — | — | — | — | — |
 
 ## 三模組消融
+
+歷史 v3 實驗。1536D 本次只發布 Full。
 
 | 資料集 | 實驗 | 變體 | 驗收 |
 | --- | --- | --- | --- |
@@ -148,6 +169,8 @@ flowchart LR
 
 ## Frozen 比較
 
+歷史 v3 實驗。
+
 | 資料集 | 實驗 | 變體 | 驗收 |
 | --- | --- | --- | --- |
 | CARGO | C-Z-VISA-E240 | Frozen ViSA PV8 | READY_FOR_USER_RUN |
@@ -161,7 +184,7 @@ flowchart LR
 
 ## 獨立 Efficiency Table
 
-任務 `EFFICIENCY-CANONICAL`，benchmark 硬體及負責人待分配。
+沿用 `EFFICIENCY-CANONICAL` 的既有負責人和共用硬體設定。
 集中測量 Params／GFLOPs／Latency，分列 trainable、inference-active、throughput 與峰值顯存。
 
 ### CARGO 效能
@@ -176,6 +199,7 @@ flowchart LR
 | CARGO | C-F-NOALIGN | — | — | — | — |
 | CARGO | C-Z-VISA-E240 | — | — | — | — |
 | CARGO | C-Z-AFM-GRL-ALIGN | — | — | — | — |
+| CARGO | C-F-1536-FULL | — | — | — | — |
 
 ### LAGPeR 效能
 
@@ -189,11 +213,12 @@ flowchart LR
 | LAGPeR | L-F-NOALIGN | — | — | — | — |
 | LAGPeR | L-Z-VISA-E240 | — | — | — | — |
 | LAGPeR | L-Z-AFM-GRL-ALIGN | — | — | — | — |
+| LAGPeR | L-F-1536-FULL | — | — | — | — |
 
 ## 可重現性與限制
 
 單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。
-[v3 規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) · [環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_V3_MIGRATION.md) · [正式報告索引](report/FINAL_V3.md)
+[1536D 定案](docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md) · [環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_1536_OPERATIONS.md) · [歷史 v3 報告](report/FINAL_V3.md)
 
 ### 權重
 

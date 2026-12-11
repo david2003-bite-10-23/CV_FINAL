@@ -800,7 +800,6 @@ class Vision_Transformer_ViSA(nn.Module):
         return output
 
     def forward(self, x, camera_id, view_id, aligned_depth=None):
-        B = x.shape[0]
         # VDT
         local_features = self.base(x, camera_id, view_id)
         if self.activation_checkpointing and self.training and torch.is_grad_enabled():
@@ -816,8 +815,15 @@ class Vision_Transformer_ViSA(nn.Module):
             return self._forward_parts(global_features, view_features, b1_patches)
         local_feat = local_features[:, 2:]
         inv_features = global_features - view_features
-        # strength_features = global_features + view_features
+        out_feat, balance = self.forward_visa_local(
+            inv_features, view_features, local_feat, b1_patches, view_id, x.dtype, aligned_depth)
+        return (global_features.reshape(x.shape[0], -1, 1, 1),
+                out_feat[:, 0].reshape(x.shape[0], -1, 1, 1),
+                view_features.reshape(x.shape[0], -1, 1, 1), out_feat[:, 1:], balance)
 
+    def forward_visa_local(self, inv_features, view_features, local_feat, b1_patches,
+                           view_id, image_dtype, aligned_depth=None):
+        B = inv_features.shape[0]
         # Keys/values the experts cross-attend to. Routers always see only the
         # routing token, so routing is unchanged by EXPERT_KV.
         if self.expert_kv == "patch":
@@ -833,7 +839,7 @@ class Vision_Transformer_ViSA(nn.Module):
         view_route = b1_patches.mean(dim=1, keepdim=True) if self.router_input == "content" else view_features
 
         # moe-prm
-        moe_output = torch.zeros(B, self.prompt_len, self.in_planes, device=x.device, dtype=x.dtype)
+        moe_output = torch.zeros(B, self.prompt_len, self.in_planes, device=inv_features.device, dtype=image_dtype)
         share_weights, share_indices, load_balance_loss_s = self.share_router(inv_features)
         share_output = self._compute_expert_output(share_kv, share_weights, share_indices, self.share_experts)
         sky_mask = (view_id == 0)
@@ -929,7 +935,7 @@ class Vision_Transformer_ViSA(nn.Module):
 
         out_feat = self.final_attn_token_to_image(graph_o)
 
-        return global_features.reshape(x.shape[0], -1, 1, 1), out_feat[:, 0].reshape(x.shape[0], -1, 1, 1), view_features.reshape(x.shape[0], -1, 1, 1), out_feat[:, 1:], load_balance_loss_s
+        return out_feat, load_balance_loss_s
 
 
 @BACKBONE_REGISTRY.register()

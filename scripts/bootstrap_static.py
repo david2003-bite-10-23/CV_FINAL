@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from visa_workspace.spec import ROOT, SPECS, SPEC_SHA, V3_SPECS, V3_EFFICIENCY_TASK, put, sha
+from visa_workspace.spec import CONCAT_SPECS, FORMAL_SPECS, ROOT, SPECS, SPEC_SHA, V3_SPECS, V3_EFFICIENCY_TASK, digest, put, read, sha
 
 SHORTCUTS={"run":"run","train":"train","evaluate":"final-eval","efficiency":"efficiency"}
 
@@ -35,7 +35,17 @@ def main():
     final = ROOT/"docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"
     put(ROOT/"protocols/v1.6.json", dict(spec_sha256=sha(final), replaces_conflicts_in_sha256=SPEC_SHA,
         matrix=V3_SPECS, efficiency_task=V3_EFFICIENCY_TASK, official_test_allowlist_required=True))
-    for key, spec in V3_SPECS.items():
+    decision=ROOT/"docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md"
+    put(ROOT/"protocols/v1.7.json",dict(spec_sha256=sha(decision),parent_sha256=sha(final),
+        matrix=CONCAT_SPECS,
+        efficiency_task=V3_EFFICIENCY_TASK,official_test_allowlist_required=True))
+    put(ROOT/"registry/concat1536/resolved_method.json",dict(schema="v1.7-concat1536",matrix=CONCAT_SPECS,
+        teacher="E240",global_feature="F",local_feature="PV8 Local with H guidance",
+        readout="FP32 L2(cat(global BNNeck, Local BNNeck))",full_run_starts_at_e0=True,
+        additional_fusion_loss=False,checkpoint_period=2))
+    assert {key: v["spec_sha"] for key,v in read(ROOT/"registry/concat1536/tasks.json")["models"].items()} == {
+        key:digest(spec) for key,spec in CONCAT_SPECS.items()}
+    for key, spec in FORMAL_SPECS.items():
         put(ROOT/"registry/experiments"/f"{key}.json", spec)
         directory = ROOT/"experiments"/spec["dataset"]/spec["model_id"]
         put(directory/"experiment.yaml", spec)

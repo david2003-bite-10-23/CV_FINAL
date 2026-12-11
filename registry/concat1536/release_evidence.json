@@ -1,0 +1,89 @@
+{
+  "full_e120_started": false,
+  "official_test_read": false,
+  "scope": "One Full architecture, separately trained on CARGO and LAGPeR",
+  "source_sha": "6bc500688beedf2a7af1eda159371ca45f7f1827d439ac3a57383504f2340581",
+  "targeted_cpu_tests": {
+    "count": 5,
+    "status": "PASS",
+    "suite": "tests/test_final_1536.py"
+  },
+  "tasks": {
+    "C-F-1536-FULL": {
+      "cpu": {
+        "ac": true,
+        "amp": true,
+        "batch": 256,
+        "encoder_e0_sha": "3057095140bcf9164984e9dc3126dacbdccc0cb7706788cb320f69bcb79c3733",
+        "inference": {
+          "backends": "native PV8 shared implementation",
+          "device": "cpu",
+          "local_reference_max_error": 1.6689300537109375e-06,
+          "post_bn_max_error": 0.0,
+          "shape": [
+            2,
+            1536
+          ],
+          "trace": 12
+        },
+        "init_sha256": "4f562d20a555d61e4677d940b8b49785c952226646a1a25d72595b4ddcd87a12",
+        "local_e0_sha": "d5dbe3cb1b7b7809c7928a16a746053d0c4c6bf6bffb489ff796ef0f656c44df",
+        "pinned_count": 0,
+        "resolved_config_sha": "bbbacbc9bb80c8ca3f4dcc8d2300a395a0e953e0149b18d0eda8ca7d112b07b9",
+        "schema": "concat1536-acceptance-v1",
+        "source_sha": "6bc500688beedf2a7af1eda159371ca45f7f1827d439ac3a57383504f2340581",
+        "spec_sha": "cec46aba867f6402e1c58ef885d422d5a0df64baea11b1869b2b6612b96b85ad",
+        "split": "official_train",
+        "stage": "audit",
+        "status": "CPU_AUDIT_PASS",
+        "steps": 200,
+        "train_manifest_sha256": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42"
+      },
+      "gpu_gate": "BLOCKED",
+      "gpu_inventory": "NVIDIA GeForce RTX 3080 Ti Laptop GPU (16 GiB)",
+      "physical_batch": 256,
+      "physical_optimizer_updates": null,
+      "physical_peak_allocated_bytes": null,
+      "physical_peak_reserved_bytes": null,
+      "physical_reason": "GPU was occupied by existing LAGPeR M18; no physical forward or optimizer update executed."
+    },
+    "L-F-1536-FULL": {
+      "cpu": {
+        "ac": true,
+        "amp": true,
+        "batch": 128,
+        "encoder_e0_sha": "0fdece651fec228eaa609404892f4fec782ab3a0655cf565ee426b60d8da6b11",
+        "inference": {
+          "backends": "native PV8 shared implementation",
+          "device": "cpu",
+          "local_reference_max_error": 1.6689300537109375e-06,
+          "post_bn_max_error": 0.0,
+          "shape": [
+            2,
+            1536
+          ],
+          "trace": 12
+        },
+        "init_sha256": "326bbcc881d820319484f3de1ff6e8a001f9301e594598bf0a540179ecc71ae7",
+        "local_e0_sha": "1d000a7d78f68864bf821fd13fb760c9a897611fc869a55341f2391af1734532",
+        "pinned_count": 0,
+        "resolved_config_sha": "f71e35c6af32c511d5d75c68c834dca037aab659dba9d41761b797956fe91d17",
+        "schema": "concat1536-acceptance-v1",
+        "source_sha": "6bc500688beedf2a7af1eda159371ca45f7f1827d439ac3a57383504f2340581",
+        "spec_sha": "c5e0f0893713d03cab23a5179bb86c5f23233d780677e63caa4ea4f612965c66",
+        "split": "official_train",
+        "stage": "audit",
+        "status": "CPU_AUDIT_PASS",
+        "steps": 318,
+        "train_manifest_sha256": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a"
+      },
+      "gpu_gate": "BLOCKED",
+      "gpu_inventory": "NVIDIA GeForce RTX 3080 Ti Laptop GPU (16 GiB)",
+      "physical_batch": 128,
+      "physical_optimizer_updates": null,
+      "physical_peak_allocated_bytes": null,
+      "physical_peak_reserved_bytes": null,
+      "physical_reason": "GPU was occupied by existing LAGPeR M18; no physical forward or optimizer update executed."
+    }
+  }
+}

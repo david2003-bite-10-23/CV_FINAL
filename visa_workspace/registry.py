@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .settings import Blocked
-from .spec import ARCHIVED_FROM_ACTIVE, EFFICIENCY_MODELS, JX747, LAGPER_PARTS, OFFICIAL_TOP3, PARTS, PV622, PV747, ROOT, SPECS, UNCLAIMABLE, V3_SPECS, digest, put, read
+from .spec import ARCHIVED_FROM_ACTIVE, CONCAT_SPECS, EFFICIENCY_MODELS, FORMAL_SPECS, JX747, LAGPER_PARTS, OFFICIAL_TOP3, PARTS, PV622, PV747, ROOT, SPECS, UNCLAIMABLE, V3_SPECS, digest, put, read
 
 BRANCH = "refs/heads/registry-state"
 EFFICIENCY_TASK = "PROJECT-EFFICIENCY"
@@ -112,7 +112,7 @@ class Registry:
             if include_project:
                 records[EFFICIENCY_TASK] = read(self.state(directory, EFFICIENCY_TASK), initial_efficiency())
             if include_v3:
-                records.update({key: row for key in V3_SPECS if (row := read(self.state(directory, key))) is not None})
+                records.update({key: row for key in FORMAL_SPECS if (row := read(self.state(directory, key))) is not None})
             return head, records
 
     def update(self, key, change, confirmed, create=False, require=None):
@@ -209,7 +209,7 @@ class Registry:
         return self.update(key, change, lambda a, b: a["lease_id"] == b["lease_id"] and a["owner"] == owner)
 
     def lease(self, key, owner, lease_id):
-        row = (self.snapshot(include_v3=True) if key in V3_SPECS else self.snapshot())[1][key]
+        row = (self.snapshot(include_v3=True) if key in FORMAL_SPECS else self.snapshot())[1][key]
         if row["status"] != "RUNNING" or row["owner"] != owner or row["lease_id"] != lease_id:
             raise Blocked("Remote lease no longer belongs to this operator")
         return row
@@ -223,7 +223,7 @@ class Registry:
                 raise Blocked("Invalid registry state transition")
             if status == "COMPLETED":
                 checks = fields.get("completion_checks", {})
-                spec = V3_SPECS[key] if key in V3_SPECS else SPECS[key]
+                spec = FORMAL_SPECS[key] if key in FORMAL_SPECS else SPECS[key]
                 if set(checks) != set(spec["required_checks"]) or not all(v is True for v in checks.values()):
                     raise Blocked("Cannot complete an experiment with missing evidence")
             if old.get("final_allowlist") and "final_allowlist" in fields and fields["final_allowlist"] != old["final_allowlist"]:
@@ -244,6 +244,9 @@ class Registry:
         if key in V3_SPECS:
             from .final_v3.gates import require_ready
             require_ready(V3_SPECS[key])
+        if key in CONCAT_SPECS:
+            from .final_1536.gates import require_ready
+            require_ready(CONCAT_SPECS[key])
 
     def retry(self, key, owner):
         self.require_claim_enabled(key)

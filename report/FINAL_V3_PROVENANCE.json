@@ -2,7 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "a50c73d71ec33defe124ecbbf3bb2b16dec30bc92b52c2fe613f7f92966581da"
+      "sha256": "4a3d94a72a9c99d46555a5acbbda51ca559f8d5980dfaccf7fdaa28c164a1ca0"
     },
     {
       "file": "results/historical/v3_validation_pilots.json",
@@ -54,7 +54,7 @@
     },
     {
       "file": "report/tables/FINAL_EFFICIENCY.csv",
-      "sha256": "d70839593602141d0fbd8a36e7cc756dc8d639e3631e25411ca0ec6feec94950"
+      "sha256": "54b60e1cb423611811ff8802b42eb69b1194956e037ccb5aef3417efbb4216d5"
     },
     {
       "file": "report/tables/FINAL_FROZEN.csv",
@@ -62,11 +62,35 @@
     },
     {
       "file": "report/tables/FINAL_HISTORICAL_PLAIN_RESULTS.csv",
-      "sha256": "c4b253ef7a6d8f4989f2d617f75e72d4023855ecffa21bde4a3f3e47e88d5c1e"
+      "sha256": "098276cdadd156bf1491394c2c2229ba615edc9afbd091e86f6da716398bd444"
     },
     {
       "file": "report/tables/FINAL_PLAIN_RESULTS.csv",
-      "sha256": "f2910a810bc3002d434afb1c416fd25809ff7a27889f5cb88cf85939a7bd9d12"
+      "sha256": "e4760fa69a913214dc004555cb21f2448d1abcdfb9aa4f0bc7aa001ff9c14175"
+    },
+    {
+      "file": "docs/FINAL_1536_OPERATIONS.md",
+      "sha256": "df6fcb0e83f139c7eb2762bf265006b255357bcb7ac5208435517ff9f3e83de8"
+    },
+    {
+      "file": "docs/FINAL_1536_ACCEPTANCE.md",
+      "sha256": "6f8d096bdfc3bc7a97f13840640c16bed7216e26ebcb9ff69be276f816ecdd87"
+    },
+    {
+      "file": "docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md",
+      "sha256": "8d729f9bd18839bc164b9f2dea51ed237af85ae2f2b3f5d16d3d90ded3c9af46"
+    },
+    {
+      "file": "registry/concat1536/tasks.json",
+      "sha256": "63691e8a7c2813c203e491ad041514b0637ee6ad80af6af1d499dbb06f41c177"
+    },
+    {
+      "file": "registry/concat1536/resolved_method.json",
+      "sha256": "a7646573927531235e9b51c16aa8802dff9d46a9a25b905308d4b3f4d0eb615e"
+    },
+    {
+      "file": "registry/concat1536/release_evidence.json",
+      "sha256": "2e79e78262990a256cc9d16fc8434eab59197252e144ae47418d5b36571c7b59"
     }
   ]
 }

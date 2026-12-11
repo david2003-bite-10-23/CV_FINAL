@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-11T03:16:10+00:00",
-  "commit": "4a2d80357288a98f4d0a2dbc90d2f99185100b7b",
+  "captured_at": "2026-12-11T09:16:44+00:00",
+  "commit": "cbe1b8c3048688fab13e28b70938dbf8149bba80",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -449,7 +449,7 @@
       "priority": 1,
       "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -1074,7 +1074,7 @@
       "priority": 1,
       "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "af149b70ea40169cb7d3b34bbee9dbb1977eb328",
@@ -1371,7 +1371,7 @@
       "priority": 1,
       "run_id": "2d1e6220744e4a91a6076bfc3edea594",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -1488,7 +1488,7 @@
         "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
         "weight_sha": "99ddb61c1ad8374c08b818fd3144033027582cc09ffec22810b43c4519c7b09c"
       },
-      "heartbeat_at": "2026-12-11T03:15:46+00:00",
+      "heartbeat_at": "2026-12-11T03:20:14+00:00",
       "id": "L-F-NOGRL",
       "lease_id": "8d352bf6a0bd4c2697582aae730fc2e0",
       "model_id": "M16",
@@ -2083,8 +2083,8 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 46,
-      "heartbeat_at": "2026-12-11T03:12:34+00:00",
+      "current_epoch": 48,
+      "heartbeat_at": "2026-12-11T09:06:09+00:00",
       "id": "L-Z-VISA-E240",
       "lease_id": "7c86f914efd74b5daa14b7c946ae1f02",
       "model_id": "M18",
