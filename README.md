@@ -34,7 +34,7 @@ M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen �
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | david2003-bite-10-23 | RUNNING | 48 | ☐ | ☐ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | [接手續訓](https://huggingface.co/david012555/visa-agreid/tree/1b31a62b1f5894daf907b6cca0425fa4f6a3dfaf/checkpoints/LAGPeR/M18/cb86e62a0347413c8f73134482bd8075/E064/resume) | — | 等待他人繼續訓練 | 64/120 | ☐ | ☐ |
 | M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 
 ## 原始 ViSA

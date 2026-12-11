@@ -2,6 +2,7 @@
 import csv
 from pathlib import Path
 import re
+from urllib.parse import quote
 
 from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE,
                     V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, read)
@@ -27,6 +28,22 @@ def validate_public(text):
     identifiers = "|".join(re.escape(k) for k in sorted(ARCHIVED_FROM_ACTIVE))
     if re.search(rf"\b(?:M06|M07|M09|M11|{identifiers})\b|αQE|re-ranking|MASTER_LAGPER_RETRIEVAL", text, re.I):
         raise ValueError("The v3 README contains a retired identifier or extra post-processing")
+
+
+def rolling_handoff_display(state):
+    if state.get("status") != "TODO" or state.get("phase") != "handoff_available" or state.get("owner"):
+        return None
+    offer = state.get("rolling_handoff") or {}
+    epoch, target = state.get("current_epoch"), state.get("target_epoch")
+    repo, revision, path = (offer.get(k) or "" for k in ("repo_id", "revision", "path"))
+    if (type(epoch) is not int or type(target) is not int or not 0 < epoch < target
+            or offer.get("epoch") != epoch or offer.get("resume_epoch") != epoch + 1
+            or offer.get("anonymous_download_verified") is not True
+            or not re.fullmatch(r"[\w.-]+/[\w.-]+", repo) or not re.fullmatch(r"[a-f0-9]{40}", revision)
+            or not path or any(part in ("", ".", "..") for part in path.split("/"))):
+        return "待核對續訓檔", "否", epoch or 0
+    url = f"https://huggingface.co/{repo}/tree/{revision}/{quote(path, safe='/')}"
+    return "等待他人繼續訓練", f"[接手續訓]({url})", f"{epoch}/{target}"
 
 
 def render(metrics=None, efficiency=None, weights=None, root=ROOT):
@@ -69,8 +86,12 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             enabled = policy["can_claim"] if policy else k not in UNCLAIMABLE
             claim = (enabled and state.get("status", "TODO" if policy else "") == "TODO" and not state.get("owner")
                      and state.get("phase") not in ("blocked", "paused") and not state.get("handoff_to"))
-            rows.append([f"{spec['model_id']} {spec['label']} (`{k}`)", "是" if claim else "否",
-                         state.get("owner") or "—", phase, state.get("current_epoch") or 0,
+            claim_label, epoch = ("是" if claim else "否"), (state.get("current_epoch") or 0)
+            handoff = rolling_handoff_display(state)
+            if handoff:
+                phase, claim_label, epoch = handoff
+            rows.append([f"{spec['model_id']} {spec['label']} (`{k}`)", claim_label,
+                         state.get("owner") or "—", phase, epoch,
                          "☑" if complete or verified else "☐", "☑" if verified else "☐"])
         text += ["", f"### {ds}", "", table(("模型／任務","是否可以認領","負責人","狀態","Epoch","完訓","驗收"), rows)]
     text += ["", "## 原始 ViSA", "",
