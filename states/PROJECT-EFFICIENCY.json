@@ -1,5 +1,5 @@
 {
-  "heartbeat_at": "2026-12-11T00:53:56+00:00",
+  "heartbeat_at": "2026-12-11T01:00:18+00:00",
   "id": "PROJECT-EFFICIENCY",
   "lease_id": "f2c837b089bc435aabb22db88386b213",
   "locks": {
@@ -594,7 +594,9 @@
       "weight_sha": "9c6461541c7d5e76d813f077065256b6a33ffd3f939a5f35d7982ddbd883ee7d"
     }
   },
-  "measured": [],
+  "measured": [
+    "C-F-E6"
+  ],
   "owner": "wyw211",
   "phase": "efficiency",
   "profile_sha256": "4cdba83e8570cf1cc6c1a8ac1db4d665d51b1554351f7c7c0dc3b00abecdeee6",
