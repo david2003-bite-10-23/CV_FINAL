@@ -4,7 +4,7 @@ from unittest.mock import patch
 import torch
 from torch import nn
 
-from visa_workspace.final_v3.dashboard import validate_public
+from visa_workspace.final_v3.dashboard import rolling_handoff_display, validate_public
 from visa_workspace.final_v3.gates import require_ready
 from visa_workspace.final_v3.afm import AFM, mask_stage
 from visa_workspace.final_v3.model import GradientReverse, copy_head, tensor_hash
@@ -18,6 +18,16 @@ from visa_workspace.spec import ARCHIVED_FROM_ACTIVE, ROOT, SPECS, V3_MAIN, V3_S
 
 
 class FinalV3(unittest.TestCase):
+    def test_rolling_handoff_displays_sealed_progress_and_fixed_link(self):
+        state = dict(status="TODO", phase="handoff_available", owner=None, current_epoch=64, target_epoch=120,
+            rolling_handoff=dict(epoch=64, resume_epoch=65, anonymous_download_verified=True,
+                repo_id="team/model", revision="a"*40, path="resume/E064"))
+        phase, link, progress = rolling_handoff_display(state)
+        self.assertEqual((phase, progress), ("等待他人繼續訓練", "64/120"))
+        self.assertIn("https://huggingface.co/team/model/tree/"+"a"*40, link)
+        self.assertIsNone(rolling_handoff_display(dict(state, status="RUNNING", owner="teammate")))
+        self.assertEqual(rolling_handoff_display(dict(state, current_epoch=65))[1], "否")
+
     def test_matrix_preserves_legacy(self):
         self.assertEqual(len(SPECS), 22)
         self.assertEqual(len(V3_SPECS), 12)
