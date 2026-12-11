@@ -1,5 +1,5 @@
 {
-  "heartbeat_at": "2026-12-11T01:02:53+00:00",
+  "heartbeat_at": "2026-12-11T01:03:03+00:00",
   "id": "PROJECT-EFFICIENCY",
   "lease_id": "f2c837b089bc435aabb22db88386b213",
   "locks": {
@@ -610,7 +610,8 @@
     "L-F-PV4",
     "L-F-PV747",
     "L-F-PV8",
-    "L-R0"
+    "L-R0",
+    "L-R0-OFFICIAL"
   ],
   "owner": "wyw211",
   "phase": "efficiency",
