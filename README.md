@@ -26,11 +26,10 @@ M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen �
 
 | 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |
 | --- | --- | --- | --- | --- | --- | --- |
+| M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M01 JX8 (`L-R0`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M02 PV8 (`L-F-PV8`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M03 PV4 (`L-F-PV4`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
-| M12 PersonViT Asym 7/4/7 (`L-F-PV747`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
 | M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
 | M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
@@ -95,10 +94,9 @@ flowchart LR
 | CARGO | M03 PV4 | 74.04 / 69.90 | 73.40 / 72.24 | 86.61 / 84.13 | 80.00 / 69.70 | — | — |
 | LAGPeR | [ViSA published（Table 4）](https://arxiv.org/html/2605.18192v1) | — | 41.37 / 30.42 | — | — | 35.06 / 33.59 | 25.61 / 20.31 |
 | LAGPeR | M00 Official JX8 Top-3 | — | 40.64 / 29.49 | — | — | 33.95 / 32.52 | 22.52 / 18.19 |
-| LAGPeR | M02 PV8 | — | 68.78 / 54.13 | — | — | 57.09 / 55.99 | 47.21 / 40.04 |
 | LAGPeR | M01 JX8 | — | 39.63 / 29.05 | — | — | 34.01 / 32.42 | 22.72 / 18.30 |
+| LAGPeR | M02 PV8 | — | 68.78 / 54.13 | — | — | 57.09 / 55.99 | 47.21 / 40.04 |
 | LAGPeR | M03 PV4 | — | 69.30 / 54.10 | — | — | 57.94 / 56.40 | 47.01 / 40.06 |
-| LAGPeR | M12 PersonViT Asym 7/4/7 | — | 69.47 / 54.08 | — | — | 57.91 / 56.33 | 47.05 / 39.99 |
 
 ### 新版正式 Plain
 
@@ -168,8 +166,8 @@ flowchart LR
 
 | 模型 | 總參數 | 可訓練 | 推論參數 | GFLOPs | 延遲 ms（A / G） | 吞吐 img/s（A / G） | 峰值顯存 MiB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| M02 PV8 | 275.85 | 275.85 | 150.30 | 47.90 | 13.51 / 14.01 | 144.8 / 145.2 | 1894 |
 | M00 Official JX8 Top-3 | 275.85 | 275.85 | 171.59 | 48.10 | 16.75 / 16.67 | 144.5 / 142.8 | 1894 |
+| M02 PV8 | 275.85 | 275.85 | 150.30 | 47.90 | 13.51 / 14.01 | 144.8 / 145.2 | 1894 |
 | M14 Proposed | 97.84 | 97.84 | 86.39 | 45.83 | 13.34 / 8.28 | 166.2 / 166.2 | 1169 |
 | M15 w/o AFM (fixed subtraction) | 97.69 | 97.69 | 86.24 | 45.82 | 5.92 / 5.96 | 168.0 / 167.8 | 1169 |
 | M16 w/o GRL | 97.64 | 97.64 | 86.39 | 45.83 | 8.22 / 8.10 | 166.7 / 166.4 | 1169 |
@@ -189,17 +187,16 @@ flowchart LR
 | C-R0 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/030d9302434ea9aab1dad4126102c780331e6e57/CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors) |
 | C-F-PV8 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/68865206ecadc85349d8bdb22b56d9f01c0fc5e7/CARGO/M02/759a84b70f844310a6ca03af6dc79f74/model.safetensors) |
 | C-F-PV4 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94/CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors) |
-| L-R0 | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/a9151d591d065f13535a3d6964a49abd8d7bd47f/LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors) |
-| L-F-PV8 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/4c56d03761bca4461d1e430f8cd7181b7c103740/LAGPeR/M02/30ea51d75cb342c7ba65d8dbd4e849d9/model.safetensors) |
-| L-F-PV4 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/54a1aafc61771c645b5fd9dc6a5658ad70a7e2ac/LAGPeR/M03/eb29fefa82bf4f7192f76c4fcbcc9570/model.safetensors) |
-| L-R0-OFFICIAL | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/283bb43168639f145d18baccdbd085e8c000070b/LAGPeR/M00/0a3872dd32a54ac78743f45b9bed361b/model.safetensors) |
-| L-F-PV747 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/e47b02a6914b497d1a083f7e62248f9bde938681/LAGPeR/M12/ae6af8560db6445da30228fc2411d600/model.safetensors) |
 | C-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/59dc83fec6054051835d3e78c390cb5195ed39f3/CARGO/M14/5640da95b919460383ccde7a384cee48/model.safetensors) |
 | C-F-NOAFM | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/c71af88eece6ebf8def23d8e9f6e2e7186efd526/CARGO/M15/e0f27bbd5d104cf28b3733f92be082cf/model.safetensors) |
 | C-F-NOGRL | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/f407a9103557b73c930bac9f87d7e862acbba91d/CARGO/M16/cedaf5b0543e4cbe88d4d053c8a642a8/model.safetensors) |
 | C-F-NOALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/c1e607b52f394542551c555e14c8a51fdf6daac1/CARGO/M17/d48dddebc9754fadbf514b2a67103bdb/model.safetensors) |
 | C-Z-VISA-E240 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/2445c1bd15c5de9512bcc00427846c1836bb8506/CARGO/M18/3c2bccafc5d04929bf2e31029983375e/model.safetensors) |
 | C-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/ba54aa485ee5bdc90f506a2d293226c3f655ae0c/CARGO/M19/42b9ec03de994034b8257022294aa42f/model.safetensors) |
+| L-R0-OFFICIAL | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/283bb43168639f145d18baccdbd085e8c000070b/LAGPeR/M00/0a3872dd32a54ac78743f45b9bed361b/model.safetensors) |
+| L-R0 | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/a9151d591d065f13535a3d6964a49abd8d7bd47f/LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors) |
+| L-F-PV8 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/4c56d03761bca4461d1e430f8cd7181b7c103740/LAGPeR/M02/30ea51d75cb342c7ba65d8dbd4e849d9/model.safetensors) |
+| L-F-PV4 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/54a1aafc61771c645b5fd9dc6a5658ad70a7e2ac/LAGPeR/M03/eb29fefa82bf4f7192f76c4fcbcc9570/model.safetensors) |
 | L-F-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/david012555/visa-agreid/resolve/d9558897397918d0dcfb4547477b869b2ec70962/LAGPeR/M14/033082c1f10c4e4aba64c31c05ed69bb/model.safetensors) |
 | L-F-NOAFM | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/4ae93c8424b807cf26b9a7ce8eaa4f19df2b591e/LAGPeR/M15/2d1e6220744e4a91a6076bfc3edea594/model.safetensors) |
 | L-F-NOGRL | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/b96bd874a89f07219aa62ea1f691b8bae070487f/LAGPeR/M16/d387f3a8f072487c8ae524f939c5da1c/model.safetensors) |
