@@ -2,7 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "f18b96b4c6046e7b2127d8ac9efdcc3743f4f428223b4e645d9db28e10656710"
+      "sha256": "a0ff4998a0ec1560060b0f193b08166db838142b66294a27ad43418bc00fd2ae"
     },
     {
       "file": "results/historical/v3_validation_pilots.json",
@@ -70,7 +70,7 @@
     },
     {
       "file": "report/tables/FINAL_PLAIN_RESULTS.csv",
-      "sha256": "f2910a810bc3002d434afb1c416fd25809ff7a27889f5cb88cf85939a7bd9d12"
+      "sha256": "3f63a69b039ea4da0e4b421a843d92990c6adca415c27ee9434f695a76226bf3"
     },
     {
       "file": "docs/FINAL_1536_OPERATIONS.md",

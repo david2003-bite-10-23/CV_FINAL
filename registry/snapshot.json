@@ -1,6 +1,6 @@
 {
-  "captured_at": "2026-12-11T13:39:38+00:00",
-  "commit": "44999d5de34c5070dbf5064f129f3f8e811494dc",
+  "captured_at": "2026-12-11T21:38:57+00:00",
+  "commit": "127e567160d19193a61e666d4afdf930dd7675d5",
   "project_tasks": {
     "PROJECT-EFFICIENCY": {
       "e120_ready": 18,
@@ -385,7 +385,7 @@
       "priority": 1,
       "run_id": "d48dddebc9754fadbf514b2a67103bdb",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -1960,7 +1960,7 @@
       "priority": 1,
       "run_id": "0bcf0dc9ab4045ad89e4e8e0f86d12b1",
       "split_sha256": null,
-      "stale": false,
+      "stale": true,
       "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
@@ -2083,15 +2083,45 @@
         "visualization": false
       },
       "config_sha256": null,
-      "current_epoch": 64,
+      "current_epoch": 120,
+      "final_allowlist": {
+        "epoch": 120,
+        "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+        "experiment_id": "L-Z-VISA-E240",
+        "identity": {
+          "code_sha": "215ca641b5d2cee4f5e305744ce2356f96c9ba37",
+          "id": "L-Z-VISA-E240",
+          "init_tensor_sha": "fb77628025e6b85447a1ab022d0755a512c2b12d72642fa5c7e758b87deada5d",
+          "init_weight_sha": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7",
+          "manifest_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+          "num_classes": 2708,
+          "resolved_config_sha": "be274cd1c886f8d1db0a85399810dd966fac6aafd478b907f9d3531c8bfc277d",
+          "run_id": "cb86e62a0347413c8f73134482bd8075",
+          "spec_sha": "64a789d01441f067a6edc35e10417504d0639b9f68810edfc754a4fbcb321c93",
+          "training_tree": "69e80c279fd21e2d117deaeb79e01c99e0920097c3f50a3df1c491d98c884fad"
+        },
+        "methods": [
+          "plain"
+        ],
+        "protocols": [
+          "AG",
+          "GA",
+          "GAG"
+        ],
+        "run_id": "cb86e62a0347413c8f73134482bd8075",
+        "spec_sha": "64a789d01441f067a6edc35e10417504d0639b9f68810edfc754a4fbcb321c93",
+        "step": 38160,
+        "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+        "weight_sha": "41db6fb6a46a76496bdc5d617da97ee55012394f65abf624890ed317a31be45b"
+      },
       "handoff_to": null,
-      "heartbeat_at": "2026-12-11T13:36:30+00:00",
+      "heartbeat_at": "2026-12-11T21:38:34+00:00",
       "id": "L-Z-VISA-E240",
       "last_owner": "david2003-bite-10-23",
-      "lease_id": null,
+      "lease_id": "e9049b3100de4566b9162eea7250feb3",
       "model_id": "M18",
-      "owner": null,
-      "phase": "handoff_available",
+      "owner": "wyw211",
+      "phase": "uploading",
       "priority": 1,
       "rolling_handoff": {
         "anonymous_download_verified": true,
@@ -2108,10 +2138,10 @@
       "run_id": "cb86e62a0347413c8f73134482bd8075",
       "split_sha256": null,
       "stale": false,
-      "status": "TODO",
+      "status": "RUNNING",
       "target_epoch": 120,
       "training_head": "215ca641b5d2cee4f5e305744ce2356f96c9ba37",
-      "training_machine": "b8c859e656b64136847fcadac8d40362",
+      "training_machine": "0822dca4f24f4911815e05c3216661ef",
       "training_started": true
     }
   }
