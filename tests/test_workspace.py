@@ -237,8 +237,8 @@ class ContractTests(unittest.TestCase):
         self.assertIn("未認領・未開始 | 0/120 | ☐ | ☐", rows)
 
     def test_readme_preserves_generated_claim_and_efficiency_panels(self):
-        from visa_workspace.final_v3.dashboard import validate_public
-        from visa_workspace.spec import ARCHIVED_FROM_ACTIVE, V3_SPECS, V3_EFFICIENCY_TASK
+        from visa_workspace.final_v3.dashboard import README_HIDDEN_MODELS, validate_public
+        from visa_workspace.spec import ARCHIVED_FROM_ACTIVE, FORMAL_SPECS, V3_EFFICIENCY_TASK
 
         template = (ROOT / "docs/DASHBOARD_INTRO.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -255,8 +255,10 @@ class ContractTests(unittest.TestCase):
         self.assertIn("### LAGPeR", board)
         header = "| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |"
         self.assertEqual(board.count(header), 2)
-        for key in (set(SPECS) - ARCHIVED_FROM_ACTIVE) | set(V3_SPECS):
-            self.assertEqual(board.count(f"`{key}`"), 1)
+        for key, spec in (SPECS | FORMAL_SPECS).items():
+            if key not in ARCHIVED_FROM_ACTIVE:
+                hidden = spec["model_id"] in README_HIDDEN_MODELS
+                self.assertEqual(board.count(f"`{key}`"), 0 if hidden else 1)
         self.assertIn(f"`{V3_EFFICIENCY_TASK}`", readme[readme.index(headings[2]):])
         validate_public(readme)
 

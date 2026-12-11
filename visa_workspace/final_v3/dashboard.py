@@ -3,8 +3,14 @@ import csv
 from pathlib import Path
 import re
 
-from ..spec import (ARCHIVED_FROM_ACTIVE, CONCAT_SPECS, FORMAL_MAIN, FORMAL_SPECS, PROTOCOLS,
-                    ROOT, SPECS, UNCLAIMABLE, V3_BASELINES, V3_EFFICIENCY_TASK, V3_SPECS, read)
+from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE, V3_BASELINES,
+                    V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, read)
+
+# Left out of the README only. Registry records, results, weights and report tables stay complete.
+README_HIDDEN_MODELS = frozenset({"M04", "M05", "M10", "M13", "M20"})
+
+
+EFFICIENCY_SOURCE = "results/efficiency_v3.json"
 
 
 def csv_rows(path):
@@ -27,17 +33,15 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     snapshot = read(root/"registry/snapshot.json", {})
     states = snapshot.get("states", {})
     staged = read(root/"registry/v3/tasks.json")
-    concat_policy = read(root/"registry/concat1536/tasks.json")
-    policies = staged["models"] | concat_policy["models"]
-    active = {**{k: v for k,v in SPECS.items() if k not in ARCHIVED_FROM_ACTIVE}, **FORMAL_SPECS}
+    policies = staged["models"]
+    active = {**{k: v for k,v in SPECS.items() if k not in ARCHIVED_FROM_ACTIVE}, **V3_SPECS}
+    shown = {k for k, v in active.items() if v["model_id"] not in README_HIDDEN_MODELS}
     metrics = metrics if metrics is not None else csv_rows(root/"results/MASTER_RESULTS.csv")
-    efficiency = efficiency if efficiency is not None else csv_rows(root/"results/MASTER_EFFICIENCY.csv")
+    benchmark = read(root/EFFICIENCY_SOURCE)
     weights = weights if weights is not None else read(root/"weights/manifest.json", [])
     references = read(root/"results/published/reference.json", [])
     score = {(r["experiment_id"], r["protocol"]): r for r in metrics
              if r["postproc"] == "plain" and r["experiment_id"] in active}
-    efficiency = [r for r in efficiency if r["experiment_id"] in active
-                  and str(r["canonical"]).lower() == "true"]
     pilot_source = "results/historical/v3_validation_pilots.json"
     pilot_protocols = PROTOCOLS["CARGO"]
     pilots = read(root/pilot_source)["rows"]
@@ -48,25 +52,11 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             "以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。"
             "保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)",
             "", "## 正式訓練 Checklist", "",
-            "沿用既有認領與訓練進度。新版可認領條件見下節；歷史 Frozen ViSA 仍遵循[正規化 Triplet 修訂](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。"]
-    text += ["", "### 正式 1536D 訓練認領", "",
-             "本版採用 Global／Local post-BN 1536D 串接。開放狀態由已審核的實體 batch 證據與遠端 registry 決定。",
-             "[設定、認領、前置驗收與續訓指令](docs/FINAL_1536_OPERATIONS.md)", ""]
-    new_claims = []
-    for key,spec in CONCAT_SPECS.items():
-        policy,state = policies[key],states.get(key,{})
-        open_now = (policy["can_claim"] and state.get("status","TODO")=="TODO" and not state.get("owner")
-                    and state.get("phase") not in ("blocked","paused") and not state.get("handoff_to"))
-        status = state.get("status") or ("AVAILABLE" if open_now else policy["status"])
-        new_claims.append((spec["dataset"],key,spec["label"],state.get("owner") or "—",status,
-                           f"{state.get('current_epoch') or 0}/120 · 1536D", "main / 固定 training commit",
-                           f"`claim --id {key}`" if open_now else "—",
-                           "已入庫" if any((key,p) in score for p in spec["protocols"]) else "—"))
-    text += [table(("資料集","實驗 ID","方法","負責人","狀態","Epoch／維度","Code ref","認領入口","正式結果"),new_claims)]
+            "M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。"]
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():
-            if spec["dataset"] != ds:
+            if spec["dataset"] != ds or k not in shown:
                 continue
             state = states.get(k, {})
             policy = policies.get(k)
@@ -95,14 +85,13 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
              "", "## Proposed 方法", "",
              "```mermaid", "flowchart LR", " I[影像] --> E[PersonViT 與 VAB]", ' E --> A["12 次共享 V-only AFM"]',
              ' A --> H["H：最後 AFM 後的 G′"]', " H --> M[跨域 Mapper]",
-             ' M --> F["F：pre-BN 768d"]', " H --> D[Intra Loss]", " H --> R[GRL]", " A --> V[View CE]",
-             " F --> C[跨域 GCPA]", " H --> L[原版 PV8 ETGM 與 DLFM]", " F --> B[Global BNNeck]",
-             " L --> N[Local BNNeck]", " B --> J[1536D 串接與 L2]", " N --> J", " J --> P[Plain cosine]", "```", "",
-             "CARGO 與 LAGPeR 使用同一套完整方法，各自使用本資料集的原生配置。D2 Pilot 的 pair loss 不納入正式方法。",
+             ' M --> F["F：pre-BN 768d"]', " H --> D[Intra Loss]", " H --> R[GRL 與 View CE]",
+             " F --> C[跨域 GCPA]", " F --> P[Plain cosine]", "```", "",
+             "最終 V 保留一般 View CE。移除 AFM 的組別恢復原版固定減法，移除 Alignment 的組別以 H 檢索。",
              "", "## 固定訓練條件", "",
              "120 epochs，SGD，cosine，warmup 2,000，seed 0，AC 與 AMP 強制開啟。CARGO B256／200 steps，LAGPeR B128／318 steps。"
              "可訓練的 PersonViT encoder 與 View Tokens 用 0.0016，AFM、GRL、Mapper 與 ReID heads 用 0.008。"
-             "固定 E120 後評估完整官方測試集。正式方法的檢索輸出為 1536D post-BN concat。",
+             "固定 E120 後評估完整官方測試集。新方法輸出 pre-BN 768d，原 ViSA 沿用 native readout。",
              "", "## Main results", "", "每格為 Rank-1 / mAP（%）。"]
     historical_rows, plain_rows, ablation_rows, frozen_rows = [], [], [], []
     historical_table, new_table = [], []
@@ -115,54 +104,67 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             if fact:
                 values[protocol] = f"{float(fact['rank1_pct']):.2f} / {float(fact['map_pct']):.2f}"
                 records.append((ds, key, protocol, fact["rank1_pct"], fact["map_pct"], fact["run_id"]))
-            elif key in FORMAL_SPECS:
+            elif key in V3_SPECS:
                 records.append((ds, key, protocol, "", "", ""))
         return [ds, f"{active[key]['model_id']} {active[key]['label']}", *[values.get(p, "—") for p in columns]]
 
     for ds in PROTOCOLS:
-        ids = [k for k in CONCAT_SPECS if active[k]["dataset"] == ds]
+        ids = [k for k in V3_SPECS if active[k]["dataset"] == ds]
         history_ids = [k for k in dict.fromkeys((*V3_BASELINES, *active))
-                       if k not in CONCAT_SPECS and active[k]["dataset"] == ds
+                       if k not in V3_SPECS and active[k]["dataset"] == ds
                        and any((k, p) in score for p in PROTOCOLS[ds])]
         historical_table.extend([ds, f"[{r['label']}]({r['source']})", *[r["values"].get(p, "—") for p in columns]]
                                 for r in references if r["dataset"] == ds)
-        historical_table.extend(scores(ds, k, historical_rows) for k in history_ids)
+        for k in history_ids:
+            row = scores(ds, k, historical_rows)
+            if k in shown:
+                historical_table.append(row)
         new_table.extend(scores(ds, k, plain_rows) for k in ids)
-        history=[k for k,s in V3_SPECS.items() if s["dataset"]==ds]
-        ablation_rows.extend((ds,k,active[k]["label"],policies[k]["status"]) for k in history if not active[k]["frozen"])
-        frozen_rows.extend((ds,k,active[k]["label"],policies[k]["status"]) for k in history if active[k]["frozen"])
+        ablation_rows.extend((ds,k,active[k]["label"],policies[k]["status"]) for k in ids if not active[k]["frozen"])
+        frozen_rows.extend((ds,k,active[k]["label"],policies[k]["status"]) for k in ids if active[k]["frozen"])
     text += ["", "### 歷史 Plain", "", table(("資料集", "模型", *columns), historical_table),
              "", "### 新版正式 Plain", "", "固定 E120 後填入官方測試結果。— 代表尚無結果或該資料集無此協議。",
              "", table(("資料集", "模型", *columns), new_table),
-             "", "## 三模組消融", "", "歷史 v3 實驗。1536D 本次只發布 Full。", "",
+             "", "## 三模組消融", "",
              table(("資料集","實驗","變體","驗收"), ablation_rows),
-             "", "## Frozen 比較", "", "歷史 v3 實驗。", "", table(("資料集","實驗","變體","驗收"), frozen_rows),
+             "", "## Frozen 比較", "", table(("資料集","實驗","變體","驗收"), frozen_rows),
              "", "## 機制診斷與成功／失敗檢索圖", "",
              "保留原生 cosine 的圖像展示。前期資料見上方來源，正式新方法圖與機制診斷待 E120。",
              "", "## 獨立 Efficiency Table", "",
-             f"沿用 `{V3_EFFICIENCY_TASK}` 的既有負責人和共用硬體設定。",
-             "集中測量 Params／GFLOPs／Latency，分列 trainable、inference-active、throughput 與峰值顯存。"]
+             f"`{V3_EFFICIENCY_TASK}`，{benchmark['gpu']} 單機集中量測，FP32、256×128。"
+             "參數單位為百萬，推論參數只計前向實際用到的部分。GFLOPs 為單張影像，MAC×2。"
+             "延遲為單張中位數，吞吐與峰值顯存為 batch 64。A／G 為 Aerial／Ground。",
+             "", f"單張延遲波動較大，速度比較以 batch 64 吞吐為準。 [量測數據]({EFFICIENCY_SOURCE})"]
     eff_rows = []
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():
-            if spec["dataset"] != ds:
+            if spec["dataset"] != ds or k not in V3_MAIN:
                 continue
-            measured = [r for r in efficiency if r["experiment_id"] == k]
-            if not measured and k not in FORMAL_MAIN:
+            fact = benchmark["models"].get(k)
+            label = f"{spec['model_id']} {spec['label']}"
+            if not fact:
+                rows.append([label, *["—"]*7])
                 continue
-            rows.extend((ds,k,r.get("view","—"),r.get("params_total","—"),r.get("gflops","—"),
-                         r.get("latency_median_ms","—")) for r in (measured or [{}]))
-        text += ["", f"### {ds} 效能", "", table(("資料集","實驗","視角","Params","GFLOPs","Latency ms"), rows)]
-        eff_rows.extend(rows)
+            views = fact["views"]
+            one, many = ([views[f"{view}/B{n}"] for view in ("Aerial", "Ground")] for n in (1, 64))
+            rows.append([label, *[f"{fact[f'params_{name}']/1e6:.2f}" for name in ("total", "trainable", "inference_active")],
+                         f"{one[0]['gflops']:.2f}", " / ".join(f"{v['median_ms']:.2f}" for v in one),
+                         " / ".join(f"{v['throughput']:.1f}" for v in many),
+                         f"{max(v['peak_allocated'] for v in many)/2**20:.0f}"])
+            eff_rows.extend((ds, k, fact["run_id"], name, fact["params_total"], fact["params_trainable"],
+                             fact["params_inference_active"], v["gflops"], v["median_ms"], v["throughput"],
+                             v["peak_allocated"]) for name, v in views.items())
+        text += ["", f"### {ds} 效能", "", table(("模型", "總參數", "可訓練", "推論參數", "GFLOPs",
+                 "延遲 ms（A / G）", "吞吐 img/s（A / G）", "峰值顯存 MiB"), rows)]
     text += ["", "## 可重現性與限制", "",
              "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
-             "[1536D 定案](docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md) · "
-             "[環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_1536_OPERATIONS.md) · [歷史 v3 報告](report/FINAL_V3.md)",
+             "[v3 規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) · "
+             "[環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_V3_MIGRATION.md) · [正式報告索引](report/FINAL_V3.md)",
              "", "### 權重", ""]
     from urllib.parse import quote
     text += [table(("實驗","E120"), [[r["experiment_id"], f'[固定版本](https://huggingface.co/{r["repo_id"]}/resolve/'
-                      f'{r["revision"]}/{quote(r["path"], safe="/")})'] for r in weights if r["experiment_id"] in active])]
+                      f'{r["revision"]}/{quote(r["path"], safe="/")})'] for r in weights if r["experiment_id"] in shown])]
     text += ["", "### 可直接複製的 Prompt", "", "```text",
              "閱讀 README、正式報告與來源紀錄。依資料集整理原版 ViSA、Proposed、消融和 Frozen 的 Plain 結果，保留原始協議並標註缺項。",
              "```", ""]
@@ -174,7 +176,8 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
         ("FINAL_HISTORICAL_PLAIN_RESULTS", ("dataset", "experiment_id", "protocol", "rank1_pct", "map_pct", "run_id"), historical_rows),
         ("FINAL_ABLATIONS", ("dataset","experiment_id","variant","status"), ablation_rows),
         ("FINAL_FROZEN", ("dataset","experiment_id","variant","status"), frozen_rows),
-        ("FINAL_EFFICIENCY", ("dataset","experiment_id","view","params","gflops","latency_ms"), eff_rows)):
+        ("FINAL_EFFICIENCY", ("dataset","experiment_id","run_id","view_batch","params_total","params_trainable",
+                              "params_inference_active","gflops","latency_median_ms","throughput_img_s","peak_allocated_bytes"), eff_rows)):
         with (root/"report/tables"/f"{name}.csv").open("w", newline="", encoding="utf-8") as stream:
             writer = csv.writer(stream, lineterminator="\n")
             writer.writerow(header)
@@ -182,7 +185,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
     from ..spec import put, sha
 
-    sources = ["README.md", pilot_source, "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
+    sources = ["README.md", pilot_source, EFFICIENCY_SOURCE, "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
                "docs/FINAL_V3_ACCEPTANCE.md", "docs/FINAL_V3_B2_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
                "docs/FINAL_V3_MIGRATION.md", "docs/specs/FROZEN_NORMALIZED_TRIPLET.md", "registry/v3/resolved_method.json",
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
