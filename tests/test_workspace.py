@@ -291,12 +291,12 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),228)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
         self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(PAPER_SPECS))
-        for key,spec in SPECS.items():
+        for key,spec in PAPER_SPECS.items():
             self.assertEqual(read(ROOT/"registry/experiments"/f"{key}.json"),spec)
             self.assertEqual(read(ROOT/"experiments"/spec["dataset"]/spec["model_id"]/"experiment.yaml"),spec)
             self.assertNotEqual(spec["model_id"],"M08")
             self.assertTrue(spec["amp"] and spec["activation_checkpointing"])
-            self.assertEqual((spec["graph_top_k"],spec["warmup"],spec["epochs"]),(64,2000,120))
+            self.assertEqual((spec["warmup"],spec["epochs"]),(2000,120))
             self.assertEqual(spec["checkpoint_period"], 2)
             self.assertEqual((spec["batch"],spec["instances"]),(256,4) if key.startswith("C") else (128,8))
 

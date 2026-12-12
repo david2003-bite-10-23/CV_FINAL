@@ -319,7 +319,7 @@ def trial(trainer, folder):
     records = []
     torch.cuda.reset_peak_memory_stats()
     applied = []
-    versioned = trainer.spec.get("schema") in ("v1.6-v3", "v1.7-concat1536")
+    versioned = trainer.spec.get("schema") == "v1.6-v3"
     hook = trainer.optimizer.register_step_post_hook(lambda *_: applied.append(True)) if versioned else nullcontext()
     with hook, EventStorage(0) as storage:
         for i in range(12):
@@ -363,14 +363,10 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
         raise Blocked(f"{JX747} is archived for historical evaluation and is closed to training")
     resolve_config, trainer_class = resolved, Trainer
     schema = spec.get("schema")
-    if schema in ("v1.6-v3", "v1.7-concat1536"):
+    if schema == "v1.6-v3":
         from .final_v3.runtime import v3_resolved
-        if schema=="v1.7-concat1536":
-            from .final_1536.gates import require_ready
-            from .final_1536.runtime import ConcatTrainer as VersionedTrainer
-        else:
-            from .final_v3.gates import require_ready
-            from .final_v3.trainer import V3Trainer as VersionedTrainer
+        from .final_v3.gates import require_ready
+        from .final_v3.trainer import V3Trainer as VersionedTrainer
 
         if smoke:
             raise Blocked("Use the isolated v3 runtime smoke entry point")
@@ -432,7 +428,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
                             data_image_count=manifest["images"], data_id_count=manifest["identities"],
                             loaded_init_file_sha=sha(weight), steps_per_epoch=steps, total_steps=120*steps, dataloader_workers=workers,
                             timestamp=now()))
-    package = {"v1.6-v3":"final_v3", "v1.7-concat1536":"final_1536"}.get(schema)
+    package = "final_v3" if schema == "v1.6-v3" else None
     command = (f"python -m visa_workspace.{package}.operator train --id {spec['id']} --settings local.yaml"
                if package else f"python scripts/workspace.py run --id {spec['id']}")
     (folder / "commands.md").write_text(f"# {spec['id']}\n\n`{command}`\n", encoding="utf-8")

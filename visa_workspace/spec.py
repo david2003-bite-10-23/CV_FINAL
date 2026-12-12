@@ -109,7 +109,6 @@ PAPER_LEGACY = frozenset(("C-R0", "C-F-PV8", "C-F-PV4", "L-R0-OFFICIAL", "L-R0",
 PAPER_SPECS = {key: value for key, value in SPECS.items() if key in PAPER_LEGACY} | V3_SPECS
 FORMAL_SPECS = V3_SPECS
 FORMAL_MAIN = frozenset(PAPER_SPECS)
-CONCAT_SPECS = {}  # Compatibility for historical identity checks, with no candidate IDs.
 
 def sha(path):
     with Path(path).open("rb") as stream:

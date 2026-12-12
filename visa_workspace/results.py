@@ -104,10 +104,7 @@ def verified_remote(spec, lock, folder=None, handoff=False):
     if spec["frozen"]:
         needed.add("frozen_parameters.json")
     if not handoff:
-        if spec.get("schema")=="v1.7-concat1536":
-            needed.update(("plain.json","efficiency_canonical.json","reproducibility.json","visualization_receipt.json"))
-        else:
-            needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency_canonical.json reproducibility.json".split())
+        needed.update("plain.json alpha_qe.json reranking.json evaluation_identity.json test_summary.json postproc_cost.json efficiency_canonical.json reproducibility.json".split())
         if spec["e6"] or spec["e7"]:
             needed.add("diagnostics.json")
     if not needed <= files.keys():
@@ -123,8 +120,6 @@ def timings(values, count):
 
 def efficiency_valid(row, lock, canonical=False):
     from .benchmarking import benchmark_workers_valid
-    if row.get("record_schema")=="canonical-1536-v1":
-        return efficiency_1536_valid(row,lock,canonical)
     if (not benchmark_workers_valid(row)
         or row.get("weights_sha") != lock["weight_sha"] or row.get("run_id") != lock["run_id"]
         or set(row.get("view", {})) != {"Aerial", "Ground"} or row.get("batch") != 1
@@ -156,30 +151,6 @@ def efficiency_valid(row, lock, canonical=False):
             return False
     return True
 
-
-def efficiency_1536_valid(row,lock,canonical):
-    from .benchmarking import hardware_lock
-    from .spec import CONCAT_SPECS, V3_EFFICIENCY_TASK
-    profile=hardware_lock()
-    keys={f"{v}/B{n}" for v in ("Aerial","Ground") for n in (1,64)}
-    if not (canonical and profile and row.get("hardware")==profile and row.get("profile_sha256")==digest(profile)
-            and lock["experiment_id"] in CONCAT_SPECS and row.get("project_task")==V3_EFFICIENCY_TASK
-            and row.get("weights_sha")==lock["weight_sha"] and row.get("run_id")==lock["run_id"]
-            and row.get("feature_dim")==1536 and row.get("dtype")=="FP32" and type(row.get("num_workers")) is int
-            and row["num_workers"]==0 and row.get("warmup")==100 and row.get("samples")==500 and row.get("rounds")==5
-            and set(row.get("view",{}))==keys and row.get("unsupported_ops")
-            and re.fullmatch(r"[0-9a-f]{64}",row.get("measurement_code_sha",""))
-            and 0<row.get("params_inference_active",0)<=row.get("params_total",0)
-            and 0<row.get("params_trainable",0)<=row.get("params_total",0)):
-        return False
-    for view in row["view"].values():
-        runs=view.get("raw_ms",[])
-        if len(runs)!=5 or not all(timings(batch,500) for batch in runs) or len(view.get("telemetry",[]))!=5:
-            return False
-        if view.get("latency_median_ms")!=median(t for batch in runs for t in batch) or not (
-                math.isfinite(view.get("gflops",0)) and view["gflops"]>0):
-            return False
-    return True
 
 def training_valid(spec, folder, lock, train):
     import yaml

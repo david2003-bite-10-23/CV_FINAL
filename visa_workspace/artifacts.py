@@ -38,7 +38,7 @@ def sample_input(spec=None):
 
 def embedding(spec, identity, checkpoint, public=False, local=None):
     import torch
-    if spec.get("schema") in ("v1.6-v3","v1.7-concat1536"):
+    if spec.get("schema") == "v1.6-v3":
         return v3_embedding(spec, identity, checkpoint, local)
     from .evaluation import load_model
     model, _ = load_model(spec, identity, checkpoint, public=public, device="cpu")
@@ -48,10 +48,7 @@ def embedding(spec, identity, checkpoint, public=False, local=None):
 def v3_embedding(spec, identity, checkpoint, local=None):
     import torch
     from safetensors.torch import load_file
-    if spec.get("schema")=="v1.7-concat1536":
-        from .final_1536.runtime import locked_model
-    else:
-        from .final_v3.runtime import locked_model
+    from .final_v3.runtime import locked_model
     from .settings import inputs, local_settings
     _, initialization, _ = inputs(spec, local if local is not None else local_settings())
     model = locked_model(spec, initialization, identity["num_classes"], "cpu", 0)[0]
