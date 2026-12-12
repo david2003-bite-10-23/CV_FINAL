@@ -5,7 +5,6 @@ Install the dependencies and copy local.example.yaml to local.yaml. Fill the loc
 ## A. Official E120 Plain replay
 
     python -m visa_workspace.final_v3.reproduce --id C-F-AFM-GRL-ALIGN L-F-AFM-GRL-ALIGN --settings local.yaml
-    python -m visa_workspace.final_v3.reproduce --id C-R0 L-R0-OFFICIAL --settings local.yaml
 
 This uses anonymous, immutable Hugging Face revisions and validates download size, SHA256, strict loading, train/test split fingerprints and per-protocol query counts. It reports a MATCH only when each Rank-1 and mAP error is below 0.01 percentage points. Legacy replay stops on evaluator fingerprint mismatch. The run's recorded training commit identifies the original code. The v3 replay records both evaluator fingerprints alongside the numerical comparison. Any mismatch remains visible in the replay evidence.
 
@@ -18,6 +17,13 @@ Use --verify-source to check the exact recorded evaluator and config without rea
 For a single ID, use --local-weight PATH to reuse a published .safetensors file with the exact recorded size and SHA256.
 
 Add --private-examples to save up to three successful and three failed retrievals per protocol in .local using deterministic seed 0. Keep these images on authorized local storage. Add --benchmark instead to run the retained FP32 256×128 efficiency protocol with zero workers and save a local measurement under .local. Only the records from the locked lab GPU are canonical.
+
+## Retrieval figures
+
+    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both --random-five
+    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples/random5
+
+The existing Random5 generator uses the saved private sample manifests. Use the matching authorized local data and manifests or obtain them from the team. The CARGO panel uses 1,024 sampled gallery images and the LAGPeR panel uses its full 15,533-image gallery. The public repository contains anonymous rankings; photos stay local.
 
 ## B. Reproduce training from E0
 

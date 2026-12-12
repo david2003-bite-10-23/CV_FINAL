@@ -2,6 +2,12 @@
 
 Group 2 · CV Final Project
 
+## Submission Quick Start
+
+1. 解壓 `Group2_Code.zip`，在專案根目錄依[環境說明](ENVIRONMENT.md)設定既有 requirements 與 [local.example.yaml](local.example.yaml)。CARGO 依官方來源取得，LAGPeR 由課程 Moodle 手動下載。
+2. 依[初始化清單](registry/research_lock.json)取得固定 JX／PersonViT Teacher E240，使用[既有轉換程式](tools/convert_personvit.py)。正式 E120 從[實驗索引](registry/paper_experiments.json)或[權重清單](weights/manifest.json)選擇。
+3. [重現指令](report/REPRODUCIBILITY.md)列出 E120 評估、舊版 evaluator 來源、E0 訓練、效能與檢索圖。 [正式結果與 Frozen 摘要](report/tables/) · [驗收紀錄](SUBMISSION_QA.md)
+
 ## Project overview
 
 以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)
