@@ -183,6 +183,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
                  "延遲 ms（A / G）", "吞吐 img/s（A / G）", "峰值顯存 MiB"), rows)]
     text += ["", "## 可重現性與限制", "",
              "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
+             "", "從公開權重重測任一 v3 模型的 Plain 成績並和記錄比對：`python -m visa_workspace.final_v3.reproduce --id <實驗 ID> --settings local.yaml`。 [重現說明](report/REPRODUCIBILITY.md)",
              "[v3 規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) · "
              "[環境](ENVIRONMENT.md) · [操作入口](docs/FINAL_V3_MIGRATION.md) · [正式報告索引](report/FINAL_V3.md)",
              "", "### 權重", ""]
