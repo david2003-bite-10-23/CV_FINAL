@@ -180,12 +180,18 @@ Fixed M14 E120 checkpoints · Aerial-to-Ground Top-5 · qualitative examples onl
 
 Sampled gallery (1,024 images), qualitative only. 64 queries inspected. 1 successful and 1 failed example recorded.
 
+![CARGO anonymous retrieval comparison](report/figures/retrieval/cargo.svg)
+
+M14 cases are available. The matched ViSA baseline comparison is pending.
+
 ### LAGPeR
 
 Full official gallery, selected queries only (15,533 images). 32 queries inspected. 1 successful and 1 failed example recorded.
 
+![LAGPeR anonymous retrieval comparison](report/figures/retrieval/lagper.svg)
+
 Photo figures are retained for authorized course use.
-[Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py)
+[Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py) · [Matched-query comparison](scripts/compare_retrieval_examples.py)
 
     python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both
 

@@ -38,3 +38,6 @@ results/efficiency_v3.json text eol=lf
 /research/vab_only_pilot/** -text -eol
 /research/srcps/** -text -eol
 /diagnostics/** -text -eol
+
+# Keep retrieval figure hashes identical in generated report provenance.
+/report/figures/retrieval/*.svg text eol=lf
