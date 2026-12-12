@@ -140,14 +140,16 @@ def photo_figure(root, result, target):
 
 
 def public_svg(result, target):
-    svg=ET.Element("svg",xmlns="http://www.w3.org/2000/svg",viewBox="0 0 1120 272",role="img")
+    random_five = result.get("selection_mode") == "random_five"
+    height = 152 + 60*len(result["cases"])
+    svg=ET.Element("svg",xmlns="http://www.w3.org/2000/svg",viewBox=f"0 0 1120 {height}",role="img")
     def box(x,y,w,h,fill,stroke="none",radius=0):
         ET.SubElement(svg,"rect",x=str(x),y=str(y),width=str(w),height=str(h),rx=str(radius),fill=fill,stroke=stroke)
     def text(x,y,value,size=16,fill="#1a1f2f",weight="400",anchor="start"):
         node=ET.SubElement(svg,"text",x=str(x),y=str(y),fill=fill,attrib={"font-size":str(size),
             "font-family":"system-ui, sans-serif","font-weight":weight,"text-anchor":anchor})
         node.text=value
-    box(0,0,1120,272,"#fff","#e3e7ee",12)
+    box(0,0,1120,height,"#fff","#e3e7ee",12)
     text(24,34,f"{result['dataset']}  |  AERIAL → GROUND  ·  TOP-5",23,weight="700")
     text(24,59,scope_label(result["gallery_scope"],result["gallery_size"]),15,"#48536a")
     text(28,93,"QUERY",13,weight="700")
@@ -157,7 +159,8 @@ def public_svg(result, target):
     for j,ours in enumerate(result["cases"]):
         y=121+j*60
         box(22,y,126,40,"#edf4ff","#456aad",6)
-        text(85,y+25,("M14 success","M14 failure")[j],14,"#274b81","700","middle")
+        label = f"Q{j+1}" if random_five else ("M14 success","M14 failure")[j]
+        text(85,y+25,label,14,"#274b81","700","middle")
         if name:
             groups=(result["baseline_cases"][j]["top"],ours["top"])
         else:
@@ -172,7 +175,7 @@ def public_svg(result, target):
                 fill,stroke=COLORS[hit["correct"]]
                 box(x,y,85,40,fill,stroke,6)
                 text(x+42,y+25,f"R{hit['rank']}  {'✓' if hit['correct'] else '×'}",16,stroke,"700","middle")
-    text(24,258,"✓ Correct identity     × Wrong identity     Anonymous rank marks · Photos retained for authorized course use.",14,"#48536a")
+    text(24,height-14,"✓ Correct identity     × Wrong identity     Anonymous rank marks · Photos retained for authorized course use.",14,"#48536a")
     ET.ElementTree(svg).write(target,encoding="utf-8",xml_declaration=True)
 
 

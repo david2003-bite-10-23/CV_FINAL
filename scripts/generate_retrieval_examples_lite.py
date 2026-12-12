@@ -54,10 +54,10 @@ def samples(ag, query_limit, gallery_limit):
     return [query[i] for i in chosen], [gallery[i] for i in sorted(included)]
 
 
-def pick_cases(query, gallery, distances):
+def ranked_cases(query, gallery, distances):
     pids = np.asarray([row[1] for row in gallery])
     scoring_cameras = np.asarray([row[2] for row in gallery])
-    buckets = {True: [], False: []}
+    cases = []
     for i, (path, pid, camera, view) in enumerate(query):
         order = np.argsort(distances[i])
         order = order[(pids[order] != pid) | (scoring_cameras[order] != camera)]
@@ -68,8 +68,14 @@ def pick_cases(query, gallery, distances):
                     scoring_camera=gallery[index][2], correct=bool(pids[index] == pid))
                for rank, index in enumerate(order[:5], 1)]
         first = int(positive[0])+1
-        buckets[first == 1].append(dict(path=path, pid=pid, scoring_camera=camera, view=view,
-                                        first_positive_rank=first, top=top))
+        cases.append(dict(path=path, pid=pid, scoring_camera=camera, view=view, first_positive_rank=first, top=top))
+    return cases
+
+
+def pick_cases(query, gallery, distances):
+    buckets = {True: [], False: []}
+    for case in ranked_cases(query, gallery, distances):
+        buckets[case["first_positive_rank"] == 1].append(case)
     rng = Random(0)
     return [rng.choice(buckets[hit]) if buckets[hit] else None for hit in (True, False)]
 
@@ -97,7 +103,7 @@ def formal_record(dataset):
     return spec, record
 
 
-def verified_cache(path, record, test):
+def verified_cache(path, record, test=None, *, required=()):
     from visa_workspace.final_v3.operator import evaluation_identity
 
     receipt = read(path.with_name(f"{record['experiment_id']}_reproduce.json"), {})
@@ -109,18 +115,24 @@ def verified_cache(path, record, test):
     }
     if any(receipt.get(k) != v for k, v in expected.items()):
         raise Blocked("Full cache receipt does not bind this weight and evaluator")
-    paths = list(dict.fromkeys(row[0] for items in test["protocols"].values()
-                              for row in items["query"] + items["gallery"]))
     with np.load(path, allow_pickle=False) as arrays:
-        if str(arrays["key"]) != f"reproduce-{record['sha256']}" or arrays["paths"].tolist() != paths:
-            raise Blocked("Full cache paths or feature key differ from the official split")
+        paths = arrays["paths"].tolist()
+        if str(arrays["key"]) != f"reproduce-{record['sha256']}":
+            raise Blocked("Full cache feature key differs from the official run")
         features = arrays["features"]
+    if test is not None:
+        expected_paths = list(dict.fromkeys(row[0] for items in test["protocols"].values()
+                                           for row in items["query"] + items["gallery"]))
+        if paths != expected_paths:
+            raise Blocked("Full cache paths differ from the official split")
+    elif len(paths) != len(set(paths)) or not set(required).issubset(paths):
+        raise Blocked("Verified cache is missing fixed comparison images")
     if features.shape != (len(paths), 768) or features.dtype != np.float32 or not np.isfinite(features).all():
         raise Blocked("Full cache does not contain finite FP32 768D M14 features")
     return dict(zip(paths, features, strict=True))
 
 
-def new_features(model, cfg, root, dataset, query, gallery, features, output, identity, batch):
+def new_features(model, cfg, root, dataset, query, gallery, features, output, identity, batch, dimension=768):
     from visa_workspace.evaluation import extract
 
     new_query = [row for row in query if row[0] not in features]
@@ -143,8 +155,8 @@ def new_features(model, cfg, root, dataset, query, gallery, features, output, id
     with TemporaryDirectory(dir=output) as tmp:
         values, _ = extract(model, cfg, root, dict(dataset=dataset, protocols={"AG":{
             "query":new_query, "gallery":new_gallery}}), Path(tmp)/"features.npz", identity, pulse=on_batch)
-    if len(values) != amount or any(value.shape != (768,) for value in values.values()):
-        raise Blocked("M14 did not return the expected 768D embeddings")
+    if len(values) != amount or any(value.shape != (dimension,) for value in values.values()):
+        raise Blocked(f"Expected {dimension}D embeddings")
     features.update(values)
     return amount
 
@@ -358,9 +370,11 @@ def main():
     parser.add_argument("--dataset", choices=("both", *MODELS), default="both")
     parser.add_argument("--output", default=ROOT/".local"/"retrieval_examples", type=Path)
     parser.add_argument("--batch-size", default=64, type=int)
+    parser.add_argument("--random-five", action="store_true", help="Rank five outcome-independent queries from the saved sample")
     for ds in ("cargo", "lagper"):
         parser.add_argument(f"--{ds}-weight", type=Path, help="Locked local E120 safetensors or checkpoint")
         parser.add_argument(f"--{ds}-cache", type=Path, help="Official reproduce NPZ with its adjacent receipt")
+        parser.add_argument(f"--{ds}-baseline-cache", type=Path, help="Native baseline NPZ with its adjacent evaluation identity")
     parser.add_argument("--smoke", action="store_true", help="Synthetic inputs only, no models or real data")
     args = parser.parse_args()
     if args.smoke:
@@ -378,6 +392,9 @@ def main():
     except (OSError, yaml.YAMLError) as exc:
         log(f"BLOCKED | {exc}")
         return 2
+    if args.random_five:
+        from random_five_retrieval import run
+        return run(local, args, output)
     panels, outcomes, errors = [], {}, {}
     for dataset in MODELS if args.dataset=="both" else (args.dataset,):
         try:

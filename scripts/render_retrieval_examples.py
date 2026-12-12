@@ -1,6 +1,7 @@
 """Render verified local paired retrieval records in the ViSA Figure 5 layout."""
 import argparse
 from pathlib import Path
+from random import Random
 import shutil
 from tempfile import TemporaryDirectory
 
@@ -40,10 +41,18 @@ def locked_rows(dataset, directory):
         raise Blocked("Invalid AG query/gallery membership")
     inputs = {part: sha(directory/part) for part in ("cases.json", "sample_manifest.json", "comparison.json")}
     stored_pairs = (result["cases"], result["baseline_cases"])
-    if len(stored_pairs[0]) != 2 or [row["first_positive_rank"] == 1 for row in stored_pairs[0]] != [True, False]:
+    random_five = result.get("selection_mode") == "random_five"
+    if random_five:
+        candidates = sample["eligible_query_keys"]
+        order = [row[0] for row in sample["query"]]
+        if (len(candidates) < 5 or candidates != sorted(set(candidates)) or sample["seed"] != 0
+                or order != Random(0).sample(candidates,5)
+                or any([case["path"] for case in cases] != order for cases in stored_pairs)):
+            raise Blocked("Expected the five locked queries in original random order")
+    elif len(stored_pairs[0]) != 2 or [row["first_positive_rank"] == 1 for row in stored_pairs[0]] != [True, False]:
         raise Blocked("Expected the saved success and failure cases in order")
     extra_path = directory/"render_extra_rows.json"
-    extra = read(extra_path)
+    extra = None if random_five else read(extra_path)
     pairs = [stored_pairs]
     if extra:
         expected = dict(dataset=dataset, sample_sha256=result["sample_sha256"], source_sha256=inputs["comparison.json"],
@@ -167,7 +176,7 @@ def process(dataset, local, output):
     log(f"{dataset} | {len(rows)} rows × 11 photos | {target}.png / .pdf")
     return dict(dataset=dataset, rows=len(rows), photos_per_row=11, scope=result["gallery_scope"],
                 gallery_images=result["gallery_size"], sample_sha256=result["sample_sha256"], source_sha256=sources,
-                extra_selection=extra, photos_public=False, model_run_id=result["run_id"],
+                extra_selection=extra, selection_mode=result.get("selection_mode"), photos_public=False, model_run_id=result["run_id"],
                 baseline_run_id=result["baseline_run_id"], status="complete",
                 outputs=[f"{dataset}/{target.name}{extension}" for extension in FORMATS])
 
@@ -189,8 +198,10 @@ def write_receipts(output, records):
                else f"Full official gallery ({row['gallery_images']:,} images)")
         lines += [f"![{ds} A-to-G retrieval visualization]({row['outputs'][0]})","",
                   f"{scope}; {row['rows']} selected queries only. Qualitative illustration.",""]
+        selection = ("five randomly selected queries (seed 0), independent of retrieval outcomes"
+                     if row.get("selection_mode")=="random_five" else f"{row['rows']} selected queries")
         captions.append(f"{ds}. Comparison of A-to-G Top-5 retrieval for ViSA (Reproduced) and M14 E120. "
-                        f"{scope}; {row['rows']} selected queries. Green boxes mark correct identities and red boxes mark incorrect identities.")
+                        f"{scope}; {selection}. Green boxes mark correct identities and red boxes mark incorrect identities.")
     (output/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8",newline="\n")
     (output/"paper_assets/CAPTIONS.md").write_text("\n\n".join(captions)+"\n",encoding="utf-8",newline="\n")
 
