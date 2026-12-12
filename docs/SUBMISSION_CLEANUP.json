@@ -36,6 +36,111 @@
   },
   "removed": [
     {
+      "path": "configs/CARGO/pilot_val_baseline.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_baseline_seed1.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_expert_attn_v2.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_expert_input_fix.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_experts4_p3.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_jx_lr02.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_light_l1.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_light_l2.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_light_l3.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_pcl_p1.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_personvit_baseline.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_personvit_experts4.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_personvit_pcl.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_personvit_v1.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "configs/CARGO/pilot_val_router_v3.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
       "path": "diagnostics/.gitattributes",
       "reason": "Exploratory evidence retained at its archived revision",
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
@@ -258,6 +363,13 @@
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
       "dependency_check": "Excluded from paper entry points and verified by checkout tests; archived files remain at original paths.",
       "paper_reference": "No formal result row"
+    },
+    {
+      "path": "docs/report_sections.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
     },
     {
       "path": "docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md",
@@ -3774,11 +3886,88 @@
       "paper_reference": "No formal result row"
     },
     {
+      "path": "report/ABLATION_ANALYSIS.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/DATASET_STATISTICS.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/EFFICIENCY_ANALYSIS.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/EXPERIMENT_DESIGN.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/FROZEN_ANALYSIS.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
       "path": "report/HISTORICAL_RESEARCH.md",
       "reason": "Retired research or dedicated, out-of-scope entry point",
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
       "dependency_check": "Excluded from paper entry points and verified by checkout tests; archived files remain at original paths.",
       "paper_reference": "No formal result row"
+    },
+    {
+      "path": "report/IMPLEMENTATION_DETAILS.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/MAIN_RESULTS.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/POSTPROCESSING.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/PROPOSED_ARCHITECTURE.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/provenance_index.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/tables/MASTER_EFFICIENCY.csv",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
     },
     {
       "path": "report/tables/MASTER_LAGPER_RETRIEVAL.csv",
@@ -3788,11 +3977,39 @@
       "paper_reference": "No formal result row"
     },
     {
+      "path": "report/tables/MASTER_RESULTS.csv",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/tables/MASTER_TRAINING.csv",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
       "path": "report/tables/PILOT_MASTER_RESULTS.csv",
       "reason": "Retired research or dedicated, out-of-scope entry point",
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
       "dependency_check": "Excluded from paper entry points and verified by checkout tests; archived files remain at original paths.",
       "paper_reference": "No formal result row"
+    },
+    {
+      "path": "report/tables/config_summary.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "report/tables/plain.tex",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Superseded v1.5 paper draft or duplicate report export",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
     },
     {
       "path": "research/etgm_usage_allocation/.gitattributes",
@@ -4514,6 +4731,188 @@
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
       "dependency_check": "Excluded from paper entry points and verified by checkout tests; archived files remain at original paths.",
       "paper_reference": "No formal result row"
+    },
+    {
+      "path": "research/parts_vadv/PROVENANCE.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/README.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/e120/visa_personvit_experts4.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/e120/visa_personvit_parts_vadv01.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/e120/visa_personvit_parts_vadv03.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_dlfm_learned.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_dlfm_learned_cos.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_experts4.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_parts.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_parts_seed1.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_parts_vadv.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_parts_vadv03.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_parts_vadv_seed1.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_parts_xview.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/configs/pilots/pilot_val_personvit_vadv.yml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/data/test/dlfm_probe_C-F-FULL.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/data/test/dlfm_probe_C-R0.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/data/val/bootstrap_pairs.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/data/val/e120_weight_decision.txt",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/data/val/edge_stats.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/data/val/featsplit_concat_inv_local.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/runs/final_parts_vadv01_120ep/config.yaml",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/runs/final_parts_vadv01_120ep/evaluation_results.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/runs/final_parts_vadv01_120ep/metrics.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/runs/final_parts_vadv01_120ep/pretrain_sha256.txt",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
+    },
+    {
+      "path": "research/parts_vadv/runs/final_parts_vadv01_120ep/source_commit.txt",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Pilot or retired M13 research",
+      "dependency_check": "None in formal 19-run training or replay; retained original data are indexed in the submission manifest.",
+      "paper_reference": "No formal result row. Historical bytes are preserved at the archive."
     },
     {
       "path": "research/sgps_offline/README.md",

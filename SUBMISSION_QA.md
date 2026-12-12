@@ -7,10 +7,12 @@ This review candidate is based on e5b1a76041088c555c176337bf8c759d129ddad6. The 
 ## Scope and preservation
 
 - 19 paper experiments, 9 CARGO and 10 LAGPeR. M14 768D is the sole Proposed method. Model equations, locked configuration dictionaries, evaluator sources and official results were preserved. No training was started.
-- [Removal manifest](docs/SUBMISSION_CLEANUP.json) lists all 899 removed paths from the 1,595-file base. The candidate contains 708 tracked files, down from 58.6 MB of tracked blobs to about 13.5 MB. Dedicated exploratory code, historical pilot output and retired model files are accessible through the archive. Historical resolver code and locks shared by formal paths are retained.
+- [Removal manifest](docs/SUBMISSION_CLEANUP.json) lists all 956 removed paths from the 1,595-file base. The candidate contains 651 tracked files, down from 58.6 MB of tracked blobs to the filtered tree. Dedicated exploratory code, historical pilot output and retired model files are accessible through the archive. Historical resolver code and locks shared by formal paths are retained.
 - [README table hashes](docs/SUBMISSION_TABLE_LOCK.json) bind all columns and rows in the four formal tables, including Frozen zeros. The nine historical Plain, twelve new Plain, nine CARGO efficiency and ten LAGPeR efficiency rows were compared byte-for-byte. Course comparison tables are generated separately from the same team metrics and the published ViSA tables. CARGO AG protocol differences and efficiency measurement caveats are labeled.
 - [Experiment manifest](registry/paper_experiments.json) links all 19 official Plain results, fixed-revision weight records, config and run provenance. Original per-run JSON stays byte-identical. The historical aggregate source lock is kept for provenance. The registry itself was not modified.
 - CARGO Frozen PV8 zero Rank-1 remains the recorded result. The [Frozen audit](docs/FROZEN_PV8_ANOMALY_AUDIT.md) records the limits on attributing its cause. The V4 cleanup does not change this result.
+
+The paper-writing index was also brought onto the V4 scope. The remaining legacy Pilot configs, the retired Parts/View-Adv directory and the outdated v1.5 report exports were archived. The original formal run JSON and README table locks remain in place.
 
 ## Verification and release gates
 
@@ -22,7 +24,7 @@ This review candidate is based on e5b1a76041088c555c176337bf8c759d129ddad6. The 
 | ZIP and CPU config checks | Both CLI help commands and two submission contract tests passed in an extracted ZIP. All 19 configs resolved on CPU with the locked batch and warmup. Local E0 preflight passed for CARGO and LAGPeR JX and M14 with existing datasets and initialization. |
 | Official split fingerprints | Both train and official test matched for C-R0, L-R0-OFFICIAL, C-F-AFM-GRL-ALIGN and L-F-AFM-GRL-ALIGN. |
 | E120 CPU checks | LAGPeR M00 passed size/SHA256, strict load and finite 1536D synthetic forward. LAGPeR M14 passed original checkpoint SHA256, strict load and finite 768D synthetic forward. |
-| Link and archive integrity | All 185 backup-epoch remote refs were present, all 899 removed paths matched the cleanup manifest, the official per-run files matched the archived bytes, and relative tracked Markdown links resolved. The candidate has no submodules or LFS pointers. |
+| Link and archive integrity | All 185 backup-epoch remote refs were present, all 956 removed paths matched the cleanup manifest, the official per-run files matched the archived bytes, and relative tracked Markdown links resolved. The candidate has no submodules or LFS pointers. |
 | Tables and raw runs | Compared four README tables to the exact base. Manifest and checksums can be verified with the submission tests. |
 | Per-run logs and environment | 19 structured train logs and provenance records; 12 v3 rows do not carry a separate train.log and no row carries a separate environment.json. The manifest preserves the actual file inventory. |
 | LAGPeR M14 V4 replay | RTX 3080 Ti, official AG/GA/GAG. Six reported values matched the archived precision exactly. Used the local E120 export whose size and SHA256 match the fixed public inference artifact. Recorded the distinct evaluator hashes. [Raw replay receipt](report/SUBMISSION_REPLAY_LAGPER_M14.json). |

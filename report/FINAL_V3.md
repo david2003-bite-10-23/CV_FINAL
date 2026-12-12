@@ -8,4 +8,4 @@
 - [Independent benchmark](tables/FINAL_EFFICIENCY.csv)
 - [Paper and reproducibility sources](../docs/SOURCES.md)
 
-The four completed baseline score sources are the existing per-run Plain JSON records. New E120 rows are pending. The pilot data and archived result package retain their original values and protocol labels. Pending evidence includes view probes on H and V, geometry and coverage of both alignment banks, AFM per-layer corrections, and private success and failure images for the locked test protocols.
+See the [paper writing index](REPORT_DATA.md) and [submission QA](../SUBMISSION_QA.md) for the locked result scope and current evidence.

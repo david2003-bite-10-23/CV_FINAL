@@ -17,6 +17,15 @@ class SubmissionTests(unittest.TestCase):
         self.assertNotIn("## 正式實驗的驗證集 Pilot", text)
         self.assertNotIn("READY_FOR_USER_RUN", text)
 
+    def test_paper_writing_tree_excludes_superseded_pilots(self):
+        self.assertEqual(list((ROOT/"configs").rglob("pilot_val_*.yml")), [])
+        for path in ("research/parts_vadv", "results/historical/v3_validation_pilots.json",
+                     "report/tables/config_summary.json", "docs/report_sections.json"):
+            self.assertFalse((ROOT/path).exists(), path)
+        index = (ROOT/"report/REPORT_DATA.md").read_text(encoding="utf-8")
+        self.assertIn("M14 Proposed 768D", index)
+        self.assertNotIn("M13", index)
+
     def test_paper_manifest_binds_original_results_and_weights(self):
         manifest = read(ROOT/"registry/paper_experiments.json")["experiments"]
         self.assertEqual(len(manifest), 19)
