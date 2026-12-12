@@ -86,6 +86,14 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             "", "## 正式訓練 Checklist", "",
             "M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。",
             "", "「驗收」只在 registry 跑完 finalize（COMPLETED）時打勾。本專案各模型都只做到訓練、Plain 與發布，沒有執行 finalize（v3 的操作入口也沒有這個階段），所以目前全部是 ☐，不代表結果有問題。各模型的 Plain 成績、權重與效能見下方表格。"]
+    text[4:4] = [
+        '## Submission Quick Start',
+        '',
+        '1. 解壓 `Group2_Code.zip`，在專案根目錄依[環境說明](ENVIRONMENT.md)設定既有 requirements 與 [local.example.yaml](local.example.yaml)。CARGO 依官方來源取得，LAGPeR 由課程 Moodle 手動下載。',
+        '2. 依[初始化清單](registry/research_lock.json)取得固定 JX／PersonViT Teacher E240，使用[既有轉換程式](tools/convert_personvit.py)。正式 E120 從[實驗索引](registry/paper_experiments.json)或[權重清單](weights/manifest.json)選擇。',
+        '3. [重現指令](report/REPRODUCIBILITY.md)列出 E120 評估、舊版 evaluator 來源、E0 訓練、效能與檢索圖。 [正式結果與 Frozen 摘要](report/tables/) · [驗收紀錄](SUBMISSION_QA.md)',
+        '',
+    ]
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():
@@ -204,7 +212,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     text += [table(("實驗","E120"), [[r["experiment_id"], f'[固定版本](https://huggingface.co/{r["repo_id"]}/resolve/'
                       f'{r["revision"]}/{quote(r["path"], safe="/")})'] for r in sorted((w for w in weights if w["experiment_id"] in shown),
                                       key=lambda w: list(active).index(w["experiment_id"]))])]
-    from ..submission import course_tables, write_manifest
+    from ..submission import FROZEN_COLUMNS, course_tables, frozen_report, write_manifest
     text += ["", *course_tables(score, references, benchmark), "", "## Quick Start", "",
              "[Environment and dataset setup](ENVIRONMENT.md) · [Reproduction commands](report/REPRODUCIBILITY.md) · "
              "[Experiment manifest](docs/PAPER_EXPERIMENTS.md) · [Submission QA](SUBMISSION_QA.md)", ""]
@@ -216,7 +224,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
         ("FINAL_PLAIN_RESULTS", ("dataset", "experiment_id", "protocol", "rank1_pct", "map_pct", "run_id"), plain_rows),
         ("FINAL_HISTORICAL_PLAIN_RESULTS", ("dataset", "experiment_id", "protocol", "rank1_pct", "map_pct", "run_id"), historical_rows),
         ("FINAL_ABLATIONS", ("dataset","experiment_id","variant","status"), ablation_rows),
-        ("FINAL_FROZEN", ("dataset","experiment_id","variant","status"), frozen_rows),
+        ("FINAL_FROZEN", FROZEN_COLUMNS, frozen_report(root, frozen_rows)),
         ("FINAL_EFFICIENCY", ("dataset","experiment_id","run_id","view_batch","params_total","params_trainable",
                               "params_inference_active","gflops","latency_median_ms","throughput_img_s","peak_allocated_bytes"), eff_rows)):
         with (root/"report/tables"/f"{name}.csv").open("w", newline="", encoding="utf-8") as stream:

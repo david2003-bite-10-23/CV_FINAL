@@ -1,5 +1,15 @@
 # Submission QA
 
+## 本次交付整理
+
+截至 2026-12-13，研究團隊確認正式實驗可重現、未以 official test 選模。本次僅進行交付整理，未重新執行驗證。下列原驗收紀錄及未解決事項原樣保留。
+
+四組 Frozen 依正式 E120 Plain 及權重索引記為已完訓、已評估和已發布。這三項狀態與 registry finalize 分開，registry 未變更。詳見 [Frozen 摘要](report/tables/FINAL_FROZEN.csv)。
+
+大型權重沿用固定 HF 來源；若課程另要求 Google Drive，需由組員提供授權連結。
+
+## 歷史驗收
+
 Input: CV_FINAL_V4.md, SHA256 b6b1e569f8aaab24072b7937e9716246dd79939f5556f10b7889dfeed12a4d04.
 
 This review candidate is based on e5b1a76041088c555c176337bf8c759d129ddad6. The branch archive/pre-submission-2026-12-12 and tag archive-pre-submission-2026-12-12 were pushed and verified at that exact SHA. The remote refs, including the registry and formal result branches, are in [SUBMISSION_ARCHIVE.json](docs/SUBMISSION_ARCHIVE.json). The archive covers remote tracked files. The original local worktree had untracked research and diagnostics folders and was left untouched. Restore through a fresh branch at the archive ref or revert the eventual merge.
