@@ -172,6 +172,23 @@ flowchart LR
 | M18 Frozen ViSA PV8 | 275.85 | 182.92 | 143.21 | 47.90 | 13.56 / 14.10 | 144.8 / 142.8 | 1894 |
 | M19 Frozen Proposed | 97.84 | 4.90 | 86.39 | 45.83 | 8.21 / 8.02 | 166.7 / 166.5 | 1169 |
 
+## Retrieval Examples
+
+Fixed M14 E120 checkpoints · Aerial-to-Ground Top-5 · qualitative examples only.
+
+### CARGO
+
+Sampled gallery (1,024 images), qualitative only. 64 queries inspected. 1 successful and 1 failed example recorded.
+
+### LAGPeR
+
+Full official gallery, selected queries only (15,533 images). 32 queries inspected. 1 successful and 1 failed example recorded.
+
+Photo figures are retained for authorized course use.
+[Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py)
+
+    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both
+
 ## 可重現性與限制
 
 單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。
