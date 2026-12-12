@@ -35,10 +35,15 @@ def main(argv=None):
     try:
         spec = PAPER_SPECS[args.id]
         local = yaml.safe_load(args.settings.read_text(encoding="utf-8"))
-        _, _, steps = inputs(spec, local)
+        root, _, steps = inputs(spec, local)
         identity = source_fingerprint(ROOT)
         print(f"{args.id} | train budget {steps} steps/epoch | source SHA256 {identity}", flush=True)
         if args.preflight:
+            from .datasets import train_manifest
+
+            manifest = train_manifest(spec, root, steps)
+            print(f"Official train: {manifest['images']:,} images, {manifest['identities']:,} identities, "
+                  f"split SHA256 {manifest['sha256']}")
             return 0
         folder = ROOT/".local"/"submission-training"/args.id
         if (folder/"identity.json").exists() != args.resume:

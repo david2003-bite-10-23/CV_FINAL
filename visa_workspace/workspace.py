@@ -10,7 +10,7 @@ from uuid import uuid4
 from .registry import EFFICIENCY_TASK, Registry, efficiency_inputs, initial, now, process, stale, target
 from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
-from .spec import ARCHIVED_FROM_ACTIVE, EFFICIENCY_MODELS, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
+from .spec import ARCHIVED_FROM_ACTIVE, EFFICIENCY_MODELS, PAPER_LEGACY, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
@@ -104,7 +104,7 @@ def claim(local, key=None):
     _, records = registry.snapshot()
     for spec in sorted(SPECS.values(), key=lambda item: item["priority"]):
         candidate = spec["id"]
-        if key and candidate != key:
+        if candidate not in PAPER_LEGACY or (key and candidate != key):
             continue
         if not claimable(records[candidate], owner):
             if key:
@@ -437,8 +437,6 @@ def reproduce(args):
     evaluate(spec, output, data, download(record), lock, manifest, public=True)
 
 def main(argv=None):
-    from .spec import PAPER_LEGACY
-
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="command", required=True)
     ids = ("run", "repair", "resume", "heartbeat", "release", "release-claim", "pause", "block", "retry",

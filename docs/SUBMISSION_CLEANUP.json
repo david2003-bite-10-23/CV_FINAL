@@ -2815,6 +2815,13 @@
       "paper_reference": "No formal result row"
     },
     {
+      "path": "history/local/legacy-E6-parser/E6_問題報告.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Retired parser research",
+      "dependency_check": "No reference from the paper runtime, configuration, reviewer CLI, or tests.",
+      "paper_reference": "No formal result row"
+    },
+    {
       "path": "history/local/legacy-E6-parser/README.md",
       "reason": "Exploratory evidence retained at its archived revision",
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
@@ -4723,6 +4730,20 @@
       "reason": "Exploratory evidence retained at its archived revision",
       "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
       "dependency_check": "Excluded from paper entry points and verified by checkout tests; archived files remain at original paths.",
+      "paper_reference": "No formal result row"
+    },
+    {
+      "path": "research/srcps/README.md",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Retired parser research",
+      "dependency_check": "No reference from the paper runtime, configuration, reviewer CLI, or tests.",
+      "paper_reference": "No formal result row"
+    },
+    {
+      "path": "research/srcps/summary.json",
+      "archive": "e5b1a76041088c555c176337bf8c759d129ddad6",
+      "reason": "Retired parser research",
+      "dependency_check": "No reference from the paper runtime, configuration, reviewer CLI, or tests.",
       "paper_reference": "No formal result row"
     },
     {

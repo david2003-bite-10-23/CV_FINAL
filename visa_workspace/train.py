@@ -431,6 +431,8 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     package = "final_v3" if schema == "v1.6-v3" else None
     command = (f"python -m visa_workspace.{package}.operator train --id {spec['id']} --settings local.yaml"
                if package else f"python scripts/workspace.py run --id {spec['id']}")
+    if local_source is not None:
+        command = f"python -m visa_workspace.retrain_local --id {spec['id']} --settings local.yaml"
     (folder / "commands.md").write_text(f"# {spec['id']}\n\n`{command}`\n", encoding="utf-8")
     with device_writer():
         proof = read(folder / "preflight.json", {})

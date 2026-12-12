@@ -9,6 +9,8 @@ Install the dependencies and copy local.example.yaml to local.yaml. Fill the loc
 
 This uses anonymous, immutable Hugging Face revisions and validates download size, SHA256, strict loading, train/test split fingerprints and per-protocol query counts. It reports a MATCH only when each Rank-1 and mAP error is below 0.01 percentage points. Legacy replay stops on evaluator fingerprint mismatch. The run's recorded training commit identifies the original code. The v3 replay records both evaluator fingerprints alongside the numerical comparison. Any mismatch remains visible in the replay evidence.
 
+For a single ID, use --local-weight PATH to reuse a published .safetensors file with the exact recorded size and SHA256.
+
 Add --private-examples to save up to three successful and three failed retrievals per protocol in .local using deterministic seed 0. Keep these images on authorized local storage. Add --benchmark instead to run the retained FP32 256×128 efficiency protocol with zero workers and save a local measurement under .local. Only the records from the locked lab GPU are canonical.
 
 ## B. Reproduce training from E0
@@ -21,3 +23,11 @@ Use any ID in the manifest. The local path checks the actual authorized data and
 ## Known evidence
 
 The original RTX 5070 Ti replay at commit 11bfa08 recorded MATCH for CARGO M14/M15 and LAGPeR M14/M18, maximum discrepancy 0.0002 percentage points. LAGPeR M14 used the results owner's authorized test split. See [submission QA](../SUBMISSION_QA.md) for actual tests run for this cleanup.
+
+## Release ZIP
+
+After the release gates and team review, build the Moodle code ZIP from the immutable reviewed tag:
+
+    git archive --format=zip --prefix=Group2_Code/ -o ../Group2_Code.zip v1.0-submission
+
+Use the release tag's actual SHA and verify the ZIP checksum. The separate course-report PDF is not part of this repository.

@@ -8,4 +8,4 @@
 兩個 GitHub repo 的 license API 均回傳 404。使用者已確認取得 ViSA 官方與同學原始碼的公開散布權，授權推送至 `david2003-bite-10-23/CV_FINAL`。來源檔原有作者及版權標記保留。JX 預訓練與資料集衍生權重的散布權仍需獨立查證。
 - LAGPeR 的 M00 依固定官方設定採每組八個 Expert、Top-3 與 prompt 8。LAGPeR 的 M01 仍採團隊統一 Top-2。 [修訂與差異](specs/LAGPeR_OFFICIAL_TOP3.md) · [固定官方 LAGPeR YAML](https://github.com/Cat-Zero/ViSA/blob/22ff906c28c63144d382c160d097b0de6f4f0510/configs/LAGPeR/visa.yml)
 
-- SeCap, *Self-Calibrating and Adaptive Prompts for Cross-View Person Re-Identification in Aerial-Ground Networks*, CVPR 2025. [Citation and comparative results in ViSA](https://arxiv.org/html/2605.18192v1#bib.bib21).
+- SeCap, *Self-Calibrating and Adaptive Prompts for Cross-View Person Re-Identification in Aerial-Ground Networks*, CVPR 2025. [CVF Open Access](https://openaccess.thecvf.com/content/CVPR2025/html/Wang_SeCap_Self-Calibrating_and_Adaptive_Prompts_for_Cross-view_Person_Re-Identification_in_CVPR_2025_paper.html).
