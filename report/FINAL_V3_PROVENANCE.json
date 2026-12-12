@@ -54,11 +54,11 @@
     },
     {
       "file": "report/figures/retrieval/cargo.svg",
-      "sha256": "e011199f5c5d8486bd7561be67e13dc5389cfc58f48f3d48af05afa2d9cf83c1"
+      "sha256": "6c010516699bc9d6d92af40e2aa29ba384f20a490eb4c21767e5dada577c301d"
     },
     {
       "file": "report/figures/retrieval/lagper.svg",
-      "sha256": "5bc7225040dd55edeb9c430a7568205aed15fa1008763d137b8cd35cbb33b706"
+      "sha256": "aec4f3a828febc63ea1220d2e3587f4dd5c9270ec913442ba95bb55667b71abf"
     },
     {
       "file": "report/tables/FINAL_ABLATIONS.csv",
