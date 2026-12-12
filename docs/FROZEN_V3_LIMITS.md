@@ -1,4 +1,4 @@
-# CARGO Frozen 結果與限制
+# Frozen 結果與限制
 
 **狀態：紀錄。** 不改任何設定。負責人在 2026-12-09 看過 M19 結果後決定：維持 [正規化 Triplet 修訂](specs/FROZEN_NORMALIZED_TRIPLET.md) 的 Frozen 設定，不再為了提高分數修改或重練。
 
@@ -31,6 +31,22 @@ E0 那一列是診斷，不是正式結果。它在 M19 的 E120 成績出來後
 - **在凍結骨幹下，Proposed 比 ViSA 稍好**：M19 的 ALL mAP 是 3.00，M18 是 0.37。兩者都遠低於一般訓練，所以這個差距不能當作方法優劣的主要證據。
 
 M18 的 E120 和舊 Frozen PV8 差在 Triplet 和程式版本（v3），不是只差 Triplet。
+
+## LAGPeR 結果
+
+LAGPeR 官方測試，Plain Rank-1 / mAP（%）。M18 是 `L-Z-VISA-E240`，run `cb86e62a0347413c8f73134482bd8075`，checkpoint SHA256 `41db6fb6…`，code `215ca64`。E64 以後由另一台機器依同一 run 接手續訓到 E120。M19 是 `L-Z-AFM-GRL-ALIGN`，run `0bcf0dc9ab4045ad89e4e8e0f86d12b1`，checkpoint SHA256 `70370bba…`，code `8602c8c`。兩者都使用正規化 Triplet。
+
+| 模型 | AG | GA | GAG |
+| --- | ---: | ---: | ---: |
+| M18 E120（Frozen ViSA PV8） | 21.08 / 14.08 | 17.76 / 18.19 | 5.71 / 5.12 |
+| M19 E120（Frozen Proposed） | 26.40 / 17.15 | 20.62 / 19.41 | 7.78 / 6.53 |
+| M02 PV8 E120（一般訓練，原 ViSA） | 68.78 / 54.13 | 57.09 / 55.99 | 47.21 / 40.04 |
+| M14 E120（一般訓練，Proposed） | 68.75 / 53.42 | 57.94 / 55.22 | 46.29 / 39.12 |
+
+- **LAGPeR 的 Frozen 不是零分**：和 CARGO 不同，M18 與 M19 都有可用的檢索能力。LAGPeR 是真實照片，和 PersonViT 的預訓練資料較接近，符合上面「瓶頸在凍結骨幹與資料差距」的判斷。
+- **凍結骨幹下 Proposed 三個協議都比 ViSA 高**：AG mAP 17.15 對 14.08，GA 19.41 對 18.19，GAG 6.53 對 5.12。方向和 CARGO 相同。
+- **仍遠低於一般訓練**：AG mAP 約 14～17，一般訓練約 53～54。凍結骨幹仍是主要限制。
+- 舊 Frozen ViSA PV8（未正規化 Triplet）的 LAGPeR AG mAP 是 12.93，M18 是 14.08。兩者同時差在 Triplet 與程式版本，不能只歸因於 Triplet。
 
 ## 診斷
 
@@ -74,4 +90,4 @@ M18 的 E120 和舊 Frozen PV8 差在 Triplet 和程式版本（v3），不是�
 - E0 診斷只做了 M19，M18 沒有做。
 - M19 的測試分數用另一套程式重新計算過，M18 沒有。M18 也沒有做訓練影像小樣本的 E120 診斷。
 - 拿掉 Triplet 的設定只做過 1,000 步短測試，沒有練到 E120。短測試裡它和正規化 Triplet 差不多（M18 12.5 對 16.0，M19 6.8 對 7.1），所以沒有理由預期它會大幅改善。
-- 這份紀錄只涵蓋 CARGO。LAGPeR 的 Frozen 還沒有練。
+- 診斷（E0、訓練影像小樣本、特徵 cosine）只做了 CARGO，LAGPeR 沒有做。
