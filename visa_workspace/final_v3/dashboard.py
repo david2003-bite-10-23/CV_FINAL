@@ -185,9 +185,14 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             text += ["", f"### {item['dataset']}", "",
                      f"{scope}. {item['query_size']:,} queries inspected. "
                      f"{item['success_examples']} successful and {item['failure_examples']} failed example recorded."]
+            if item.get("figure"):
+                text += ["", f"![{item['dataset']} anonymous retrieval comparison]({item['figure']})"]
+            if item.get("comparison_status") == "baseline_pending":
+                text += ["", "M14 cases are available. The matched ViSA baseline comparison is pending."]
         text += ["", "Photo figures are retained for authorized course use.",
                  "[Run summary](report/retrieval_examples.json) · "
-                 "[Local generator](scripts/generate_retrieval_examples_lite.py)", "",
+                 "[Local generator](scripts/generate_retrieval_examples_lite.py) · "
+                 "[Matched-query comparison](scripts/compare_retrieval_examples.py)", "",
                  "    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both"]
     text += ["", "## 可重現性與限制", "",
              "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
@@ -227,6 +232,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
     if retrieval:
         sources.append(retrieval_source)
+        sources += [item["figure"] for item in retrieval["datasets"] if item.get("figure")]
     sources += [p.relative_to(root).as_posix() for p in sorted((root/"report/tables").glob("FINAL_*.csv"))]
     provenance = root/"report/FINAL_V3_PROVENANCE.json"
     put(provenance, {"sources":[{"file": file, "sha256": sha(root/file)} for file in sources]})
