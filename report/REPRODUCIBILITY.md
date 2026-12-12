@@ -9,6 +9,12 @@ Install the dependencies and copy local.example.yaml to local.yaml. Fill the loc
 
 This uses anonymous, immutable Hugging Face revisions and validates download size, SHA256, strict loading, train/test split fingerprints and per-protocol query counts. It reports a MATCH only when each Rank-1 and mAP error is below 0.01 percentage points. Legacy replay stops on evaluator fingerprint mismatch. The run's recorded training commit identifies the original code. The v3 replay records both evaluator fingerprints alongside the numerical comparison. Any mismatch remains visible in the replay evidence.
 
+When the current legacy evaluator fingerprint differs, download the original source revision recorded in the experiment manifest and use the separate read-only legacy entry. For LAGPeR M00, [download the pinned source ZIP](https://github.com/david2003-bite-10-23/CV_FINAL/archive/db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d.zip), extract it to original-m00, then run:
+
+    python scripts/reproduce_legacy.py --id L-R0-OFFICIAL --source original-m00 --dataset-root PATH_TO_LAGPER --output .local/m00-replay
+
+Use --verify-source to check the exact recorded evaluator and config without reading images, loading weights or using CUDA. C-R0 and C-F-PV4 are external-source runs. Their recorded evaluator and source still require reconciliation for this checkout.
+
 For a single ID, use --local-weight PATH to reuse a published .safetensors file with the exact recorded size and SHA256.
 
 Add --private-examples to save up to three successful and three failed retrievals per protocol in .local using deterministic seed 0. Keep these images on authorized local storage. Add --benchmark instead to run the retained FP32 256×128 efficiency protocol with zero workers and save a local measurement under .local. Only the records from the locked lab GPU are canonical.
