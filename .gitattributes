@@ -28,3 +28,13 @@
 /research/vab_only_pilot/*.py -text -eol
 /research/vab_only_pilot/results/** -text -eol
 results/efficiency_v3.json text eol=lf
+
+# Preserve exact research archive evidence bytes across ZIP and Git.
+/history/local/C-P-E6/** -text -eol
+/history/local/C-P-E7/** -text -eol
+/history/peer/results/val/posthoc_variants_personvit_experts4.json -text -eol
+/research/etgm_usage_allocation/** -text -eol
+/research/sgps_offline/** -text -eol
+/research/vab_only_pilot/** -text -eol
+/research/srcps/** -text -eol
+/diagnostics/** -text -eol

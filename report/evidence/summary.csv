@@ -1,0 +1,69 @@
+evidence,label,metric,value,dataset,epoch,split_role,protocol,readout,source_path,source_record,source_field
+B_ETGM,C-R0 R1 shared (6E),held_slot_pct,96.40047206923683,CARGO,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,C-R0/R1/shared,held_slot * 100
+B_ETGM,C-R0 R2 shared (6E),held_slot_pct,96.40047206923683,CARGO,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,C-R0/R2/shared,held_slot * 100
+B_ETGM,C-R0 R1 aerial (2E),held_slot_pct,98.83408071748879,CARGO,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,C-R0/R1/aerial,held_slot * 100
+B_ETGM,C-R0 R2 aerial (2E),held_slot_pct,98.83408071748879,CARGO,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,C-R0/R2/aerial,held_slot * 100
+B_ETGM,C-R0 R1 ground (2E),held_slot_pct,98.94884372810091,CARGO,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,C-R0/R1/ground,held_slot * 100
+B_ETGM,C-R0 R2 ground (2E),held_slot_pct,98.94884372810091,CARGO,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,C-R0/R2/ground,held_slot * 100
+B_ETGM,L-R0 R1 shared (7E),held_slot_pct,95.75668383615404,LAGPeR,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,L-R0/R1/shared,held_slot * 100
+B_ETGM,L-R0 R2 shared (7E),held_slot_pct,95.75668383615404,LAGPeR,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,L-R0/R2/shared,held_slot * 100
+B_ETGM,L-R0 R1 aerial (4E),held_slot_pct,93.40175953079178,LAGPeR,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,L-R0/R1/aerial,held_slot * 100
+B_ETGM,L-R0 R2 aerial (4E),held_slot_pct,93.40175953079178,LAGPeR,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,L-R0/R2/aerial,held_slot * 100
+B_ETGM,L-R0 R1 ground (6E),held_slot_pct,92.01990416513085,LAGPeR,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,L-R0/R1/ground,held_slot * 100
+B_ETGM,L-R0 R2 ground (7E),held_slot_pct,97.67784740140067,LAGPeR,120,TRAIN_DERIVED_DIAGNOSTIC,,,research/etgm_usage_allocation/data/capacity_decisions.csv,L-R0/R2/ground,held_slot * 100
+A_PERSONVIT,PV8,total_params,275618328,CARGO,120,CANONICAL_SYNTHETIC_MEASUREMENT,,,results/efficiency_v3.json,C-F-PV8,params_total
+A_PERSONVIT,PV4,total_params,190397964,CARGO,120,CANONICAL_SYNTHETIC_MEASUREMENT,,,results/efficiency_v3.json,C-F-PV4,params_total
+A_PERSONVIT,M14,total_params,97486402,CARGO,120,CANONICAL_SYNTHETIC_MEASUREMENT,,,results/efficiency_v3.json,C-F-AFM-GRL-ALIGN,params_total
+C_DLFM,E6,rank1_pct,94.19999718666077,CARGO,20,TRAIN_DERIVED_VALIDATION,ALL,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,ALL,rank1_pct
+C_DLFM,E6,map_pct,87.90985849765556,CARGO,20,TRAIN_DERIVED_VALIDATION,ALL,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,ALL,map_pct
+C_DLFM,E6,rank1_pct,91.20000004768372,CARGO,20,TRAIN_DERIVED_VALIDATION,AG,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,AG,rank1_pct
+C_DLFM,E6,map_pct,86.3301579582914,CARGO,20,TRAIN_DERIVED_VALIDATION,AG,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,AG,map_pct
+C_DLFM,E6,rank1_pct,91.96786880493164,CARGO,20,TRAIN_DERIVED_VALIDATION,AA,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,AA,rank1_pct
+C_DLFM,E6,map_pct,84.83351354079691,CARGO,20,TRAIN_DERIVED_VALIDATION,AA,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,AA,map_pct
+C_DLFM,E6,rank1_pct,96.39999866485596,CARGO,20,TRAIN_DERIVED_VALIDATION,GG,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,GG,rank1_pct
+C_DLFM,E6,map_pct,92.9798028523398,CARGO,20,TRAIN_DERIVED_VALIDATION,GG,historical Plain,history/local/C-P-E6/metrics/E020_plain_by_protocol.csv,GG,map_pct
+C_DLFM,E7,rank1_pct,93.80000233650208,CARGO,20,TRAIN_DERIVED_VALIDATION,ALL,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,ALL,rank1_pct
+C_DLFM,E7,map_pct,88.05481721100172,CARGO,20,TRAIN_DERIVED_VALIDATION,ALL,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,ALL,map_pct
+C_DLFM,E7,rank1_pct,89.99999761581421,CARGO,20,TRAIN_DERIVED_VALIDATION,AG,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,AG,rank1_pct
+C_DLFM,E7,map_pct,86.39834431197444,CARGO,20,TRAIN_DERIVED_VALIDATION,AG,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,AG,map_pct
+C_DLFM,E7,rank1_pct,90.76305031776428,CARGO,20,TRAIN_DERIVED_VALIDATION,AA,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,AA,rank1_pct
+C_DLFM,E7,map_pct,84.54863691401547,CARGO,20,TRAIN_DERIVED_VALIDATION,AA,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,AA,map_pct
+C_DLFM,E7,rank1_pct,95.99999785423279,CARGO,20,TRAIN_DERIVED_VALIDATION,GG,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,GG,rank1_pct
+C_DLFM,E7,map_pct,93.02745112347675,CARGO,20,TRAIN_DERIVED_VALIDATION,GG,historical Plain,history/local/C-P-E7/metrics/E020_plain_by_protocol.csv,GG,map_pct
+D_SGPS,A00,map_pct,99.74858385281166,CARGO,120,TRAIN_SEEN_IN_SAMPLE,ALL,A00,research/sgps_offline/results/patch-and-token-ablation/metrics.csv,A00/ALL,map_pct
+D_SGPS,GLOBAL,map_pct,99.66232948761503,CARGO,120,TRAIN_SEEN_IN_SAMPLE,ALL,GLOBAL,research/sgps_offline/results/patch-and-token-ablation/metrics.csv,GLOBAL/ALL,map_pct
+D_SGPS,LOCAL_A00,map_pct,99.76239506899493,CARGO,120,TRAIN_SEEN_IN_SAMPLE,ALL,LOCAL_A00,research/sgps_offline/results/patch-and-token-ablation/metrics.csv,LOCAL_A00/ALL,map_pct
+D_SGPS,G02,map_pct,99.78261293138765,CARGO,120,TRAIN_SEEN_IN_SAMPLE,ALL,G02,research/sgps_offline/results/global-token-2x2/metrics.csv,G02/ALL,map_pct
+E_VAB,PV4_20_G02,rank1_pct,89.55823183059692,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AA,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/AA,rank1_pct
+E_VAB,PV4_20_G02,map_pct,83.35239939616433,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AA,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/AA,map_pct
+E_VAB,PV4_20_G02,rank1_pct,89.20000195503235,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/AG,rank1_pct
+E_VAB,PV4_20_G02,map_pct,85.1379541897827,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/AG,map_pct
+E_VAB,PV4_20_G02,rank1_pct,93.4000015258789,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/ALL,rank1_pct
+E_VAB,PV4_20_G02,map_pct,86.93068456650856,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/ALL,map_pct
+E_VAB,PV4_20_G02,rank1_pct,96.79999947547913,CARGO,20,CANDIDATE_SPLIT_COMPARISON,GG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/GG,rank1_pct
+E_VAB,PV4_20_G02,map_pct,92.54326256973422,CARGO,20,CANDIDATE_SPLIT_COMPARISON,GG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,PV4_20_G02/GG,map_pct
+E_VAB,VAB20_G02,rank1_pct,89.95984196662903,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AA,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/AA,rank1_pct
+E_VAB,VAB20_G02,map_pct,83.08702368412085,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AA,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/AA,map_pct
+E_VAB,VAB20_G02,rank1_pct,89.99999761581421,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/AG,rank1_pct
+E_VAB,VAB20_G02,map_pct,85.16329629193791,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/AG,map_pct
+E_VAB,VAB20_G02,rank1_pct,93.80000233650208,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/ALL,rank1_pct
+E_VAB,VAB20_G02,map_pct,86.76743428811461,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/ALL,map_pct
+E_VAB,VAB20_G02,rank1_pct,95.99999785423279,CARGO,20,CANDIDATE_SPLIT_COMPARISON,GG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/GG,rank1_pct
+E_VAB,VAB20_G02,map_pct,92.2195152392874,CARGO,20,CANDIDATE_SPLIT_COMPARISON,GG,pre-BN g-v,research/vab_only_pilot/results/vab20-vs-pv4/metrics.csv,VAB20_G02/GG,map_pct
+E_ABCD,Pmean,best_map_pct,23.83520610645925,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,Pmean,research/vab_only_pilot/results/abcd-e020/A_layer_metrics.csv,Pmean/ALL/layer=11,mAP
+E_ABCD,Pmax,best_map_pct,34.721629913076924,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,Pmax,research/vab_only_pilot/results/abcd-e020/A_layer_metrics.csv,Pmax/ALL/layer=12,mAP
+E_ABCD,Patt,best_map_pct,49.584749326198455,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,Patt,research/vab_only_pilot/results/abcd-e020/A_layer_metrics.csv,Patt/ALL/layer=11,mAP
+E_ABCD,G,best_map_pct,86.7674525629684,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,G,research/vab_only_pilot/results/abcd-e020/A_layer_metrics.csv,G/ALL/layer=12,mAP
+E_ABCD,v,best_map_pct,86.92736559236448,CARGO,20,CANDIDATE_SPLIT_COMPARISON,ALL,v,research/vab_only_pilot/results/abcd-e020/A_layer_metrics.csv,v/ALL/layer=12,mAP
+E_ABCD,1,subtraction_delta_map_pp,-0.02430252496264762,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=1,delta_mAP_pp
+E_ABCD,2,subtraction_delta_map_pp,0.0825293449723008,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=2,delta_mAP_pp
+E_ABCD,3,subtraction_delta_map_pp,0.1336308440307835,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=3,delta_mAP_pp
+E_ABCD,4,subtraction_delta_map_pp,0.09887914795700459,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=4,delta_mAP_pp
+E_ABCD,5,subtraction_delta_map_pp,0.021940236502927313,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=5,delta_mAP_pp
+E_ABCD,6,subtraction_delta_map_pp,0.2144733354755628,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=6,delta_mAP_pp
+E_ABCD,7,subtraction_delta_map_pp,0.6085548113933903,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=7,delta_mAP_pp
+E_ABCD,8,subtraction_delta_map_pp,3.49203582653014,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=8,delta_mAP_pp
+E_ABCD,9,subtraction_delta_map_pp,11.78643883393865,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=9,delta_mAP_pp
+E_ABCD,10,subtraction_delta_map_pp,22.586995368445912,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=10,delta_mAP_pp
+E_ABCD,11,subtraction_delta_map_pp,22.53700067149711,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=11,delta_mAP_pp
+E_ABCD,12,subtraction_delta_map_pp,15.2972660866169,CARGO,20,CANDIDATE_SPLIT_COMPARISON,AG,g-v minus g,research/vab_only_pilot/results/abcd-e020/C1_subtraction_metrics.csv,AG/layer=12,delta_mAP_pp

@@ -1,0 +1,22 @@
+{
+  "retrieval_seconds": 655.1729999998643,
+  "main_forward_with_cache_write_sec": 76.28499999991618,
+  "main_actual_batches": [
+    128
+  ],
+  "main_oom_batch_reductions": [],
+  "retrieval_device": "cuda",
+  "pair_policy": {
+    "seed": 0,
+    "positive": 20000,
+    "negative": 20000,
+    "types": "Aerial-Ground, same PID or different PID"
+  },
+  "C03_forward_sec": 30.628000000026077,
+  "C04_forward_sec": 31.440999999991618,
+  "C01_forward_sec": 32.345000000001164,
+  "C02_forward_sec": 34.77499999999418,
+  "elapsed_sec": 918.3129999999946,
+  "peak_allocated_gib": 1.3929591178894043,
+  "peak_reserved_gib": 2.2265625
+}

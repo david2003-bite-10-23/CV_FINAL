@@ -1,0 +1,154 @@
+{
+  "fingerprint": "331d28f5d5fc6de0175c3d0a461d63812bb6543b97fbcad6e458e7287ee396df",
+  "checkpoint_sha256": "94a3713c19b08aa097a54a61d520da8cd77d359e30106a880a42837be39beb2d",
+  "checkpoint_epoch": 20,
+  "source": {
+    "commit": "a477b54efb50a80d7a6927398c506cda7c8da2a9",
+    "patch": "53d1e3c001c3ad648f32b450582e66307c51d9734ba671d40f7e6d06f147afab",
+    "candidate_parser_commit": "70425b607d759197c8f8f115c16f00a2e7a5337b"
+  },
+  "config_sha256": "20c75ac7729b6e50753b3b89f0b76659c4326aa266cdf220339e0dac705c436c",
+  "split_sha256": "7a23f70a7c00ad0c405fe31749fb258153ed6ffbbc3193f645a302689ce67822",
+  "split_file_sha256": "1bbe90d317c53aab2fa5fbca6f92857c4171d7fb67d232b1ef0f6b98503506e7",
+  "ordered_rows_sha256": "aeff16fc3fa9192850c5aeb4a3ffe078aaa4f34e6afab0f6bf00f2c70a42078a",
+  "images": 5084,
+  "protocol_counts": {
+    "ALL": [
+      500,
+      4584,
+      500
+    ],
+    "AG": [
+      250,
+      2604,
+      250
+    ],
+    "GG": [
+      250,
+      2604,
+      250
+    ],
+    "AA": [
+      250,
+      1980,
+      249
+    ]
+  },
+  "preset": "CANDIDATE_SPLIT_COMPARISON",
+  "readout": "BN-pre FP32; native cosine and NumPy tie order",
+  "seed": 0,
+  "schema": 2,
+  "attention": "native attn_drop pre-hook, two post-softmax attention rows",
+  "torch": "2.11.0+cu126",
+  "device": "cuda",
+  "query_chunk": 64,
+  "code": {
+    "abcd.py": "f194816633aae62c4c66702343d4e45a2e12eb35cfa441145ffcc7d65a3fd8ee",
+    "abcd_model.py": "3ab4aa0fc58c3b079102d2ea47996908cc51d9b9497df603608e84ad5af93716",
+    "model.py": "e7b1dbea486805394549a2aa6418e7740a6dde122c8cd53c68ee0cb66374700c",
+    "run.py": "633df26fec4ac525a06a8d91bb3a04710e9d440f462b943ad2738afefbc6fb0a",
+    "sgps_ablation_storage.py": "3cab03e45db5d0164b2dae8ef0c7b4e7db0f7dfad69882fb83922f5d7f19e2fb",
+    "report.py": "850ecc156ff5bbbd69c3f203079e7a17620a33dc930de5c5858a1c72dd8beb22"
+  },
+  "historical_files": {
+    "fastreid/config/defaults.py": "19b837c750b4ea6d5b1b1495c409aeb11dbdfd076a8877fe8cade26cc8c6630a",
+    "fastreid/data/build.py": "fd98558f26d6acd32a95f1c317abead6b212ee73dbb64a8c38d1948b8ab9d384",
+    "fastreid/data/datasets/__init__.py": "48aaef9a13b23e151deadd331de37e503a783dbe0469703abbe71910cfaf3aaf",
+    "fastreid/data/datasets/cargo_val.py": "259c6722bc18dff1d5abfe53a0b59aba410b7c9bb5706dc63269b57ba25251ab",
+    "fastreid/data/samplers/triplet_sampler.py": "240f597c0af8acdebb206954c2a55196c4139320cb1bcfd4176a8f6e5309c05a",
+    "fastreid/engine/defaults.py": "5f52e06bf09b9b276076ceeae6410c5b09696396bf349b2c43ce5964374d340f",
+    "fastreid/evaluation/rank.py": "5340cbe2135f08e31ffe6ddbb31349fe561b1fbc7ead96edcfe4792acfc6360c",
+    "fastreid/modeling/backbones/vision_transformer_multiview_ViSA.py": "21e41cd55fdda58c8b3edfa8fb91240cd8ff861f7f2c3d0587256fdc17df4e2d",
+    "fastreid/modeling/heads/embedding_head.py": "0720f5d9e13d5e569e50611de7da7374cca0d4629179246c8c4725c5814f32d5",
+    "fastreid/modeling/losses/cross_entroy_loss.py": "b65fda3662439b53014bd57c2a346cd2fe0a360e15861160159843b80cc97606",
+    "fastreid/modeling/losses/triplet_loss.py": "71dc493db46fff16905a8f60c06f65b72243d558c5a367ae7d4c8a7d05d2ae37",
+    "fastreid/modeling/meta_arch/baseline_multi_view_ViSA.py": "b052971592f65c88821979c8b486421b8e3541b1805f4b4d0cdb305988aa511b",
+    "fastreid/solver/build.py": "1c24b150a7217b174193aa816beec09cc206f991a83bf82337119eada8c893c3",
+    "fastreid/utils/compute_dist.py": "e82dd2e3ce4dab10a78beb8d175f0fd7462e7b3baccbdd7716cc78e292591df5",
+    "tools/check_batch_memory.py": "7fe17f7b21f11a19b2c04b6da11542dc720b7a30e26f1defd4096ff7c92904bc",
+    "tools/short_train.py": "1023a6e2b7c76e9682c86ac9b36fa780f689c2a1f78f6c5dcb44d185256913ec"
+  },
+  "evaluator_sources": {
+    "fastreid/evaluation/rank.py": "5340cbe2135f08e31ffe6ddbb31349fe561b1fbc7ead96edcfe4792acfc6360c",
+    "fastreid/utils/compute_dist.py": "e82dd2e3ce4dab10a78beb8d175f0fd7462e7b3baccbdd7716cc78e292591df5",
+    "fastreid/data/transforms/build.py": "6924743bf2485ad6ece4536511aa6bf3f35a0d29d88bb90cf517c2ac76c45059"
+  },
+  "expected_baseline": {
+    "AA": {
+      "mode": "VAB20_G02",
+      "protocol": "AA",
+      "rank1_pct": 89.95984196662903,
+      "map_pct": 83.08702368412085,
+      "n_query": 250,
+      "n_gallery": 1980,
+      "n_valid_query": 249,
+      "fingerprint": "0e21ffc04bb481462c7e8cf89a751152d6925a5ee336790eafa5f368571fb378",
+      "feature_sha": "b844bc756ed15606c78067c9faaad50f9db48278949ea715889188950b1887a0"
+    },
+    "AG": {
+      "mode": "VAB20_G02",
+      "protocol": "AG",
+      "rank1_pct": 89.99999761581421,
+      "map_pct": 85.16329629193791,
+      "n_query": 250,
+      "n_gallery": 2604,
+      "n_valid_query": 250,
+      "fingerprint": "d94792682999bd6ce20e1b896ce8dbbe2d21eb57ecf84b70657f55ad0d974df9",
+      "feature_sha": "b844bc756ed15606c78067c9faaad50f9db48278949ea715889188950b1887a0"
+    },
+    "ALL": {
+      "mode": "VAB20_G02",
+      "protocol": "ALL",
+      "rank1_pct": 93.80000233650208,
+      "map_pct": 86.76743428811461,
+      "n_query": 500,
+      "n_gallery": 4584,
+      "n_valid_query": 500,
+      "fingerprint": "d4cad47af9751b35bdbee65eef14b0ab7027d85dbf1fc9724779694c1d732dea",
+      "feature_sha": "b844bc756ed15606c78067c9faaad50f9db48278949ea715889188950b1887a0"
+    },
+    "GG": {
+      "mode": "VAB20_G02",
+      "protocol": "GG",
+      "rank1_pct": 95.99999785423279,
+      "map_pct": 92.2195152392874,
+      "n_query": 250,
+      "n_gallery": 2604,
+      "n_valid_query": 250,
+      "fingerprint": "bf76c6b141a7eff5c92610e045849f033b2bbbbdf27eb069cb06ec9dd80fc410",
+      "feature_sha": "b844bc756ed15606c78067c9faaad50f9db48278949ea715889188950b1887a0"
+    }
+  },
+  "attention_enabled": true,
+  "initial_eval_batch": 128,
+  "device_name": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+  "initialization": {
+    "converted_sha256": "4f562d20a555d61e4677d940b8b49785c952226646a1a25d72595b4ddcd87a12",
+    "teacher_sha256": "162c5a4da79fa1db85302be4049a4a172d7ec8d0f49209f3d3bbc150b0a547c7"
+  },
+  "historical_limit": "The historical full PV4 E20 ordered split was not independently proven. Both models used the same reconstructed candidate for comparison.",
+  "run_status": "COMPLETE",
+  "table_rows": {
+    "baseline_metrics.csv": 4,
+    "A_layer_metrics.csv": 288,
+    "B_fusion_metrics.csv": 192,
+    "C1_geometry_stats.csv": 120,
+    "C1_subtraction_metrics.csv": 48,
+    "C2_intervention_metrics.csv": 20,
+    "D_attention_stats.csv": 432,
+    "D_head_similarity.csv": 4752
+  },
+  "skipped": {},
+  "published_file_sha256": {
+    "A_layer_metrics.csv": "0e309aa978ba1a8b6c9c876021a1de44e4a157aeca1dd307d39464470b859b73",
+    "B_fusion_metrics.csv": "b8d787d3924aa61f364c6d785b87963e8ebd2985cb279cc8ef2b2aa5ff7cfc48",
+    "baseline_metrics.csv": "43bc0efc39c9408cb609812424d84fbc0da8c4971231d2148d6a06df77a0e550",
+    "C1_geometry_stats.csv": "1f9e0e0d22e01d36554b4f878a2926e1e9a13beb31228c2851d2d6c1eb4bd8bd",
+    "C1_subtraction_metrics.csv": "eff3713efd41b06a1d602e19f41c743e5f2c9b50684d5cdf55b7e9f8916162c5",
+    "C2_intervention_metrics.csv": "a05bc7bbeff019a47b4bea898a1135b16cd84f291598e89bd9a27717a34aa93a",
+    "D_attention_stats.csv": "4191aaaf90bb7d1c7cbb06cd366cfeb8f5a058bfe26f155f7adcbdcd0b98b13b",
+    "D_head_similarity.csv": "71b1698f6f614daa0085c4e843cfd8d8b8c2f2b536090b5d48f6bd6e114b6fa4",
+    "REPORT.md": "fb77402ddd6c2ccf484464453aeeb12db9f72c2325665078ecc69b47b3c100e2",
+    "runtime.json": "71e9cef8cbc714017d4ab03c295aa0029ec0d805220e77dbaf74a828ac1ca634"
+  }
+}

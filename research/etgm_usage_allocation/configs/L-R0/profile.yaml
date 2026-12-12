@@ -1,0 +1,5 @@
+dataset: LAGPeR
+checkpoint: L-R0
+epoch: 120
+sha256: afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce
+top_k: 2

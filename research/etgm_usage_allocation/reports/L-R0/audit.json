@@ -1,0 +1,73 @@
+{
+  "aggregate_lines": [
+    734,
+    753,
+    789,
+    790,
+    794,
+    796,
+    800,
+    802
+  ],
+  "checkpoint": "L-R0",
+  "coefficients": "Linear on original Router input, native Top-2 logits, selected softmax; Aggregate broadcasts identical weights across token/channel axes",
+  "compliance": "CONFIG_CHECKED",
+  "config_sha": "f18f4184181183b19f0b80c292d0e3bb3241b1cd39f51422b2219c1ab9979471",
+  "dataset": "LAGPeR",
+  "epoch": 120,
+  "experts": [
+    8,
+    8,
+    8
+  ],
+  "file_hash_verified": true,
+  "initialization": "JX ViT-B/16",
+  "initialization_sha": "80ecf9dd5e3a58895e959af554c5666c4e7b4da4410de4f1f2b0025e93435d8c",
+  "native_k": 2,
+  "official_train_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+  "published_weight": {
+    "path": "LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors",
+    "repo_id": "david012555/visa-agreid",
+    "revision": "a9151d591d065f13535a3d6964a49abd8d7bd47f",
+    "sha256": "1188cab45a55a3dcf3e3c2abe0d1411c8df009af7b2ab4895299645c0c7cdbc1"
+  },
+  "ranking_split_sha": "02ee54517d4f8efc2ac6a61349e0c6bad78a2a7d0c72ebe49165cd4d629b5e73",
+  "router_lines": [
+    235,
+    246,
+    249,
+    254,
+    255,
+    266
+  ],
+  "router_source": "fastreid/modeling/backbones/vision_transformer_multiview_ViSA.py",
+  "row_sha": "fc4bf21a6526a742789e1c75b3dcf63d83564ed14cac1ba4bb030215dec6aa3f",
+  "run": "0bb3efb8470e4f3893131ef146e3a339",
+  "source_backbone_sha": "04f5bdb91af743bdae5c6fcd431ba8d37d2f47cc470c1a52f026f39e7b225fab",
+  "split_seed": 0,
+  "split_source": "existing LAGPeR E20 PID partition",
+  "training_commit": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
+  "training_images": 40770,
+  "training_pids": 2708,
+  "transform": {
+    "mean": [
+      127.5,
+      127.5,
+      127.5
+    ],
+    "size": [
+      256,
+      128
+    ],
+    "std": [
+      127.5,
+      127.5,
+      127.5
+    ]
+  },
+  "view_token_lr": {
+    "backbone.base.view_token_ground": 0.008,
+    "backbone.base.view_token_sky": 0.008
+  },
+  "weight_sha": "afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce"
+}

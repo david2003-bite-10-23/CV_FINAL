@@ -49,6 +49,8 @@ VAB 產生 G 與 V，ETGM 路由 Shared／Aerial／Ground Experts，DLFM 聚合�
 
 CARGO 官方 ALL／AG／GG／AA，LAGPeR 官方 AG／GA／GAG。LAGPeR 的官方 JX8 Top-3 與團隊 Top-2 使用各自的既有 run。兩組 PersonViT 控制沿用 E240 和各資料集原生網格。
 
+**研究動機與佐證：** 本研究由 PersonViT 預訓練與 ETGM 容量分析出發，經局部特徵與 Patch 選取診斷，轉向 VAB 全域特徵精煉。相關原始數據、分析程式、來源及限制見 [Research Evidence](report/RESEARCH_MOTIVATION.md)。
+
 [Validation and model-selection provenance](docs/VALIDATION_PROVENANCE.md)
 
 ## Proposed 方法
