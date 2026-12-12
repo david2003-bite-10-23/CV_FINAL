@@ -2,7 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "bc395bf5d0f7e713ad24bca2681b71ba2db1fd1794ff3ef6bfee7f16d2f94f70"
+      "sha256": "05c59df4048693e5bf48031efe720338be33106f50bc648487ced2cee173dc8b"
     },
     {
       "file": "results/efficiency_v3.json",
@@ -50,11 +50,11 @@
     },
     {
       "file": "report/retrieval_examples.json",
-      "sha256": "d340c0e713b150ae35f93c34a8988365e26722a3fec206630453abcd0ac110a0"
+      "sha256": "5add50390fd0f89babbf9a708fcd28eab13ede77d8802cc34cce1bad19ae3d1c"
     },
     {
       "file": "report/figures/retrieval/cargo.svg",
-      "sha256": "6c010516699bc9d6d92af40e2aa29ba384f20a490eb4c21767e5dada577c301d"
+      "sha256": "f3519b21bd9ea1807e10064ff812fbdf4e07026376966b9fd775c45b377e0e0c"
     },
     {
       "file": "report/figures/retrieval/lagper.svg",
