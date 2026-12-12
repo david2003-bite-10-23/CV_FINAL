@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from uuid import uuid4
 
 from .settings import Blocked
-from .spec import ARCHIVED_FROM_ACTIVE, CONCAT_SPECS, EFFICIENCY_MODELS, FORMAL_SPECS, JX747, LAGPER_PARTS, OFFICIAL_TOP3, PARTS, PV622, PV747, ROOT, SPECS, UNCLAIMABLE, V3_SPECS, digest, put, read
+from .spec import ARCHIVED_FROM_ACTIVE, PAPER_SPECS, EFFICIENCY_MODELS, FORMAL_SPECS, JX747, LAGPER_PARTS, OFFICIAL_TOP3, PARTS, PV622, PV747, ROOT, SPECS, UNCLAIMABLE, V3_SPECS, digest, put, read
 
 BRANCH = "refs/heads/registry-state"
 EFFICIENCY_TASK = "PROJECT-EFFICIENCY"
@@ -239,14 +239,11 @@ class Registry:
 
     @staticmethod
     def require_claim_enabled(key):
-        if key in UNCLAIMABLE or key in ARCHIVED_FROM_ACTIVE:
+        if key not in PAPER_SPECS or key in UNCLAIMABLE or key in ARCHIVED_FROM_ACTIVE:
             raise Blocked(f"{key} is disabled for new claims")
         if key in V3_SPECS:
             from .final_v3.gates import require_ready
             require_ready(V3_SPECS[key])
-        if key in CONCAT_SPECS:
-            from .final_1536.gates import require_ready
-            require_ready(CONCAT_SPECS[key])
 
     def retry(self, key, owner):
         self.require_claim_enabled(key)

@@ -1,4 +1,0 @@
-﻿checkpoint,epoch,experts,group,split,subset,seed,n_images,n_pids,method,elbow_m,elbow_rule,gain_threshold,tolerance,upper_boundary
-C02,120,8,shared,held,100% train source,42,5084,250,objective thresholds; no Expert recommendation,7,"normalized endpoint chord, minimum vertical advantage 0.10; descriptive","{""0.8"": 11, ""0.9"": 13, ""0.95"": 14}","{""0.02"": 14, ""0.05"": 12, ""0.1"": 8}",False
-C02,120,8,aerial,held,100% train source,42,2230,250,objective thresholds; no Expert recommendation,6,"normalized endpoint chord, minimum vertical advantage 0.10; descriptive","{""0.8"": 12, ""0.9"": 13, ""0.95"": 15}","{""0.02"": 15, ""0.05"": 12, ""0.1"": 8}",True
-C02,120,8,ground,held,100% train source,42,2854,250,objective thresholds; no Expert recommendation,6,"normalized endpoint chord, minimum vertical advantage 0.10; descriptive","{""0.8"": 11, ""0.9"": 15, ""0.95"": 15}","{""0.02"": 15, ""0.05"": 12, ""0.1"": 9}",True

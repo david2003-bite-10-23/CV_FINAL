@@ -1,24 +1,39 @@
-# 重現
+# Reproduction
 
-## v3 正式模型（M14–M19）：從公開權重重測 Plain
+Install the dependencies and copy local.example.yaml to local.yaml. Fill the local data and initialization paths as described in [Environment](../ENVIRONMENT.md). LAGPeR comes from the course Moodle. The [paper experiment manifest](../registry/paper_experiments.json) records the fixed training revision, frozen model, official split fingerprints and original evaluator for each published result.
 
-依 README 與 [ENVIRONMENT.md](../ENVIRONMENT.md) 安裝固定環境，在 `local.yaml` 設定資料集路徑（`datasets.<名稱>.root`）與初始化權重（`initialization`）。之後不需要任何帳號或 token：
+## A. Official E120 Plain replay
 
-```bash
-python -m visa_workspace.final_v3.reproduce --id C-F-AFM-GRL-ALIGN L-F-AFM-GRL-ALIGN --settings local.yaml
-```
+    python -m visa_workspace.final_v3.reproduce --id C-F-AFM-GRL-ALIGN L-F-AFM-GRL-ALIGN --settings local.yaml
+    python -m visa_workspace.final_v3.reproduce --id C-R0 L-R0-OFFICIAL --settings local.yaml
 
-`--id` 可放一個或多個 v3 實驗 ID（例如 `C-F-NOAFM`、`L-Z-VISA-E240`）。每個 ID 會依序：
+This uses anonymous, immutable Hugging Face revisions and validates download size, SHA256, strict loading, train/test split fingerprints and per-protocol query counts. It reports a MATCH only when each Rank-1 and mAP error is below 0.01 percentage points. Legacy replay stops on evaluator fingerprint mismatch. The run's recorded training commit identifies the original code. The v3 replay records both evaluator fingerprints alongside the numerical comparison. Any mismatch remains visible in the replay evidence.
 
-1. 從 `weights/manifest.json` 記錄的固定 HF revision 匿名下載 E120 權重，核對大小與 SHA256。
-2. 核對本機資料集產生的訓練集與官方測試集分法，與訓練時記錄的指紋相同。
-3. 用和正式 Plain 評估相同的 v3 runtime 建模、strict 載入權重、抽取測試特徵並計算每個協議的 Rank-1 / mAP。
-4. 與 `results/runs/<ID>/<run_id>/plain.json` 比對，每格差距小於 0.01 個百分點才算 `MATCH`。
+When the current legacy evaluator fingerprint differs, download the original source revision recorded in the experiment manifest and use the separate read-only legacy entry. For LAGPeR M00, [download the pinned source ZIP](https://github.com/david2003-bite-10-23/CV_FINAL/archive/db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d.zip), extract it to original-m00, then run:
 
-全部 `MATCH` 時結束碼為 0，任何不一致為 1，前置檢查失敗為 2。報告與特徵快取寫到 `.local/reproduce/`（`--output` 可改）。
+    python scripts/reproduce_legacy.py --id L-R0-OFFICIAL --source original-m00 --dataset-root PATH_TO_LAGPER --output .local/m00-replay
 
-已驗證（2026-12-12，main `11bfa08` 加上本指令，RTX 5070 Ti）：CARGO M14、M15 與 LAGPeR M14、M18 由公開權重重測，所有協議與正式結果一致（最大差距 0.0002 個百分點）。LAGPeR M14 是在另一台機器訓練與評估的。
+Use --verify-source to check the exact recorded evaluator and config without reading images, loading weights or using CUDA. C-R0 and C-F-PV4 are external-source runs. Their recorded evaluator and source still require reconciliation for this checkout.
 
-## 舊版模型
+For a single ID, use --local-weight PATH to reuse a published .safetensors file with the exact recorded size and SHA256.
 
-舊版 v1.5 模型用 `scripts/workspace.py` 的重現流程：用公開 HF 固定 revision 匿名下載 E120，驗 SHA256、strict load 並以鎖定 parser/evaluator 重算。GPU smoke 與 E120 重算、重新訓練的證據分開記錄。
+Add --private-examples to save up to three successful and three failed retrievals per protocol in .local using deterministic seed 0. Keep these images on authorized local storage. Add --benchmark instead to run the retained FP32 256×128 efficiency protocol with zero workers and save a local measurement under .local. Only the records from the locked lab GPU are canonical.
+
+## B. Reproduce training from E0
+
+    python -m visa_workspace.retrain_local --id C-F-AFM-GRL-ALIGN --settings local.yaml --preflight
+    python -m visa_workspace.retrain_local --id C-F-AFM-GRL-ALIGN --settings local.yaml
+
+Use any ID in the manifest. The local path checks the actual authorized data and initialization and trains only on official train. Use --resume for the same local checkpoint. It preserves the locked model, solver, AC and AMP behavior. Logs and rolling checkpoints live under .local/submission-training. This local run has a source SHA256 and a separate output folder. Team writes still go through the original fixed Git training refs and registry.
+
+## Known evidence
+
+The original RTX 5070 Ti replay at commit 11bfa08 recorded MATCH for CARGO M14/M15 and LAGPeR M14/M18, maximum discrepancy 0.0002 percentage points. LAGPeR M14 used the results owner's authorized test split. See [submission QA](../SUBMISSION_QA.md) for actual tests run for this cleanup.
+
+## Release ZIP
+
+After the release gates and team review, build the Moodle code ZIP from the immutable reviewed tag:
+
+    git archive --format=zip --prefix=Group2_Code/ -o ../Group2_Code.zip v1.0-submission
+
+Use the release tag's actual SHA and verify the ZIP checksum. The separate course-report PDF is not part of this repository.

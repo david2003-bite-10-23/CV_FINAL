@@ -10,7 +10,7 @@ from uuid import uuid4
 from .registry import EFFICIENCY_TASK, Registry, efficiency_inputs, initial, now, process, stale, target
 from .run_identity import import_verified_run, machine_id, training_revision
 from .settings import Blocked, inputs, local_settings
-from .spec import ARCHIVED_FROM_ACTIVE, EFFICIENCY_MODELS, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
+from .spec import ARCHIVED_FROM_ACTIVE, EFFICIENCY_MODELS, PAPER_LEGACY, UNCLAIMABLE, METHODS, OFFICIAL_TOP3, ROOT, SPECS, digest, put, read, sha
 
 AUDIT = ROOT / "registry" / "inventory.json"
 PIPELINE = ("train", "final-eval", "diagnostics", "upload", "repro-check", "verify", "sync", "finalize")
@@ -104,7 +104,7 @@ def claim(local, key=None):
     _, records = registry.snapshot()
     for spec in sorted(SPECS.values(), key=lambda item: item["priority"]):
         candidate = spec["id"]
-        if key and candidate != key:
+        if candidate not in PAPER_LEGACY or (key and candidate != key):
             continue
         if not claimable(records[candidate], owner):
             if key:
@@ -157,9 +157,6 @@ def locked_weight(spec, directory, row, local, verify_train_split=True, verify_e
         if spec.get("schema") == "v1.6-v3":
             from .final_v3.operator import evaluation_identity
             lock.update(methods=["plain"], evaluator_sha=evaluation_identity())
-        elif spec.get("schema") == "v1.7-concat1536":
-            from .final_1536.operator import evaluation_identity
-            lock.update(methods=["plain"], evaluator_sha=evaluation_identity())
         if current_train and train["sha256"] != current_train["sha256"]:
             raise Blocked("Local dataset differs from the original E120 training split")
         fixed = row.get("final_allowlist")
@@ -181,9 +178,6 @@ def locked_weight(spec, directory, row, local, verify_train_split=True, verify_e
         raise Blocked("Missing local E120 and a verified, public HF artifact for this run")
     lock = record["lock"]
     expected_evaluator=evaluator_sha()
-    if spec.get("schema")=="v1.7-concat1536" and verify_evaluator:
-        from .final_1536.operator import evaluation_identity
-        expected_evaluator=evaluation_identity()
     if lock != row.get("final_allowlist") or (verify_evaluator and lock["evaluator_sha"] != expected_evaluator):
         raise Blocked("Public weight does not match the published E120 evaluation lock")
     if current_train and current_train["sha256"] != lock["identity"]["manifest_sha"]:
@@ -454,7 +448,7 @@ def main(argv=None):
         sub = commands.add_parser(command)
         sub.add_argument("--dry-run", action="store_true")
         if command in ids or command == "claim":
-            sub.add_argument("--id", choices=SPECS, required=command in ids)
+            sub.add_argument("--id", choices=tuple(key for key in SPECS if key in PAPER_LEGACY), required=command in ids)
         if command == "claim":
             sub.add_argument("--auto", action="store_true")
         if command == "list":
@@ -482,7 +476,7 @@ def main(argv=None):
                 key: initial(spec) for key,spec in SPECS.items()}
             shared = rows.pop(EFFICIENCY_TASK, None)
             for key, row in rows.items():
-                if key in ARCHIVED_FROM_ACTIVE:
+                if key not in PAPER_LEGACY:
                     continue
                 reason = readiness(SPECS[key], local)
                 if not args.ready or (not reason and claimable(row, local.get("owner"))):

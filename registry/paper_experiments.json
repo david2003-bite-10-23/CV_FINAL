@@ -1,0 +1,1300 @@
+{
+  "criteria": "E120 / official test / Plain",
+  "experiments": [
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "f0d716c8556fa5e100bb5403d084fef4dead7309dbe8e446155437602999e1b2",
+      "config": "registry/experiments/C-R0.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/alpha_qe.json",
+          "sha256": "a3c73e778b3274d00b29636a00be76d4c9f29ff8a2dd9d49ae7e44df9b49ec72"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/artifact_manifest.json",
+          "sha256": "9439a05d027fffd14f61221dd5be18b3d62370bb89d416176a13882ae7b87c72"
+        },
+        "commands.md": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/commands.md",
+          "sha256": "76013a3bbbc698ee446c85efd4d97b464c46f45acbc8319aa2df6f9ac9a0f911"
+        },
+        "efficiency.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/efficiency.json",
+          "sha256": "a56f41785b07634b66f37de9bb8a685a1ea306d08ff38fea4f65e4484738b34e"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/evaluation_identity.json",
+          "sha256": "18e23f265efbbb842d3e02c0cbd9d470e2ef2ce53bd03ba91375e01d25b6e9d3"
+        },
+        "hf.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/hf.json",
+          "sha256": "96cb0a9eebaa78a1a59a4993308ce278acf69313a24940a2134b5bf288b076d4"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/optimizer_groups.json",
+          "sha256": "11d09b4b64dc8c3f0436194d93e69bf8627023695189fdab196dd5a3f6644ed7"
+        },
+        "plain.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/plain.json",
+          "sha256": "1fc64826340931942bfebe3a7b9be83be61d9c4f9c56cb0e482014b4fe97dcf6"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/postproc_cost.json",
+          "sha256": "3a879745ab550cb1e8d7d2731589aee0115c6eae5da18b5c952b4e77258322a9"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/provenance.json",
+          "sha256": "dba240a5a4471338bc08dbfb0fe68fef4e474e3c93edb44c89a6b522585c685f"
+        },
+        "reproducibility.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/reproducibility.json",
+          "sha256": "03802d3501885e63a1d762b4814022c6ef767786a6be1cf0e4ef72403f091a6c"
+        },
+        "reranking.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/reranking.json",
+          "sha256": "7d768437a2bd50c31730aebb3daae5733efc16d013c171cc67cec583c3e3a41a"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/resolved.yaml",
+          "sha256": "3e2eb23e16f456c6fa5cbbfd9682b6877c73cd62a3ebc24d9d7db9e063b9d6e4"
+        },
+        "test_summary.json": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/test_summary.json",
+          "sha256": "70566e1ee3047ccf48c2b7f3b1a2c10754f8090bdab39059b747c95d9dacca87"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/train.jsonl",
+          "sha256": "7aeecce051adc643afd2d1da3e64c39eec94b2b435ea3180a90a7a249b01d979"
+        },
+        "train.log": {
+          "path": "results/runs/C-R0/242b146640844582b79d845f8c9f98cd/train.log",
+          "sha256": "379b9e273e3f2baefbe6ddbdf493446e3d2a68dd70c559d271a0b7c7e84389c3"
+        }
+      },
+      "experiment_id": "C-R0",
+      "model_id": "M01",
+      "purpose": "Official reproduction",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-R0 --settings local.yaml",
+      "run_id": "242b146640844582b79d845f8c9f98cd",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "wyw211/cv-final-project@22ff906c28c63144d382c160d097b0de6f4f0510",
+      "weight": {
+        "bytes": 1102575528,
+        "path": "CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "030d9302434ea9aab1dad4126102c780331e6e57",
+        "sha256": "79ed8d316757aa1e1cca3f21cd7b920d0001ffb6e11b18d685bc9a1176af39d0",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/030d9302434ea9aab1dad4126102c780331e6e57/CARGO/M01/242b146640844582b79d845f8c9f98cd/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "0f6f208f11841ac61208a592757a7f1e9bb92258d25b079a2d7a434103666a8a",
+      "config": "registry/experiments/C-F-PV8.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "112aa7cd4ff26b95e870f9ca7e6fc91bdc990fd7ba7f4c648215e0c094616d30",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/alpha_qe.json",
+          "sha256": "6ceb74cb1c7d5c23ca567e1960d10a7a81b42f77bc2532c38a6efc02960b1259"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/artifact_manifest.json",
+          "sha256": "3f68c0db56bda4d257044762f8b8e55a98ce1aa34b74feca41c7f89492188825"
+        },
+        "commands.md": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/commands.md",
+          "sha256": "7cc9266408e0054f544bbd74c05ebf5377fd3531d851bf210679f2e19997df7f"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/evaluation_identity.json",
+          "sha256": "9823fa739b44d8ed99dacee5a0c8d9ceb7cbbcd23f2d3be691b59c1adea2df0b"
+        },
+        "hf.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/hf.json",
+          "sha256": "60e427e6e59b3d687296180123b4b8a379070c6d66ee66941f0afffa7f771045"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/optimizer_groups.json",
+          "sha256": "7597810fadebd0de2491ece6ee20716e62fca1194bc4272d26ac130f232b2d1d"
+        },
+        "plain.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/plain.json",
+          "sha256": "c36b2416b4fee89151e2ab67615a45db5a14cb705d0271039282a23418706348"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/postproc_cost.json",
+          "sha256": "cdf737580259e9b6d7e757b2ef8396e48d0243d9e72e389396575d1348a02b23"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/provenance.json",
+          "sha256": "0e55cae7ffde8191492b879017ccc68b62c138273abcd8dcaf0663e2c651c780"
+        },
+        "reproducibility.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/reproducibility.json",
+          "sha256": "a2ea6295c641b724eb26939eb58f22d516225642c41960f1c867ffd89d974cf7"
+        },
+        "reranking.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/reranking.json",
+          "sha256": "43f1822341c141d91b009b605367edd537f37136cdac2b3c1e3bdfdb2738bca0"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/resolved.yaml",
+          "sha256": "684a0aab12baeb1accf097b61fbd78fdbe3179296030736f8d3afe8a8486f644"
+        },
+        "test_summary.json": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/test_summary.json",
+          "sha256": "70566e1ee3047ccf48c2b7f3b1a2c10754f8090bdab39059b747c95d9dacca87"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/train.jsonl",
+          "sha256": "949758bd68f58965a1e5a708cd73896d6e7066fbb1f9b278ac3116862288764e"
+        },
+        "train.log": {
+          "path": "results/runs/C-F-PV8/759a84b70f844310a6ca03af6dc79f74/train.log",
+          "sha256": "88c679665dee62a215b4be666e35226b5202664b5cd74ff6d316fd545fcaad53"
+        }
+      },
+      "experiment_id": "C-F-PV8",
+      "model_id": "M02",
+      "purpose": "Control",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-F-PV8 --settings local.yaml",
+      "run_id": "759a84b70f844310a6ca03af6dc79f74",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "f92e208a2cab45f1d7892d07bc08cfdd33b055ab",
+      "weight": {
+        "bytes": 1102575528,
+        "path": "CARGO/M02/759a84b70f844310a6ca03af6dc79f74/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "68865206ecadc85349d8bdb22b56d9f01c0fc5e7",
+        "sha256": "1c8794ae69ef6329a3298e6c843f2b48d15dc7e6ff8d80a461ef449e647cf934",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/68865206ecadc85349d8bdb22b56d9f01c0fc5e7/CARGO/M02/759a84b70f844310a6ca03af6dc79f74/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "866dc6170441a8a32ef2add414da61fd8dff9ee0facb7636893865bb39a07305",
+      "config": "registry/experiments/C-F-PV4.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/alpha_qe.json",
+          "sha256": "dc6df29bc855dfa890b1c5f0b8373b8982c87c0fa5507378c306ad7f9ff24bf9"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/artifact_manifest.json",
+          "sha256": "2f23fb5e76e11b2e30e63b4868414d9eedf70d4e9b0798137d1fdf2242004c01"
+        },
+        "commands.md": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/commands.md",
+          "sha256": "90b535f6d20197b59b5d4ae3db819a61f99ac75cf183982a8a2116fb8e97b90e"
+        },
+        "efficiency.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/efficiency.json",
+          "sha256": "d2d1f1be0a2ca919a6ce2a4e6f45f51801f51f69c24c3285f7cb48b88c8579ce"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/evaluation_identity.json",
+          "sha256": "6d0adfef9a0451e1be9357b66e001e8970a62a4b0a77ed2aee9895ef4500d222"
+        },
+        "hf.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/hf.json",
+          "sha256": "504bbda1cfe480facca449dd9e27a1c7c81bfe52eafbc80f6707b25da8580be1"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/optimizer_groups.json",
+          "sha256": "b2175c0de1270e420fc2e52a954a6430ee77a7c442f24e363efec56a1f2b2414"
+        },
+        "plain.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/plain.json",
+          "sha256": "2718f153efa8e05d5add286ef0141c6e376913b33659ba7a28edf8723ccb3824"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/postproc_cost.json",
+          "sha256": "134df2aa9e5867e78ededdb38e23bb548942136618dd387615509cac452bdd81"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/provenance.json",
+          "sha256": "816f6e1a950a42dbdb19906a99d8d2dbb7221c5d7374f9094eb7f23aed52f2b8"
+        },
+        "reproducibility.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/reproducibility.json",
+          "sha256": "e7807097badd5be023e826855f617e2b016c9ff79b61840d3439f2c9fe4c16bd"
+        },
+        "reranking.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/reranking.json",
+          "sha256": "2a9cf1ecb36081fe01c1514c6db18599cbdbb37306d77add1d9ec883970508d7"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/resolved.yaml",
+          "sha256": "97e3cbe82d27f884e9c5a7a8711f8c1d2a125ea30a00ed7b9f075b3f2ebc2d7b"
+        },
+        "test_summary.json": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/test_summary.json",
+          "sha256": "70566e1ee3047ccf48c2b7f3b1a2c10754f8090bdab39059b747c95d9dacca87"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/train.jsonl",
+          "sha256": "c3f7c8e5736f7de78f837b4d4c38928532e3d0c875e5937427c549e066f4bd24"
+        },
+        "train.log": {
+          "path": "results/runs/C-F-PV4/af3e142ecd1341419f38f4af3498354f/train.log",
+          "sha256": "f14578aa74ed924490f22b5726c69c6668dcbc71a4e5a028db8132b30512fa7e"
+        }
+      },
+      "experiment_id": "C-F-PV4",
+      "model_id": "M03",
+      "purpose": "Control",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-F-PV4 --settings local.yaml",
+      "run_id": "af3e142ecd1341419f38f4af3498354f",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "wyw211/cv-final-project@a477b54efb50a80d7a6927398c506cda7c8da2a9",
+      "weight": {
+        "bytes": 761663136,
+        "path": "CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94",
+        "sha256": "45d45db8033cf85d7cd33d92351da3f4f586f759e3d9faa793cd6baea35d92f7",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/8d0aaf8a95d6fcb450449444c64ed5b4b67ddb94/CARGO/M03/af3e142ecd1341419f38f4af3498354f/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "ad3f819f1079f62778b0dd538f8aadb1a8605b96a84fe2304579a62c0189cfef",
+      "config": "registry/experiments/C-F-AFM-GRL-ALIGN.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "dc9433d097c0ccd0abb9a306789197c476295c2516c3651172c9d95bed5235dc",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/artifact_manifest.json",
+          "sha256": "c3e8816d992c0273e2b33a203b0a9dc0b91b225aac4d755854e18a45290de4a3"
+        },
+        "commands.md": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/commands.md",
+          "sha256": "d57ca12f78b4cccda9791b7304656e9f7e126201fcc78b2552b51d688e019d4f"
+        },
+        "hf.json": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/hf.json",
+          "sha256": "df438d9d5eac9435314d22356a1e08c1f2dff850aae8e440b0739b66326a12ba"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/optimizer_groups.json",
+          "sha256": "18acb23b854913242d3d3a4be2a00ee94d43b3185b3827dac7d31dc3f9af9016"
+        },
+        "plain.json": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/plain.json",
+          "sha256": "62acf4be63523b1e419cd3611befe2c03a0d0b790a34adc7cd0b399c4ae3312e"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/provenance.json",
+          "sha256": "f7425aef32c392fe235ed3858033a2f23f93104e56e94c0ef95f44eed59a6c6c"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/resolved.yaml",
+          "sha256": "f5bc1177ba6ec431c32396fea14ec0efd835b403a28814efa608d7c7430b22d3"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-F-AFM-GRL-ALIGN/5640da95b919460383ccde7a384cee48/train.jsonl",
+          "sha256": "93cebcbcdc5abef4fcfb78c2b4301c2d5988af9bc95565cfad6b53fb3864c2d4"
+        }
+      },
+      "experiment_id": "C-F-AFM-GRL-ALIGN",
+      "model_id": "M14",
+      "purpose": "768D Proposed",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-F-AFM-GRL-ALIGN --settings local.yaml",
+      "run_id": "5640da95b919460383ccde7a384cee48",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "f9ea2b38e3724317074c10e6bcd4a9cb09d569d4",
+      "weight": {
+        "bytes": 389978176,
+        "path": "CARGO/M14/5640da95b919460383ccde7a384cee48/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "59dc83fec6054051835d3e78c390cb5195ed39f3",
+        "sha256": "792fc8d157874174769d0190fbffc9875aba131e9a2de641124d62f1bec9fbf1",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/59dc83fec6054051835d3e78c390cb5195ed39f3/CARGO/M14/5640da95b919460383ccde7a384cee48/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "12112e1f7255970a816b65b38a5d2a7d45a7652a56934b5b4ffc3d49a3602680",
+      "config": "registry/experiments/C-F-NOAFM.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/artifact_manifest.json",
+          "sha256": "0f92231efb0d3fd70afb7758b14edbecc48462976267df92ee701f4645da91e3"
+        },
+        "commands.md": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/commands.md",
+          "sha256": "710332cef062ef610d49004522ad735bef0c8f8b589ff6a6392cd5a8b1793eee"
+        },
+        "hf.json": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/hf.json",
+          "sha256": "f1d36fbfcb345e62d9e50793d96fb59ea618761f7b9ad48495a82a664100edbe"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/optimizer_groups.json",
+          "sha256": "d83490169cdbb2977d24740fbbcb63a03090bc9be84e6849efbc7507af75643f"
+        },
+        "plain.json": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/plain.json",
+          "sha256": "2e4001826d32300ea2b24b3b4638246eaebbec5d9c158d95e5fc1690e9127757"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/provenance.json",
+          "sha256": "e2f251f567dab6aac552e589c56c8f33803106c50ea58f8aa2df0b2ad94f4262"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/resolved.yaml",
+          "sha256": "195d0bcc2d405eb5fae21a515ee9575198976d91684faabd1db09c476367cbb6"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-F-NOAFM/e0f27bbd5d104cf28b3733f92be082cf/train.jsonl",
+          "sha256": "0bf0a0ed22e5e4a107adebc9ac665408edb765a7a94071c75212b48891d2cb6b"
+        }
+      },
+      "experiment_id": "C-F-NOAFM",
+      "model_id": "M15",
+      "purpose": "Ablation",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-F-NOAFM --settings local.yaml",
+      "run_id": "e0f27bbd5d104cf28b3733f92be082cf",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 389384704,
+        "path": "CARGO/M15/e0f27bbd5d104cf28b3733f92be082cf/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "c71af88eece6ebf8def23d8e9f6e2e7186efd526",
+        "sha256": "21299f9ac2bddcc829d1e9d496669cf3830b51e3cfcfd45904394ab6d835abd2",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/c71af88eece6ebf8def23d8e9f6e2e7186efd526/CARGO/M15/e0f27bbd5d104cf28b3733f92be082cf/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "e1030496f197a7d62e21ffb8f3cc862c89a532697231ed33c98a40a65378b557",
+      "config": "registry/experiments/C-F-NOGRL.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/artifact_manifest.json",
+          "sha256": "2b3cbdf6544ab2618d76218e23f369c8b6acc60cf914a1dd7927bf529b831a56"
+        },
+        "commands.md": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/commands.md",
+          "sha256": "9d57c362d50dd2f69ea29cae883d90b36999270f74a4abea9cbccdce7610367c"
+        },
+        "hf.json": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/hf.json",
+          "sha256": "5051cc839ecb8d840b3a1288f547169d01299fa5ad4fbc6b2ff8431a5095bcc2"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/optimizer_groups.json",
+          "sha256": "c16fb736ef4f37d8c8bf0c8cb19acf973fbd9e16d34336fd503a97840d0f59dd"
+        },
+        "plain.json": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/plain.json",
+          "sha256": "bec31edb00ddd999345ce5231ed2429315ccafe9db7a8fd29653f0bda06f9500"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/provenance.json",
+          "sha256": "8dd0112c1e9cb198f29be3a3f8f3aba286b0c64fbdb938946a587c075aac1fa0"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/resolved.yaml",
+          "sha256": "f5bc1177ba6ec431c32396fea14ec0efd835b403a28814efa608d7c7430b22d3"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-F-NOGRL/cedaf5b0543e4cbe88d4d053c8a642a8/train.jsonl",
+          "sha256": "7e4255dfc9ba0b85a3c17474abaf007871c0827119a59452e9ae5a3e92db7a31"
+        }
+      },
+      "experiment_id": "C-F-NOGRL",
+      "model_id": "M16",
+      "purpose": "Ablation",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-F-NOGRL --settings local.yaml",
+      "run_id": "cedaf5b0543e4cbe88d4d053c8a642a8",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 389188296,
+        "path": "CARGO/M16/cedaf5b0543e4cbe88d4d053c8a642a8/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "f407a9103557b73c930bac9f87d7e862acbba91d",
+        "sha256": "b02b08fd3eebbe52841a733321c50f9e759aacb52e18eddf5198e6d6808d68ac",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/f407a9103557b73c930bac9f87d7e862acbba91d/CARGO/M16/cedaf5b0543e4cbe88d4d053c8a642a8/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "8e3edf390a2afb3a06bea9c52f28d9538d62909bc8f00284761a1d79bbb4f297",
+      "config": "registry/experiments/C-F-NOALIGN.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/artifact_manifest.json",
+          "sha256": "778ff12345b6eb8a2e5df234a36bca676013a1f4e1e794161f8dca8f55431c40"
+        },
+        "commands.md": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/commands.md",
+          "sha256": "bc5ea8d494d81ba7cffe1e2eb32e672e87da1e5a51fe92d215ee12690591db83"
+        },
+        "hf.json": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/hf.json",
+          "sha256": "2414698b0e729a4946ae4f8f323bdcbfe6c83a9d0e4577164ecdcc9e59b5f890"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/optimizer_groups.json",
+          "sha256": "66aab2a0b879ac85bc549d36d78fad2931decd214a3a47d89c4eeb1185f5f114"
+        },
+        "plain.json": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/plain.json",
+          "sha256": "8a759e197471977018a0308a8fb312e5a4521432e10fb127d77cc623a0c5027a"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/provenance.json",
+          "sha256": "0cc501398e5ecd4080d587a2962f31365e95730f27e02357d17c46c7a1a54427"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/resolved.yaml",
+          "sha256": "f5bc1177ba6ec431c32396fea14ec0efd835b403a28814efa608d7c7430b22d3"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-F-NOALIGN/d48dddebc9754fadbf514b2a67103bdb/train.jsonl",
+          "sha256": "17533108c50d9506391abd37bdfd53207df4158b8a36abf7739fb7c8c54c2258"
+        }
+      },
+      "experiment_id": "C-F-NOALIGN",
+      "model_id": "M17",
+      "purpose": "Ablation",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-F-NOALIGN --settings local.yaml",
+      "run_id": "d48dddebc9754fadbf514b2a67103bdb",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 380704520,
+        "path": "CARGO/M17/d48dddebc9754fadbf514b2a67103bdb/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "c1e607b52f394542551c555e14c8a51fdf6daac1",
+        "sha256": "5cb5424d5d5e99b30c58e54b6e3e77e15f01b943476d90f4655494440d13372c",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/c1e607b52f394542551c555e14c8a51fdf6daac1/CARGO/M17/d48dddebc9754fadbf514b2a67103bdb/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "f39a9f945cffb7c5ec6732f38e879038bba54c6e4f515347e5b352de8b709f00",
+      "config": "registry/experiments/C-Z-VISA-E240.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/artifact_manifest.json",
+          "sha256": "04aaf5249ae8b250aac3bb66c71ca9f3ff9610973d69ab1062591d68873226d5"
+        },
+        "commands.md": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/commands.md",
+          "sha256": "8e89d0520e8528b2666972c00531392aa3e711afa264950f8a69209c43680f84"
+        },
+        "frozen_parameters.json": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/frozen_parameters.json",
+          "sha256": "7c9a8d19fbe95a99039f3e6bda15734fecd7d4a98727d816c9b1fdc8c72432eb"
+        },
+        "hf.json": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/hf.json",
+          "sha256": "ee61ba9b16430324fc9d5a1cc4ad57687e08632dda70c99be587bcd28a8affdb"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/optimizer_groups.json",
+          "sha256": "8e990230297d9605fa49bf17ae0a198d13e99edbbf125a185516b0dec684ae5c"
+        },
+        "plain.json": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/plain.json",
+          "sha256": "f4c5bbb244991cb55fa9dd0777814b99064b841597448e1ce71006611306b0d0"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/provenance.json",
+          "sha256": "d59aded9d45514881670d931579442f5724e9064a3265085e0359a523e05934d"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/resolved.yaml",
+          "sha256": "12efe75e06710c29df6d1b8144bd42d8cf394dc35c048514a557d0f7e3348aee"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-Z-VISA-E240/3c2bccafc5d04929bf2e31029983375e/train.jsonl",
+          "sha256": "6d855254d144616e4945986015ea02ea94f24bd998c68cc96ca09bc836b03108"
+        }
+      },
+      "experiment_id": "C-Z-VISA-E240",
+      "model_id": "M18",
+      "purpose": "Frozen comparison",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-Z-VISA-E240 --settings local.yaml",
+      "run_id": "3c2bccafc5d04929bf2e31029983375e",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 1102575528,
+        "path": "CARGO/M18/3c2bccafc5d04929bf2e31029983375e/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "2445c1bd15c5de9512bcc00427846c1836bb8506",
+        "sha256": "ecc80c950aa330e9e24e76dd73c69f285ed54da599977f10cdf24b8d132e9187",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/2445c1bd15c5de9512bcc00427846c1836bb8506/CARGO/M18/3c2bccafc5d04929bf2e31029983375e/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "91a70c4194afbf3f872981abf1220e56ab628287d7e6ecadfe398ca19da1f1bd",
+      "config": "registry/experiments/C-Z-AFM-GRL-ALIGN.json",
+      "dataset": "CARGO",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/artifact_manifest.json",
+          "sha256": "708ffc58e7f9b3a1f4dbc393ba8abbff08c18747f13a2f8fe33fec35c8b115a2"
+        },
+        "commands.md": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/commands.md",
+          "sha256": "86af08162957ad160cc63122c0ff6112853466f89b39a362584dfb1d81e9ce0b"
+        },
+        "frozen_parameters.json": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/frozen_parameters.json",
+          "sha256": "7c9a8d19fbe95a99039f3e6bda15734fecd7d4a98727d816c9b1fdc8c72432eb"
+        },
+        "hf.json": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/hf.json",
+          "sha256": "7f9d22c4eacb73df0ed6b17bfd57006dacdd8c52aee514b5557128cdbf07705d"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/optimizer_groups.json",
+          "sha256": "f0c1fff16169989659fde083a6102e75154d2be1e5874dc3a99efb8393961075"
+        },
+        "plain.json": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/plain.json",
+          "sha256": "dce2f194763d717a08f538ff01f59b00063ad9d5b698b6e0fc6918d0eba9c0db"
+        },
+        "provenance.json": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/provenance.json",
+          "sha256": "a57f69dcd23aacb52f91b94bbf5622c61f01c6a3c30a8fd42b2fc6ac9b78fd66"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/resolved.yaml",
+          "sha256": "145d091e8ee3fb735c0d3bddb3833655ac4106de1d24982e23d0938f0e1268bd"
+        },
+        "train.jsonl": {
+          "path": "results/runs/C-Z-AFM-GRL-ALIGN/42b9ec03de994034b8257022294aa42f/train.jsonl",
+          "sha256": "a9cdabdc5fc571d26235ccde7d70405f0a74e4397b1470e9b840f1ed3d03cf05"
+        }
+      },
+      "experiment_id": "C-Z-AFM-GRL-ALIGN",
+      "model_id": "M19",
+      "purpose": "Frozen comparison",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id C-Z-AFM-GRL-ALIGN --settings local.yaml",
+      "run_id": "42b9ec03de994034b8257022294aa42f",
+      "test_split_sha": "983aed2448a82e8af6beea0c2662a81906edd37636df8b5235b59896284c4c85",
+      "train_split_sha": "cdcc026c5e91017f17bba8634379bef922b697f7739d9814dc176c7ef4e6ce42",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 389978176,
+        "path": "CARGO/M19/42b9ec03de994034b8257022294aa42f/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "ba54aa485ee5bdc90f506a2d293226c3f655ae0c",
+        "sha256": "fae826be3f59846bd19fe18ce558fadc4df2e82cb0307ac9071156d4efd5a415",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/ba54aa485ee5bdc90f506a2d293226c3f655ae0c/CARGO/M19/42b9ec03de994034b8257022294aa42f/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "a18e35a6cf68e11291f20ec03c7ffea37f8c015e50a95f6170e22362c1b71220",
+      "config": "registry/experiments/L-R0-OFFICIAL.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "a1e67e0c1119050a1ee41c22669db2c521c03154381fdd352d8d367a65d66eba",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/alpha_qe.json",
+          "sha256": "59b8272e3e609e550056e188f172d5b4876d96c6ae382d469ec1362df820948d"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/artifact_manifest.json",
+          "sha256": "e6b83a7b01a220d12bd5c5e11fda37b48ea64294d80d4e9d9b5ad005b2b164f8"
+        },
+        "commands.md": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/commands.md",
+          "sha256": "541df154e0e1095df157f4c264af958ab1df7ed2f83b04d089853aec1edb29b3"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/evaluation_identity.json",
+          "sha256": "8816a78ae4a590615d673200eb9a0648c3d6da9d428fff8dd37518b15b835d8c"
+        },
+        "hf.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/hf.json",
+          "sha256": "eff7c05415c69ff08a423dffce390671764e1e532727e3add1c754be66265864"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/optimizer_groups.json",
+          "sha256": "907a9d091b38768cc8d04eff2b059499aec6d9b1e78a5cb5a54c79b7923dc4e6"
+        },
+        "plain.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/plain.json",
+          "sha256": "ed765faa7b4cc0ce7a1b4b77ca125862a825c25a284bdd999695ddb2718810bc"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/postproc_cost.json",
+          "sha256": "f6498dbfe4579b1729294fa3aab764d63bf705d25fba6ad589224f179d0d7b83"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/provenance.json",
+          "sha256": "daa472b14da1847f7846345adec42c1b5f232b53ef2f3f823fbfc97f190bf8b6"
+        },
+        "reranking.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/reranking.json",
+          "sha256": "55049173502a5a5c655e54bc23429a3c325a67665b87a2e0b4eb532e645456d8"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/resolved.yaml",
+          "sha256": "9f3a65908e78f89df71c52241f23457ca251b14a44bd31efc0cd394e73a0b475"
+        },
+        "test_summary.json": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/test_summary.json",
+          "sha256": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/train.jsonl",
+          "sha256": "98a15a8dcfe6e8e30f4b5857360bf2167a009f674ad920904ae3a6d4471fd867"
+        },
+        "train.log": {
+          "path": "results/runs/L-R0-OFFICIAL/0a3872dd32a54ac78743f45b9bed361b/train.log",
+          "sha256": "5ca7f513695ccdc9d7971c107b46ca22351f7534133475eb9c27e899fa919ab6"
+        }
+      },
+      "experiment_id": "L-R0-OFFICIAL",
+      "model_id": "M00",
+      "purpose": "Official reproduction",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-R0-OFFICIAL --settings local.yaml",
+      "run_id": "0a3872dd32a54ac78743f45b9bed361b",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "db5fc98aa5f0514ae038a6ee53f0d80a2c76b50d",
+      "weight": {
+        "bytes": 1103521680,
+        "path": "LAGPeR/M00/0a3872dd32a54ac78743f45b9bed361b/model.safetensors",
+        "repo_id": "david012555/visa-agreid",
+        "revision": "283bb43168639f145d18baccdbd085e8c000070b",
+        "sha256": "8f1264924cbf458527f7168f4e4dcff9beb3fb666509d799675fb685b9e910ff",
+        "url": "https://huggingface.co/david012555/visa-agreid/resolve/283bb43168639f145d18baccdbd085e8c000070b/LAGPeR/M00/0a3872dd32a54ac78743f45b9bed361b/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "afac6727b8162cb24641d5507dfc4a99e91b1d74ef82b55d6247e304740b79ce",
+      "config": "registry/experiments/L-R0.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "d0be9f39f3104084deaed9c6d13b8a25e7f16122747a4eef2c03b783c1cfd727",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/alpha_qe.json",
+          "sha256": "433ac2d75aa6341cb6d83d6aa3fdd333987932b7d2490e3dc9cb6d89e8045548"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/artifact_manifest.json",
+          "sha256": "9456ddd54cf339a4ca153ac9a5cc9efae83bd3f88f3ac523a3aa707d7a068ac9"
+        },
+        "commands.md": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/commands.md",
+          "sha256": "fa25d4c74f963dd8af8ec1815fda4a8afbd7f6dd7d8e44a7534b06a255f1e824"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/evaluation_identity.json",
+          "sha256": "d7ace8fc0fe40a4bcca56915a6fc8b016e7042ae2dd423488cdb2d1a0b119d83"
+        },
+        "hf.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/hf.json",
+          "sha256": "9342451caa8f2f59c047566318b5fb4fd11c6c05caf687b76484ceb3458de94d"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/optimizer_groups.json",
+          "sha256": "907a9d091b38768cc8d04eff2b059499aec6d9b1e78a5cb5a54c79b7923dc4e6"
+        },
+        "plain.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/plain.json",
+          "sha256": "81d98d38e519faad7a6b913157c9dc6a5bc512ffcd0ec4db085105897a1fdb62"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/postproc_cost.json",
+          "sha256": "7d8935aed9a33ae91696015113066df061576f7d781f63ed5d72ff8872a1d22e"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/provenance.json",
+          "sha256": "c8213f1a68e1e41e56cc5bec023349c5bd900e71a86d367e2b2a757d107bb3c2"
+        },
+        "reranking.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/reranking.json",
+          "sha256": "4e5835831bf9fbcac09cbd1a312eb2f996ef95aaf74d4245e69b77fad5dc5048"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/resolved.yaml",
+          "sha256": "06aa653a21eeae4abf1924bce5d3b9ba69f3b706583c0cb30e34ffab21b93b9f"
+        },
+        "test_summary.json": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/test_summary.json",
+          "sha256": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/train.jsonl",
+          "sha256": "4d028d88cdd862f84df29a273ac13fc5717399b887f29a75ce6543a354fbced8"
+        },
+        "train.log": {
+          "path": "results/runs/L-R0/0bb3efb8470e4f3893131ef146e3a339/train.log",
+          "sha256": "2f864764d491c81c50e4cbf3057a0de1f1a9d0a7336f5167a83db9ed03cfa623"
+        }
+      },
+      "experiment_id": "L-R0",
+      "model_id": "M01",
+      "purpose": "Control",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-R0 --settings local.yaml",
+      "run_id": "0bb3efb8470e4f3893131ef146e3a339",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "808aaec0f1cd69780b3ec1dd8409ef034eaa7d76",
+      "weight": {
+        "bytes": 1103521680,
+        "path": "LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors",
+        "repo_id": "david012555/visa-agreid",
+        "revision": "a9151d591d065f13535a3d6964a49abd8d7bd47f",
+        "sha256": "1188cab45a55a3dcf3e3c2abe0d1411c8df009af7b2ab4895299645c0c7cdbc1",
+        "url": "https://huggingface.co/david012555/visa-agreid/resolve/a9151d591d065f13535a3d6964a49abd8d7bd47f/LAGPeR/M01/0bb3efb8470e4f3893131ef146e3a339/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "0584f3116365d65c9d02a1c3469f22ca16edb6775630b658351bcdad89781cf5",
+      "config": "registry/experiments/L-F-PV8.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "112aa7cd4ff26b95e870f9ca7e6fc91bdc990fd7ba7f4c648215e0c094616d30",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/alpha_qe.json",
+          "sha256": "82fb84583735dca0d9ee81fda8aaba091d71c82736675a21ccac26428efce60e"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/artifact_manifest.json",
+          "sha256": "35cdc28d6800b12688c301551e1a29cfacb6948e6afb31afdc7eb44dcfaf5358"
+        },
+        "commands.md": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/commands.md",
+          "sha256": "330fb203d6ec56cc1ad8833ef1d691b5accb714bac8673e9e6b13ae6b5ac3f63"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/evaluation_identity.json",
+          "sha256": "c5b0f9f62732ab2aefda91f394e3369741570a94748bb475d699126d79cab07b"
+        },
+        "hf.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/hf.json",
+          "sha256": "4a1335daf11e78e50291f694f5888a02a22295c4db8df47027cb513c99456b0b"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/optimizer_groups.json",
+          "sha256": "7597810fadebd0de2491ece6ee20716e62fca1194bc4272d26ac130f232b2d1d"
+        },
+        "plain.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/plain.json",
+          "sha256": "16677812c3d2fa8d300a5b577641f4150ca01355328aa39bc25f424fc6095b55"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/postproc_cost.json",
+          "sha256": "24c9a4e074dea6f2d6555eab8f43d797d0e09aa6ec42b01965ef62f0ceaca63b"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/provenance.json",
+          "sha256": "f6f924464bfa77544bf16721d8feee6917fceb24894b735784aaa9e51d355efa"
+        },
+        "reproducibility.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/reproducibility.json",
+          "sha256": "5a03f6da7a1acd308ecef757f8285f87335e268c7dcc3f0ead3345fdc0f1ef65"
+        },
+        "reranking.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/reranking.json",
+          "sha256": "0515b8938f5f3e4e5b43b721de11ba6a47658dabed3a42c368fa11118582bdbb"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/resolved.yaml",
+          "sha256": "0753822175ff76868ea772d931914ca2b323b006b53419179be2fd842787b7bd"
+        },
+        "test_summary.json": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/test_summary.json",
+          "sha256": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/train.jsonl",
+          "sha256": "c0c053326c992fa47b99a0be862d66a996e1d65e26cbed3daa324165c6fad83e"
+        },
+        "train.log": {
+          "path": "results/runs/L-F-PV8/30ea51d75cb342c7ba65d8dbd4e849d9/train.log",
+          "sha256": "1decc79b87968bb5357b790319ef501565951832e0bcb6c5cdc18daf47935350"
+        }
+      },
+      "experiment_id": "L-F-PV8",
+      "model_id": "M02",
+      "purpose": "Control",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-F-PV8 --settings local.yaml",
+      "run_id": "30ea51d75cb342c7ba65d8dbd4e849d9",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "8c5223f2b63a1ecb47333a748f706a039917fbfb",
+      "weight": {
+        "bytes": 1103521680,
+        "path": "LAGPeR/M02/30ea51d75cb342c7ba65d8dbd4e849d9/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "4c56d03761bca4461d1e430f8cd7181b7c103740",
+        "sha256": "d3407f833f297243c9ba4822f0eaa0f72344e64633e47d90ea22524d5cefe9f0",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/4c56d03761bca4461d1e430f8cd7181b7c103740/LAGPeR/M02/30ea51d75cb342c7ba65d8dbd4e849d9/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "e1f31dc25837cea30ec7ee70f2cec9e20cf23f18d7a22dba1578f3d4164c4b14",
+      "config": "registry/experiments/L-F-PV4.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "112aa7cd4ff26b95e870f9ca7e6fc91bdc990fd7ba7f4c648215e0c094616d30",
+      "evidence": {
+        "alpha_qe.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/alpha_qe.json",
+          "sha256": "f88fd3b4f0e01daa9c38a9a6d8d38e87a546913eaf9a71e85705dcb142909d16"
+        },
+        "artifact_manifest.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/artifact_manifest.json",
+          "sha256": "f9128abeb609a0deb4ff7af0fcfee94fe7a38aff016c8e3e64952f0a8be6f6e8"
+        },
+        "commands.md": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/commands.md",
+          "sha256": "b06b00a4fa83ce630b6d26302f90e1ef7c82f66301054a4ea69192fc607f4288"
+        },
+        "evaluation_identity.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/evaluation_identity.json",
+          "sha256": "e34f547a5f1f60d9219207797315fc9b76fbbec573c025cb68ea1dbf1cbaa833"
+        },
+        "hf.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/hf.json",
+          "sha256": "935a6d7d695ff88dee6e0c0e78c6ee97d60685823bbfbd6d5bc61817c1ccc130"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/optimizer_groups.json",
+          "sha256": "84f337317574ad9994dc827396b1b369f6bddcc6ac6d4061934aed964a151929"
+        },
+        "plain.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/plain.json",
+          "sha256": "e415510f2e1ed4d00e9151d1b796331607ecebef85afff76620db9ebd7c32780"
+        },
+        "postproc_cost.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/postproc_cost.json",
+          "sha256": "86329879970a51d728bb4011fdf0cafd332b41abc49880f379bc775ae513951e"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/provenance.json",
+          "sha256": "f6f39b0e00f76da954b2557e550eac39e713b6b3adf4c30c36b973281474402c"
+        },
+        "reproducibility.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/reproducibility.json",
+          "sha256": "d8b9e5894d55e34a7fd22ed2583bee879fba315ee515262dfb0f15a5f9fb45aa"
+        },
+        "reranking.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/reranking.json",
+          "sha256": "ffe61bc685ef8fd7a60e86491542c708557b661eba7bd5cac223190f502a1691"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/resolved.yaml",
+          "sha256": "42c254bd71980cf3be71df9a324db614d776b815594e531fa219fd5043fc0f52"
+        },
+        "test_summary.json": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/test_summary.json",
+          "sha256": "3799ff349df45a84d89e95816d1ab5f304fe46d84bd1b313183edc97f1c815b7"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/train.jsonl",
+          "sha256": "90c224a6770eb81185734c597766e4c046d75ea52b6b8f93da52427790326963"
+        },
+        "train.log": {
+          "path": "results/runs/L-F-PV4/eb29fefa82bf4f7192f76c4fcbcc9570/train.log",
+          "sha256": "58dd3c8d68966b698e1ec800d665ac43281ac06cdf12261e16b485b840acf1a7"
+        }
+      },
+      "experiment_id": "L-F-PV4",
+      "model_id": "M03",
+      "purpose": "Control",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-F-PV4 --settings local.yaml",
+      "run_id": "eb29fefa82bf4f7192f76c4fcbcc9570",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "e4380b421b44664c27f78e4e93115d6d7c4cf19c",
+      "weight": {
+        "bytes": 762904208,
+        "path": "LAGPeR/M03/eb29fefa82bf4f7192f76c4fcbcc9570/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "54a1aafc61771c645b5fd9dc6a5658ad70a7e2ac",
+        "sha256": "e4c97c96127c20a845d8475031cccc7b1f2f95abaf52a4d53b3d09f9420d14e4",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/54a1aafc61771c645b5fd9dc6a5658ad70a7e2ac/LAGPeR/M03/eb29fefa82bf4f7192f76c4fcbcc9570/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "1dfffe1f884b284b000194f943f4d4e010dbe594387341bd132185cec1f6b41d",
+      "config": "registry/experiments/L-F-AFM-GRL-ALIGN.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "dc9433d097c0ccd0abb9a306789197c476295c2516c3651172c9d95bed5235dc",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/artifact_manifest.json",
+          "sha256": "d74d112f0612372b29903ca8263b856b807788da4e94b07567a2c4f5544d29d1"
+        },
+        "commands.md": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/commands.md",
+          "sha256": "b8d9795ff3a87403e8a0586e63324e9d6c5985aab762188db5edda7cbac38bab"
+        },
+        "hf.json": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/hf.json",
+          "sha256": "bf1e4d6abf165a371bb6676eb57a382d14402c1ce0f17d47ecf9e38c8296933e"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/optimizer_groups.json",
+          "sha256": "18acb23b854913242d3d3a4be2a00ee94d43b3185b3827dac7d31dc3f9af9016"
+        },
+        "plain.json": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/plain.json",
+          "sha256": "8cf9619cce8aa8040193d590c3733fe5b3bb0ed06f49999d458cefb2a1b3b32d"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/provenance.json",
+          "sha256": "e5a94d6d6d20cfe5c2fcb1877507d5e7e427282fca506833de38bc790ba2baa9"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/resolved.yaml",
+          "sha256": "7fb61430cf50ab9cf8ada3513dbae31e243d8c789141e8c1ba44f938fe8eec7e"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-F-AFM-GRL-ALIGN/033082c1f10c4e4aba64c31c05ed69bb/train.jsonl",
+          "sha256": "37437b24a8f29aac4c50e48abee93ef52f593690440117d09d17c8a7f7372893"
+        }
+      },
+      "experiment_id": "L-F-AFM-GRL-ALIGN",
+      "model_id": "M14",
+      "purpose": "768D Proposed",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-F-AFM-GRL-ALIGN --settings local.yaml",
+      "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "af149b70ea40169cb7d3b34bbee9dbb1977eb328",
+      "weight": {
+        "bytes": 391385152,
+        "path": "LAGPeR/M14/033082c1f10c4e4aba64c31c05ed69bb/model.safetensors",
+        "repo_id": "david012555/visa-agreid",
+        "revision": "d9558897397918d0dcfb4547477b869b2ec70962",
+        "sha256": "2b50990c15e1d3433ee4fa48cfd400a632d7b950eb36f70821717d94e1f218a1",
+        "url": "https://huggingface.co/david012555/visa-agreid/resolve/d9558897397918d0dcfb4547477b869b2ec70962/LAGPeR/M14/033082c1f10c4e4aba64c31c05ed69bb/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "74ef31bfd673a1428b05f8f62fe421e9bd25c6b54f2bd23d8945f04758e473e3",
+      "config": "registry/experiments/L-F-NOAFM.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/artifact_manifest.json",
+          "sha256": "24ea5d9d6d369d80fbb5469642cab325a34e2dee316f31f9d03f15448952b030"
+        },
+        "commands.md": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/commands.md",
+          "sha256": "2ffab25bc07c7a19be8dfab3b2b14d13f8f4a00785dfc5f084d38f282000f57c"
+        },
+        "hf.json": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/hf.json",
+          "sha256": "2f5d304dd565051f83afe28ee213669675df1d43833d4a0c7e8fdc387b0ad7aa"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/optimizer_groups.json",
+          "sha256": "d83490169cdbb2977d24740fbbcb63a03090bc9be84e6849efbc7507af75643f"
+        },
+        "plain.json": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/plain.json",
+          "sha256": "65f67fb4319d462611eb06b2b728c5a0504e5eeb5c9688b6af3b70143d910521"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/provenance.json",
+          "sha256": "b5bfa7aa886544d6d2b29342b6ec07a6ae7d8e6e3aad10a561d3f4212dba662f"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/resolved.yaml",
+          "sha256": "6b15210c2a50baa73390d8a7b0901a538ff25f04da64c5bb1c58c70f33b25eb5"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-F-NOAFM/2d1e6220744e4a91a6076bfc3edea594/train.jsonl",
+          "sha256": "43df91157fedd4591c18a8b43589c15495eeb88c3fa80ab71a780392c80119aa"
+        }
+      },
+      "experiment_id": "L-F-NOAFM",
+      "model_id": "M15",
+      "purpose": "Ablation",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-F-NOAFM --settings local.yaml",
+      "run_id": "2d1e6220744e4a91a6076bfc3edea594",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 390791680,
+        "path": "LAGPeR/M15/2d1e6220744e4a91a6076bfc3edea594/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "4ae93c8424b807cf26b9a7ce8eaa4f19df2b591e",
+        "sha256": "e910e01fb3755e2e7bcdad8cc521f7ebe4804fd5d61bb1ef93999b2652c90b67",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/4ae93c8424b807cf26b9a7ce8eaa4f19df2b591e/LAGPeR/M15/2d1e6220744e4a91a6076bfc3edea594/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "99ddb61c1ad8374c08b818fd3144033027582cc09ffec22810b43c4519c7b09c",
+      "config": "registry/experiments/L-F-NOGRL.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/artifact_manifest.json",
+          "sha256": "e2eb99e5a5bfb6417aa4a9bf538f25d6299baf9aa7e516a773d1bf622419fa65"
+        },
+        "commands.md": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/commands.md",
+          "sha256": "2a46c2a8ce5e39239a3f8197950562f7f16507ae9dda0656fc8098d7af2389c5"
+        },
+        "hf.json": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/hf.json",
+          "sha256": "39e112d25d1a3a0f9d3c670ce7d77114f052a9c42e904eb18d2b9ce9ee87cfc7"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/optimizer_groups.json",
+          "sha256": "c16fb736ef4f37d8c8bf0c8cb19acf973fbd9e16d34336fd503a97840d0f59dd"
+        },
+        "plain.json": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/plain.json",
+          "sha256": "499a3ada982f46696a4c4fc9ad217eaa2b2960e768295913335634f95cc3b680"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/provenance.json",
+          "sha256": "22c68f6c92c49d96a9cfe78e0d2422be143de55fc8108e4d637c54f2d7619bac"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/resolved.yaml",
+          "sha256": "9f68b887ba617e9107c7b702c9e88ff406a18dd4a471e23e510f718d9a53fdfc"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-F-NOGRL/d387f3a8f072487c8ae524f939c5da1c/train.jsonl",
+          "sha256": "7ee33ac8d8bda7fe2fa56ce0cff61c1253b666c0da8230ac7daaad5b7c5cf39f"
+        }
+      },
+      "experiment_id": "L-F-NOGRL",
+      "model_id": "M16",
+      "purpose": "Ablation",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-F-NOGRL --settings local.yaml",
+      "run_id": "d387f3a8f072487c8ae524f939c5da1c",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 390595272,
+        "path": "LAGPeR/M16/d387f3a8f072487c8ae524f939c5da1c/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "b96bd874a89f07219aa62ea1f691b8bae070487f",
+        "sha256": "1dda9d6468e6516dc8e46a396ffa3def04b4dc17d25adf7fd153f8a0d5ba8bd8",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/b96bd874a89f07219aa62ea1f691b8bae070487f/LAGPeR/M16/d387f3a8f072487c8ae524f939c5da1c/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "03e9d0d35a6379b8596d29d01534cbba54acc25890c5bb490010cb2c92e188a4",
+      "config": "registry/experiments/L-F-NOALIGN.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/artifact_manifest.json",
+          "sha256": "a620c9e7f551507f72b7306fa1f8d3bb1699e18900eb797348ccf9b7bd1cf0c2"
+        },
+        "commands.md": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/commands.md",
+          "sha256": "8c454fd2961b3ba5ff46c14c15feab4de0cb1a584480ddb66995c8352d3f9fb6"
+        },
+        "hf.json": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/hf.json",
+          "sha256": "30a21ab538ceaf9ed40511e52909ae826bc5fd68b4de094d9b3687167c97fe6b"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/optimizer_groups.json",
+          "sha256": "66aab2a0b879ac85bc549d36d78fad2931decd214a3a47d89c4eeb1185f5f114"
+        },
+        "plain.json": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/plain.json",
+          "sha256": "0b59a75f508df522b2b3e34a4b53f0264eb85348295f8e36d365724705acc01f"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/provenance.json",
+          "sha256": "7667dae0a3d864697193405bc132d6868bbb94602dc8c80845379a6491be5d1a"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/resolved.yaml",
+          "sha256": "9f68b887ba617e9107c7b702c9e88ff406a18dd4a471e23e510f718d9a53fdfc"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-F-NOALIGN/cb30f7affb5e4dcd8a0c9e6663241950/train.jsonl",
+          "sha256": "cc9b05dacafe43d8c1d1d3202c254a9a0258eb0fe58d04f9d7c31de76c2447ae"
+        }
+      },
+      "experiment_id": "L-F-NOALIGN",
+      "model_id": "M17",
+      "purpose": "Ablation",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-F-NOALIGN --settings local.yaml",
+      "run_id": "cb30f7affb5e4dcd8a0c9e6663241950",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 381472520,
+        "path": "LAGPeR/M17/cb30f7affb5e4dcd8a0c9e6663241950/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "b21ed941a07ec15875fe50d487b024ee464e1f1a",
+        "sha256": "e5082412248e67e9758d516ae612e5a89b1dee43fb7645e2b3ab2d6b8c4e509b",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/b21ed941a07ec15875fe50d487b024ee464e1f1a/LAGPeR/M17/cb30f7affb5e4dcd8a0c9e6663241950/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "41db6fb6a46a76496bdc5d617da97ee55012394f65abf624890ed317a31be45b",
+      "config": "registry/experiments/L-Z-VISA-E240.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/artifact_manifest.json",
+          "sha256": "1971668ca8695f1dec4c06540198e2e32da7362fea9c05457ac9012cdd291efe"
+        },
+        "commands.md": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/commands.md",
+          "sha256": "420ba97320dde8bfa22a16b909fa440e34f16b2fc98da747681e9839d0d6f371"
+        },
+        "frozen_parameters.json": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/frozen_parameters.json",
+          "sha256": "5cdc637916ca5abe3cca9c5b5f792d3afaec36e53a28c5cb052567492367e03f"
+        },
+        "hf.json": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/hf.json",
+          "sha256": "9779adc960f8608703a18bc0c9e4cc844a348c4b79c8963dca18b3cdfe50e1c2"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/optimizer_groups.json",
+          "sha256": "8e990230297d9605fa49bf17ae0a198d13e99edbbf125a185516b0dec684ae5c"
+        },
+        "plain.json": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/plain.json",
+          "sha256": "5c543a12994505ecccf208d00bdcd7aae8af3fd4e36962875d06e78c71949916"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/provenance.json",
+          "sha256": "add65c53f70fac4deec44df6de545bd6a388a889250cf70b2c43628650817f9b"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/resolved.yaml",
+          "sha256": "a970325e4462850f9041aa06397313b439eb131cbd621a3817e329ce779bdb11"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-Z-VISA-E240/cb86e62a0347413c8f73134482bd8075/train.jsonl",
+          "sha256": "4da8a38840a232126912d7ba126f9c046790ada21cf0aff95f422b0d4f79b58b"
+        }
+      },
+      "experiment_id": "L-Z-VISA-E240",
+      "model_id": "M18",
+      "purpose": "Frozen comparison",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-Z-VISA-E240 --settings local.yaml",
+      "run_id": "cb86e62a0347413c8f73134482bd8075",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "215ca641b5d2cee4f5e305744ce2356f96c9ba37",
+      "weight": {
+        "bytes": 1103521680,
+        "path": "LAGPeR/M18/cb86e62a0347413c8f73134482bd8075/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "5283b52d757efa1f3307a2fed146b226e842f138",
+        "sha256": "12257e09e15b10bda1364802e0999a9d75780252e94dc3a37b8f0ddf10eac307",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/5283b52d757efa1f3307a2fed146b226e842f138/LAGPeR/M18/cb86e62a0347413c8f73134482bd8075/model.safetensors"
+      }
+    },
+    {
+      "canonical_efficiency": "results/efficiency_v3.json",
+      "checkpoint_sha": "70370bba434d615826b51411ab521c0fab955069c7d0d509710ff2d87e046ef9",
+      "config": "registry/experiments/L-Z-AFM-GRL-ALIGN.json",
+      "dataset": "LAGPeR",
+      "evaluator_sha": "9ab91b78acb6afd2d35bc5ed682701473c369ba0fbe1f1b2ec4ec727a0cead36",
+      "evidence": {
+        "artifact_manifest.json": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/artifact_manifest.json",
+          "sha256": "4cf06229ca7ebcb38da9c45fdcffc50ceaa63efe5bf682b74bb65e7e4a142e21"
+        },
+        "commands.md": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/commands.md",
+          "sha256": "683dce7f5581a7579a28d82f7ce7d789859190e3faa01afd7b8acf95249fa70d"
+        },
+        "frozen_parameters.json": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/frozen_parameters.json",
+          "sha256": "5cdc637916ca5abe3cca9c5b5f792d3afaec36e53a28c5cb052567492367e03f"
+        },
+        "hf.json": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/hf.json",
+          "sha256": "e6b6f5171db7d258ee45e604d2935c8db022df6d34288a8dbd5f1a54f4a94647"
+        },
+        "optimizer_groups.json": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/optimizer_groups.json",
+          "sha256": "f0c1fff16169989659fde083a6102e75154d2be1e5874dc3a99efb8393961075"
+        },
+        "plain.json": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/plain.json",
+          "sha256": "d5a3195ed3ff6308c34cb97f8d46fa506133864d8d081737675de92799844b5b"
+        },
+        "provenance.json": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/provenance.json",
+          "sha256": "c026e5fea84dc2d382c861941f6e8d86dfea5ad591ba6f8921885262ecb4a0b2"
+        },
+        "resolved.yaml": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/resolved.yaml",
+          "sha256": "810b5704843290d001d43bd6878e813f3af8a98c9f3358bd8925482dcf236504"
+        },
+        "train.jsonl": {
+          "path": "results/runs/L-Z-AFM-GRL-ALIGN/0bcf0dc9ab4045ad89e4e8e0f86d12b1/train.jsonl",
+          "sha256": "819c57a30a676dbdce3c95ea366885ae3daa0744703c3ac3579e6fc3f5d9e8d1"
+        }
+      },
+      "experiment_id": "L-Z-AFM-GRL-ALIGN",
+      "model_id": "M19",
+      "purpose": "Frozen comparison",
+      "reproduce": "python -m visa_workspace.final_v3.reproduce --id L-Z-AFM-GRL-ALIGN --settings local.yaml",
+      "run_id": "0bcf0dc9ab4045ad89e4e8e0f86d12b1",
+      "test_split_sha": "38bef79b90f9c0a556171246c8e0fcb7f8e81f4703999f8818dbe816bd222442",
+      "train_split_sha": "7d22c13ca9f53c3d044f7be1b2a203db1854313d2db8d0aa1bf2017d99e6704a",
+      "training_commit": "8602c8c8cd1398a8e984aea729aee4414a22b84d",
+      "weight": {
+        "bytes": 391385152,
+        "path": "LAGPeR/M19/0bcf0dc9ab4045ad89e4e8e0f86d12b1/model.safetensors",
+        "repo_id": "WYW211/visa-agreid",
+        "revision": "9e8d8c90111e0cd3deb8ecceea6653aa68b50e72",
+        "sha256": "7f761d044c2535db5aef59f806b048d82aa7b0934391e5a0162775109518c63b",
+        "url": "https://huggingface.co/WYW211/visa-agreid/resolve/9e8d8c90111e0cd3deb8ecceea6653aa68b50e72/LAGPeR/M19/0bcf0dc9ab4045ad89e4e8e0f86d12b1/model.safetensors"
+      }
+    }
+  ]
+}

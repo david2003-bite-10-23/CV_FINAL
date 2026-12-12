@@ -10,7 +10,7 @@ from unittest.mock import patch
 from visa_workspace.registry import Registry
 from visa_workspace.results import metrics_valid
 from visa_workspace.settings import Blocked
-from visa_workspace.spec import EFFICIENCY_MODELS, JX747, LAGPER_PARTS, METHODS, PARTS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
+from visa_workspace.spec import PAPER_SPECS, EFFICIENCY_MODELS, JX747, LAGPER_PARTS, METHODS, PARTS, PV622, PV747, UNCLAIMABLE, ROOT, SPECS, SPEC_SHA, read, sha
 
 class ContractTests(unittest.TestCase):
     def test_full_tasks_are_disabled_and_pv622_is_cargo_only(self):
@@ -253,7 +253,7 @@ class ContractTests(unittest.TestCase):
         self.assertNotIn("<details", board.lower())
         self.assertIn("### CARGO", board)
         self.assertIn("### LAGPeR", board)
-        header = "| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |"
+        header = "| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 |"
         self.assertEqual(board.count(header), 2)
         for key, spec in (SPECS | FORMAL_SPECS).items():
             if key not in ARCHIVED_FROM_ACTIVE:
@@ -290,13 +290,13 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(sum(v["frozen"] for v in SPECS.values()),4)
         self.assertEqual(sum(len(v["protocols"])*len(METHODS) for v in SPECS.values()),228)
         self.assertEqual(sha(ROOT/"docs/specs/VISA_TEAM_WORKSPACE_BOOTSTRAP_v1.5.md"),SPEC_SHA)
-        self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(SPECS) | set(FORMAL_SPECS))
-        for key,spec in SPECS.items():
+        self.assertEqual({f.stem for f in (ROOT/"registry/experiments").glob("*.json")},set(PAPER_SPECS))
+        for key,spec in PAPER_SPECS.items():
             self.assertEqual(read(ROOT/"registry/experiments"/f"{key}.json"),spec)
             self.assertEqual(read(ROOT/"experiments"/spec["dataset"]/spec["model_id"]/"experiment.yaml"),spec)
             self.assertNotEqual(spec["model_id"],"M08")
             self.assertTrue(spec["amp"] and spec["activation_checkpointing"])
-            self.assertEqual((spec["graph_top_k"],spec["warmup"],spec["epochs"]),(64,2000,120))
+            self.assertEqual((spec["warmup"],spec["epochs"]),(2000,120))
             self.assertEqual(spec["checkpoint_period"], 2)
             self.assertEqual((spec["batch"],spec["instances"]),(256,4) if key.startswith("C") else (128,8))
 
@@ -350,7 +350,7 @@ class ContractTests(unittest.TestCase):
             store.initialize()
             def compete(owner):
                 try:
-                    return store.claim("C-F-E6",owner)
+                    return store.claim("C-F-PV4",owner)
                 except Blocked:
                     return None
             with ThreadPoolExecutor(max_workers=2) as executor:
@@ -358,10 +358,10 @@ class ContractTests(unittest.TestCase):
             winners=[item for item in results if item is not None]
             self.assertEqual(len(winners),1)
             winner=winners[0]
-            self.assertEqual(store.lease("C-F-E6",winner["owner"],winner["lease_id"]),winner)
-            self.assertRaises(Blocked,store.owned_update,"C-F-E6","third",winner["lease_id"],status="COMPLETED")
-            self.assertRaises(Blocked,store.owned_update,"C-F-E6",winner["owner"],winner["lease_id"],status="COMPLETED")
-            released=store.owned_update("C-F-E6",winner["owner"],winner["lease_id"],status="TODO",owner=None,
+            self.assertEqual(store.lease("C-F-PV4",winner["owner"],winner["lease_id"]),winner)
+            self.assertRaises(Blocked,store.owned_update,"C-F-PV4","third",winner["lease_id"],status="COMPLETED")
+            self.assertRaises(Blocked,store.owned_update,"C-F-PV4",winner["owner"],winner["lease_id"],status="COMPLETED")
+            released=store.owned_update("C-F-PV4",winner["owner"],winner["lease_id"],status="TODO",owner=None,
                                         lease_id=None,phase="retry_pending")
             self.assertEqual(released["run_id"],winner["run_id"])
             self.assertEqual(released["status"],"TODO")
@@ -372,7 +372,7 @@ class ContractTests(unittest.TestCase):
             subprocess.run(["git","init","--bare","-q",str(remote)],check=True)
             store=Registry(str(remote),branch="refs/heads/audit-cas")
             store.initialize()
-            key="C-F-E6"
+            key="C-F-PV4"
             before=store.claim(key,"first",approved_run="historic")
             lock={"run_id":"historic","weight_sha":"a"*64}
             checks=dict(before["completion_checks"],training=True)

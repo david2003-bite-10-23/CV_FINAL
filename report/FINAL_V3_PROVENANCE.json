@@ -2,11 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "beb010004a23f1b02cfb5e13a47c340780f69c51aa3555df9fbf6904db235324"
-    },
-    {
-      "file": "results/historical/v3_validation_pilots.json",
-      "sha256": "b3492476faf1753250097579f424f4ff27433b100609351451261352b0df5236"
+      "sha256": "1077ee94d1ac0be1326013c59e34a1130e43fcb384d4808edb27c4368bf03664"
     },
     {
       "file": "results/efficiency_v3.json",
@@ -14,7 +10,7 @@
     },
     {
       "file": "report/FINAL_V3.md",
-      "sha256": "50491d98e63e227a45d796a85230fc7883be8be18c703d508faacbaadfab3695"
+      "sha256": "8b2fe5cced56942589db45f0806955e1ca627028ff57a9d53e0ac9221e1ebaa3"
     },
     {
       "file": "docs/FINAL_V3_SOURCE_AUDIT.md",
@@ -66,35 +62,11 @@
     },
     {
       "file": "report/tables/FINAL_HISTORICAL_PLAIN_RESULTS.csv",
-      "sha256": "5639f87c832415f5416ce0c72eeff82038e973a30d404a37b2e329699e7a3da3"
+      "sha256": "79455e4a5381ae8f3109dabc087903bb260ff1da3dbf66e7ae01ae47d53e19d3"
     },
     {
       "file": "report/tables/FINAL_PLAIN_RESULTS.csv",
       "sha256": "3f63a69b039ea4da0e4b421a843d92990c6adca415c27ee9434f695a76226bf3"
-    },
-    {
-      "file": "docs/FINAL_1536_OPERATIONS.md",
-      "sha256": "df6fcb0e83f139c7eb2762bf265006b255357bcb7ac5208435517ff9f3e83de8"
-    },
-    {
-      "file": "docs/FINAL_1536_ACCEPTANCE.md",
-      "sha256": "6f8d096bdfc3bc7a97f13840640c16bed7216e26ebcb9ff69be276f816ecdd87"
-    },
-    {
-      "file": "docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md",
-      "sha256": "8d729f9bd18839bc164b9f2dea51ed237af85ae2f2b3f5d16d3d90ded3c9af46"
-    },
-    {
-      "file": "registry/concat1536/tasks.json",
-      "sha256": "63691e8a7c2813c203e491ad041514b0637ee6ad80af6af1d499dbb06f41c177"
-    },
-    {
-      "file": "registry/concat1536/resolved_method.json",
-      "sha256": "a7646573927531235e9b51c16aa8802dff9d46a9a25b905308d4b3f4d0eb615e"
-    },
-    {
-      "file": "registry/concat1536/release_evidence.json",
-      "sha256": "2e79e78262990a256cc9d16fc8434eab59197252e144ae47418d5b36571c7b59"
     }
   ]
 }

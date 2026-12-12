@@ -7,7 +7,7 @@ from uuid import uuid4
 from ..benchmarking import conditions, hardware_lock, hardware_profile
 from ..registry import Registry, now, target
 from ..settings import Blocked
-from ..spec import CONCAT_SPECS, FORMAL_MAIN, FORMAL_SPECS, ROOT, SPECS, V3_EFFICIENCY_TASK, digest, put, read, sha
+from ..spec import FORMAL_MAIN, FORMAL_SPECS, ROOT, SPECS, V3_EFFICIENCY_TASK, digest, put, read, sha
 
 # Every model in the README score tables needs the same measurement, including baselines outside the v3 matrix.
 EFFICIENCY_MAIN = FORMAL_MAIN | {"C-F-PV4", "L-R0", "L-F-PV4"}
@@ -142,10 +142,6 @@ def main():
         folder = folder_for(local, key, row["run_id"])
         cp, lock, _, public = locked_weight(spec, folder, row, local,
                                            verify_train_split=False, verify_evaluator=False)
-        if key in CONCAT_SPECS:
-            from ..final_1536.operator import evaluation_identity, idle_gpu
-            from ..final_1536.runtime import locked_model
-            idle_gpu()
         if key in FORMAL_SPECS:
             if lock["evaluator_sha"] != evaluation_identity():
                 raise Blocked("Published v3 measurement code and audit checkout differ")
@@ -163,16 +159,7 @@ def main():
         out = ROOT/".local"/"v3-efficiency"/key/uuid4().hex
         out.mkdir(parents=True)
         print(f"Measurement evidence | {out}", flush=True)
-        raw=measure(model, cp, out)
-        if key in CONCAT_SPECS:
-            from ..benchmarking import publish_measurement, published_measurement
-            if not published_measurement(spec,lock):
-                views={name:dict(row,latency_median_ms=row["median_ms"]) for name,row in raw.pop("views").items()}
-                raw.update(record_schema="canonical-1536-v1",canonical=True,run_id=lock["run_id"],weights_sha=lock["weight_sha"],
-                           inference_sha=sha(cp),feature_dim=1536,profile_sha256=digest(profile),
-                           measurement_code_sha=sha(__file__),view=views)
-                put(out/"efficiency_canonical.json",raw)
-                publish_measurement(spec,lock,raw)
+        measure(model, cp, out)
     return 0
 
 
