@@ -180,5 +180,18 @@ class FinalV3(unittest.TestCase):
             with self.assertRaisesRegex(Blocked, "Upload the E120 weight"):
                 publish.sync(session)
 
+    def test_reproduce_compare_requires_every_protocol_within_tolerance(self):
+        from visa_workspace.final_v3.reproduce import compare
+        committed = {"AG": dict(rank1_pct=68.75, map_pct=53.42), "GA": dict(rank1_pct=57.94, map_pct=55.22)}
+        rows, match = compare({"AG": dict(rank1_pct=68.75, map_pct=53.4198), "GA": dict(rank1_pct=57.94, map_pct=55.22)},
+                              committed)
+        self.assertTrue(match)
+        self.assertEqual([r["protocol"] for r in rows], ["AG", "GA"])
+        _, match = compare({"AG": dict(rank1_pct=68.75, map_pct=53.40), "GA": dict(rank1_pct=57.94, map_pct=55.22)},
+                           committed)
+        self.assertFalse(match)
+        with self.assertRaisesRegex(Blocked, "protocols differ"):
+            compare({"AG": dict(rank1_pct=68.75, map_pct=53.42)}, committed)
+
 if __name__ == "__main__":
     unittest.main()

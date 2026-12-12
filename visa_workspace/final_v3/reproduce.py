@@ -1,0 +1,118 @@
+"""Reproduce a published v3 E120 Plain result from its public HF weight.
+
+Downloads the fixed-revision weight anonymously, checks its size and SHA256, checks that the local
+dataset gives the recorded train/test split, rebuilds the model with the same v3 runtime as the
+official Plain evaluation, and compares every protocol with the committed plain.json.
+
+Kept outside operator.py, whose bytes are part of the v3 evaluation identity.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from ..settings import Blocked
+from ..spec import ROOT, V3_SPECS, read
+
+TOLERANCE_PCT = 0.01
+
+
+def compare(reproduced, committed, tolerance=TOLERANCE_PCT):
+    """Return per-protocol rows and whether every Rank-1 and mAP is within tolerance."""
+    if set(reproduced) != set(committed):
+        raise Blocked("Reproduced protocols differ from the committed result")
+    rows, match = [], True
+    for protocol, result in reproduced.items():
+        recorded = committed[protocol]
+        delta = {name: result[name] - recorded[name] for name in ("rank1_pct", "map_pct")}
+        match &= all(abs(value) < tolerance for value in delta.values())
+        rows.append(dict(protocol=protocol, rank1_pct=result["rank1_pct"], map_pct=result["map_pct"],
+                         committed_rank1_pct=recorded["rank1_pct"], committed_map_pct=recorded["map_pct"],
+                         delta_rank1_pct=delta["rank1_pct"], delta_map_pct=delta["map_pct"]))
+    return rows, match
+
+
+def reproduce(key, local, output):
+    import numpy as np
+    import torch
+    from safetensors.torch import load_file
+    from ..artifacts import download, locate_record
+    from ..datasets import test_manifest, train_manifest
+    from ..evaluation import distance, extract, score
+    from ..settings import dataset_inputs, inputs
+    from ..train import require_cuda, training_workers
+    from .runtime import locked_model
+
+    spec = V3_SPECS[key]
+    record = locate_record(spec["dataset"], spec["model_id"])
+    if record["experiment_id"] != key:
+        raise Blocked(f"Published {spec['dataset']}/{spec['model_id']} weight belongs to another experiment")
+    lock = record["lock"]
+    committed_path = ROOT/"results/runs"/key/record["run_id"]/"plain.json"
+    committed = {row["protocol"]: row for row in read(committed_path, [])}
+    if not committed:
+        raise Blocked(f"No committed Plain result at {committed_path.relative_to(ROOT)}")
+    print(f"{key} | {record['repo_id']}@{record['revision'][:12]} {record['path']}", flush=True)
+    weight = download(record, cache=str(output/"hf-cache"))
+    print(f"{key} | anonymous download, size and SHA256 verified", flush=True)
+    root, _ = dataset_inputs(spec, local)
+    train = train_manifest(spec, root, lock["step"]//120)
+    if train["sha256"] != lock["identity"]["manifest_sha"]:
+        raise Blocked("Local dataset train split has the wrong fingerprint")
+    test = test_manifest(spec, root, train)
+    if test["sha256"] != lock["test_split_sha"]:
+        raise Blocked("Local official test split has the wrong fingerprint")
+    print(f"{key} | train and official test split fingerprints match", flush=True)
+    require_cuda()
+    _, initialization, _ = inputs(spec, local)
+    with torch.inference_mode():
+        model, cfg, _, _ = locked_model(spec, initialization, lock["identity"]["num_classes"], "cuda",
+                                       training_workers(spec, local))
+        model.load_state_dict(load_file(str(weight)), strict=True)
+        model.eval()
+        features, seconds = extract(model, cfg, root, test, output/f"{key}_features.npz",
+                                    f"reproduce-{record['sha256']}")
+    reproduced = {}
+    for protocol, split in test["protocols"].items():
+        query, gallery = split["query"], split["gallery"]
+        packed = query + gallery
+        values = np.stack([features[row[0]] for row in packed])
+        reproduced[protocol] = score(distance(values, len(query), "plain"), np.asarray([r[1] for r in packed]),
+                                     np.asarray([r[2] for r in packed]), len(query))
+        if reproduced[protocol]["n_valid_query"] != split["valid_queries"]:
+            raise Blocked("Official valid queries do not match")
+    rows, match = compare(reproduced, committed)
+    for row in rows:
+        print(f"{key} | {row['protocol']}: reproduced {row['rank1_pct']:.2f} / {row['map_pct']:.2f}, "
+              f"committed {row['committed_rank1_pct']:.2f} / {row['committed_map_pct']:.2f}", flush=True)
+    report = dict(experiment_id=key, run_id=record["run_id"], repo_id=record["repo_id"], revision=record["revision"],
+                  weight_sha256=record["sha256"], extraction_seconds=seconds, tolerance_pct=TOLERANCE_PCT,
+                  rows=rows, match=match)
+    (output/f"{key}_reproduce.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print(f"{key} | {'MATCH' if match else 'MISMATCH'}", flush=True)
+    return match
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--id", choices=sorted(V3_SPECS), nargs="+", required=True)
+    parser.add_argument("--settings", required=True, type=Path,
+                        help="local.yaml with datasets.<name>.root and initialization weights")
+    parser.add_argument("--output", type=Path, default=ROOT/".local"/"reproduce")
+    args = parser.parse_args(argv)
+    try:
+        import yaml
+        local = yaml.safe_load(args.settings.read_text(encoding="utf-8"))
+        output = args.output.resolve()
+        if output.is_relative_to(ROOT) and not output.is_relative_to(ROOT/".local"):
+            raise Blocked("Choose an output directory under .local or outside the repository")
+        output.mkdir(parents=True, exist_ok=True)
+        results = [reproduce(key, local, output) for key in args.id]
+        return 0 if all(results) else 1
+    except (Blocked, RuntimeError, ValueError, OSError) as exc:
+        print(f"BLOCKED | {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
