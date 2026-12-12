@@ -1,0 +1,37 @@
+{
+  "datasets": [
+    {
+      "dataset": "CARGO",
+      "epoch": 120,
+      "failure_examples": 1,
+      "gallery_scope": "sampled",
+      "gallery_size": 1024,
+      "model": "M14",
+      "new_inference_images": 1540,
+      "photos_public": false,
+      "protocol": "AG",
+      "query_size": 64,
+      "run_id": "5640da95b919460383ccde7a384cee48",
+      "stage": 2,
+      "success_examples": 1,
+      "weight_sha256": "792fc8d157874174769d0190fbffc9875aba131e9a2de641124d62f1bec9fbf1"
+    },
+    {
+      "dataset": "LAGPeR",
+      "epoch": 120,
+      "failure_examples": 1,
+      "gallery_scope": "full",
+      "gallery_size": 15533,
+      "model": "M14",
+      "new_inference_images": 0,
+      "photos_public": false,
+      "protocol": "AG",
+      "query_size": 32,
+      "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+      "stage": 1,
+      "success_examples": 1,
+      "weight_sha256": "2b50990c15e1d3433ee4fa48cfd400a632d7b950eb36f70821717d94e1f218a1"
+    }
+  ],
+  "purpose": "Qualitative examples only"
+}

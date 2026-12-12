@@ -2,7 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "6e171295156467703157b1e172df3f5bb2d3987c9bbf51db691059de06f60dc8"
+      "sha256": "d595558e125f4cd89e948cb3c49015124f69ef8e8e6b5c777f506de376e227b8"
     },
     {
       "file": "results/efficiency_v3.json",
@@ -47,6 +47,10 @@
     {
       "file": "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md",
       "sha256": "2af3d2a44c82dc2651a23eaf4c8a77ec8a01b6a5f7a8485ec2a11cb3a6b3f6b6"
+    },
+    {
+      "file": "report/retrieval_examples.json",
+      "sha256": "2a33d3175ad6d980793f02a91e550f4b995306c54630020f7afdf1f5d512361c"
     },
     {
       "file": "report/tables/FINAL_ABLATIONS.csv",

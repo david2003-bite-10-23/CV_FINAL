@@ -173,6 +173,22 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
                              v["peak_allocated"]) for name, v in views.items())
         text += ["", f"### {ds} 效能", "", table(("模型", "總參數", "可訓練", "推論參數", "GFLOPs",
                  "延遲 ms（A / G）", "吞吐 img/s（A / G）", "峰值顯存 MiB"), rows)]
+    retrieval_source = "report/retrieval_examples.json"
+    retrieval = read(root/retrieval_source)
+    if retrieval:
+        text += ["", "## Retrieval Examples", "",
+                 "Fixed M14 E120 checkpoints · Aerial-to-Ground Top-5 · qualitative examples only."]
+        for item in retrieval["datasets"]:
+            scope = (f"Full official gallery, selected queries only ({item['gallery_size']:,} images)"
+                     if item["gallery_scope"] == "full"
+                     else f"Sampled gallery ({item['gallery_size']:,} images), qualitative only")
+            text += ["", f"### {item['dataset']}", "",
+                     f"{scope}. {item['query_size']:,} queries inspected. "
+                     f"{item['success_examples']} successful and {item['failure_examples']} failed example recorded."]
+        text += ["", "Photo figures are retained for authorized course use.",
+                 "[Run summary](report/retrieval_examples.json) · "
+                 "[Local generator](scripts/generate_retrieval_examples_lite.py)", "",
+                 "    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both"]
     text += ["", "## 可重現性與限制", "",
              "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
              "", "從公開權重重測任一 v3 模型的 Plain 成績並和記錄比對：`python -m visa_workspace.final_v3.reproduce --id <實驗 ID> --settings local.yaml`。 [重現說明](report/REPRODUCIBILITY.md)",
@@ -209,6 +225,8 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
                "docs/FINAL_V3_ACCEPTANCE.md", "docs/FINAL_V3_B2_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
                "docs/FINAL_V3_MIGRATION.md", "docs/specs/FROZEN_NORMALIZED_TRIPLET.md", "registry/v3/resolved_method.json",
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
+    if retrieval:
+        sources.append(retrieval_source)
     sources += [p.relative_to(root).as_posix() for p in sorted((root/"report/tables").glob("FINAL_*.csv"))]
     provenance = root/"report/FINAL_V3_PROVENANCE.json"
     put(provenance, {"sources":[{"file": file, "sha256": sha(root/file)} for file in sources]})
