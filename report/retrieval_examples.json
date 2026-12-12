@@ -1,7 +1,9 @@
 {
   "datasets": [
     {
-      "comparison_status": "baseline_pending",
+      "baseline": "C-R0",
+      "baseline_run_id": "242b146640844582b79d845f8c9f98cd",
+      "comparison_status": "paired",
       "dataset": "CARGO",
       "epoch": 120,
       "failure_examples": 1,

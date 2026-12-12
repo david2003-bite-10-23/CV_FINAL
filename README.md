@@ -182,8 +182,6 @@ Sampled gallery (1,024 images), qualitative only. 64 queries inspected. 1 succes
 
 ![CARGO anonymous retrieval comparison](report/figures/retrieval/cargo.svg)
 
-M14 cases are available. The matched ViSA baseline comparison is pending.
-
 ### LAGPeR
 
 Full official gallery, selected queries only (15,533 images). 32 queries inspected. 1 successful and 1 failed example recorded.
