@@ -144,8 +144,6 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
              "", "## 三模組消融", "",
              table(("資料集","實驗","變體"), [row[:3] for row in ablation_rows]),
              "", "## Frozen 比較", "", table(("資料集","實驗","變體"), [row[:3] for row in frozen_rows]),
-             "", "## 機制診斷與成功／失敗檢索圖", "",
-             "保留原生 cosine 的圖像展示。前期資料見上方來源，正式新方法圖與機制診斷待 E120。",
              "", "## 獨立 Efficiency Table", "",
              f"`{V3_EFFICIENCY_TASK}`，{benchmark['gpu']} 單機集中量測，FP32、256×128。"
              "參數單位為百萬，推論參數只計前向實際用到的部分。GFLOPs 為單張影像，MAC×2。"
@@ -177,7 +175,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     retrieval = read(root/retrieval_source)
     if retrieval:
         text += ["", "## Retrieval Examples", "",
-                 "Fixed M14 E120 checkpoints · Aerial-to-Ground Top-5 · qualitative examples only."]
+                 "ViSA (Reproduced) vs. Ours (M14) · E120 · Aerial-to-Ground Plain Top-5 · qualitative examples only."]
         for item in retrieval["datasets"]:
             scope = (f"Full official gallery, selected queries only ({item['gallery_size']:,} images)"
                      if item["gallery_scope"] == "full"
@@ -189,11 +187,13 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
                 text += ["", f"![{item['dataset']} anonymous retrieval comparison]({item['figure']})"]
             if item.get("comparison_status") == "baseline_pending":
                 text += ["", "M14 cases are available. The matched ViSA baseline comparison is pending."]
-        text += ["", "Photo figures are retained for authorized course use.",
+        text += ["", "Photo figures are available for authorized course use only.",
                  "[Run summary](report/retrieval_examples.json) · "
                  "[Local generator](scripts/generate_retrieval_examples_lite.py) · "
-                 "[Matched-query comparison](scripts/compare_retrieval_examples.py)", "",
-                 "    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both"]
+                 "[Matched-query comparison](scripts/compare_retrieval_examples.py) · "
+                 "[Render-only photo layout](scripts/render_retrieval_examples.py)", "",
+                 "    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both",
+                 "    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples"]
     text += ["", "## 可重現性與限制", "",
              "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
              "", "從公開權重重測任一 v3 模型的 Plain 成績並和記錄比對：`python -m visa_workspace.final_v3.reproduce --id <實驗 ID> --settings local.yaml`。 [重現說明](report/REPRODUCIBILITY.md)",

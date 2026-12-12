@@ -133,10 +133,6 @@ flowchart LR
 | LAGPeR | L-Z-VISA-E240 | Frozen ViSA PV8 |
 | LAGPeR | L-Z-AFM-GRL-ALIGN | Frozen Proposed |
 
-## 機制診斷與成功／失敗檢索圖
-
-保留原生 cosine 的圖像展示。前期資料見上方來源，正式新方法圖與機制診斷待 E120。
-
 ## 獨立 Efficiency Table
 
 `EFFICIENCY-CANONICAL`，NVIDIA GeForce RTX 5070 Ti 單機集中量測，FP32、256×128。參數單位為百萬，推論參數只計前向實際用到的部分。GFLOPs 為單張影像，MAC×2。延遲為單張中位數，吞吐與峰值顯存為 batch 64。A／G 為 Aerial／Ground。
@@ -174,7 +170,7 @@ flowchart LR
 
 ## Retrieval Examples
 
-Fixed M14 E120 checkpoints · Aerial-to-Ground Top-5 · qualitative examples only.
+ViSA (Reproduced) vs. Ours (M14) · E120 · Aerial-to-Ground Plain Top-5 · qualitative examples only.
 
 ### CARGO
 
@@ -188,10 +184,11 @@ Full official gallery, selected queries only (15,533 images). 32 queries inspect
 
 ![LAGPeR anonymous retrieval comparison](report/figures/retrieval/lagper.svg)
 
-Photo figures are retained for authorized course use.
-[Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py) · [Matched-query comparison](scripts/compare_retrieval_examples.py)
+Photo figures are available for authorized course use only.
+[Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py) · [Matched-query comparison](scripts/compare_retrieval_examples.py) · [Render-only photo layout](scripts/render_retrieval_examples.py)
 
     python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both
+    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples
 
 ## 可重現性與限制
 
