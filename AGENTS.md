@@ -1,6 +1,6 @@
 # ViSA 研究執行契約
 
-新版 1536D 依 [12/11 定案規格](docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md) 與[驗收紀錄](docs/FINAL_1536_ACCEPTANCE.md)。M20 是唯一新增架構，CARGO 與 LAGPeR 各一個 Full ID；只有實體 GPU 證據經審核且原子認領成功後才能正式訓練。原有 M14–M19 的 owner、run、checkpoint 與歷史結果依原 identity 保留。認領和驗收使用 [新的正式入口](docs/FINAL_1536_OPERATIONS.md)。
+**2026-12-11 定案：M14 Proposed 是正式方法，新版 1536D（M20）不做。** 1536D 的 [規格](docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md) 與[驗收紀錄](docs/FINAL_1536_ACCEPTANCE.md) 只保留為紀錄，M20 與 Full ID 不再認領或訓練，README 也不列出。原有 M14–M19 的 owner、run、checkpoint 與歷史結果依原 identity 保留。
 
 新正式任務依 [v3 定案規格](docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md) 與 [v1.6 遷移紀錄](docs/FINAL_V3_MIGRATION.md)。M14–M19 每資料集各六組，AC／AMP 強制開啟，固定 E120 Plain。兩資料集的 M14–M19 已開放，開訓仍需鎖定 code/config、CAS lease 與本機 preflight。M18–M19 採用 [Frozen 正規化 Triplet 修訂](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。舊 v1.5 下已發布的 run 與歷史重現仍使用原身份。
 

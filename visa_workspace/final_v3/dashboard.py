@@ -71,7 +71,8 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             "以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。"
             "保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)",
             "", "## 正式訓練 Checklist", "",
-            "M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。"]
+            "M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。",
+            "", "「驗收」只在 registry 跑完 finalize（COMPLETED）時打勾。本專案各模型都只做到訓練、Plain 與發布，沒有執行 finalize（v3 的操作入口也沒有這個階段），所以目前全部是 ☐，不代表結果有問題。各模型的 Plain 成績、權重與效能見下方表格。"]
     for ds in PROTOCOLS:
         rows = []
         for k, spec in active.items():

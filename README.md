@@ -8,6 +8,8 @@
 
 M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen 組採用[正規化 Triplet](docs/specs/FROZEN_NORMALIZED_TRIPLET.md)。
 
+「驗收」只在 registry 跑完 finalize（COMPLETED）時打勾。本專案各模型都只做到訓練、Plain 與發布，沒有執行 finalize（v3 的操作入口也沒有這個階段），所以目前全部是 ☐，不代表結果有問題。各模型的 Plain 成績、權重與效能見下方表格。
+
 ### CARGO
 
 | 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |
