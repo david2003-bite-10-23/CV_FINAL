@@ -1,0 +1,44 @@
+{
+  "experiment_id": "L-F-AFM-GRL-ALIGN",
+  "run_id": "033082c1f10c4e4aba64c31c05ed69bb",
+  "repo_id": "david012555/visa-agreid",
+  "revision": "d9558897397918d0dcfb4547477b869b2ec70962",
+  "weight_sha256": "2b50990c15e1d3433ee4fa48cfd400a632d7b950eb36f70821717d94e1f218a1",
+  "extraction_seconds": 318.3899999999999,
+  "tolerance_pct": 0.01,
+  "replay_evaluator_sha": "7d60e7596ddef9346f3d8bd19d59cb87b16068732d9d87922c9e82cebdd11787",
+  "recorded_evaluator_sha": "dc9433d097c0ccd0abb9a306789197c476295c2516c3651172c9d95bed5235dc",
+  "rows": [
+    {
+      "protocol": "AG",
+      "rank1_pct": 68.74589920043945,
+      "map_pct": 53.41854005295702,
+      "committed_rank1_pct": 68.74589920043945,
+      "committed_map_pct": 53.41854005295702,
+      "delta_rank1_pct": 0.0,
+      "delta_map_pct": 0.0
+    },
+    {
+      "protocol": "GA",
+      "rank1_pct": 57.94484615325928,
+      "map_pct": 55.21974164656456,
+      "committed_rank1_pct": 57.94484615325928,
+      "committed_map_pct": 55.21974164656456,
+      "delta_rank1_pct": 0.0,
+      "delta_map_pct": 0.0
+    },
+    {
+      "protocol": "GAG",
+      "rank1_pct": 46.290215849876404,
+      "map_pct": 39.11813908008461,
+      "committed_rank1_pct": 46.290215849876404,
+      "committed_map_pct": 39.11813908008461,
+      "delta_rank1_pct": 0.0,
+      "delta_map_pct": 0.0
+    }
+  ],
+  "match": true,
+  "weight_source": "Local sealed E120 export, independently matched to the published safetensors SHA256 and byte count",
+  "replay_device": "NVIDIA GeForce RTX 3080 Ti Laptop GPU",
+  "official_train_and_test_fingerprints_matched": true
+}
