@@ -168,27 +168,29 @@ flowchart LR
 | M18 Frozen ViSA PV8 | 275.85 | 182.92 | 143.21 | 47.90 | 13.56 / 14.10 | 144.8 / 142.8 | 1894 |
 | M19 Frozen Proposed | 97.84 | 4.90 | 86.39 | 45.83 | 8.21 / 8.02 | 166.7 / 166.5 | 1169 |
 
-## Retrieval Examples
+## Retrieval Visualization
 
 ViSA (Reproduced) vs. Ours (M14) · E120 · Aerial-to-Ground Plain Top-5 · qualitative examples only.
+Five queries per dataset were randomly sampled without replacement (seed 0), independent of retrieval outcomes.
+Green and red indicate correct and incorrect identity matches.
 
 ### CARGO
 
-Sampled gallery (1,024 images), qualitative only. 64 queries inspected. 1 successful and 1 failed example recorded.
+Sampled gallery (1,024 images); 5 selected queries.
 
-![CARGO anonymous retrieval comparison](report/figures/retrieval/cargo.svg)
+![CARGO anonymous paired ranking](report/figures/retrieval/cargo.svg)
 
 ### LAGPeR
 
-Full official gallery, selected queries only (15,533 images). 32 queries inspected. 1 successful and 1 failed example recorded.
+Full official gallery (15,533 images); 5 selected queries.
 
-![LAGPeR anonymous retrieval comparison](report/figures/retrieval/lagper.svg)
+![LAGPeR anonymous paired ranking](report/figures/retrieval/lagper.svg)
 
 Photo figures are available for authorized course use only.
 [Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py) · [Matched-query comparison](scripts/compare_retrieval_examples.py) · [Render-only photo layout](scripts/render_retrieval_examples.py)
 
-    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both
-    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples
+    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both --random-five
+    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples/random5
 
 ## 可重現性與限制
 

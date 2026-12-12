@@ -47,6 +47,25 @@ def rolling_handoff_display(state):
     return "等待他人繼續訓練", f"[接手續訓]({url})", f"{epoch}/{target}"
 
 
+def retrieval_lines(retrieval):
+    lines = ["", "## Retrieval Visualization", "",
+             "ViSA (Reproduced) vs. Ours (M14) · E120 · Aerial-to-Ground Plain Top-5 · qualitative examples only.",
+             "Five queries per dataset were randomly sampled without replacement (seed 0), independent of retrieval outcomes.",
+             "Green and red indicate correct and incorrect identity matches."]
+    for row in retrieval["datasets"]:
+        scope = ("Full official gallery" if row["gallery_scope"]=="full" else "Sampled gallery")
+        lines += ["",f"### {row['dataset']}", "",
+                  f"{scope} ({row['gallery_size']:,} images); {row['query_size']} selected queries.",
+                  "", f"![{row['dataset']} anonymous paired ranking]({row['figure']})"]
+    lines += ["", "Photo figures are available for authorized course use only.",
+              "[Run summary](report/retrieval_examples.json) · [Local generator](scripts/generate_retrieval_examples_lite.py) · "
+              "[Matched-query comparison](scripts/compare_retrieval_examples.py) · "
+              "[Render-only photo layout](scripts/render_retrieval_examples.py)", "",
+              "    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both --random-five",
+              "    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples/random5"]
+    return lines
+
+
 def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     snapshot = read(root/"registry/snapshot.json", {})
     states = snapshot.get("states", {})
@@ -174,26 +193,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     retrieval_source = "report/retrieval_examples.json"
     retrieval = read(root/retrieval_source)
     if retrieval:
-        text += ["", "## Retrieval Examples", "",
-                 "ViSA (Reproduced) vs. Ours (M14) · E120 · Aerial-to-Ground Plain Top-5 · qualitative examples only."]
-        for item in retrieval["datasets"]:
-            scope = (f"Full official gallery, selected queries only ({item['gallery_size']:,} images)"
-                     if item["gallery_scope"] == "full"
-                     else f"Sampled gallery ({item['gallery_size']:,} images), qualitative only")
-            text += ["", f"### {item['dataset']}", "",
-                     f"{scope}. {item['query_size']:,} queries inspected. "
-                     f"{item['success_examples']} successful and {item['failure_examples']} failed example recorded."]
-            if item.get("figure"):
-                text += ["", f"![{item['dataset']} anonymous retrieval comparison]({item['figure']})"]
-            if item.get("comparison_status") == "baseline_pending":
-                text += ["", "M14 cases are available. The matched ViSA baseline comparison is pending."]
-        text += ["", "Photo figures are available for authorized course use only.",
-                 "[Run summary](report/retrieval_examples.json) · "
-                 "[Local generator](scripts/generate_retrieval_examples_lite.py) · "
-                 "[Matched-query comparison](scripts/compare_retrieval_examples.py) · "
-                 "[Render-only photo layout](scripts/render_retrieval_examples.py)", "",
-                 "    python scripts/generate_retrieval_examples_lite.py --settings local.yaml --dataset both",
-                 "    python scripts/render_retrieval_examples.py --settings local.yaml --dataset both --output .local/retrieval_examples"]
+        text += retrieval_lines(retrieval)
     text += ["", "## 可重現性與限制", "",
              "單一 seed。基準組與新方法可能有 readout 與來源差異。新版一般組啟動時仍會檢查資料、初始化權重與 CUDA。",
              "", "從公開權重重測任一 v3 模型的 Plain 成績並和記錄比對：`python -m visa_workspace.final_v3.reproduce --id <實驗 ID> --settings local.yaml`。 [重現說明](report/REPRODUCIBILITY.md)",

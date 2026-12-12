@@ -2,7 +2,7 @@
   "sources": [
     {
       "file": "README.md",
-      "sha256": "eac304fe11694d66cf004cc4f669e7ec746977ba8e88341a1ce2b1d71f8ea80b"
+      "sha256": "79b42744aba0062455413eb2adafa40d3b0a7e35b82dafe205588e6af7f1fb92"
     },
     {
       "file": "results/efficiency_v3.json",
@@ -50,15 +50,15 @@
     },
     {
       "file": "report/retrieval_examples.json",
-      "sha256": "5add50390fd0f89babbf9a708fcd28eab13ede77d8802cc34cce1bad19ae3d1c"
+      "sha256": "9959f858a431d00ca7510dfe1679353d93b3785c7f25c6c999ad5a98bdab6d68"
     },
     {
       "file": "report/figures/retrieval/cargo.svg",
-      "sha256": "f3519b21bd9ea1807e10064ff812fbdf4e07026376966b9fd775c45b377e0e0c"
+      "sha256": "7343cfadbeae1fb37b9ddf466a8476b103561cbc2cfb2c257d5098bb5206dad4"
     },
     {
       "file": "report/figures/retrieval/lagper.svg",
-      "sha256": "aec4f3a828febc63ea1220d2e3587f4dd5c9270ec913442ba95bb55667b71abf"
+      "sha256": "354261cde44298e929e0fc8de5be58e966a766cc6221b51a1ef74e4d65782398"
     },
     {
       "file": "report/tables/FINAL_ABLATIONS.csv",
