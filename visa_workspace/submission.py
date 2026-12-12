@@ -82,3 +82,28 @@ def write_manifest(root, weights, benchmark):
                          evidence=evidence, canonical_efficiency="results/efficiency_v3.json" if key in benchmark["models"] else None,
                          reproduce=f"python -m visa_workspace.final_v3.reproduce --id {key} --settings local.yaml"))
     put(root/"registry/paper_experiments.json", {"criteria":"E120 / official test / Plain", "experiments":rows})
+
+
+FROZEN_COLUMNS = ("dataset", "experiment_id", "variant", "status", "run_id", "training", "weight",
+                  "epoch", "plain", "frozen_evidence", "weight_manifest", "efficiency",
+                  "protocols", "rank1_pct", "map_pct")
+
+
+def frozen_report(root, planned_rows):
+    """Summarize archived E120 evidence without changing registry state."""
+    records = {row["experiment_id"]: row
+               for row in read(root/"registry/paper_experiments.json")["experiments"]}
+    for dataset, key, variant, planned_status in planned_rows:
+        record = records[key]
+        run_id = record["run_id"]
+        source = record["evidence"].get("plain.json", {}).get("path", "")
+        plain = read(root/source, []) if source else []
+        evaluated = ({r["protocol"] for r in plain} == set(PROTOCOLS[dataset])
+                     and all(r["epoch"] == 120 and r["run_id"] == run_id and r["postproc"] == "plain" for r in plain))
+        frozen = record["evidence"].get("frozen_parameters.json", {}).get("path", "")
+        published = bool(record["weight"].get("revision") and record["weight"].get("sha256"))
+        yield (dataset, key, variant, "EVALUATED" if evaluated else planned_status, run_id,
+               "TRAINED" if evaluated else "", "WEIGHT_PUBLISHED" if published else "",
+               120 if evaluated else "", source, frozen, "weights/manifest.json" if published else "",
+               record["canonical_efficiency"],
+               *(";".join(str(row[field]) for row in plain) for field in ("protocol", "rank1_pct", "map_pct")))

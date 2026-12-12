@@ -6,7 +6,7 @@
 
 四組 Frozen 依正式 E120 Plain 及權重索引記為已完訓、已評估和已發布。這三項狀態與 registry finalize 分開，registry 未變更。詳見 [Frozen 摘要](report/tables/FINAL_FROZEN.csv)。
 
-既有報告的 [V3 provenance](report/FINAL_V3_PROVENANCE.json) 屬原始輸出快照。此次交付修改 README 與 Frozen 摘要，原快照可於 [dd14032](https://github.com/david2003-bite-10-23/CV_FINAL/tree/dd1403206e1a00df5fc3d3ccab5a442a51967938) 查閱。大型權重沿用固定 HF 來源；若課程另要求 Google Drive，需由組員提供授權連結。
+大型權重沿用固定 HF 來源；若課程另要求 Google Drive，需由組員提供授權連結。
 
 ## 歷史驗收
 
