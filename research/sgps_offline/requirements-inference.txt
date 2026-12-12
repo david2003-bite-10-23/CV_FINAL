@@ -1,5 +1,0 @@
-open_clip_torch==2.24.0
-ftfy==6.3.1
-omegaconf==2.3.0
-antlr4-python3-runtime==4.9.3
-hf_xet==1.8.0

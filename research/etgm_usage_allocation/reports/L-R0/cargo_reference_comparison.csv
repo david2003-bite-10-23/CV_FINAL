@@ -1,7 +1,0 @@
-﻿checkpoint,group,minimum_90,slot,full_rank1,source,caveat
-C-R0,shared,6,0.9640047206923682,0.959186230909745,existing raw counts and weights,archive
-C-R0,aerial,2,0.9883408071748879,0.6360623052142806,existing raw counts and weights,archive
-C-R0,ground,2,0.9894884372810091,0.6236432802656298,existing raw counts and weights,archive
-C02,shared,6,0.9254523996852871,0.9218732352826197,existing raw counts and weights,exploratory View Token LR
-C02,aerial,2,0.9973094170403587,0.5971699782357375,existing raw counts and weights,exploratory View Token LR
-C02,ground,2,0.9759985984583042,0.6459699358081494,existing raw counts and weights,exploratory View Token LR

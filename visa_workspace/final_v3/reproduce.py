@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 
 from ..settings import Blocked
-from ..spec import ROOT, V3_SPECS, read
+from ..spec import PAPER_SPECS, PAPER_LEGACY, ROOT, digest, read
 
 TOLERANCE_PCT = 0.01
 
@@ -32,7 +32,7 @@ def compare(reproduced, committed, tolerance=TOLERANCE_PCT):
     return rows, match
 
 
-def reproduce(key, local, output):
+def reproduce(key, local, output, examples=False, benchmark=False):
     import numpy as np
     import torch
     from safetensors.torch import load_file
@@ -43,11 +43,20 @@ def reproduce(key, local, output):
     from ..train import require_cuda, training_workers
     from .runtime import locked_model
 
-    spec = V3_SPECS[key]
+    spec = PAPER_SPECS[key]
+    legacy = key in PAPER_LEGACY
     record = locate_record(spec["dataset"], spec["model_id"])
     if record["experiment_id"] != key:
         raise Blocked(f"Published {spec['dataset']}/{spec['model_id']} weight belongs to another experiment")
     lock = record["lock"]
+    if digest(spec) != lock["spec_sha"]:
+        raise Blocked("Model spec does not match the published run")
+    from ..evaluation import evaluator_sha
+    from .operator import evaluation_identity
+    current_evaluator = evaluator_sha() if legacy else evaluation_identity()
+    if legacy and current_evaluator != lock["evaluator_sha"]:
+        raise Blocked(f"Legacy evaluator differs from the published run. See training commit {lock['identity']['code_sha']}.")
+
     committed_path = ROOT/"results/runs"/key/record["run_id"]/"plain.json"
     committed = {row["protocol"]: row for row in read(committed_path, [])}
     if not committed:
@@ -59,17 +68,25 @@ def reproduce(key, local, output):
     train = train_manifest(spec, root, lock["step"]//120)
     if train["sha256"] != lock["identity"]["manifest_sha"]:
         raise Blocked("Local dataset train split has the wrong fingerprint")
-    test = test_manifest(spec, root, train)
-    if test["sha256"] != lock["test_split_sha"]:
-        raise Blocked("Local official test split has the wrong fingerprint")
-    print(f"{key} | train and official test split fingerprints match", flush=True)
     require_cuda()
-    _, initialization, _ = inputs(spec, local)
     with torch.inference_mode():
-        model, cfg, _, _ = locked_model(spec, initialization, lock["identity"]["num_classes"], "cuda",
-                                       training_workers(spec, local))
-        model.load_state_dict(load_file(str(weight)), strict=True)
-        model.eval()
+        if legacy:
+            from ..evaluation import load_model
+            model, cfg = load_model(spec, lock["identity"], weight, public=True)
+        else:
+            _, initialization, _ = inputs(spec, local)
+            model, cfg, _, _ = locked_model(spec, initialization, lock["identity"]["num_classes"], "cuda",
+                                           training_workers(spec, local))
+            model.load_state_dict(load_file(str(weight)), strict=True)
+            model.eval()
+        if benchmark:
+            from .efficiency import measure
+            measure(model, weight, output/key)
+            return True
+        test = test_manifest(spec, root, train)
+        if test["sha256"] != lock["test_split_sha"]:
+            raise Blocked("Local official test split has the wrong fingerprint")
+        print(f"{key} | train and official test split fingerprints match", flush=True)
         features, seconds = extract(model, cfg, root, test, output/f"{key}_features.npz",
                                     f"reproduce-{record['sha256']}")
     reproduced = {}
@@ -77,8 +94,12 @@ def reproduce(key, local, output):
         query, gallery = split["query"], split["gallery"]
         packed = query + gallery
         values = np.stack([features[row[0]] for row in packed])
-        reproduced[protocol] = score(distance(values, len(query), "plain"), np.asarray([r[1] for r in packed]),
+        distances = distance(values, len(query), "plain")
+        reproduced[protocol] = score(distances, np.asarray([r[1] for r in packed]),
                                      np.asarray([r[2] for r in packed]), len(query))
+        if examples:
+            from .operator import private_examples
+            private_examples(root, output/key, protocol, query, gallery, distances, test["sha256"])
         if reproduced[protocol]["n_valid_query"] != split["valid_queries"]:
             raise Blocked("Official valid queries do not match")
     rows, match = compare(reproduced, committed)
@@ -87,6 +108,7 @@ def reproduce(key, local, output):
               f"committed {row['committed_rank1_pct']:.2f} / {row['committed_map_pct']:.2f}", flush=True)
     report = dict(experiment_id=key, run_id=record["run_id"], repo_id=record["repo_id"], revision=record["revision"],
                   weight_sha256=record["sha256"], extraction_seconds=seconds, tolerance_pct=TOLERANCE_PCT,
+                  replay_evaluator_sha=current_evaluator, recorded_evaluator_sha=lock["evaluator_sha"],
                   rows=rows, match=match)
     (output/f"{key}_reproduce.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(f"{key} | {'MATCH' if match else 'MISMATCH'}", flush=True)
@@ -95,10 +117,13 @@ def reproduce(key, local, output):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--id", choices=sorted(V3_SPECS), nargs="+", required=True)
+    parser.add_argument("--id", choices=sorted(PAPER_SPECS), nargs="+", required=True)
     parser.add_argument("--settings", required=True, type=Path,
                         help="local.yaml with datasets.<name>.root and initialization weights")
     parser.add_argument("--output", type=Path, default=ROOT/".local"/"reproduce")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--benchmark", action="store_true", help="One local canonical-procedure GPU measurement without registry writes")
+    mode.add_argument("--private-examples", action="store_true", help="Write local success and failure retrieval examples")
     args = parser.parse_args(argv)
     try:
         import yaml
@@ -107,7 +132,7 @@ def main(argv=None):
         if output.is_relative_to(ROOT) and not output.is_relative_to(ROOT/".local"):
             raise Blocked("Choose an output directory under .local or outside the repository")
         output.mkdir(parents=True, exist_ok=True)
-        results = [reproduce(key, local, output) for key in args.id]
+        results = [reproduce(key, local, output, args.private_examples, args.benchmark) for key in args.id]
         return 0 if all(results) else 1
     except (Blocked, RuntimeError, ValueError, OSError) as exc:
         print(f"BLOCKED | {exc}", file=sys.stderr)

@@ -356,7 +356,7 @@ def training_workers(spec, local):
         raise Blocked("Training DataLoader workers must be a nonnegative integer")
     return workers
 
-def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None):
+def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None, run_id=None, progress=None, *, local_source=None):
     from .spec import JX747
 
     if spec["id"] == JX747:
@@ -375,7 +375,7 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
         if smoke:
             raise Blocked("Use the isolated v3 runtime smoke entry point")
         require_ready(spec)
-        if not (run_id and training_head and heartbeat):
+        if local_source is None and not (run_id and training_head and heartbeat):
             raise Blocked("The v3 worker requires its confirmed canonical lease and pinned revision")
         resolve_config, trainer_class = v3_resolved, VersionedTrainer
     require_cuda()
@@ -390,10 +390,15 @@ def execute(spec, local, folder, smoke=False, heartbeat=None, training_head=None
     portable.MODEL.BACKBONE.PRETRAIN = True
     portable.MODEL.BACKBONE.PRETRAIN_PATH = f"@initialization/{spec['initialization']}"
     portable.freeze()
-    head = process(ROOT, "rev-parse", "HEAD").stdout.strip()
-    if process(ROOT, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
-        raise Blocked("Commit the exact code and resolved spec before running the train worker")
-    pinned, tree = training_revision(folder, head, expected=training_head)
+    if local_source is None:
+        head = process(ROOT, "rev-parse", "HEAD").stdout.strip()
+        if process(ROOT, "status", "--porcelain", "--untracked-files=normal").stdout.strip():
+            raise Blocked("Commit the exact code and resolved spec before running the train worker")
+        pinned, tree = training_revision(folder, head, expected=training_head)
+    else:
+        if training_head or heartbeat or run_id:
+            raise Blocked("Local ZIP training must be separate from registered runs")
+        pinned = tree = local_source
     identity = training_identity(spec, manifest, portable, pinned)
     depth_db = None
     if spec.get("dmgf"):

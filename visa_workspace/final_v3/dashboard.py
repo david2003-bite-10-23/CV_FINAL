@@ -4,8 +4,8 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
-from ..spec import (ARCHIVED_FROM_ACTIVE, PROTOCOLS, ROOT, SPECS, UNCLAIMABLE,
-                    V3_EFFICIENCY_TASK, V3_MAIN, V3_SPECS, read)
+from ..spec import (ARCHIVED_FROM_ACTIVE, PAPER_SPECS, PROTOCOLS, ROOT, UNCLAIMABLE,
+                    V3_EFFICIENCY_TASK, V3_SPECS, read)
 from .efficiency import EFFICIENCY_MAIN
 
 # Left out of the README only. Registry records, results, weights and report tables stay complete.
@@ -52,7 +52,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     states = snapshot.get("states", {})
     staged = read(root/"registry/v3/tasks.json")
     policies = staged["models"]
-    active = {**{k: v for k,v in SPECS.items() if k not in ARCHIVED_FROM_ACTIVE}, **V3_SPECS}
+    active = PAPER_SPECS
     active = dict(sorted(active.items(), key=lambda item: (item[1]["dataset"], item[1]["model_id"])))
     shown = {k for k, v in active.items() if v["model_id"] not in README_HIDDEN_MODELS}
     metrics = metrics if metrics is not None else csv_rows(root/"results/MASTER_RESULTS.csv")
@@ -61,13 +61,7 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     references = read(root/"results/published/reference.json", [])
     score = {(r["experiment_id"], r["protocol"]): r for r in metrics
              if r["postproc"] == "plain" and r["experiment_id"] in active}
-    pilot_source = "results/historical/v3_validation_pilots.json"
-    pilot_protocols = PROTOCOLS["CARGO"]
-    pilots = read(root/pilot_source)["rows"]
-    pilot_rows = [(row["pilot"], row["formal_variants"], *[
-        " / ".join(f"{value:.2f}" for value in row["scores"][protocol]) for protocol in pilot_protocols])
-        for row in pilots]
-    text = ["# ViSA 空地行人重辨識", "", "## 題目與課程目標", "",
+    text = ["# ViSA Aerial–Ground Person Re-Identification", "", "Group 2 · CV Final Project", "", "## Project overview", "",
             "以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。"
             "保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)",
             "", "## 正式訓練 Checklist", "",
@@ -93,19 +87,16 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
             if handoff:
                 phase, claim_label, epoch = handoff
             rows.append([f"{spec['model_id']} {spec['label']} (`{k}`)", claim_label,
-                         state.get("owner") or "—", phase, epoch,
-                         "☑" if complete or verified else "☐", "☑" if verified else "☐"])
-        text += ["", f"### {ds}", "", table(("模型／任務","是否可以認領","負責人","狀態","Epoch","完訓","驗收"), rows)]
+                         state.get("owner") or "—", ("完訓" if complete or verified else phase), epoch,
+                         "☑" if complete or verified else "☐"])
+        text += ["", f"### {ds}", "", table(("模型／任務","是否可以認領","負責人","狀態","Epoch","完訓"), rows)]
     text += ["", "## 原始 ViSA", "",
              "VAB 產生 G 與 V，ETGM 路由 Shared／Aerial／Ground Experts，DLFM 聚合局部資訊。"
              "原生特徵串接後以 cosine 排名。CARGO 論文 A↔G 與原始程式單向 A→G 分列。 [官方版本與差異](docs/SOURCES.md)",
              "", "## 資料集與受控 Baseline", "",
              "CARGO 官方 ALL／AG／GG／AA，LAGPeR 官方 AG／GA／GAG。LAGPeR 的官方 JX8 Top-3 與團隊 Top-2 使用各自的既有 run。"
              "兩組 PersonViT 控制沿用 E240 和各資料集原生網格。",
-             "", "## 正式實驗的驗證集 Pilot", "",
-             "CARGO train 切出的驗證集，E20 Plain Rank-1 / mAP（%）。PV4／PV4 + GRL 使用原生讀出，其餘使用 pre-BN。"
-             f"對應欄標示設計關聯。 [數據與來源]({pilot_source})",
-             "", table(("Pilot", "對應正式組", *pilot_protocols), pilot_rows),
+             "", "[Validation and model-selection provenance](docs/VALIDATION_PROVENANCE.md)",
              "", "## Proposed 方法", "",
              "```mermaid", "flowchart LR", " I[影像] --> E[PersonViT 與 VAB]", ' E --> A["12 次共享 V-only AFM"]',
              ' A --> H["H：最後 AFM 後的 G′"]', " H --> M[跨域 Mapper]",
@@ -150,8 +141,8 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
              "", "### 新版正式 Plain", "", "固定 E120 後填入官方測試結果。— 代表尚無結果或該資料集無此協議。",
              "", table(("資料集", "模型", *columns), new_table),
              "", "## 三模組消融", "",
-             table(("資料集","實驗","變體","驗收"), ablation_rows),
-             "", "## Frozen 比較", "", table(("資料集","實驗","變體","驗收"), frozen_rows),
+             table(("資料集","實驗","變體"), [row[:3] for row in ablation_rows]),
+             "", "## Frozen 比較", "", table(("資料集","實驗","變體"), [row[:3] for row in frozen_rows]),
              "", "## 機制診斷與成功／失敗檢索圖", "",
              "保留原生 cosine 的圖像展示。前期資料見上方來源，正式新方法圖與機制診斷待 E120。",
              "", "## 獨立 Efficiency Table", "",
@@ -191,9 +182,11 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     text += [table(("實驗","E120"), [[r["experiment_id"], f'[固定版本](https://huggingface.co/{r["repo_id"]}/resolve/'
                       f'{r["revision"]}/{quote(r["path"], safe="/")})'] for r in sorted((w for w in weights if w["experiment_id"] in shown),
                                       key=lambda w: list(active).index(w["experiment_id"]))])]
-    text += ["", "### 可直接複製的 Prompt", "", "```text",
-             "閱讀 README、正式報告與來源紀錄。依資料集整理原版 ViSA、Proposed、消融和 Frozen 的 Plain 結果，保留原始協議並標註缺項。",
-             "```", ""]
+    from ..submission import course_tables, write_manifest
+    text += ["", *course_tables(score, references, benchmark), "", "## Quick Start", "",
+             "[Environment and dataset setup](ENVIRONMENT.md) · [Reproduction commands](report/REPRODUCIBILITY.md) · "
+             "[Experiment manifest](docs/PAPER_EXPERIMENTS.md) · [Submission QA](SUBMISSION_QA.md)", ""]
+    write_manifest(root, weights, benchmark)
     output = "\n".join(text)
     validate_public(output)
     (root/"README.md").write_text(output, encoding="utf-8", newline="\n")
@@ -211,14 +204,11 @@ def render(metrics=None, efficiency=None, weights=None, root=ROOT):
     from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
     from ..spec import put, sha
 
-    sources = ["README.md", pilot_source, EFFICIENCY_SOURCE, "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
+    sources = ["README.md", EFFICIENCY_SOURCE, "report/FINAL_V3.md", "docs/FINAL_V3_SOURCE_AUDIT.md",
                "docs/FINAL_V3_ACCEPTANCE.md", "docs/FINAL_V3_B2_ACCEPTANCE.md", "docs/FROZEN_PV8_ANOMALY_AUDIT.md",
                "docs/FINAL_V3_MIGRATION.md", "docs/specs/FROZEN_NORMALIZED_TRIPLET.md", "registry/v3/resolved_method.json",
                "registry/v3/tasks.json", "docs/specs/ViSA_Final_Locked_Implementation_Spec_v3.md"]
     sources += [p.relative_to(root).as_posix() for p in sorted((root/"report/tables").glob("FINAL_*.csv"))]
-    sources += ["docs/FINAL_1536_OPERATIONS.md", "docs/FINAL_1536_ACCEPTANCE.md",
-                "docs/specs/ViSA_Final_1536D_GitHub_Release_Codex.md", "registry/concat1536/tasks.json",
-                "registry/concat1536/resolved_method.json", "registry/concat1536/release_evidence.json"]
     provenance = root/"report/FINAL_V3_PROVENANCE.json"
     put(provenance, {"sources":[{"file": file, "sha256": sha(root/file)} for file in sources]})
     sources += [provenance.relative_to(root).as_posix()]

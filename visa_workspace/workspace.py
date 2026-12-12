@@ -443,6 +443,8 @@ def reproduce(args):
     evaluate(spec, output, data, download(record), lock, manifest, public=True)
 
 def main(argv=None):
+    from .spec import PAPER_LEGACY
+
     ap = argparse.ArgumentParser(description=__doc__)
     commands = ap.add_subparsers(dest="command", required=True)
     ids = ("run", "repair", "resume", "heartbeat", "release", "release-claim", "pause", "block", "retry",
@@ -454,7 +456,7 @@ def main(argv=None):
         sub = commands.add_parser(command)
         sub.add_argument("--dry-run", action="store_true")
         if command in ids or command == "claim":
-            sub.add_argument("--id", choices=SPECS, required=command in ids)
+            sub.add_argument("--id", choices=tuple(key for key in SPECS if key in PAPER_LEGACY), required=command in ids)
         if command == "claim":
             sub.add_argument("--auto", action="store_true")
         if command == "list":
@@ -482,7 +484,7 @@ def main(argv=None):
                 key: initial(spec) for key,spec in SPECS.items()}
             shared = rows.pop(EFFICIENCY_TASK, None)
             for key, row in rows.items():
-                if key in ARCHIVED_FROM_ACTIVE:
+                if key not in PAPER_LEGACY:
                     continue
                 reason = readiness(SPECS[key], local)
                 if not args.ready or (not reason and claimable(row, local.get("owner"))):

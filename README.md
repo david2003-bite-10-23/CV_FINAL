@@ -1,6 +1,8 @@
-# ViSA 空地行人重辨識
+# ViSA Aerial–Ground Person Re-Identification
 
-## 題目與課程目標
+Group 2 · CV Final Project
+
+## Project overview
 
 以 CVPR 2026 ViSA 為基礎，檢驗逐層視角去偏、對抗式視角監督與跨域對齊。保留官方復現、控制組、消融、凍結對照、共同效能及成功／失敗檢索圖。 [論文與來源](docs/SOURCES.md)
 
@@ -12,32 +14,32 @@ M14 為正式方法，M15–M17 為消融，M18–M19 為凍結對照。Frozen �
 
 ### CARGO
 
-| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |
-| --- | --- | --- | --- | --- | --- | --- |
-| M01 JX8 (`C-R0`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M02 PV8 (`C-F-PV8`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M03 PV4 (`C-F-PV4`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M14 Proposed (`C-F-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M16 w/o GRL (`C-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M17 w/o Alignment (`C-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
+| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 |
+| --- | --- | --- | --- | --- | --- |
+| M01 JX8 (`C-R0`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M02 PV8 (`C-F-PV8`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M03 PV4 (`C-F-PV4`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M14 Proposed (`C-F-AFM-GRL-ALIGN`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M15 w/o AFM (fixed subtraction) (`C-F-NOAFM`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M16 w/o GRL (`C-F-NOGRL`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M17 w/o Alignment (`C-F-NOALIGN`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M18 Frozen ViSA PV8 (`C-Z-VISA-E240`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M19 Frozen Proposed (`C-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | 完訓 | 120 | ☑ |
 
 ### LAGPeR
 
-| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 | 驗收 |
-| --- | --- | --- | --- | --- | --- | --- |
-| M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
-| M01 JX8 (`L-R0`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
-| M02 PV8 (`L-F-PV8`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M03 PV4 (`L-F-PV4`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | RUNNING | 120 | ☑ | ☐ |
-| M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
-| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | RUNNING | 120 | ☑ | ☐ |
+| 模型／任務 | 是否可以認領 | 負責人 | 狀態 | Epoch | 完訓 |
+| --- | --- | --- | --- | --- | --- |
+| M00 Official JX8 Top-3 (`L-R0-OFFICIAL`) | 否 | david2003-bite-10-23 | 完訓 | 120 | ☑ |
+| M01 JX8 (`L-R0`) | 否 | david2003-bite-10-23 | 完訓 | 120 | ☑ |
+| M02 PV8 (`L-F-PV8`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M03 PV4 (`L-F-PV4`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M14 Proposed (`L-F-AFM-GRL-ALIGN`) | 否 | david2003-bite-10-23 | 完訓 | 120 | ☑ |
+| M15 w/o AFM (fixed subtraction) (`L-F-NOAFM`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M16 w/o GRL (`L-F-NOGRL`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M17 w/o Alignment (`L-F-NOALIGN`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M18 Frozen ViSA PV8 (`L-Z-VISA-E240`) | 否 | wyw211 | 完訓 | 120 | ☑ |
+| M19 Frozen Proposed (`L-Z-AFM-GRL-ALIGN`) | 否 | wyw211 | 完訓 | 120 | ☑ |
 
 ## 原始 ViSA
 
@@ -47,19 +49,7 @@ VAB 產生 G 與 V，ETGM 路由 Shared／Aerial／Ground Experts，DLFM 聚合�
 
 CARGO 官方 ALL／AG／GG／AA，LAGPeR 官方 AG／GA／GAG。LAGPeR 的官方 JX8 Top-3 與團隊 Top-2 使用各自的既有 run。兩組 PersonViT 控制沿用 E240 和各資料集原生網格。
 
-## 正式實驗的驗證集 Pilot
-
-CARGO train 切出的驗證集，E20 Plain Rank-1 / mAP（%）。PV4／PV4 + GRL 使用原生讀出，其餘使用 pre-BN。對應欄標示設計關聯。 [數據與來源](results/historical/v3_validation_pilots.json)
-
-| Pilot | 對應正式組 | ALL | AG | GG | AA |
-| --- | --- | --- | --- | --- | --- |
-| VAB Only (G-V) | M15 | 93.80 / 86.77 | 90.00 / 85.16 | 96.00 / 92.22 | 89.96 / 83.09 |
-| S14 V-only AFM | M14/M17 | 95.00 / 89.18 | 90.40 / 87.05 | 96.00 / 93.94 | 91.57 / 85.38 |
-| B2 / S19A | M14/M17 | 95.20 / 89.66 | 91.60 / 87.69 | 96.40 / 94.20 | 91.16 / 85.88 |
-| B4 (VD-SSM) | M14 | 95.20 / 89.67 | 91.60 / 87.60 | 96.40 / 94.12 | 91.57 / 85.92 |
-| B5 (No SSM) | M14 | 95.00 / 89.68 | 91.20 / 87.59 | 96.40 / 94.06 | 91.57 / 86.07 |
-| PV4 (native) | M14/M16 | 94.00 / 87.88 | 89.60 / 86.00 | 96.80 / 92.98 | 91.16 / 84.60 |
-| PV4 + GRL 0.1 | M14/M16 | 93.00 / 87.95 | 90.00 / 86.38 | 96.00 / 92.92 | 89.56 / 84.14 |
+[Validation and model-selection provenance](docs/VALIDATION_PROVENANCE.md)
 
 ## Proposed 方法
 
@@ -121,25 +111,25 @@ flowchart LR
 
 ## 三模組消融
 
-| 資料集 | 實驗 | 變體 | 驗收 |
-| --- | --- | --- | --- |
-| CARGO | C-F-AFM-GRL-ALIGN | Proposed | READY_FOR_USER_RUN |
-| CARGO | C-F-NOAFM | w/o AFM (fixed subtraction) | READY_FOR_USER_RUN |
-| CARGO | C-F-NOGRL | w/o GRL | READY_FOR_USER_RUN |
-| CARGO | C-F-NOALIGN | w/o Alignment | READY_FOR_USER_RUN |
-| LAGPeR | L-F-AFM-GRL-ALIGN | Proposed | READY_FOR_USER_RUN |
-| LAGPeR | L-F-NOAFM | w/o AFM (fixed subtraction) | READY_FOR_USER_RUN |
-| LAGPeR | L-F-NOGRL | w/o GRL | READY_FOR_USER_RUN |
-| LAGPeR | L-F-NOALIGN | w/o Alignment | READY_FOR_USER_RUN |
+| 資料集 | 實驗 | 變體 |
+| --- | --- | --- |
+| CARGO | C-F-AFM-GRL-ALIGN | Proposed |
+| CARGO | C-F-NOAFM | w/o AFM (fixed subtraction) |
+| CARGO | C-F-NOGRL | w/o GRL |
+| CARGO | C-F-NOALIGN | w/o Alignment |
+| LAGPeR | L-F-AFM-GRL-ALIGN | Proposed |
+| LAGPeR | L-F-NOAFM | w/o AFM (fixed subtraction) |
+| LAGPeR | L-F-NOGRL | w/o GRL |
+| LAGPeR | L-F-NOALIGN | w/o Alignment |
 
 ## Frozen 比較
 
-| 資料集 | 實驗 | 變體 | 驗收 |
-| --- | --- | --- | --- |
-| CARGO | C-Z-VISA-E240 | Frozen ViSA PV8 | READY_FOR_USER_RUN |
-| CARGO | C-Z-AFM-GRL-ALIGN | Frozen Proposed | READY_FOR_USER_RUN |
-| LAGPeR | L-Z-VISA-E240 | Frozen ViSA PV8 | READY_FOR_USER_RUN |
-| LAGPeR | L-Z-AFM-GRL-ALIGN | Frozen Proposed | READY_FOR_USER_RUN |
+| 資料集 | 實驗 | 變體 |
+| --- | --- | --- |
+| CARGO | C-Z-VISA-E240 | Frozen ViSA PV8 |
+| CARGO | C-Z-AFM-GRL-ALIGN | Frozen Proposed |
+| LAGPeR | L-Z-VISA-E240 | Frozen ViSA PV8 |
+| LAGPeR | L-Z-AFM-GRL-ALIGN | Frozen Proposed |
 
 ## 機制診斷與成功／失敗檢索圖
 
@@ -211,8 +201,44 @@ flowchart LR
 | L-Z-VISA-E240 | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/5283b52d757efa1f3307a2fed146b226e842f138/LAGPeR/M18/cb86e62a0347413c8f73134482bd8075/model.safetensors) |
 | L-Z-AFM-GRL-ALIGN | [固定版本](https://huggingface.co/WYW211/visa-agreid/resolve/9e8d8c90111e0cd3deb8ecceea6653aa68b50e72/LAGPeR/M19/0bcf0dc9ab4045ad89e4e8e0f86d12b1/model.safetensors) |
 
-### 可直接複製的 Prompt
+## Course result tables
 
-```text
-閱讀 README、正式報告與來源紀錄。依資料集整理原版 ViSA、Proposed、消融和 Frozen 的 Plain 結果，保留原始協議並標註缺項。
-```
+Rank-1 / mAP (%). Team results use the original official evaluator.
+Published comparisons are from [ViSA Tables 1 and 4](https://arxiv.org/html/2605.18192v1). CARGO published AG uses the paper protocol, while team AG uses aerial query → ground gallery.
+
+### CARGO paper comparison
+
+| Method | ALL | AG | GG | AA |
+| --- | --- | --- | --- | --- |
+| VDT | 64.10 / 55.20 | 48.12 / 42.76 | 82.14 / 71.59 | 82.50 / 66.83 |
+| DTST | 64.42 / 55.73 | 50.63 / 43.39 | 78.57 / 72.40 | 80.00 / 63.31 |
+| SeCap | 68.59 / 60.19 | 69.43 / 58.94 | 86.61 / 75.42 | 80.00 / 68.08 |
+| ViSA published | 70.51 / 65.46 | 71.28 / 69.00 | 88.39 / 83.90 | 82.50 / 67.78 |
+| ViSA reproduce | 68.91 / 64.59 | 69.15 / 68.16 | 85.71 / 82.02 | 77.50 / 66.99 |
+| Proposed 768D (Group 2) | 80.77 / 75.06 | 78.72 / 75.68 | 91.07 / 88.08 | 80.00 / 76.02 |
+
+### LAGPeR paper comparison
+
+| Method | AG | GA | GAG | Average |
+| --- | --- | --- | --- | --- |
+| Explain (without attribute branch) | 40.48 / 28.89 | 32.96 / 31.91 | 22.03 / 17.89 | 31.82 / 26.23 |
+| VDT | 40.15 / 28.97 | 33.55 / 31.98 | 19.50 / 16.45 | 31.07 / 25.80 |
+| SeCap | 41.79 / 30.37 | 35.26 / 33.42 | 24.39 / 19.24 | 33.81 / 27.68 |
+| ViSA published | 41.37 / 30.42 | 35.06 / 33.59 | 25.61 / 20.31 | 34.01 / 28.11 |
+| ViSA reproduce | 40.64 / 29.49 | 33.95 / 32.52 | 22.52 / 18.19 | 32.37 / 26.73 |
+| Proposed 768D (Group 2) | 68.75 / 53.42 | 57.94 / 55.22 | 46.29 / 39.12 | 57.66 / 49.25 |
+
+### CARGO paper efficiency
+
+[ViSA Table 5](https://arxiv.org/html/2605.18192v1) device and counting conventions differ from our measurements. Published mAP follows the paper AG convention. Team FPS is measured batch-64 Aerial / Ground throughput.
+
+| Method | AG mAP (%) | Params (M) | GFLOPs | FPS | Median latency (ms) |
+| --- | --- | --- | --- | --- | --- |
+| SeCap (published) | 58.94 | 130.88 | 38.81 | 276.66 | — |
+| ViSA (published) | 69.00 | 271.77 | 37.53 | 429.05 | — |
+| ViSA reproduce | 68.16 | 275.62 | 42.06 | 151.4 / 153.0 | 14.87 / 19.05 |
+| Proposed 768D (Group 2) | 75.68 | 97.49 | 37.92 | 201.8 / 201.8 | 8.20 / 8.41 |
+
+## Quick Start
+
+[Environment and dataset setup](ENVIRONMENT.md) · [Reproduction commands](report/REPRODUCIBILITY.md) · [Experiment manifest](docs/PAPER_EXPERIMENTS.md) · [Submission QA](SUBMISSION_QA.md)

@@ -1,0 +1,18 @@
+{
+  "歷史 Plain": {
+    "rows": 9,
+    "sha256": "36c70224715a9e77f6721b5d952536911969bef0872011bec2887dd15fa79dda"
+  },
+  "新版正式 Plain": {
+    "rows": 12,
+    "sha256": "604ccc5f793633218a475c84a0532bf505a26c38e9388528323e55fc7e49e1c5"
+  },
+  "CARGO 效能": {
+    "rows": 9,
+    "sha256": "5c900ab7e6e351123fb9ccbd6e76048c1cb4509462b04b4c55e959fbb332cf3d"
+  },
+  "LAGPeR 效能": {
+    "rows": 10,
+    "sha256": "af650caf1763d4fce075c796090bf7b399ec67dc636fef4478a0a820b2ffc8f1"
+  }
+}

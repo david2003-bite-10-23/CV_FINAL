@@ -11,7 +11,7 @@ from urllib.parse import quote
 
 from .registry import process
 from .settings import Blocked
-from .spec import FORMAL_SPECS, METHODS, REPRO_MODELS, ROOT, SPECS, digest, put, read, sha
+from .spec import PAPER_SPECS, FORMAL_SPECS, METHODS, REPRO_MODELS, ROOT, SPECS, digest, put, read, sha
 
 RESULTS = ROOT/"results"
 TRAIN_FILES = ("resolved.yaml", "provenance.json", "commands.md", "train.jsonl", "optimizer_groups.json")
@@ -514,7 +514,7 @@ def aggregate():
     formal = RESULTS/"runs"
     seen = set()
     snapshot = read(ROOT/"registry/snapshot.json", {}).get("states", {})
-    for key, spec in (SPECS | FORMAL_SPECS).items():
+    for key, spec in PAPER_SPECS.items():
         if not (formal/key).exists():
             continue
         retired = retired_runs(ROOT, key)
@@ -563,11 +563,9 @@ def markdown_table(columns, rows):
 
 def collect():
     metrics, efficiency, training, weights = aggregate()
-    historical = read(RESULTS/"historical/index.json", [])
     csv_file(RESULTS/"MASTER_RESULTS.csv", metrics, ["experiment_id","run_id","protocol","postproc","rank1_pct","map_pct"])
     csv_file(RESULTS/"MASTER_EFFICIENCY.csv", efficiency, ["experiment_id","run_id","view","canonical"])
     csv_file(RESULTS/"MASTER_TRAINING.csv", training, ["experiment_id","run_id","epoch","step"])
-    csv_file(RESULTS/"PILOT_MASTER_RESULTS.csv", historical, ["source","experiment_id","protocol","rank1_pct","map_pct"])
     put(ROOT/"weights/manifest.json", weights)
     from .render import render
-    render(metrics, efficiency, training, weights, historical)
+    render(metrics, efficiency, training, weights, [])
