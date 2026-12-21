@@ -6,7 +6,7 @@
 
 ## 分工
 
-| | 組員（前半） | 我（後半） |
+| | 秉翰（前半） | 淯瑋（後半） |
 |---|---|---|
 | **頁數** | 第 1～8 頁 | 第 9～17 頁 |
 | **內容** | 開場、ViSA 簡介、兩頁動機、方法總覽、① AFM ② GRL ③ Alignment | 公平比較、主結果、功勞拆分、效率、消融、凍結骨幹、檢索範例、結論 |
@@ -17,24 +17,24 @@
 
 ## 交棒
 
-- **第 8 頁結尾（前半講者）：** "... **Now my teammate will present the experiments.**"
-- **第 9 頁開頭（後半講者）：** "**Thank you.** Now I will present our experiments."
+- **第 8 頁結尾（秉翰）：** "... **Now my teammate will present the experiments.**"
+- **第 9 頁開頭（淯瑋）：** "**Thank you.** Now I will present our experiments."
 - 交棒時把翻頁器交給對方，不用回顧前面的內容。
 
 ## 開場與結尾
 
-- **第 1 頁：** 前半講者介紹兩個人和題目。
-- **第 16、17 頁：** 後半講者總結，說 "We are happy to take your questions."，兩人一起回答問題。
+- **第 1 頁：** 秉翰介紹兩個人和題目。
+- **第 16、17 頁：** 淯瑋總結，說 "We are happy to take your questions."，兩人一起回答問題。
 
 ## Q&A 分工
 
 | 問題類型 | 誰回答 |
 |---|---|
-| 為什麼換 PersonViT、為什麼拿掉區域分支 | 前半講者 |
-| AFM、GRL、Alignment 怎麼運作，和 ViSA 的模組差在哪 | 前半講者 |
-| 重現為什麼比論文低、進步是不是只靠預訓練 | 後半講者 |
-| Alignment 為什麼保留、統計顯著性、凍結骨幹 | 後半講者 |
-| 速度（論文 429 FPS vs 我們 202）、參數少 65% 為什麼只快 30% | 後半講者（可翻第 20 頁備用頁） |
+| 為什麼換 PersonViT、為什麼拿掉區域分支 | 秉翰 |
+| AFM、GRL、Alignment 怎麼運作，和 ViSA 的模組差在哪 | 秉翰 |
+| 重現為什麼比論文低、進步是不是只靠預訓練 | 淯瑋 |
+| Alignment 為什麼保留、統計顯著性、凍結骨幹 | 淯瑋 |
+| 速度（論文 429 FPS vs 我們 202）、參數少 65% 為什麼只快 30% | 淯瑋（可翻第 20 頁備用頁） |
 
 不確定該誰答時，可以說 "My teammate can explain this part better." 交給對方。備用頁第 18～20 頁是完整表格，答問題時可以翻。
 
